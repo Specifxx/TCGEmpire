@@ -16,6 +16,8 @@ export function quickExtras(
   store: { products: readonly StoredProduct[]; offers: readonly StoredOffer[] },
   markets: readonly Country[],
   now: number = Date.now(),
+  /** Our own click name for the TCGplayer links: the quick view's, or the item page's. */
+  tcgSub = "pkmn_tcg_quickview",
 ): PkQuickExtras {
   const me = store.products.find((p) => p.id === detail.id);
   const shelf = store.products
@@ -39,9 +41,9 @@ export function quickExtras(
   const ebay: PkQuickExtras["ebay"] = {};
   for (const m of markets) ebay[m] = tiles(m, "ebay", "pkmn_ebay", EBAY + 1);
   return {
-    tcg: tiles("US", "tcgplayer", "pkmn_tcg_quickview", TCG + 1),
+    tcg: tiles("US", "tcgplayer", tcgSub, TCG + 1),
     ebay,
     history: detail.history.slice(-90),
-    seeAllHref: affiliateUrl(`https://www.tcgplayer.com/search/pokemon/product?q=${encodeURIComponent(detail.set?.name ?? detail.name)}&ProductTypeName=Sealed+Products`, "pkmn_tcg_quickview", page),
+    seeAllHref: affiliateUrl(`https://www.tcgplayer.com/search/pokemon/product?q=${encodeURIComponent(detail.set?.name ?? detail.name)}&ProductTypeName=Sealed+Products`, tcgSub, page),
   };
 }

@@ -6,16 +6,21 @@ import { formatDayUtc, formatMoney } from "@/lib/format";
 import { sealedImageAlt } from "@/lib/image-alt";
 import { useCountry } from "./CountryProvider";
 import { CheckedAgo } from "./CheckedAgo";
-import { SealedOffers } from "./SealedQuickView";
-import { sealedTcgUsd } from "@/lib/sealed-quick";
+import { SealedOffers, TCG_SEALED_SEARCH } from "./SealedQuickView";
+import { EMPTY_SEALED_QUICK, sealedTcgUsd, type SealedQuick } from "@/lib/sealed-quick";
+import { sealedPath } from "@/lib/sealed-slug";
+import { ItemLayout } from "./ItemLayout";
+import { AffiliateDisclosure } from "./AffiliateDisclosure";
+import { QuickEbayListings, QuickTcgListings, type QuickEbayTile, type QuickTcgTile } from "./QuickAds";
+import { QuickHistory } from "./QuickHistory";
 import { StoreSpotlight } from "./advertise/StoreSpotlight";
 import { SealedWatchButton } from "./SealedWatchButton";
 import { SealedBuyFollowUp } from "./SealedBuyFollowUp";
 import { BlackFridayStrip, type BlackFridayStripData } from "./BlackFridayStrip";
-import { headlineOffer } from "@/lib/sealed-offers";
-import { useEffect, useState } from "react";
+import { headlineOffer, offerStock, rankOffers } from "@/lib/sealed-offers";
+import { useEffect, useState, type ReactNode } from "react";
 import { OutboundLink } from "./OutboundLink";
-import { affiliateUrl } from "@/lib/affiliate";
+import { affiliateUrl, ebaySearchUrl, riftboundEbayQuery } from "@/lib/affiliate";
 import { isCheckoutLink } from "@/lib/checkout-link";
 import { buyButtonClass } from "./CardMarketSection";
 import { barTestSeen, type BarArm } from "@/lib/bar-test";
@@ -32,7 +37,12 @@ const SEALED_TOP_ATTR = "data-sealed-price";
 export function SealedProductView({
   byMarket,
   bf = {},
+  slug,
+  children,
 }: {
+  slug: string;
+  /** The page's server HTML for the head: chips, h1, answer line. */
+  children: ReactNode;
   byMarket: Partial<Record<Country, SealedGroup>>;
   /** The Black Friday strip per market (lib/bf-strip-sealed.ts), through 1 Dec 2026; {} after. */
   bf?: Partial<Record<Country, BlackFridayStripData>>;
@@ -41,6 +51,24 @@ export function SealedProductView({
   // The phone buy bar test (lib/bar-test.ts): counted once a visit on a phone sealed page, from 3 Dec; null (no bar) before then.
   const [arm, setArm] = useState<BarArm | null>(null);
   useEffect(() => setArm(barTestSeen()), []);
+  // The listings and the history round the price rows: the quick view's own answer (/api/sealed-quick), one CDN copy per market.
+  const [extra, setExtra] = useState<SealedQuick | null>(null);
+  useEffect(() => {
+    const ac = new AbortController();
+    const timer = setTimeout(() => ac.abort(), 8000);
+    let alive = true;
+    setExtra(null);
+    fetch(`/api/sealed-quick/${encodeURIComponent(slug)}?country=${country}`, { signal: ac.signal })
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+      .then((d: SealedQuick) => alive && setExtra({ ...EMPTY_SEALED_QUICK, ...d }))
+      .catch(() => alive && setExtra(EMPTY_SEALED_QUICK))
+      .finally(() => clearTimeout(timer));
+    return () => {
+      alive = false;
+      clearTimeout(timer);
+      ac.abort();
+    };
+  }, [slug, country]);
   const own = byMarket[country] ?? null;
   const shownMarket: Country | null = own ? country : byMarket[DEFAULT_COUNTRY] ? DEFAULT_COUNTRY : ((Object.keys(byMarket)[0] as Country | undefined) ?? null);
   const group = shownMarket ? byMarket[shownMarket]! : null;
@@ -53,17 +81,26 @@ export function SealedProductView({
   const checkedMs = checkedAt ? Date.parse(checkedAt) : NaN;
   const checkedDay = Number.isNaN(checkedMs) ? null : formatDayUtc(checkedMs, true);
 
+  const page = sealedPath(group.groupKey);
+  const ownEbay = own ? rankOffers(own.listings).find((l) => l.retailer.startsWith("ebay") && offerStock(l) === "open") ?? null : null;
+  const ebayTiles: QuickEbayTile[] = [
+    ...(ownEbay ? [{ key: slug, title: group.name, imageUrl: group.imageUrl, priceCents: ownEbay.priceCents, currency, shippingCents: null, href: affiliateUrl(ownEbay.url, ownEbay.retailer, page) }] : []),
+    ...(extra?.ebay ?? []).map((l) => ({ key: l.slug, title: l.name, imageUrl: l.imageUrl, priceCents: l.priceCents, currency: COUNTRIES[country].currency, shippingCents: null, href: affiliateUrl(l.url, "ebay", page) })),
+  ];
+  const tcgUsd = extra?.tcg ?? sealedTcgUsd(byMarket.US);
+  const tcgTiles: QuickTcgTile[] = [
+    ...(tcgUsd ? [{ key: slug, name: group.name, imageUrl: group.imageUrl, priceCents: tcgUsd.priceCents, href: affiliateUrl(tcgUsd.url, "tcg_item", page), sealed: true }] : []),
+    ...(extra?.more ?? []).map((p) => ({ key: p.cardId, name: p.name, imageUrl: p.imageUrl, priceCents: p.priceCents, href: affiliateUrl(p.url, "tcg_item", page), sealed: true })),
+  ];
+
   return (
     <>
     {bf[shownMarket] && <BlackFridayStrip {...bf[shownMarket]!} />}
-    {/* grid-cols-1 below lg (2026-12-22): with no column given the one track was as wide as its widest unbreakable row, and
-        the buy button's store name does not wrap, so "Buy at Galactic Toys & Collectibles" made both cards 414px on a
-        390px phone: the price card's right edge, the button's price and every "View" button were cut off. */}
-    <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,300px)_minmax(0,1fr)]">
-      {/* flex-wrap, and the alert form on a row of its own (2026-11-14): beside the 112px photo on a phone the form had
-          a 190px column, its label ran to four lines and its field read "you@e". From lg the card is one column as before. */}
-      <div data-sealed-price="" className="flex flex-wrap gap-4 lg:sticky lg:top-36 lg:flex-col lg:flex-nowrap lg:self-start xl:top-20">
-        <div className="pp-plate grid aspect-square w-32 shrink-0 self-start place-items-center overflow-hidden p-3 sm:w-40 lg:w-full">
+    {/* The quick view's order (owner, 2026-12-30; ItemLayout): no best-price box, the answer line and the rows say the price. */}
+    <ItemLayout
+      head={
+        <div data-sealed-price="" className="flex items-start gap-4 xl:flex-col">
+        <div className="pp-plate grid aspect-square w-28 shrink-0 place-items-center overflow-hidden p-3 sm:w-40 xl:w-full">
           {group.imageUrl ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={group.imageUrl} alt={sealedImageAlt(group.name)} className="max-h-full max-w-full object-contain" />
@@ -71,15 +108,9 @@ export function SealedProductView({
             <span className="px-2 text-center text-sm font-bold text-slate-600">{group.productType}</span>
           )}
         </div>
-        <div className="min-w-0 flex-1 lg:flex-none">
-          {lowest != null ? (
-            <>
-              <div className="text-xs uppercase tracking-wide text-slate-500">Cheapest price in {COUNTRIES[shownMarket].place}</div>
-              <div className="pp-price num font-extrabold text-accent">{fmt(lowest)}</div>
-            </>
-          ) : (
-            <div className="text-lg font-extrabold text-down">Currently unavailable</div>
-          )}
+        <div className="min-w-0 flex-1 xl:w-full">
+          {children}
+          {lowest == null && <div className="mt-2 text-lg font-extrabold text-down">Currently unavailable</div>}
           <p className="mt-1 text-xs text-slate-500">
             {group.storeCount} {group.storeCount === 1 ? "store" : "stores"} in stock
             {checkedAt && (
@@ -103,10 +134,29 @@ export function SealedProductView({
               ) : null}
             </div>
           )}
+          <a href={`#${SEALED_BOARD_ID}`} className="mt-1 inline-flex min-h-8 items-center text-sm font-semibold text-slate-200 underline decoration-ink-700 underline-offset-2 hover:text-white">
+            See every store&rsquo;s price <span aria-hidden="true">&nbsp;↓</span>
+          </a>
         </div>
+        </div>
+      }
+      tcg={<QuickTcgListings tiles={tcgTiles} loading={extra === null} seeAllHref={affiliateUrl(TCG_SEALED_SEARCH, "tcg_item", page)} country={country} pageType="sealed" />}
+      actions={
+        <>
         <SealedWatchButton groupKey={group.groupKey} name={group.name} market={shownMarket} className="w-full" />
         <SealedBuyFollowUp groupKey={group.groupKey} name={group.name} market={shownMarket} />
-      </div>
+        </>
+      }
+      ebay={
+        extra === null || ebayTiles.length > 0 ? (
+          <>
+            <QuickEbayListings tiles={ebayTiles} loading={extra === null} searchHref={ebaySearchUrl(country, riftboundEbayQuery(group.name), "sealed-page")} country={country} pageType="sealed" kind="sealed" />
+            <AffiliateDisclosure partner="ebay" tight />
+          </>
+        ) : null
+      }
+      history={<QuickHistory points={extra ? extra.history : null} where={country} currency={COUNTRIES[country].currency} nowOverrideCents={own ? lowest : null} older={extra?.olderFrom ?? null} fullSrc={`/api/sealed-quick/${encodeURIComponent(slug)}/history?country=${country}`} />}
+      rows={
       <div id={SEALED_BOARD_ID} className="card-surface min-w-0 p-4 sm:p-5">
         {!own && (
           <p className="mb-3 rounded-lg border border-ink-700 bg-ink-900 px-3 py-2 text-xs text-slate-400">
@@ -124,7 +174,8 @@ export function SealedProductView({
           Every store we track is listed, whether it pays us or not, in price order. <a href="/methodology" className="underline underline-offset-2 hover:text-slate-100">How we compare</a>
         </p>
       </div>
-    </div>
+      }
+    />
     {arm === "bar" && own && <SealedStickyBuyBar group={own} fmt={fmt} country={shownMarket} />}
     </>
   );

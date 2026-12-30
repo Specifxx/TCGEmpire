@@ -380,18 +380,15 @@ test("the eBay section does not claim its listings include graded copies", () =>
   // be sitting in the price comparison was the site itself. Copy that contradicts
   // the pipeline is indistinguishable, to a reader, from the pipeline being wrong.
   const page = read("src/app/card/[id]/page.tsx");
-  const at = page.indexOf("Also available on eBay");
-  assert.ok(at > 0, "could not locate the eBay section");
-  // The line itself moved into a client island on 2026-09-25 so it can follow
-  // the viewer's ad-free state (EbayPanelIntro); both variants are checked.
-  assert.match(page.slice(at, at + 1200), /<EbayPanelIntro \/>/);
-  const section = read("src/components/EbayPanelIntro.tsx");
+  // Since 2026-12-30 the panel sits beside the photo with no intro line (the quick view's format); its own words are checked.
+  assert.match(page, /ebay=\{/);
+  const section = page + read("src/components/EbayCardPanelLive.tsx");
   assert.doesNotMatch(
     section,
     /listings including used, graded/,
     "the section must not advertise graded copies as part of the raw listings",
   );
-  assert.match(section, /own tab/, "it should say where graded and auctions actually live");
+  assert.match(section, /"graded"/, "graded copies live in their own tab");
 });
 
 test("graded is split out before anything that can reach a price", () => {
@@ -448,7 +445,8 @@ test("the card panel's Listings tab renders bare, so the panel's one disclosure 
   const panel = read("src/components/EbayCardPanelLive.tsx");
   // 2026-09-26 ("Pushing eBay clicks"): both now also name their page and EPN
   // source and pass the pre-release flag; `bare` is unchanged.
-  assert.match(panel, /<EbayAdCarouselLive listings=\{listings\} query=\{query\} bare pageType="card_detail" source="card-panel" preRelease=\{preRelease\} \/>/);
+  // 2026-12-30: with listings here, the quick view's own row of tiles.
+  assert.match(panel, /<QuickEbayListings tiles=\{tiles\}[^>]*"card-panel"[^>]*pageType="card_detail" \/>/);
   assert.match(panel, /<EbayBuyCta query=\{query\} bare pageType="card_detail" source="card-panel" preRelease=\{preRelease\} \/>/);
   // A bare carousel's no-listings fallback must stay bare (QuickView's path).
   assert.match(read("src/components/EbayAdCarouselLive.tsx"), /<EbayBuyCta [^>]*bare=\{bare\}/);
@@ -473,7 +471,7 @@ test("a market whose only eBay copies are slabs opens on the Graded tab", () => 
   const panel = read("src/components/EbayCardPanelLive.tsx");
   assert.match(
     panel,
-    /const listingsHere = \(listings \?\? \[\]\)\.some\(\(l\) => l\.country === country\);/,
+    /const tiles: QuickEbayTile\[\] = \(listings \?\? \[\]\)\s*\.filter\(\(l\) => l\.country === country\)[\s\S]*const listingsHere = tiles\.length > 0;/,
     "the card panel must know whether THIS market has raw listings",
   );
   assert.match(

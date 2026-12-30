@@ -48,11 +48,12 @@ import { fetchRowsFor } from "@/lib/fetchtcg";
 import { CardPriceMetrics, CardPriceComparison, type EbaySearchMap } from "@/components/CardMarketSection";
 import { CardMarketsTable } from "@/components/CardMarketsTable";
 import { EbayCardPanel } from "@/components/EbayCardPanel";
-import { CardStickyBuyBar, CardTopBuy } from "@/components/CardMobileBuy";
+import { CardStickyBuyBar } from "@/components/CardMobileBuy";
+import { CardTcgListings } from "@/components/CardTcgListings";
+import { ItemLayout } from "@/components/ItemLayout";
 import { ReleaseAlertSignup } from "@/components/ReleaseAlertSignup";
 import { decksUsingCard } from "@/lib/published-decks-server";
 import { RADIANCE_SET_CODE } from "@/lib/sets/radiance";
-import { EbayPanelIntro } from "@/components/EbayPanelIntro";
 import { EbayBuyCta } from "@/components/EbayBuyCta";
 import { computeMarket, packedStoreUrl, type MarketRow } from "@/lib/market-rows";
 import { compareMarkets, marketPriceListSentence, marketSpreadSentence } from "@/lib/market-comparison";
@@ -1042,42 +1043,15 @@ export default async function CardPage({ params }: { params: { id: string } }) {
       </nav>
 
 
-      <div className="grid grid-cols-1 gap-4 lg:gap-6 lg:grid-cols-[160px_1fr] xl:grid-cols-[320px_1fr]">
-        {/* Card visual. Capped much smaller on phones than desktop (was a flat
-            max-w-[320px] at every breakpoint) — at 390px wide, a 320px-wide
-            5:7 card image ran ~450px tall and, combined with the header stat
-            card below it, pushed the price comparison table's #1 row well
-            past a full mobile viewport before this pass. The image is still
-            the same picture at the same aspect ratio, just smaller until the
-            desktop two-column layout has room to spare.
-
-            160px from lg to xl, 320px from xl (2026-09-23). From lg the
-            permanent 17rem rail leaves main about 704px wide, and a 320px art
-            column left the details column 360px: the cheapest-price tile
-            clipped, comparison rows wrapped a word per line, and
-            CardConversionCta pushed the document to 1093px at 1024. At 160px
-            the details column is ≈520px at 1024. NOT stacked below xl: under
-            the header's search row (121–125px tall below xl) a stacked image
-            pushes the #1 retailer row below a 768px fold, which breaks the
-            above-the-fold rule further down. A 180px or 200px column clips
-            "US$19.65" again. The sticky top is 36 below xl for the same taller
-            header, 20 under the one-row header from xl. */}
-        <div className="lg:sticky lg:top-36 lg:self-start xl:top-20">
-          {/* Phones (owner, 2026-12-10: ads "should appear without having to scroll"): the compact TCGplayer strip sits in the empty
-              space beside the small card art, so it is on the first screen without pushing the price down. md:block undoes it. */}
-          <div className="flex items-start gap-3 md:block">
-            <div className="pp-art card-surface mx-auto w-[124px] max-w-[124px] shrink-0 p-0 sm:w-[220px] sm:max-w-[220px] md:w-auto lg:max-w-[160px] xl:max-w-[320px]" style={{ "--dc": domainInfo(card.domain).color } as React.CSSProperties}>
+      {/* The quick view's order (owner, 2026-12-30; components/ItemLayout.tsx): photo, name and TCGplayer's listings on the left; eBay's
+          listings, the price history, then the price rows on the right. No best-price box: the answer line and the rows say the price. */}
+      <ItemLayout
+        head={
+          <div data-mobile-price="" className="flex items-start gap-4 xl:flex-col">
+            <div className="pp-art card-surface w-[112px] shrink-0 p-0 sm:w-[180px] xl:mx-auto xl:w-[260px]" style={{ "--dc": domainInfo(card.domain).color } as React.CSSProperties}>
               <CardImage card={card} full priority className="aspect-[5/7] w-full" />
             </div>
-            <InlineAds at="top" pageType="card_detail" className="min-w-0 flex-1" />
-          </div>
-        </div>
-
-        {/* Details + price comparison */}
-        <div className="min-w-0">
-          {/* p-4 on phones (was a flat p-5) — one more small contributor to the
-              same above-the-fold budget as the smaller image above. */}
-          <div className="pp-info">
+          <div className="pp-info min-w-0 flex-1 xl:w-full">
             <div className="flex flex-wrap items-center gap-2">
               <DomainBadge domain={card.domain} href={`/domains/${domainSlug(card.domain)}`} />
               <RarityBadge rarity={displayRarity(card)} />
@@ -1125,10 +1099,24 @@ export default async function CardPage({ params }: { params: { id: string } }) {
             {/* Under the row, the full width of the card: beside the Watch and Share buttons it ran to eight short lines on a phone. */}
             {answerLine && <p data-answer className="mt-2 text-sm text-slate-300">{answerLine}</p>}
 
-            {/* The cheapest listing in the visitor's market and its Buy button
-                directly under the name: phones from 2026-09-26, desktop too from
-                2026-12-11 — see CardMobileBuy. */}
-            <CardTopBuy rows={rows} displayName={displayName} />
+
+            {rows.length > 0 && (
+              <a href="#price-comparison" className="mt-1 inline-flex min-h-8 items-center text-sm font-semibold text-slate-200 underline decoration-ink-700 underline-offset-2 hover:text-white">
+                See every store&rsquo;s price <span aria-hidden="true">&nbsp;↓</span>
+              </a>
+            )}
+          </div>
+          </div>
+        }
+        tcg={
+          <CardTcgListings
+            rows={rows}
+            card={{ key: card.slug ?? card.id, name: displayName, imageUrl: cardImageSrc(card, { absolute: true }) ?? null, setCode: card.setCode, setName: card.setName }}
+            path={cardHref(card)}
+          />
+        }
+        actions={
+          <>
             {/* After a buy click on this card: watch it or add it to the collection (inline, 2026-11-22). */}
             <BuyFollowUp cardId={card.id} cardName={displayName} />
 
@@ -1198,24 +1186,57 @@ export default async function CardPage({ params }: { params: { id: string } }) {
                 )}
               </div>
             )}
-          </div>
+          </>
+        }
+        ebay={
+          <>
+            {/* Listings / Graded. The Graded tab appears only when this card
+                has slabs in the visitor's market, so an ordinary card still
+                shows exactly the single carousel it always did, with no tab
+                chrome at all.
 
-          {/* ── PRICE COMPARISON LEADS, ABOVE THE FOLD ─────────────────────────
-              Reordered 2026-08 (UX audit: qualified retailer click-through
-              rate). The #1 in-stock retailer row must be visible without
-              scrolling — that's the whole point of a price-comparison site,
-              and it used to sit below an entire "About" essay + empty-state
-              fallback. Moving it up front is a REORDER, not
-              a content deletion: About/FAQ/prices-by-market/the affiliate eBay
-              block are all still in the DOM a little further down (rankings
-              depend on content EXISTING in the DOM, not on where — see
-              docs/adsense-remediation.md § Phase 8 for the original reasoning
-              behind writing this page's own analysis instead of leading with
-              an affiliate carousel, which still holds: our own writing is
-              still well ahead of the affiliate eBay block at the very
-              bottom, just after — not before — the thing most visitors
-              actually came for. */}
+                Both sit BELOW the price comparison and outside it. A slab is
+                real but is not a price you can compare against a store — see
+                the EbayGradedListing model comment for what letting one into
+                RetailerPrice would break. */}
+            {/* A pre-release card searches its plain name (2026-09-26), the
+                same query QuickView uses: eBay ANDs every keyword, so our
+                printing words (Showcase, Overnumbered…) would otherwise have
+                to appear in a pre-order seller's title too. */}
+            <EbayCardPanel
+              cardId={card.id}
+              query={preview ? card.name : cardSearchName(card.name, card)}
+              preRelease={preview}
+              
+            />
+          </>
+        }
+        history={
+          <>
+            {/* Price-history chart — free for everyone (AU history; the series is
+                collected on the AU baseline market). */}
+            <div id="price-history" className="scroll-mt-header">
+              <PriceHistoryChart cardId={card.id} rows={rows} />
+            </div>
 
+            {/* The same card on RiftboundStocks, our sister site: US (TCGplayer)
+                price history, foil prices and daily movers — the chart above is
+                AU store history. Absent when the card has no match there or the
+                link map is unreachable (2026-09-28, DECISIONS.md). rel keeps the
+                referrer (no noreferrer) so the visit is attributed on that side. */}
+            {rbsHref && (
+              <p className="mt-3 text-xs text-slate-500">
+                US price history from TCGplayer, with foil prices and daily movers:{" "}
+                <a href={rbsHref} target="_blank" rel="noopener" className="tap-link font-semibold text-brand-400 hover:underline">
+                  {displayName} on RiftboundStocks ↗
+                </a>
+              </p>
+            )}
+
+          </>
+        }
+        rows={
+          <>
           {/* No live market anywhere: say so plainly, then be genuinely useful —
               the other printings that ARE priced, the set and domain to browse
               instead, and a price watch. This page is noindexed while it stays in
@@ -1316,34 +1337,13 @@ export default async function CardPage({ params }: { params: { id: string } }) {
             </section>
           )}
 
-          {/* Price comparison + eBay fallback + contextual affiliate banners —
-              everything that varies with the visitor's market lives in the client
-              section so the route itself stays cookie-free and ISR-cacheable. An
-              explicit H2 here (rather than just the component's own internal
-              heading) gives this block its own crawlable section signal. */}
           {/* A featured eBay listing, owner-chosen (lib/featured-listings.ts,
               2026-10-19): labelled, and above and apart from the comparison
               so it never reads as one of its rows. */}
           {featured && <FeaturedListingBox listing={featured} imageUrl={cardImageSrc(card, { absolute: true })} />}
 
-          {/* Jump links (owner's UX review, 2026-11-24, P1 13: "add anchors (Prices, History, Facts, FAQ)"). Plain anchors in the
-              server HTML: no script, no cookie, and the URL never changes. */}
-          <nav aria-label="On this page" className="mt-5 hidden flex-wrap gap-x-1 gap-y-1 text-xs sm:flex">
-            {[
-              ["#price-comparison", "Prices"],
-              ["#price-history", "History"],
-              ["#about-card", "About"],
-              ["#card-faq", "FAQ"],
-              ["#card-details", "Details"],
-            ].map(([href, label]) => (
-              <a key={href} href={href} className="chip min-h-9 border border-ink-700 bg-ink-900 px-3 text-slate-300 hover:border-ink-600 hover:text-white focus-visible:ring-2 focus-visible:ring-brand-400">
-                {label}
-              </a>
-            ))}
-          </nav>
-
-          <section className="mt-4 sm:mt-6">
-            <h2 className="sr-only">Price history &amp; where to buy {card.name}</h2>
+          <section>
+            <h2 className="sr-only">Where to buy {card.name}</h2>
             {/* How the list below is ordered, and where that is explained in
                 full (2026-09-26, "Blog and tools, joined up" in DECISIONS.md):
                 the comparison's only note was "prices may change". From sm it
@@ -1390,26 +1390,6 @@ export default async function CardPage({ params }: { params: { id: string } }) {
 
             <CardStickyBuyBar rows={rows} displayName={displayName} cardId={card.id} />
 
-            {/* Price-history chart — free for everyone (AU history; the series is
-                collected on the AU baseline market). */}
-            <div id="price-history" className="scroll-mt-header">
-              <PriceHistoryChart cardId={card.id} rows={rows} />
-            </div>
-
-            {/* The same card on RiftboundStocks, our sister site: US (TCGplayer)
-                price history, foil prices and daily movers — the chart above is
-                AU store history. Absent when the card has no match there or the
-                link map is unreachable (2026-09-28, DECISIONS.md). rel keeps the
-                referrer (no noreferrer) so the visit is attributed on that side. */}
-            {rbsHref && (
-              <p className="mt-3 text-xs text-slate-500">
-                US price history from TCGplayer, with foil prices and daily movers:{" "}
-                <a href={rbsHref} target="_blank" rel="noopener" className="tap-link font-semibold text-brand-400 hover:underline">
-                  {displayName} on RiftboundStocks ↗
-                </a>
-              </p>
-            )}
-
             {/* Every Radiance card page carries the release alert (2026-09-26);
                 with no listing in the visitor's market it replaces the empty
                 comparison above instead. */}
@@ -1425,6 +1405,11 @@ export default async function CardPage({ params }: { params: { id: string } }) {
             )}
           </section>
 
+          </>
+        }
+      />
+
+      <div className="mt-6 min-w-0">
           {/* The page's one ad block, after the prices and their history and before the reading matter (owner, 2026-12-27: "smarter ad
               placements"), this card's set first. It sat at the very end of the page until then. Never above a price. */}
           <InlineAds setCode={card.setCode} pageType="card_detail" className="mt-6" at="bottom" />
@@ -1660,42 +1645,6 @@ export default async function CardPage({ params }: { params: { id: string } }) {
               rather than being the same three links on all 1,400 pages. */}
           <RelatedGuides guides={relatedGuides} className="pp-read" />
 
-          {/* ── AFFILIATE BLOCK — deliberately LAST of the in-column sections ──
-              eBay carries this card in every market and pays a commission, so it
-              stays; it just no longer greets the reader before anything we wrote.
-              The disclosure sits with it rather than being repeated in prime
-              real estate — same compliance, honest placement. */}
-          <section className="card-surface mt-6 p-5">
-            <h2 className="font-bold text-white">Also available on eBay</h2>
-            {/* This line used to read "including used, graded and international
-                sellers", which stopped being true when graded moved to its own
-                tab: searchEbayLowest partitions slabs out BEFORE the price sort,
-                the outlier prune and the carousel capture, so nothing under
-                Listings is a graded copy. Describing the panel as mixing them
-                was the one place the site still implied a slab could be sitting
-                in the price comparison. */}
-            <EbayPanelIntro />
-            {/* Listings / Graded. The Graded tab appears only when this card
-                has slabs in the visitor's market, so an ordinary card still
-                shows exactly the single carousel it always did, with no tab
-                chrome at all.
-
-                Both sit BELOW the price comparison and outside it. A slab is
-                real but is not a price you can compare against a store — see
-                the EbayGradedListing model comment for what letting one into
-                RetailerPrice would break. */}
-            {/* A pre-release card searches its plain name (2026-09-26), the
-                same query QuickView uses: eBay ANDs every keyword, so our
-                printing words (Showcase, Overnumbered…) would otherwise have
-                to appear in a pre-order seller's title too. */}
-            <EbayCardPanel
-              cardId={card.id}
-              query={preview ? card.name : cardSearchName(card.name, card)}
-              preRelease={preview}
-              className="mt-3"
-            />
-          </section>
-        </div>
       </div>
 
       {decksWithCard.length > 0 && (

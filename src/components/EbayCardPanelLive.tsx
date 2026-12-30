@@ -3,7 +3,9 @@
 import { GradedPriceHistory } from "./GradedPriceHistory";
 import { useEffect, useState } from "react";
 import { EbayTabs, type EbayTab } from "./EbayTabs";
-import { EbayAdCarouselLive, type AdListing } from "./EbayAdCarouselLive";
+import type { AdListing } from "./EbayAdCarouselLive";
+import { QUICK_EBAY_MAX, QuickEbayListings, type QuickEbayTile } from "./QuickAds";
+import { ebaySearchUrl, riftboundEbayQuery } from "@/lib/affiliate";
 import { EbayGradedLive, type GradedRow } from "./EbayGradedLive";
 import { EbayBuyCta } from "./EbayBuyCta";
 import { AffiliateDisclosure } from "./AffiliateDisclosure";
@@ -20,7 +22,7 @@ import { useCountry } from "./CountryProvider";
  * WHICH TAB OPENS is chosen the same way, and that is not cosmetic. A chase card
  * can have no RAW eBay copy in a market while having slabs there — every live
  * listing is graded, so they are all routed to the Graded tab and the Listings
- * tab falls back to EbayAdCarouselLive's generic "search eBay" CTA. Opening on
+ * tab falls back to the generic "search eBay" CTA. Opening on
  * that CTA tells the visitor we found nothing, one unremarkable click away from
  * the copies we did find. Reported as a matching bug against
  * /card/irelia-fervent-sfd-225s-221 on AU (2026-09-19), where all three AU
@@ -64,10 +66,12 @@ export function EbayCardPanelLive({
   useEffect(() => setMounted(true), []);
 
   const gradedHere = graded.filter((g) => g.country === country);
-  // Same filter EbayAdCarouselLive applies before it decides between the real
-  // carousel and the generic CTA — kept in step with it deliberately, because
-  // "the Listings tab has nothing of its own" is exactly the condition below.
-  const listingsHere = (listings ?? []).some((l) => l.country === country);
+  const tiles: QuickEbayTile[] = (listings ?? [])
+    .filter((l) => l.country === country)
+    .sort((a, b) => a.rank - b.rank)
+    .slice(0, QUICK_EBAY_MAX)
+    .map((l) => ({ key: `ad-${l.rank}`, title: l.title, imageUrl: l.imageUrl, priceCents: l.priceCents, currency: l.currency, shippingCents: l.shippingCents, href: l.url }));
+  const listingsHere = tiles.length > 0;
 
   // null until the visitor picks a tab, and their pick is permanent from then
   // on. Controlled rather than relying on SegmentedTabs' uncontrolled default,
@@ -82,8 +86,9 @@ export function EbayCardPanelLive({
     {
       key: "listings",
       label: "Listings",
-      content: listings ? (
-        <EbayAdCarouselLive listings={listings} query={query} bare pageType="card_detail" source="card-panel" preRelease={preRelease} />
+      // The quick view's own row of listings (owner, 2026-12-30: the item page has the quick view's format); with none here, the search.
+      content: listingsHere ? (
+        <QuickEbayListings tiles={tiles} searchHref={ebaySearchUrl(country, riftboundEbayQuery(query), "card-panel")} country={country} pageType="card_detail" />
       ) : (
         <EbayBuyCta query={query} bare pageType="card_detail" source="card-panel" preRelease={preRelease} />
       ),

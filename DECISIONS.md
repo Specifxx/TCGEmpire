@@ -31183,3 +31183,18 @@ like we can just say like $0 today"; "a premium dashboard that even non-premium 
 - **The trial** is 7 days, card required, one per person, for Silver and Gold here and on every sister that sells through this account. The
   sister status answer carries `trial` so a site never offers a second one. The reminder email before it ends was still running.
 - Collection value is no longer sold as a Premium feature ("that's not even a premium feature"). /alerts opens with both ways in.
+
+## 2026-12-30 · The item page follows the quick view (owner)
+
+"I want that structure for our item pages as well. Right now we have the best price on the item page. I don't like that ... We don't need to
+have that there. Yeah, have the same format, please."
+
+- Left: the photo and the name, TCGplayer's listings, the price alert. Right: eBay's live listings, the price history, then the price rows. A
+  block with nothing in it is not drawn. A phone reads one column: product, eBay, TCGplayer, history, alert, rows.
+- The best-price box and the jump links are gone. The one-line answer under the name stays (search and AI assistants quote it), with one link
+  down to the price rows.
+- The listings are the quick view's own blocks and data: no new call to eBay or TCGplayer, never a price row, a rank or "the cheapest".
+- Unchanged: addresses, titles, the h1, JSON-LD, the order of the price rows.
+- Card, sealed and Pokémon pages, all through `components/ItemLayout.tsx`. TCGplayer clicks from here carry `tcg_item` (Pokémon
+  `pkmn_tcg_item`), sealed eBay searches `sealed-page`.
+- `tests/item-page-order.test.ts`.

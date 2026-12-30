@@ -16,6 +16,10 @@ import { pokemonMeta, productDescription, productIsIndexed, productTitle } from 
 import { productFacts, productFaq, productProse } from "@/lib/pokemon/product-facts";
 import type { PkCatalog } from "@/lib/pokemon/types";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { ItemLayout } from "@/components/ItemLayout";
+import { PokemonItemEbay, PokemonItemHistory, PokemonItemTcg } from "@/components/pokemon/PokemonItemParts";
+import { quickExtras } from "@/lib/pokemon/quick";
+import { pokemonData } from "@/lib/pokemon/store";
 import { PokemonProductBoard } from "@/components/pokemon/PokemonProductBoard";
 import { PokemonPriceChart } from "@/components/pokemon/PokemonPriceChart";
 import { ProductFacts } from "@/components/pokemon/ProductFacts";
@@ -151,6 +155,8 @@ export default async function PokemonProductPage({ params }: { params: Params })
         { name: p.name, href: `/pokemon/sealed/${p.slug}` },
       ];
 
+  const quick = quickExtras(p, pokemonData(), COUNTRY_LIST.map((c) => c.code), Date.now(), "pkmn_tcg_item");
+
   return (
     <div>
       {(productLd || faqLd) && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(productLd, faqLd) }} />}
@@ -158,12 +164,12 @@ export default async function PokemonProductPage({ params }: { params: Params })
           trail was cut off at the edge of a phone screen. */}
       <Breadcrumbs trail={trail} className="mb-3 flex-wrap" />
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)]">
-        <div>
-          {/* Capped on phones so the price board starts on the first screen. The
-              image is out of flow, so its 1000px intrinsic width can never widen
-              the page (the invariant tests/hero-image-fit.test.ts records). */}
-          <div className="card-surface relative mx-auto grid aspect-square w-full max-w-[15rem] place-items-center overflow-hidden bg-white/95 p-6 lg:max-w-none">
+      {/* The quick view's order (owner, 2026-12-30; ItemLayout). */}
+      <ItemLayout
+        head={
+          <div className="flex items-start gap-4 xl:flex-col">
+          {/* The image is out of flow, so its 1000px intrinsic width can never widen the page (tests/hero-image-fit.test.ts). */}
+          <div className="card-surface relative grid aspect-square w-28 shrink-0 place-items-center overflow-hidden bg-white/95 sm:w-40 xl:w-full">
             {p.imageUrl ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
@@ -173,15 +179,13 @@ export default async function PokemonProductPage({ params }: { params: Params })
                 height={1000}
                 fetchPriority="high"
                 decoding="async"
-                className="absolute inset-0 h-full w-full object-contain p-6"
+                className="absolute inset-0 h-full w-full object-contain p-3"
               />
             ) : (
               <span className="text-sm font-bold text-slate-600">{kind.label}</span>
             )}
           </div>
-        </div>
-
-        <div className="min-w-0">
+          <div className="min-w-0 flex-1 xl:w-full">
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="chip bg-brand-500/15 font-semibold text-brand-300">{kind.label}</span>
             {p.presale && <span className="chip bg-sky-500/15 font-semibold text-sky-300">Pre-order</span>}
@@ -202,12 +206,18 @@ export default async function PokemonProductPage({ params }: { params: Params })
             )}
             {released && <> · TCGplayer lists {released}</>}
           </p>
-
-          <section className="card-surface mt-4 p-4">
+          </div>
+          </div>
+        }
+        tcg={<PokemonItemTcg quick={quick} />}
+        ebay={<PokemonItemEbay quick={quick} name={p.name} />}
+        history={<PokemonItemHistory quick={quick} />}
+        rows={
+          <section className="card-surface p-4">
             <PokemonProductBoard boards={boards} preorder={p.presale} dex={dex} slug={p.slug} />
           </section>
-        </div>
-      </div>
+        }
+      />
 
       <section className="card-surface mt-6 p-5">
         <h2 className="text-lg font-extrabold text-white">Prices in every market</h2>
