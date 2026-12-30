@@ -1587,15 +1587,15 @@ export const ARTICLE_PHOTOS: Record<string, ArticlePhoto[]> = {
   ],
   "riftbound-legacy-legends": [
     {
-      "src": "/legacy-legends/vladimir-crimson-reaper-leaked.jpg",
+      "src": "/legacy-legends/flat/vladimir-crimson-reaper-600.jpg",
       "alt": "Vladimir, Crimson Reaper (Legacy): leaked photo of a store display card"
     },
     {
-      "src": "/legacy-legends/karma-enlightened-one-leaked.jpg",
+      "src": "/legacy-legends/flat/karma-enlightened-one-600.jpg",
       "alt": "Karma, Enlightened One (Legacy): leaked photo of a store display card"
     },
     {
-      "src": "/legacy-legends/illaoi-kraken-priestess-leaked.jpg",
+      "src": "/legacy-legends/flat/illaoi-kraken-priestess-600.jpg",
       "alt": "Illaoi, Kraken Priestess (Legacy): leaked photo of a store display card"
     }
   ],

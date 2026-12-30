@@ -6932,6 +6932,38 @@
     "variant": "a"
   },
   {
+    "externalId": "spoiler-lgc-t06-scrap",
+    "name": "Scrap",
+    "setCode": "LGC",
+    "setName": "Legacy",
+    "collectorNumber": "T06",
+    "domain": "Colorless",
+    "type": "Gear",
+    "rarity": "Common",
+    "isPromo": false,
+    "energyCost": null,
+    "might": null,
+    "description": "[Reaction] [T], Kill this: [Add] [1]. (Abilities that add resources can't be reacted to.)",
+    "imageUrl": "https://riftcompare.com/legacy-spoilers/lgc-t06-scrap.jpg",
+    "imageThumbUrl": "https://riftcompare.com/legacy-spoilers/lgc-t06-scrap.jpg"
+  },
+  {
+    "externalId": "spoiler-lgc-t07-scrap",
+    "name": "Scrap",
+    "setCode": "LGC",
+    "setName": "Legacy",
+    "collectorNumber": "T07",
+    "domain": "Colorless",
+    "type": "Gear",
+    "rarity": "Common",
+    "isPromo": false,
+    "energyCost": null,
+    "might": null,
+    "description": "[Reaction] [T], Kill this: [Add] [1]. (Abilities that add resources can't be reacted to.)",
+    "imageUrl": "https://riftcompare.com/legacy-spoilers/lgc-t07-scrap.jpg",
+    "imageThumbUrl": "https://riftcompare.com/legacy-spoilers/lgc-t07-scrap.jpg"
+  },
+  {
     "externalId": "tcg-735446",
     "name": "Akali, Brash",
     "setCode": "RAD",

@@ -1268,6 +1268,9 @@ longer lands on its entry.
   of the hub's all-sets count), and is the homepage set tile's link. [2026-09-30](../DECISIONS.md#L15834)
 - **One page per set in Google:** `/sets/<slug>/gallery` canonicalises to
   `/sets/<slug>` and is out of the sitemap; the gallery stays for visitors.
+  **One exception, `/sets/legacy/gallery` (owner, 2026-12-30):** its own canonical and sitemap entry, every reveal AND public leak in large
+  pictures, leaks labelled and only from `lib/reveals/legacy-leaks.ts`. Read about 28 February 2027; fold it back if it splits.
+  [2026-12-30](../DECISIONS.md#2026-12-30-legacys-card-gallery-is-a-page-of-its-own-with-the-leaks-in-it-owner)
   Six competing posts were folded into one page each the same day. Before
   splitting an intent across two pages, check "Pages competing in Google" on
   `/admin/growth` (or `gsc-queries`' SPLIT QUERIES); a pair there gets folded. [2026-10-27](../DECISIONS.md#L20384)

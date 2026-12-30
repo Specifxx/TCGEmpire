@@ -31198,3 +31198,19 @@ have that there. Yeah, have the same format, please."
 - Card, sealed and Pokémon pages, all through `components/ItemLayout.tsx`. TCGplayer clicks from here carry `tcg_item` (Pokémon
   `pkmn_tcg_item`), sealed eBay searches `sealed-page`.
 - `tests/item-page-order.test.ts`.
+
+## 2026-12-30 · Legacy's card gallery is a page of its own, with the leaks in it (owner)
+
+"We got to have like a card gallery that has pretty much all the leaks that is formatted in a much nicer way. We crop the images ... and we
+boost the resolution ... and those have to be indexed as well ... riftbound legacy leaks or riftbound legacy card gallery."
+
+- **`/sets/legacy/gallery` is canonical to itself and in the sitemap, with its pictures.** The one exception to "one page per set in Google"
+  (2026-10-27): "riftbound legacy leaks" had 597 impressions in 30 days with no page of ours made for it, and the galleries that rank leave the leaks
+  out. The spoilers post keeps "spoilers" (day by day) and the Legends guide keeps what each Legend does. After release the ordinary priced
+  gallery fills the same address. Read about 28 February 2027: if Google splits a search between it and `/sets/legacy`, fold it back.
+- **Leaks live in their own file** (`lib/reveals/legacy-leaks.ts`), labelled on every tile, never in the reveal log, the catalogue or a price,
+  and drop out when Riot shows the card. Only what is already public.
+- **Pictures.** The leaked photos were taken at an angle: each card is squared up by its four corners. Every reveal gets a 1200 px copy from
+  its original (~744 px) with Real-ESRGAN, blended 55/45 with a plain enlargement, because the model alone repainted eyes and small type.
+  Nothing is drawn in: a corner the photo misses stays blank, and the page says how the pictures were made.
+- `components/launch-gallery/` names no game and is copied to the sister sites; only the first CSS block differs.

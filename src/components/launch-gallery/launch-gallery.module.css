@@ -48,6 +48,13 @@
 }
 .more:hover { border-color: var(--lg-accent); }
 
+/* A phone keeps each kind of filter on one sideways line, so the first cards show without scrolling. */
+@media (max-width: 639px) {
+  .row { flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px; padding: 0 16px; scrollbar-width: none; }
+  .row::-webkit-scrollbar { display: none; }
+  .group { flex-wrap: nowrap; flex: none; }
+}
+
 /* The viewer is dark on every site and in both themes: the card is the only bright thing in the room. */
 .viewer { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(8, 9, 11, .96); color: #f2f3f5; }
 .viewer::backdrop { background: rgba(8, 9, 11, .9); }
