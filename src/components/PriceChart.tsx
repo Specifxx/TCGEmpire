@@ -4,7 +4,6 @@ import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { formatDayUtc, formatMoney } from "@/lib/format";
 import { dropBreakWindow } from "@/lib/methodology-breaks";
 import type { PricePoint } from "@/lib/price-history";
-import { ENTRY_TIER_NAME } from "@/lib/site";
 
 // Interactive price-history chart (Steam / CSFloat style): scatter-line with a
 // hover crosshair + tooltip showing the exact price on any day, range toggles, and
@@ -40,7 +39,8 @@ export function PriceChart({
   upIsGood = false,
   nowOverrideCents,
   rawCardHistory = false,
-  onLockedRange,
+  controls,
+  under,
   reference,
   referenceLabel = "TCGplayer market",
 }: {
@@ -80,11 +80,11 @@ export function PriceChart({
    */
   rawCardHistory?: boolean;
   /**
-   * Set when the visitor only has the free window (FREE_HISTORY_DAYS, 90 days, lib/history-access.ts):
-   * the All pill shows a lock and calls this instead of switching range. 1M and 3M stay open, because
-   * 3M is inside the free window (it was locked by mistake until 2026-12-24: never gate what is free).
+   * A product's price history brings its own range buttons and draws the points it is given (components/GatedPriceChart.tsx:
+   * 1D and 7D free, the rest for members), compact charts included; `under` is a line below them.
    */
-  onLockedRange?: () => void;
+  controls?: React.ReactNode;
+  under?: React.ReactNode;
   /**
    * A second, dashed gold line read against the first: TCGplayer's market price per day in the same currency (owner,
    * 2026-11-19, OP Compare's chart: "the tcgplayer market price as well as the cheapest price locally"). Matched to the
@@ -95,7 +95,7 @@ export function PriceChart({
   referenceLabel?: string;
 }) {
   const label = fmt ?? ((v: number) => formatMoney(v, currency));
-  const [range, setRange] = useState<RangeKey>(onLockedRange ? "1M" : "ALL");
+  const [range, setRange] = useState<RangeKey>("ALL");
   const [hover, setHover] = useState<number | null>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
   // Unique gradient id — two charts can coexist in the DOM (card page + modal).
@@ -133,7 +133,13 @@ export function PriceChart({
   }, [points, range]);
 
   if (points.length < 2) {
-    return (
+    return controls ? (
+      <div>
+        <div className="flex justify-end">{controls}</div>
+        {under}
+        <p className="mt-2 text-sm text-slate-400">No price recorded on two days of this range.</p>
+      </div>
+    ) : (
       <p className="text-sm text-slate-400">
         We&apos;re still collecting price points for this card — check back soon as the history builds up.
       </p>
@@ -221,7 +227,7 @@ export function PriceChart({
             </span>
           )}
         </div>
-        {!compact && (
+        {controls ?? (!compact && (
           // Compact pills for a MOUSE, keyed on pointer:fine rather than sm:
           // (2026-09-23). globals.css lifts `.min-h-11` to 48px under
           // pointer:coarse, but `sm:min-h-0` is emitted after that rule and
@@ -233,20 +239,18 @@ export function PriceChart({
               <button
                 key={r.key}
                 onClick={() => {
-                  if (onLockedRange && r.key === "ALL") return onLockedRange();
                   setRange(r.key);
                   setHover(null);
                 }}
-                aria-label={onLockedRange && r.key === "ALL" ? `All: full history with ${ENTRY_TIER_NAME}` : undefined}
                 className={`inline-flex min-h-11 items-center rounded-md px-3 text-[11px] font-semibold [@media(pointer:fine)]:min-h-0 [@media(pointer:fine)]:px-2 [@media(pointer:fine)]:py-0.5 ${range === r.key ? "bg-brand-500/20 text-brand-300" : "text-slate-500 hover:text-slate-300"}`}
               >
                 {r.key === "ALL" ? "All" : r.key}
-                {onLockedRange && r.key === "ALL" && <span aria-hidden="true">&nbsp;🔒</span>}
               </button>
             ))}
           </div>
-        )}
+        ))}
       </div>
+      {under}
 
       {/* Chart */}
       <div

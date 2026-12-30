@@ -298,6 +298,7 @@ function QuickViewModal({
   const [ebayCheckedAt, setEbayCheckedAt] = useState<string | null>(null);
   const [history, setHistory] = useState<PricePoint[] | null>(null);
   const [marketHistory, setMarketHistory] = useState<PricePoint[]>([]);
+  const [olderFrom, setOlderFrom] = useState<number | null>(null);
   // The history series' newest recorded day for the market it was fetched for
   // (the history route's `lastKnown`), so a late response for another market is
   // never shown under this one. Display-only: see lib/last-known-price.ts.
@@ -394,6 +395,7 @@ function QuickViewModal({
       .then((d) => {
         if (!alive) return;
         setHistory(d.points ?? []);
+        setOlderFrom(typeof d.olderFrom === "number" ? d.olderFrom : null);
         setMarketHistory(Array.isArray(d.market) ? d.market : []);
         const lk = d.lastKnown;
         setRecorded({
@@ -401,7 +403,7 @@ function QuickViewModal({
           price: lk && typeof lk.cents === "number" && typeof lk.day === "string" ? { cents: lk.cents, day: lk.day } : null,
         });
       })
-      .catch(() => { if (alive) { setHistory([]); setMarketHistory([]); } });
+      .catch(() => { if (alive) { setHistory([]); setMarketHistory([]); setOlderFrom(null); } });
     return () => {
       alive = false;
     };
@@ -732,7 +734,7 @@ function QuickViewModal({
         />
       }
       history={
-        // The visitor's market, free for everyone. nowOverrideCents: the live cheapest row, so "Now" never disagrees with the header.
+        // The visitor's market: the last week for everyone, the rest for members. nowOverrideCents: the live cheapest row, so "Now" never disagrees with the header.
         <QuickHistory
           points={history}
           where={country}
@@ -741,6 +743,8 @@ function QuickViewModal({
           currency={currency}
           nowOverrideCents={inStock[0]?.priceCents ?? null}
           rawCardHistory
+          older={olderFrom}
+          fullSrc={`/api/card/${card.slug ?? card.id}/history/full?country=${country}`}
         />
       }
       rows={

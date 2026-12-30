@@ -6,8 +6,8 @@ import { olderFrom, recentWindow } from "@/lib/history-access";
 import { newestRecordedPrice } from "@/lib/last-known-price";
 
 // Daily lowest-price history for one card in a given market (in that market's
-// currency): the last 30 days, the free window (lib/history-access.ts), plus when
-// the older part starts. Plus and Premium read the whole series from ./full.
+// currency): the last 7 days, the free window (lib/history-access.ts), plus when
+// the older part starts. Members read the whole series from ./full.
 // Country comes from the URL (?country=US) so the CDN caches cleanly per
 // (card, market) — not by cookie. Six hours at the CDN (ten minutes until
 // 2026-10-14; DECISIONS.md, "Cached pages refresh every 6 to 24 hours"): the
