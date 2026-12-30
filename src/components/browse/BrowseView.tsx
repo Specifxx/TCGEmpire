@@ -150,7 +150,7 @@ export function BrowseView({
         )}
         {!q && (
           <>
-            {/* Phones only: the compact TCGplayer strip on the first screen (owner, 2026-12-10). A search has no top strip: its results lead. */}
+            {/* The compact TCGplayer strip on the first screen, wherever the side rails do not reach (owner, 2026-12-30). A search has no top strip: its results lead. */}
             <InlineAds at="top" pageType="browse" className="mt-2" />
           </>
         )}

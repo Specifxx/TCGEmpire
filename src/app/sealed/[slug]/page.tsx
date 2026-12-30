@@ -228,7 +228,7 @@ export default async function SealedProductPage({ params }: { params: { slug: st
       )}
       {/* The page's one ad block, after the prices and what the box holds, before the questions (owner, 2026-12-27: "smarter ad
           placements"), this set first. It sat at the very end of the page until then. Never above a price. */}
-      <InlineAds setCode={g.setCode ?? ""} pageType="sealed_page" className="mt-6" at="bottom" />
+      <InlineAds setCode={g.setCode ?? ""} pageType="sealed_page" className="mt-6" />
       <DiscordCta className="mt-6" />
 
       {/* GEO (Bill, 18 Dec 2026): the page's questions, answered from the same store rows as the answer line, and FAQPage. */}

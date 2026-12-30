@@ -4,6 +4,7 @@ import { getPreorderGroups, getSealedGroups } from "@/lib/sealed-import";
 import type { SealedGroup } from "@/lib/sealed-import";
 import { getCountry, getDisplayCurrency } from "@/lib/get-country";
 import { COUNTRIES } from "@/lib/country";
+import { InlineAds } from "@/components/InlineAds";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { HubFaq } from "@/components/HubFaq";
 import { PreorderPriceTable, pricedPreorderGroups, preorderTableGroups } from "@/components/PreorderPriceTable";
@@ -278,6 +279,8 @@ export default async function LegacyPreordersPage() {
               : `No ${info.adjective} store we track ${stillUpcoming ? "is taking Legacy pre-orders" : "has Legacy in stock"} right now.`}
           </p>
         </div>
+
+        <InlineAds at="top" pageType="legacy_preorders" setCode={SET_CODE} className="mt-4" />
 
         {listed.length > 0 && (
           <>

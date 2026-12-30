@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { InlineAds } from "@/components/InlineAds";
 import { HubIntro } from "@/components/HubIntro";
 import type { Prisma } from "@prisma/client";
 import { DeckBuilder } from "@/components/DeckBuilder";
@@ -120,6 +121,7 @@ export default async function DeckPage({ searchParams }: { searchParams: { list?
       {/* The tool first (2026-09-26): the explanatory text that used to open
           the page now sits below the builder. */}
       <h1 className="mb-3 text-2xl font-extrabold text-white">Deck Builder &amp; Pricing</h1>
+      <InlineAds at="top" pageType="deck" className="mb-4" />
       <section aria-labelledby="start-from-h" className="mb-4">
         <h2 id="start-from-h" className="text-xs font-semibold uppercase tracking-wide text-slate-500">
           Start from a published deck
@@ -155,7 +157,7 @@ export default async function DeckPage({ searchParams }: { searchParams: { list?
       </section>
       <DeckBuilder initialList={searchParams.list} />
       <div className="mt-8">
-        <HubIntro path="/deck" />
+        <HubIntro path="/deck" ad={false} />
         <p className="mt-1 text-sm text-slate-400">
           Paste a Riftbound decklist — or any list of card names — and get every card matched with the cheapest
           {" "}{info.adjective} price and a full total. It&apos;s also a bulk price checker: plain names work without

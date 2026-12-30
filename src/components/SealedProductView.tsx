@@ -97,7 +97,7 @@ export function SealedProductView({
     <ItemLayout
       head={
         <div data-sealed-price="" className="flex items-start gap-4 xl:flex-col">
-        <div className="pp-plate grid aspect-square w-28 shrink-0 place-items-center overflow-hidden p-3 sm:w-40 xl:w-full">
+        <div className="pp-plate grid aspect-square w-28 shrink-0 place-items-center overflow-hidden p-3 sm:w-40 xl:mx-auto xl:w-[210px]">
           {group.imageUrl ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={group.imageUrl} alt={sealedImageAlt(group.name)} className="max-h-full max-w-full object-contain" />

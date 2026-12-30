@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Fragment, type ReactNode } from "react";
 import { hubIntro } from "@/lib/content/hub-intros";
+import { InlineAds } from "./InlineAds";
 
 // Renders the editorial intro for a hub or tool page. Nothing if the route has
 // no entry, so adding one is a single edit in lib/content/hub-intros.ts.
@@ -34,11 +35,15 @@ import { hubIntro } from "@/lib/content/hub-intros";
 //
 // `lead` opens the first paragraph: today's price, store and day on /sealed (2026-12-22), inside the same clamped lines, so it
 // adds no height and nothing moves when the visitor's own market replaces it.
-export function HubIntro({ path, className, lead }: { path: string; className?: string; lead?: ReactNode }) {
+//
+// The page's TCGplayer strip follows the intro (owner, 2026-12-30: "higher up"): browser only, hidden where the side rails show; the block
+// under the content (InlineAdsZone) then stays away. `ad={false}`: the intro is far down the page, which places the strip under its title itself.
+export function HubIntro({ path, className, lead, ad = true }: { path: string; className?: string; lead?: ReactNode; ad?: boolean }) {
   const paragraphs = hubIntro(path);
   if (!paragraphs.length) return null;
   const [first, ...rest] = paragraphs;
   return (
+    <>
     <div data-hub-intro="" className={className ?? "mt-3 max-w-3xl space-y-2.5 text-sm leading-relaxed text-slate-400"}>
       <p>
         {lead && <>{lead} </>}
@@ -62,6 +67,8 @@ export function HubIntro({ path, className, lead }: { path: string; className?: 
         </details>
       )}
     </div>
+    {ad && <InlineAds at="top" pageType={path.split("/").filter(Boolean).join("-") || "hub"} className="mt-4" />}
+    </>
   );
 }
 

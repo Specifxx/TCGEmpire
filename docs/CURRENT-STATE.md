@@ -847,7 +847,7 @@ longer lands on its entry.
 - **"Suggested for you" (owner, 2026-12-27 and 28):** one floating ad for every visitor who isn't Premium, TCGplayer and eBay taking turns: no timer, opens
   itself once a visit from the second page, never over a buy button, minimises to a tab on the right edge. The test sg1 ended 28 Dec
   ([2026-12-28](../DECISIONS.md#2026-12-28--ads-right-under-the-hero-falling-cards-a-small-giveaway-sign-and-suggested-for-you-for-everyone-owner)).
-- **No-click ad placements off (owner, 2026-12-03):** `InlineAds`, `GutterAds`, `PhoneDockAds` and Journey (`MEDIAVINE_ON`) are
+- **No-click ad placements off (owner, 2026-12-03; the rails are on again since 2026-12-30):** `InlineAds`, `PhoneDockAds` and Journey (`MEDIAVINE_ON`) are
   switched off: about 1 click per 1,000 visitors, under the pop-up bar ([2026-12-03](../DECISIONS.md#2026-12-03-ad-placements-that-get-no-clicks-are-switched-off-owner)).
 - **AdSense off; Journey on articles only (owner, 2026-11-03; Journey off since 2026-12-03):**
   AdSense was switched off, back on "for now", off again the next day because
@@ -1041,8 +1041,8 @@ longer lands on its entry.
   no footer pair, no in-page pair, no AdSlot (`AD_FREE_GAME_ROUTES`), and
   Auto ads' requests paused there by the boot script and on every client
   navigation (`syncAdPause`, [2026-10-16](../DECISIONS.md#L17845)).
-  From 1440px one labelled TCGplayer column sits in the empty right side of the window (`GutterAds`, owner 2026-11-25), never over
-  or narrowing the page. [2026-11-25](../DECISIONS.md)
+  From 1440px a labelled TCGplayer rail stands in each empty side of the window (`GutterAds`; both on again 2026-12-30), never over
+  or narrowing the page; narrower, one strip sits under the page's title. [2026-12-30](../DECISIONS.md#L31260)
   [2026-09-26](../DECISIONS.md#L14680), [2026-10-01](../DECISIONS.md#L16105), [2026-10-02](../DECISIONS.md#L16478)
 - **Phones get fewer Google ads (2026-10-16, owner: "reduce the impact of ads
   on a mobile phone"):** below 1024px, no ad intents on any page
