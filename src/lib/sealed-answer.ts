@@ -5,6 +5,8 @@
 // in the server HTML under the h1, for the baseline market (the US; the first market that lists it otherwise), with
 // the day the price was read, and carries Product + AggregateOffer JSON-LD built from the same rows.
 //
+// NO STORE IS NAMED (owner, 2026-12-30): the sentence says the price and how many stores have it; the rows name the stores.
+//
 // STORE ROWS ONLY. eBay and Amazon are never "the cheapest" (owner's standing rule): their rows are left out of the
 // sentence, the table and the JSON-LD. Only open offers (in stock, read inside OFFER_STALE_H) count, exactly as the
 // price card's headline does. Nothing is invented: no offer, no price in the sentence and no Product node. Pure.
@@ -36,11 +38,6 @@ export function isStoreRow(retailer: string): boolean {
   return !isAdMarketRow(retailer) && !isMarketplaceRow({ retailer }) && !retailer.startsWith(CARDMARKET_RETAILER);
 }
 
-/** A store's name at the end of a sentence: "MasterSet Co." brings its own full stop, so it never gets a second. */
-export function endStop(name: string): string {
-  return /[.!?]$/.test(name) ? name : `${name}.`;
-}
-
 export function sealedAnswer(
   byMarket: Partial<Record<Country, SealedGroup>>,
   opts: { preorder: boolean; now?: number },
@@ -65,10 +62,9 @@ export function sealedAnswer(
   if (best) {
     const day = dayOf(best.lastSeen);
     const n = new Set(open.map((l) => l.retailer)).size;
-    const what = opts.preorder ? "pre-order price" : "in-stock price";
     const verb = opts.preorder ? "taking pre-orders" : "in stock";
     sentence =
-      `Cheapest ${what} for ${withThe(g.name)} in ${place}${day ? ` (checked ${day})` : ""}: ${fmt(best.priceCents)} at ${endStop(best.retailerName)} ` +
+      `${withThe(g.name).replace(/^./, (c) => c.toUpperCase())} costs from ${fmt(best.priceCents)} in ${place}${opts.preorder ? " to pre-order" : ""}${day ? ` (checked ${day})` : ""}. ` +
       `${n} of the ${total} ${total === 1 ? "store" : "stores"} we track ${n === 1 ? "has it" : "have it"} ${verb}.` +
       (g.msrpCents != null && !opts.preorder ? ` MSRP ${fmt(g.msrpCents)}.` : "");
   } else {
@@ -101,9 +97,9 @@ export function lastChecked(listings: readonly Listing[], now = Date.now()): str
 const BACKED = 1.2;
 
 /**
- * The first line of a page about one box (the home pages, /sealed, a set's price page; AI answers, 2026-12-22): "Cheapest Radiance booster box
- * in US stores on 22 Dec 2026: US$84.95 at Galactic Toys." Free ChatGPT reads a page's title and about 200 characters from the h1 on,
- * so price, store, country and day stand in one sentence. Stores only: never eBay, Amazon, TCGplayer or Cardmarket. A price no second
+ * The first line of a page about one box (the home pages, /sealed, a set's price page; AI answers, 2026-12-22): "Radiance booster box
+ * in US stores on 22 Dec 2026: from US$84.95, 12 stores in stock." Free ChatGPT reads a page's title and about 200 characters from the h1 on,
+ * so price, country and day stand in one sentence. Stores only: never eBay, Amazon, TCGplayer or Cardmarket. A price no second
  * store comes near is the likeliest misread, so it is not said.
  */
 export function boxLine(what: string, listings: readonly Listing[] | undefined, country: Country, now = Date.now()): string | null {
@@ -114,7 +110,8 @@ export function boxLine(what: string, listings: readonly Listing[] | undefined, 
   const day = best ? lastChecked([best], now) : null;
   if (!best || !day || !next || next.priceCents > best.priceCents * BACKED) return null;
   const { adjective, currency } = COUNTRIES[country];
-  return `Cheapest ${what} in ${adjective} stores on ${day}: ${formatMoney(best.priceCents, currency)} at ${endStop(best.retailerName)}`;
+  const n = new Set(open.map((l) => l.retailer)).size;
+  return `${what} in ${adjective} stores on ${day}: from ${formatMoney(best.priceCents, currency)}, ${n} stores with it.`;
 }
 
 /**
@@ -127,11 +124,11 @@ export function sealedFaq(name: string, a: SealedAnswer | null, opts: { preorder
   const place = COUNTRIES[a.market].place;
   const fmt = (c: number) => formatMoney(c, a.currency);
   const out: { q: string; a: string }[] = [
-    { q: `Where is ${withThe(name)} cheapest right now?`, a: a.sentence },
+    { q: `How much is ${withThe(name)} right now?`, a: a.sentence },
   ];
   if (a.aggregate && a.aggregate.count > 1) {
     out.push({
-      q: `How much do stores charge for ${withThe(name)}?`,
+      q: `How far apart are stores' prices for ${withThe(name)}?`,
       a: `From ${fmt(a.aggregate.lowCents)} to ${fmt(a.aggregate.highCents)} across ${a.aggregate.count} ${opts.preorder ? "pre-order" : "in-stock"} offers at the stores we track in ${place}.`,
     });
   }

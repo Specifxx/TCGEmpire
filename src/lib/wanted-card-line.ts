@@ -29,7 +29,6 @@ export interface WantedCard {
   name: string;
   slug: string | null;
   priceCents: number;
-  store: string;
   /** Stores that have it in stock: eBay, Amazon and converted prices are not counted. */
   stores: number;
   /** When the lowest price was read, ISO. */
@@ -60,7 +59,6 @@ export function pickWanted(candidates: readonly WantedCandidate[], prices: reado
       name: c.name,
       slug: c.slug,
       priceCents: best.priceCents,
-      store: best.retailerName,
       stores: new Set(stores.map((p) => p.retailer)).size,
       seen: best.lastSeen,
       first: i === 0,
@@ -72,7 +70,7 @@ export function pickWanted(candidates: readonly WantedCandidate[], prices: reado
 }
 
 /**
- * "Thousand-Tailed Watcher, RiftCompare's most searched Origins card, is US$10.00 at TCGplayer, the lowest of 22 US stores on
+ * "Thousand-Tailed Watcher, RiftCompare's most searched Origins card, costs from US$10.00 across 22 US stores on
  * 22 Dec 2026. Half of the 435 cards in stock cost US$0.20 or less."
  */
 export function wantedCardLine(
@@ -86,7 +84,7 @@ export function wantedCardLine(
   const money = (c: number) => formatMoney(c, market.currency);
   const why = w.first ? `RiftCompare's most searched ${what} card` : `one of RiftCompare's most searched ${what} cards`;
   return (
-    `${w.name}, ${why}, is ${money(w.priceCents)} at ${w.store}, the lowest of ${w.stores} ${market.adjective} stores on ` +
+    `${w.name}, ${why}, costs from ${money(w.priceCents)} across ${w.stores} ${market.adjective} stores on ` +
     `${formatDayUtc(Date.parse(w.seen), true)}.` +
     (half && w.medianCents != null ? ` Half of the ${w.priced.toLocaleString("en-US")} cards in stock cost ${money(w.medianCents)} or less.` : "")
   );

@@ -29,7 +29,7 @@ test("the price and the day come before the name, so a long name never pushes th
 
 test("sold out: the last store price, labelled as last seen; eBay-only or nothing: no sentence", () => {
   const v = computeMarket([row("ebay_us", "eBay", 900), row("storea", "Store A", 1200, false)], "US");
-  assert.equal(cardAnswer(v, { name: "X" }), "US$12.00 at Store A on 16 Dec 2026 was the last US store price we saw for X. No US store we track has it in stock right now.");
+  assert.equal(cardAnswer(v, { name: "X" }), "US$12.00 on 16 Dec 2026 was the last US store price we saw for X. No US store we track has it in stock right now.");
   assert.equal(cardAnswer(computeMarket([row("ebay_us", "eBay", 900)], "US"), { name: "X" }), null);
   assert.equal(cardAnswer(computeMarket([], "US"), { name: "X" }), null);
 });

@@ -6,7 +6,7 @@ import { sealedFaq, type SealedAnswer } from "../src/lib/sealed-answer";
 const answer: SealedAnswer = {
   market: "US",
   currency: "USD",
-  sentence: "Cheapest in-stock price for the Origins Booster Box in the United States (checked 18 Dec 2026): US$99.00 at Store A. 2 of the 3 stores we track have it in stock.",
+  sentence: "The Origins Booster Box costs from US$99.00 in the United States (checked 18 Dec 2026). 2 of the 3 stores we track have it in stock.",
   rows: [
     { store: "Store A", priceCents: 9900, price: "US$99.00" },
     { store: "Store B", priceCents: 12000, price: "US$120.00" },
