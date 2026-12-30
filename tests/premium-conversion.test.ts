@@ -205,12 +205,12 @@ test("the recovery email names the plan that was abandoned, at that plan's price
 // Instrumentation.
 // ─────────────────────────────────────────────────────────────────────────────
 
-test("premium_checkout_started fires from both checkout entry points, before the fetch, and reaches Vercel too", () => {
+test("premium_checkout_started fires from the checkout button, before the fetch, and reaches Vercel too", () => {
   const analytics = read("src/lib/analytics.ts");
   const ga4Only = analytics.slice(analytics.indexOf("GA4_ONLY_EVENTS"), analytics.indexOf("export function trackEvent"));
   assert.ok(!ga4Only.includes("premium_checkout_started"), "this is a low-volume funnel step — it must reach Vercel, not GA4-only");
 
-  for (const file of ["src/components/PremiumCta.tsx", "src/components/PremiumDialog.tsx"]) {
+  for (const file of ["src/components/PremiumCta.tsx"]) {
     const src = read(file);
     const eventAt = src.indexOf('trackEvent("premium_checkout_started"');
     assert.ok(eventAt >= 0, `expected premium_checkout_started in ${file}`);

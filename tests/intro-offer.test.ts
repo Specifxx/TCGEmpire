@@ -56,18 +56,17 @@ test("the intro offer is OFF by default: only NEXT_PUBLIC_PREMIUM_INTRO_OFFER=1 
   assert.match(route.slice(Math.max(0, callAt - 200), callAt), /if \(!gold && introOfferEnabled\(\) && plan === "monthly"/, "…and it sits inside the intro switch");
 });
 
-test("the trial is OFF (owner, 2026-12-03; was a free 14 days from 2026-11-05), hard-coded so no environment value revives it", () => {
-  assert.equal(PREMIUM_TRIAL_DAYS, 0);
+test("the trial is 7 days and free (owner, 2026-12-30), on Silver and Gold, hard-coded so no environment value changes it", () => {
+  assert.equal(PREMIUM_TRIAL_DAYS, 7);
   assert.equal(PREMIUM_TRIAL_FEE_CENTS, 0);
-  assert.equal(premiumTrialEnabled(), false);
+  assert.equal(premiumTrialEnabled(), true);
   const cfg = read("src/lib/trial-config.ts");
-  assert.match(cfg, /export const PREMIUM_TRIAL_DAYS: number = 0;/, "hard off: the environment value is not read");
+  assert.match(cfg, /export const PREMIUM_TRIAL_DAYS: number = 7;/, "the environment value is not read");
   assert.match(cfg, /parseTrialFeeCents\(process\.env\.PREMIUM_TRIAL_FEE_CENTS\)/);
   assert.match(read("src/lib/premium.ts"), /export \{ PREMIUM_TRIAL_DAYS, PREMIUM_TRIAL_FEE_CENTS,/, "premium.ts is where every server caller imports them from");
-  // Checkout adds trial_period_days only for a trial-eligible account, which
-  // needs premiumTrialEnabled() — so with 0 the subscription starts paid.
+  // Checkout adds trial_period_days only for a trial-eligible account (one per account).
   const route = read("src/app/api/premium/checkout/route.ts");
-  assert.match(route, /const trialEligible = !gold && \(await trialOfferedTo\(dbUser\)\);/);
+  assert.match(route, /const trialEligible = await trialOfferedTo\(dbUser\);/);
   assert.match(route, /trial: trialEligible \? \{ days: PREMIUM_TRIAL_DAYS, feeCents: PREMIUM_TRIAL_FEE_CENTS \} : null/);
   const builder = read("src/lib/checkout-params.ts");
   assert.match(builder, /\.\.\.\(trial\s*\?\s*\{\s*trial_period_days: trial\.days/);

@@ -37,7 +37,9 @@ export function parseTrialEnv(raw: string | undefined, fallback: number): number
 // is no longer read, so a PREMIUM_TRIAL_DAYS left in Vercel from an earlier era cannot bring
 // the trial back. To bring it back, change this line (DECISIONS.md, 2026-12-03). Trials already
 // running are untouched: they live on their Stripe subscriptions and the webhook and cron read those.
-export const PREMIUM_TRIAL_DAYS: number = 0;
+// 7 from 2026-12-30 (owner: "having a trial is important. So let's give them a 7-day trial ... $0 today"): free, card required,
+// Silver and Gold, monthly or yearly, one per account and card, on every site this account system serves. 0 turns it off again.
+export const PREMIUM_TRIAL_DAYS: number = 7;
 export function premiumTrialEnabled(): boolean {
   return PREMIUM_TRIAL_DAYS > 0;
 }

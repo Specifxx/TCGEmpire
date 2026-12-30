@@ -518,5 +518,5 @@ test("no surface quotes a free limit while they are off, and price comparison st
   // then "pro-2026-10-26": Premium is Premium at $3.99, and the watchlist and portfolio are free and unlimited
   // then "pro-theme-2026-11-02": the same plan, the page restyled
   // then "pro-trial-2026-11-03": a free 3-day trial
-  assert.equal(PREMIUM_COPY_VERSION, "pro-499-14day-2026-11-05"); // then "pro-499-14day-2026-11-05": August's $4.99 + 14 days free again
+  assert.equal(PREMIUM_COPY_VERSION, "dashboard-499-7day-2026-12-30"); // then "pro-499-14day-2026-11-05": August's $4.99 + 14 days free again
 });

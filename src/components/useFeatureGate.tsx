@@ -1,13 +1,13 @@
 "use client";
 
 import { useCallback } from "react";
-import { usePremiumDialog } from "./PremiumDialog";
+import { usePremiumPage } from "./usePremiumPage";
 import { useMe } from "@/lib/use-me";
 
 // ONE HOOK FOR THE "VISIBLE, LOCKED" PREMIUM FILTERS (owner, 2026-12-03: make
 // the advanced filters Premium so people have a reason to buy). The rule it
 // enforces is the owner's: a free visitor SEES the control, with a lock, and
-// pressing it opens the upgrade dialog; it is never hidden and never a dead
+// pressing it goes to /premium (owner, 2026-12-30); it is never hidden and never a dead
 // end. Premium members (any paid tier) get the control as an ordinary one.
 //
 // `surface` is a `gate:<feature>` name from lib/premium-surface.ts, so the
@@ -20,7 +20,7 @@ import { useMe } from "@/lib/use-me";
 // so a member never sees a lock flash and a free visitor cannot slip through
 // in the first moments: the controls only change what is SHOWN, never data.
 export function useFeatureGate(surface: string): { locked: boolean; ready: boolean; press: (run: () => void) => void } {
-  const { open } = usePremiumDialog();
+  const { open } = usePremiumPage();
   const { premium, loaded } = useMe();
   const locked = loaded && !premium;
   const press = useCallback(

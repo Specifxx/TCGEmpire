@@ -75,12 +75,6 @@ test("TrialPriceBlock is presentational only — no hooks, safe to render on the
   assert.match(src, /premiumEffectiveMonthly\(\)/, "must read the shared effective-monthly helper");
 });
 
-test("PremiumDialog reuses TrialPriceBlock and no longer has the doubled 'today due today' bug", () => {
-  const src = read("src/components/PremiumDialog.tsx");
-  assert.match(src, /<TrialPriceBlock/, "expected the dialog's trial branch to render the shared block");
-  assert.ok(!/ZERO_DUE_TODAY/.test(src), "the old local constant (source of the doubled 'today due today' text) must be gone");
-});
-
 test("/premium treats a signed-out, never-trialed visitor as trial-available, and threads it through to the pricing cards", () => {
   // 2026-09-11: the pricing cards stopped leading with a "$0" TrialPriceBlock
   // headline (see PremiumPricingCards.tsx's own header and DECISIONS.md) —
@@ -115,16 +109,15 @@ test("PremiumCta's signed-out state sells the trial when one is available, hones
   assert.match(trialDisclosure(30, 100, "$2.99/month"), /card is required/i);
 });
 
-test("PremiumButton is trial-aware but still opens the shared dialog", () => {
+test("PremiumButton names the trial and goes to /premium", () => {
   const src = read("src/components/PremiumButton.tsx");
   assert.match(src, /trialButtonLabel\(trialDays, trialFeeCents\)/, "expected a trial-eligible label built from the shared helper and the configured fee");
-  assert.match(src, /usePremiumDialog/, "must still open the site-wide dialog — this instruction never touched that");
+  assert.match(src, /premiumPageHref\(surface\)/);
 });
 
 test("the Premium funnel events carry PREMIUM_COPY_VERSION so before/after can be split in GA4", () => {
   for (const file of [
     "src/components/PremiumCta.tsx",
-    "src/components/PremiumDialog.tsx",
   ]) {
     const src = read(file);
     assert.match(src, /PREMIUM_COPY_VERSION/, `${file} must tag its funnel event(s) with PREMIUM_COPY_VERSION`);
@@ -139,7 +132,7 @@ test("the Premium funnel events carry PREMIUM_COPY_VERSION so before/after can b
 test("none of the touched surfaces grew fake scarcity or a countdown while promoting the price", () => {
   for (const file of [
     "src/components/TrialPriceBlock.tsx",
-    "src/components/PremiumDialog.tsx",
+    "src/components/plans/PlanPage.tsx",
     "src/app/premium/page.tsx",
     "src/components/PremiumCta.tsx",
     "src/components/FreeLimitPanel.tsx",

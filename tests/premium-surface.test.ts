@@ -74,17 +74,17 @@ test("every PremiumButton and PremiumNavLink in the app names its surface", () =
   assert.deepEqual(unnamed, [], "a Premium CTA without a surface records the catch-all and cannot be measured");
 });
 
-test("the dialog and the landing beacon record their own sources", () => {
+test("a lock and the landing beacon record their own sources", () => {
   // "slidein" stays a valid source for historic rows; the slide-in itself was
   // removed on 2026-09-28 (tests/free-limits.test.ts pins that it stays gone).
-  assert.match(read("src/components/PremiumDialog.tsx"), /firePremiumClickBeacon\(surface \?\? "dialog"\)/);
+  assert.match(read("src/components/usePremiumPage.ts"), /firePremiumClickBeacon\(surface \?\? "dialog"\)/);
   const beacon = read("src/components/PremiumRecoveryBeacon.tsx");
   assert.match(beacon, /src === "welcome"\) firePremiumClickBeacon\("welcome-email"\)/);
   assert.match(read("src/lib/analytics.ts"), /rememberPremiumSurface\(source\)/, "a click remembers its surface for checkout");
 });
 
 test("all three checkout callers send the remembered surface, and the route validates and stamps it", () => {
-  for (const f of ["src/components/PremiumDialog.tsx", "src/components/PremiumCta.tsx", "src/components/CheckoutLauncher.tsx"]) {
+  for (const f of ["src/components/plans/plan-adapter.ts", "src/components/PremiumCta.tsx", "src/components/CheckoutLauncher.tsx"]) {
     assert.match(read(f), /surface: recallPremiumSurface\(\)/, `${f} must send the surface with the checkout request`);
   }
   const route = read("src/app/api/premium/checkout/route.ts");

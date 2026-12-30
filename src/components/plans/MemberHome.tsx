@@ -247,7 +247,7 @@ function Tools({ level, region, onUpgrade }: { level: PlanLevel; region?: string
     <section className="pl-mine" aria-labelledby="pl-mine-h">
       <h2 id="pl-mine-h">Your tools</h2>
       <div className="pl-links">
-        {PLAN_SITE.silver.map((f) => (
+        {PLAN_SITE.silver.filter((f) => f.href).map((f) => (
           <a key={f.name} href={PLAN_SITE.itemHref(f.href, region)}>{f.name}</a>
         ))}
         {mine.map((t) => (

@@ -191,9 +191,8 @@ test("grantPremiumDays is a real, generic helper the signup grant can reuse", ()
 // scrolling. Verified down to 320x480.
 // ─────────────────────────────────────────────────────────────────────────────
 
-test("the Premium dialog and /premium show the SAME tier table, from one source", () => {
+test("/premium shows the tier table from one source", () => {
   const shared = read("src/components/TierComparisonTable.tsx");
-  const dialog = read("src/components/PremiumDialog.tsx");
   const page = read("src/app/premium/page.tsx");
 
   assert.match(shared, /export const TIER_COMPARISON/, "the rows must be exported from the shared module");
@@ -203,15 +202,13 @@ test("the Premium dialog and /premium show the SAME tier table, from one source"
   assert.match(read("src/components/PremiumPricingCards.tsx"), /<PremiumTicks/, "/premium's plan cards render the ticks");
   assert.match(page, /<PremiumTicks/, "…and a Plus member sees them too");
   assert.match(read("src/components/PremiumTicks.tsx"), /import \{ TIER_COMPARISON, type TierRow \} from "\.\/TierComparisonTable"/, "…built from the shared rows");
-  for (const [file, name] of [[dialog, "the dialog"], [page, "/premium"]] as const) {
-    if (file === dialog) assert.match(file, /TierComparisonTable/, `${name} must render the shared table`);
+  for (const [file, name] of [[page, "/premium"]] as const) {
     assert.doesNotMatch(
       file,
       /const COMPARE(_\w+)?\s*(:|=)/,
       `${name} must not keep its own copy of the comparison rows`
     );
   }
-  assert.doesNotMatch(dialog, /const FEATURES\s*:/, "the dialog's hand-written perk list is superseded by the table");
 
   // Rows that are neither a flat yes nor a flat no stay strings — rounding
   // them to a plain tick would lose the distinction this table exists to draw.
@@ -302,7 +299,7 @@ test("every dialog-only row override names a row that actually exists", async ()
   }
 });
 
-test("the Premium dialog stays closable once the table makes it tall", () => {
+test("a dialog stays closable however tall its content is", () => {
   // 2026-09-16: the scroll-safe overlay shape this test guards moved OUT of
   // PremiumDialog.tsx and into ui/Dialog.tsx — the shared shell six other
   // hand-rolled modals migrated onto in the same pass — rather than staying a
@@ -321,12 +318,4 @@ test("the Premium dialog stays closable once the table makes it tall", () => {
   );
   assert.match(dialogSrc, /h-\[100dvh\]/, "dvh, or iOS Safari puts the dialog behind its own toolbars");
   assert.match(dialogSrc, /safe-area-inset-top/, "the top inset is what keeps the close button clear of the notch");
-
-  // PremiumDialog itself must actually be ON this shell (not a stray copy)
-  // and keep its own additional cap on the tier table.
-  const src = read("src/components/PremiumDialog.tsx");
-  assert.match(src, /import \{ Dialog \} from "\.\/ui\/Dialog"/, "PremiumDialog must render through the shared Dialog shell");
-  assert.match(src, /<Dialog open=\{isOpen\}/, "PremiumDialog's provider must control Dialog's open state");
-  assert.doesNotMatch(src, /document\.body\.style\.overflow/, "scroll lock now belongs to Dialog, not a private copy");
-  assert.match(src, /max-h-\[\d+vh\] overflow-y-auto/, "the table needs its own height cap and scroll");
 });

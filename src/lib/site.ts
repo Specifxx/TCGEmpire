@@ -491,4 +491,5 @@ export function premiumLockInTail(): string {
 // "one-table-2026-10-25": /premium is one plan table (Monthly, Annual) and the Free vs Premium comparison
 // "pro-theme-2026-11-02": the same Premium plan and prices, the page restyled in the site's own theme (orange, flat panels)
 // "pro-trial-2026-11-03": the same page and prices with a free 3-day trial ("Start 3-day free trial").
-export const PREMIUM_COPY_VERSION = "pro-499-14day-2026-11-05";
+// "dashboard-499-7day-2026-12-30": /premium opens at once as a dashboard anyone can see, with a free 7-day trial; no upgrade dialog.
+export const PREMIUM_COPY_VERSION = "dashboard-499-7day-2026-12-30";

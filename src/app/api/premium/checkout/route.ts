@@ -92,7 +92,7 @@ export async function POST(req: Request) {
   // gets the plain checkout: no trial, no $1 line. The webhook independently
   // re-checks by card fingerprint, so this gate can't be bypassed for a second
   // trial by re-hitting the endpoint.
-  const trialEligible = !gold && (await trialOfferedTo(dbUser));
+  const trialEligible = await trialOfferedTo(dbUser);
 
   // First 3 months half price (lib/site.ts intro block), monthly plans only,
   // for anyone who has never paid — people who cancelled a trial included.

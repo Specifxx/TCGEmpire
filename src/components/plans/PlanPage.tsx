@@ -2,18 +2,20 @@
 
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
-  DIAMOND_PRICE, GOLD_PRICE, PASS_LINE, RANK, TIERS, TIER_NAME, TOOL_COMPARE, perMonth, savingPct, usd, yearSaving,
+  DIAMOND_PRICE, GOLD_PRICE, PASS_LINE, RANK, TIERS, TIER_NAME, TOOL_COMPARE, TRIAL_DAYS, perMonth, savingPct, usd, yearSaving,
   type CompareCell, type Tier, type TierPrice,
 } from "@/lib/plans";
 import { PLAN_SITE } from "@/lib/plan-config";
 import {
   buyPass, downgradeToSilver, openBilling, startDiamond, startPlan, switchToAnnual, upgradeToGold, useCanBuy, useMemberInfo, usePlan, type MemberInfo,
 } from "./plan-adapter";
+import { PremiumBoard, PremiumShow, useGoldFile } from "./PremiumShow";
 import "./plans.css";
 
 // THE PLAN PAGE (owner, 2026-12-25: "bronze, silver, gold, and then diamond"; 2026-12-28: "too much now and looks way too flashy. I
-// want it more subtle"). A headline, the billing switch, four plain cards, one-off passes, the comparison folded away and four
-// questions. No art, no gradients, nothing said twice. Every price comes from lib/plans.ts or the server; nothing here is a
+// want it more subtle"; 2026-12-30: "a premium dashboard that even non-premium users can see" and a 7-day trial). The offer and its
+// button, every feature with its icon, the scroll show (PremiumShow.tsx), then four plain cards, one-off passes, the comparison folded
+// away and the questions. No gradients. Every price comes from lib/plans.ts or the server; nothing here is a
 // testimonial or a number we cannot show.
 
 type Billing = "month" | "year";
@@ -59,7 +61,8 @@ export function PlanPage({
   const state = usePlan();
   const member = useMemberInfo(given);
   const canBuy = useCanBuy();
-  const [billing, setBilling] = useState<Billing>("year");
+  const [billing, setBilling] = useState<Billing>(embedded ? "year" : "month");
+  const gold = useGoldFile(region, !embedded);
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [store, setStore] = useState(false);
@@ -68,6 +71,8 @@ export function PlanPage({
   const [asked, setAsked] = useState<Tier | null>(null);
   const table = useRef<HTMLDetailsElement>(null);
   const level = member?.level ?? state.level;
+  /** The free days are for a first plan: anyone we do not know yet, and an account the service says may still have them. */
+  const trial = canBuy && checkoutLive && !level && state.trial !== false;
   const price: Record<Exclude<Tier, "bronze">, TierPrice> = useMemo(() => ({ silver, gold: GOLD_PRICE, diamond: DIAMOND_PRICE }), [silver]);
 
   useEffect(() => {
@@ -78,8 +83,26 @@ export function PlanPage({
       if (p === "diamond") setStore(true);
     }
     if (q.get("billing") === "monthly") setBilling("month");
+    if (q.get("billing") === "yearly") setBilling("year");
     if (location.hash === "#compare" && table.current) table.current.open = true;
+    // The show above has its full height only now, so a link to something under it is followed again.
+    const to = p === "passes" ? "passes" : p ? "top-pricing" : location.hash.slice(1);
+    const t = to ? setTimeout(() => document.getElementById(to)?.scrollIntoView(), 80) : undefined;
+    return () => clearTimeout(t);
   }, []);
+
+  // Back from signing in, on the way to a plan they had already pressed: straight on to checkout, once.
+  const went = useRef(false);
+  useEffect(() => {
+    const q = new URLSearchParams(location.search);
+    const p = q.get("plan");
+    if (went.current || !state.ready || q.get("go") !== "1") return;
+    went.current = true;
+    q.delete("go");
+    history.replaceState(null, "", `${location.pathname}?${q}`);
+    if (state.signedIn && !state.level && (p === "silver" || p === "gold")) void run(p, () => startPlan(p, q.get("billing") === "yearly" ? "year" : "month", state));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [state.ready]);
 
   // A member's switch opens on the way they already pay.
   useEffect(() => {
@@ -133,8 +156,8 @@ export function PlanPage({
     if (level && member && !member.canCheckout)
       return <button type="button" className="pl-btn" disabled={!!busy} onClick={() => run(t, openBilling)}>Manage your plan first</button>;
     return (
-      <button type="button" className={`pl-btn ${t === "gold" ? "is-solid" : ""}`} disabled={!!busy} onClick={() => run(t, () => startPlan(t, billing, state))}>
-        {busy === t ? "Opening checkout…" : `Get ${TIER_NAME[t]}`}
+      <button type="button" className={`pl-btn ${t === "gold" || trial ? "is-solid" : ""}`} disabled={!!busy} onClick={() => run(t, () => startPlan(t, billing, state))}>
+        {busy === t ? "Opening checkout…" : trial ? `Start ${TRIAL_DAYS}-day free trial` : `Get ${TIER_NAME[t]}`}
       </button>
     );
   }
@@ -151,7 +174,7 @@ export function PlanPage({
           <b>{p ? usd(billing === "year" ? perMonth(p) : p.month) : "$0"}</b>
           <span>{p ? "/mo" : "free for good"}</span>
         </div>
-        <p className="pl-billed">{p && member?.canManage && level === t ? "You keep the price you joined at" : p ? (billing === "year" ? `Billed as ${usd(p.year)} a year` : "Billed every month") : "No card needed"}</p>
+        <p className="pl-billed">{p && member?.canManage && level === t ? "You keep the price you joined at" : p && trial && t !== "diamond" ? `$0 today, then ${usd(billing === "year" ? p.year : p.month)} a ${billing}` : p ? (billing === "year" ? `Billed as ${usd(p.year)} a year` : "Billed every month") : "No card needed"}</p>
         <p className="pl-save">{p && billing === "year" ? `You save ${usd(yearSaving(p))} a year` : "\u00a0"}</p>
         <ul>
           {PLAN_SITE.bullets[t].map((b) => (
@@ -207,13 +230,27 @@ export function PlanPage({
       <section className="pl-hero">
         <h1>{PLAN_SITE.headline}</h1>
         <p className="pl-lead">{PLAN_SITE.subline}</p>
-        {billingSwitch}
+        {!level && canBuy && checkoutLive && (
+          <div className="pv-cta" data-trial={trial || undefined}>
+            <button type="button" className="pl-btn is-solid" disabled={!!busy} onClick={() => run("hero", () => startPlan("silver", "month", state))}>{busy === "hero" ? "Opening…" : trial ? `Start your ${TRIAL_DAYS}-day free trial` : "Get Silver"}</button>
+            <p>{trial ? <><b>$0 today</b>, then {usd(silver.month)} a month. Cancel in the {TRIAL_DAYS} days and pay nothing.</> : <>{usd(silver.month)} a month. Cancel any time.</>}</p>
+            <p><a href="#top-pricing">See all plans</a>{passes ? <>{" "}or a <a href="#passes">one-off pass from {usd(PASS_LINE[0].price)}</a></> : null}</p>
+          </div>
+        )}
         {note}
       </section>
       )}
+      {!embedded && (
+        <>
+          <PremiumBoard file={gold} region={region} />
+          <PremiumShow file={gold} region={region} />
+        </>
+      )}
 
       {error && <p className="pl-error" role="alert">{error}</p>}
-      <section className="pl-cards" id="top-pricing" aria-label="Plans">{(embedded ? TIERS.filter((t) => t !== "bronze") : TIERS).map(card)}</section>
+      {!embedded && <div className="pv-choose" id="top-pricing"><h2>Choose your plan</h2>{billingSwitch}</div>}
+      <section className="pl-cards" id={embedded ? "top-pricing" : undefined} aria-label="Plans">{(embedded ? TIERS.filter((t) => t !== "bronze") : TIERS).map(card)}</section>
+      {trial && <p className="pl-terms" data-trial-terms>{TRIAL_DAYS} days free on your first Silver or Gold plan. We ask for a card and charge nothing today. Your plan starts after {TRIAL_DAYS} days unless you cancel.</p>}
       <p className="pl-terms" data-premium-terms>{guarantee} on Silver and Gold · Cancel any time · Secure payment by Stripe · Prices in US dollars</p>
 
       {passesOn && (
@@ -262,6 +299,7 @@ export function PlanPage({
       <section className="pl-faq" aria-labelledby="pl-faq-h">
         <h2 id="pl-faq-h">Questions</h2>
         {[
+          ...(trial ? [["How does the free trial work?", `You add a card and pay $0 today. After ${TRIAL_DAYS} days your plan starts at the price shown. Cancel before then under Billing and you pay nothing. One trial per person, on Silver or Gold.`]] : []),
           ["Do I have to pay to compare prices?", "No. The cheapest price at every store stays free for everyone, with no account."],
           ["Which prices are the tools built on?", "The public prices and stock of independent stores, read every day. Marketplaces are never used in them. They show what prices have done, not what comes next, and are not financial advice."],
           ["Can I change plan later?", "Yes. Silver moves up to Gold in one tap and you only pay the difference for the time left. You can cancel any time and keep your plan until the period you paid for ends."],

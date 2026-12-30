@@ -9,7 +9,7 @@ import { gbpCentsToEur } from "@/lib/fx";
 import { computeMarket, type MarketRow } from "@/lib/market-rows";
 import type { PricePoint } from "@/lib/price-history";
 import { useMe } from "@/lib/use-me";
-import { usePremiumDialog } from "@/components/PremiumDialog";
+import { usePremiumPage } from "@/components/usePremiumPage";
 import { PremiumButton } from "@/components/PremiumButton";
 import { FREE_HISTORY_DAYS } from "@/lib/history-access";
 import { ENTRY_TIER_NAME } from "@/lib/site";
@@ -58,7 +58,7 @@ export function LocalizedPriceHistory({
   const member = me.loaded && me.premium;
   const [fullFor, setFullFor] = useState<Country | null>(null);
   const [older, setOlder] = useState<number | null>(initialOlderFrom);
-  const { open } = usePremiumDialog();
+  const { open } = usePremiumPage();
 
   useEffect(() => {
     const wantFull = member && fullFor !== country;
@@ -126,7 +126,7 @@ export function LocalizedPriceHistory({
           currency={currency}
           nowOverrideCents={liveLowestCents}
           rawCardHistory
-          onLockedRange={!member && older != null ? () => open("gate:price-history", { tier: "plus" }) : undefined}
+          onLockedRange={!member && older != null ? () => open("gate:price-history") : undefined}
         />
       </div>
       {member ? (

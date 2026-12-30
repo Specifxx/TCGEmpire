@@ -15,11 +15,11 @@ test("one element for a visitor and a member, so nothing is swapped or resized u
   assert.match(code, /return ready \? level : last/, "the account's answer always wins");
 });
 
-test("the list hangs from the page, a second tap closes it, and a phone's page stays still behind it", () => {
+test("the list hangs from the page, and a press follows the link (owner, 2026-12-30: if I click on it, it should take me to the page)", () => {
   assert.match(header, /createPortal\(/);
-  assert.match(header, /if \(open && !hovered\.current\) setOpen\(false\)/);
-  assert.match(header, /!phone\(\) && Math\.abs\(window\.scrollY - from\) > 80/);
-  assert.match(header, /"touchmove", hold, \{ passive: false \}/);
+  assert.doesNotMatch(header, /role: "button"/);
+  assert.equal(header.match(/preventDefault/g)?.length, 1, "only the arrow and space keys, which open the list");
+  assert.match(header, /Math\.abs\(window\.scrollY - from\) > 80/);
   assert.doesNotMatch(code, /nativeEvent/, "a click's pointerType is not there in every phone browser");
 });
 

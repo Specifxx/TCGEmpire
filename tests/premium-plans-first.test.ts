@@ -18,7 +18,7 @@ const page = readFileSync(join(ROOT, "src/app/premium/page.tsx"), "utf8");
 const cards = readFileSync(join(ROOT, "src/components/PremiumPricingCards.tsx"), "utf8");
 const ticks = readFileSync(join(ROOT, "src/components/PremiumTicks.tsx"), "utf8");
 const cta = readFileSync(join(ROOT, "src/components/PremiumCta.tsx"), "utf8");
-const jsx = page.slice(page.indexOf("export default async function PremiumPage"));
+const jsx = page.slice(page.indexOf("async function PremiumAccount"));
 
 test("the headline, then the plan table with the ticks under it, and nothing after (2026-10-25)", () => {
   const h1 = jsx.indexOf("<h1");

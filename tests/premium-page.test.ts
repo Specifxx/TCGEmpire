@@ -138,7 +138,7 @@ test("one plan table at the top, nothing said twice: no proof strip, teaser, dem
   // 2026-10-25, owner: "way too much going on … we just need one at the very top
   // … an annual and monthly plan table, and then the comparison between features,
   // and that's it". DECISIONS.md, "/premium is one plan table and one comparison".
-  const jsx = page.slice(page.indexOf("export default async function PremiumPage"));
+  const jsx = page.slice(page.indexOf("async function PremiumAccount"));
   const h1 = jsx.indexOf("<h1");
   const table = jsx.indexOf("<PremiumPlanTable");
   assert.ok(h1 > 0 && table > h1, "the plan table straight under the headline");

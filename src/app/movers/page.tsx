@@ -1,3 +1,4 @@
+import { PremiumLine } from "@/components/plans/PremiumLine";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getPriceMovers, recentMethodologyBreak, type Mover } from "@/lib/price-history";
@@ -349,6 +350,8 @@ export default async function MoversPage() {
           </Link>
         </div>
       </section>
+
+      <PremiumLine at="deals" />
 
       <AdSlot height={100} />
 

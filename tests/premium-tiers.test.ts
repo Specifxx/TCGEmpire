@@ -349,7 +349,7 @@ test("a plan switch quotes the price the route will charge, in the subscriber's 
   assert.equal(planSwitchPriceLabel("premium", "month"), "$4.99/month");
   assert.equal(planSwitchPriceLabel("premium", null), "$4.99/month", "unknown interval: the monthly price, the checkout default");
   assert.equal(planSwitchPriceLabel("premium", "year", false), "$4.99/month", "no annual price for the target: priceIdFor falls back to monthly, and so does the quote");
-  for (const f of ["src/components/SubscriptionActions.tsx", "src/components/PremiumDialog.tsx", "src/components/PremiumButton.tsx", "src/app/dashboard/page.tsx"]) {
+  for (const f of ["src/components/SubscriptionActions.tsx", "src/components/PremiumButton.tsx", "src/app/dashboard/page.tsx"]) {
     assert.match(read(f), /planSwitchPriceLabel\("premium", /, `${f} must quote the upgrade through planSwitchPriceLabel`);
   }
 });
@@ -358,10 +358,6 @@ test("a Plus trialist is never offered an upgrade the route would refuse", () =>
   // /api/premium/upgrade lists only ACTIVE subscriptions; mid-trial it errors.
   assert.match(read("src/app/api/me/route.ts"), /trialing: billing\.trialing,/);
   assert.match(read("src/lib/use-me.ts"), /trialing: !!d\.trialing,/);
-  const dialog = read("src/components/PremiumDialog.tsx");
-  const plusBranch = dialog.slice(dialog.indexOf(") : premium && tier === \"plus\" ? ("), dialog.indexOf(") : premium ? ("));
-  assert.match(plusBranch, /\{trialing \? \(/, "the dialog's Plus branch must check the trial first");
-  assert.ok(plusBranch.indexOf("{trialing ? (") < plusBranch.indexOf("onClick={upgradeTier}"), "the upgrade button is the NOT-trialing arm");
   assert.match(read("src/components/PremiumButton.tsx"), /const upgradeLater = isPlusUpgrade && trialing;/);
   assert.match(read("src/app/dashboard/page.tsx"), /isPlus && plusConfigured\(\) && !billing\.trialing/);
 });
@@ -470,16 +466,6 @@ test("no new fake scarcity or invented numbers on any of the new tier surfaces",
     assert.ok(!/only \d+ (left|spots|seats)/i.test(src), `${file} must not invent scarcity`);
     assert.ok(!/expires? in/i.test(src), `${file} must not invent an expiry countdown`);
   }
-});
-
-test("the dialog's tier toggle still defaults to monthly — the smaller of its two headline numbers", () => {
-  // Unchanged: the dialog's non-trial annual view (AnnualPriceBlock) shows
-  // the once-a-year LUMP SUM as its headline, not a per-month rate, so
-  // defaulting it to annual would show a BIGGER number to someone who hasn't
-  // decided to pay anything yet — exactly what defaulting to monthly here
-  // was written to avoid (see the dialog's own comment on `plan`).
-  const src = read("src/components/PremiumDialog.tsx");
-  assert.match(src, /useState<"monthly" \| "annual">\("monthly"\)/, "the dialog must default to the monthly plan");
 });
 
 test("/premium's billing-cycle toggle defaults to ANNUAL when an annual plan is live (the dialog stays monthly)", () => {

@@ -146,6 +146,7 @@ const BROWSE_SEARCH_QUERY = [{ type: "query", key: "q" }];
 // A name, not a literal: tests/content-links.test.ts and tests/watchlist.test.ts
 // read every literal `source: "/…"` in this file as a REDIRECT source.
 const BROWSE_PATH = "/browse";
+const PREMIUM_PATH = "/premium";
 
 const nextConfig = {
   env: { POKEMON_DATA_BUILT },
@@ -724,7 +725,16 @@ const nextConfig = {
     return {
       // Before the filesystem, or /browse itself would answer. The query string
       // travels with the rewrite; the visitor's URL stays /browse.
-      beforeFiles: [{ source: BROWSE_PATH, has: BROWSE_SEARCH_QUERY, destination: "/browse/search" }],
+      beforeFiles: [
+        { source: BROWSE_PATH, has: BROWSE_SEARCH_QUERY, destination: "/browse/search" },
+        // /premium for someone with no session is a stored page (app/premium/plans), so it opens at once (owner, 2026-12-30).
+        // A session, a remembered creator code or ?code= goes to app/premium/page.tsx, which reads the account.
+        {
+          source: PREMIUM_PATH,
+          missing: [{ type: "cookie", key: "tcge_session" }, { type: "cookie", key: "rc_aff" }, { type: "query", key: "code" }],
+          destination: "/premium/plans",
+        },
+      ],
     };
   },
 };

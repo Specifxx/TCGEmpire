@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { touchActivity } from "@/lib/activity";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
 import { prisma } from "@/lib/db";
+import { trialOfferedTo } from "@/lib/premium";
 import { PASS_USER_SELECT, passOffersForUser, premiumSourceFor } from "@/lib/premium-pass-server";
 import { maskEmail, premiumCors, premiumSiteForOrigin, premiumStatusFor, sessionNeedsRenewal, signPremiumSession, verifyPremiumSession } from "@/lib/sister-premium";
 
@@ -42,10 +43,13 @@ export async function POST(req: Request) {
     const passUser = await prisma.user.findUnique({ where: { email }, select: PASS_USER_SELECT }).catch(() => null);
     const passes = passUser ? await passOffersForUser(passUser).catch(() => []) : [];
     const source = passUser && s.premium ? await premiumSourceFor(passUser).catch(() => null) : null;
+    // Whether checkout would give this account the free trial, so the sister's plan page says "$0 today" only when it is true.
+    const trialRow = s.premium ? null : await prisma.user.findUnique({ where: { email }, select: { trialStartedAt: true, stripeCustomerId: true } }).catch(() => null);
+    const trial = trialRow ? await trialOfferedTo(trialRow).catch(() => false) : false;
     // A sliding session: a token over a week old comes back renewed for another 60 days (lib/sister-premium.ts PREMIUM_RENEW_AFTER_DAYS).
     // Sisters that do not read `token` yet simply keep the old one.
     const token = sessionNeedsRenewal(body!.token as string) ? await signPremiumSession(site, email).catch(() => null) : null;
-    return NextResponse.json({ ok: true, premium: s.premium, level: s.level, until: s.until, source, who: maskEmail(email), handle, passes, ...(token ? { token } : {}) }, { headers });
+    return NextResponse.json({ ok: true, premium: s.premium, level: s.level, until: s.until, source, who: maskEmail(email), handle, passes, trial, ...(token ? { token } : {}) }, { headers });
   } catch (e) {
     console.warn("[sister-premium] status failed:", e);
     return NextResponse.json({ error: "Couldn't check your membership. Try again." }, { status: 503, headers });

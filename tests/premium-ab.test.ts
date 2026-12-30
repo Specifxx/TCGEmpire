@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { PAB1, PAB2, PAB3, PAB4, PAB_BOOT, PAB_TESTS, pabActive, pabArm, pabCurrent, pabEnsureArm, pabKey } from "../src/lib/premium-ab";
 
@@ -56,17 +56,6 @@ test("P2 runs Monday 7 Dec to Monday 21 Dec 2026 (two weeks), right after P1, an
   assert.equal(new Set(PAB_TESTS.map((t) => t.key)).size, PAB_TESTS.length);
 });
 
-test("P2 runs in the upgrade dialog: B opens on Annual, never a price or a plan, and only for someone being sold to", () => {
-  const dlg = readFileSync(join(__dirname, "../src/components/PremiumDialog.tsx"), "utf8");
-  assert.ok(/key !== PAB2\.key && key !== PAB4\.key/.test(dlg));
-  assert.ok(/!loaded \|\| premium \|\| !premiumCheckout/.test(dlg), "never members, never before /api/me answers");
-  assert.ok(/trackEvent\("pab_seen", \{ pk: pabKey\(\) \}\);\s*if \(arm === "b" && key === PAB2\.key\) setPlan\("annual"\)/.test(dlg));
-  assert.ok(!/setPlan\("monthly"\);\s*\}, \[/.test(dlg), "arm A is today's dialog");
-  assert.ok(/premium_checkout_started[\s\S]{0,200}pk: pabKey\(\)/.test(dlg), "the dialog's checkout carries the arm");
-  const picker = readFileSync(join(__dirname, "../src/components/premium/ProPricePicker.tsx"), "utf8");
-  assert.ok(!picker.includes("premium-ab"), "/premium's picker is no longer part of P2");
-});
-
 test("pabEnsureArm assigns nothing outside a window or on the server", () => {
   assert.equal(pabEnsureArm(PAB1.start - 1), null);
   assert.equal(pabEnsureArm(PAB2.start), null, "no window object in node");
@@ -86,31 +75,23 @@ test("P4 (pab3) runs 21 to 28 Dec after P2, offers the Day Pass (never a trial) 
   assert.match(WELCOME_PASS, /Day Pass is US\$0\.99 and never renews/);
   assert.doesNotMatch(WELCOME_PASS, /trial|free for/i);
   assert.equal(WELCOME_PASS_HREF, "/premium?tab=passes&src=welcome");
-  // The dialog's Annual-first arm belongs to P2 only.
-  assert.match((await import("node:fs")).readFileSync("src/components/PremiumDialog.tsx", "utf8"), /arm === "b" && key === PAB2\.key\) setPlan\("annual"\)/);
   // A pass checkout reports itself, so the goal counts passes.
   assert.match((await import("node:fs")).readFileSync("src/components/PremiumPasses.tsx", "utf8"), /trackEvent\("premium_checkout_started", \{ plan: `pass-\$\{kind\}`, source: "pass", pk: pabKey\(\) \}\)/);
   const xp = await import("../src/lib/earnings/experiments");
   assert.ok(xp.EXPERIMENTS.find((e) => e.id === "pab3")?.pkEvents);
 });
 
-test("Annual names its saving in whole months, never more than the real saving, and only after P2 in the dialog (A27)", async () => {
+test("Annual names its saving in whole months, never more than the real saving (A27)", async () => {
   const { annualMonthsFree } = await import("../src/lib/site");
   const n = annualMonthsFree("premium");
   assert.ok(n === 4 || n === 3, `US$39.99 vs 12 x 4.99 reads 4, the risen 49.99 vs 12 x 5.99 reads 3 (got ${n})`);
-  const dlg = readFileSync(join(__dirname, "../src/components/PremiumDialog.tsx"), "utf8");
-  assert.ok(/const freeLabel = Date\.now\(\) >= PAB2\.end \? annualMonthsFreeLabel\(sellTier\) : "";/.test(dlg), "P2's arms stay as they were until it ends");
 });
 
-test("P9 (pab4) runs 29 Dec 2026 to 5 Jan 2027 in the upgrade dialog: B shows a Day Pass button, never a price or plan change", () => {
+test("P9 (pab4) was booked for 29 Dec 2026 to 5 Jan 2027; it stopped with the upgrade dialog on 30 Dec (owner), so nobody is put in it", () => {
   assert.equal(new Date(PAB4.start).toISOString(), "2026-12-29T00:00:00.000Z");
   assert.equal(new Date(PAB4.end).toISOString(), "2027-01-05T00:00:00.000Z");
   assert.ok(PAB3.end <= PAB4.start);
   assert.equal(pabCurrent(Date.UTC(2026, 11, 30))?.key, "pab4");
   assert.equal(pabCurrent(PAB4.end), null);
-  const dlg = readFileSync(join(__dirname, "../src/components/PremiumDialog.tsx"), "utf8");
-  assert.match(dlg, /arm === "b" && key === PAB4\.key\) setPassButton\(true\)/);
-  assert.match(dlg, /key !== PAB2\.key && key !== PAB4\.key/, "exposure only while P2 or P9 runs");
-  assert.ok(dlg.includes("/premium?tab=passes&src=dialog"));
-  assert.ok(!/passButton[\s\S]{0,80}setPlan/.test(dlg), "B never changes the selected plan");
+  assert.ok(!existsSync(join(__dirname, "../src/components/PremiumDialog.tsx")));
 });
