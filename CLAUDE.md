@@ -133,6 +133,12 @@ variables only; `tests/amazon-api.test.ts` and the ops monitor's `amazon:prices`
 The quick view's order (`components/ItemLayout.tsx`): left photo and name, TCGplayer's listings, the alert; right eBay's listings, price history, then the
 price rows. No best-price box, no jump links; an empty block is not drawn. `tests/item-page-order.test.ts`.
 
+## TCGplayer's listings lead every page (owner, 2026-12-30)
+
+"Why are the TCGPlayer ads listings at the bottom of every page. They should be higher up or on the sides"; homes "on the sides" too. From 1440px: the two side
+rails (`GutterAds`, `lib/gutter-switch.ts`), on a home page starting under the hero and its shop ads (`lib/use-rail-top.ts`), never following the scroll. Narrower:
+one strip right UNDER the page's title (`<InlineAds at="top">`; `HubIntro` places it), never above the title, and then none below the content. `tests/phone-tcg-ads.test.ts`.
+
 ## URL freeze, and no surprise navigation (owner, 2026-11-17; Grok growth report, items 5 and 9)
 
 - **Public URLs are frozen.** No mass path change (renaming a path pattern, moving a folder of pages, a new slug scheme) ships

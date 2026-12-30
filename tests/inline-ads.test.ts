@@ -49,7 +49,7 @@ test("the side rails and the small strips are gone; the phone dock stays", () =>
 
 test("one block per page: where it sits, and never on an article, a quick view or beside a price", async () => {
   for (const f of ["src/app/page.tsx", "src/components/home/RegionHome.tsx"]) assert.doesNotMatch(code(f).replace(/<InlineAds pageType="homepage" at="top"[^>]*\/>/, ""), /<(EbayPicks|TcgplayerPicks|InlineAds)\b/, `${f}: HomeSections renders it (the phone top strip above the hero aside)`);
-  // Two mounts since 2026-12-10, one per width: at="top" (phones, md:hidden) and at="bottom" (md up, max-md:hidden).
+  // Two mounts: at="top" under the title, and at="bottom", which draws only while the top one is off (2026-12-30).
   assert.equal(code("src/components/home/HomeSections.tsx").match(/<InlineAds\b/g)?.length, 1, "the wide block; the phone strip sits above the hero (2026-12-10)");
   assert.equal(code("src/app/card/[id]/page.tsx").match(/<InlineAds\b/g)?.length, 1);
   assert.doesNotMatch(code("src/app/card/[id]/page.tsx"), /<(MiniPicks|TcgplayerPicks)\b/);
@@ -66,15 +66,14 @@ test("one block per page: where it sits, and never on an article, a quick view o
 
 test("the card page's banners sit below the content, never above the price table or beside a buy button (2026-11-19)", () => {
   const s = read("src/app/card/[id]/page.tsx");
-  // From tablet width up (at="bottom"). On phones the compact strip sits on the first screen instead (owner, 2026-12-10), beside the
-  // card art, under the sealed header, under the set title: never inside the price table or beside a buy button.
-  const B = 'at="bottom"';
+  // The card and sealed pages lead with TCGplayer's own listings (ItemLayout), so their one block stays after the prices.
+  const B = "<InlineAds setCode";
   assert.ok(s.indexOf(B) > s.indexOf("<CardPriceComparison"), "the block follows the price table (owner, 2026-11-19; right after it since 2026-12-27)");
   assert.ok(s.indexOf(B) > s.indexOf("<PriceDropAlertCta"), "and the alert and price tiles");
   const sealed = code("src/app/sealed/[slug]/page.tsx");
   assert.ok(sealed.indexOf(B) > sealed.indexOf("<header"), "the sealed page's block follows its own header and prices");
   const set = code("src/app/sets/[set]/page.tsx");
-  assert.ok(set.indexOf(B) > set.indexOf("<SetMarketBoard"), "the set page's block follows its price board");
+  assert.ok(set.indexOf('at="bottom"') > set.indexOf("<SetMarketBoard"), "the set page's block follows its price board");
   const layout = read("src/app/layout.tsx");
   assert.ok(layout.indexOf("<InlineAdsZone />") > layout.indexOf("{children}"), "the layout's zone follows the page");
 });

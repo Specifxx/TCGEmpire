@@ -3215,6 +3215,11 @@ div.ha-browse { position: relative; z-index: 20; width: 100%; margin-block: 0; }
 .ps { --ps-ink: var(--c-white); --ps-muted: var(--c-slate-400); --ps-surface: var(--c-ink-900); --ps-line: var(--c-ink-700); --ps-brand: var(--c-brand-400); --ps-good: var(--c-up); }
 .tries { --tries-ink: var(--c-white); --tries-muted: var(--c-slate-400); --tries-surface: var(--c-ink-900); --tries-brand: var(--c-brand-400); }
 
+/* Item pages on computers (owner, 2026-12-30): a name that takes two lines, not four, so TCGplayer's listings under it show without a scroll. */
+@media (min-width: 1280px) {
+  [data-item-page] [data-item="head"] h1 { font-size: 1.625rem !important; line-height: 1.2 !important; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .gw-flash { animation: none; }
   .gw-prize, .gw-prize:hover { transform: none; transition: none; }

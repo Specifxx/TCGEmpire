@@ -31257,6 +31257,19 @@ standard."
 built in `lib/sealed-answer.ts`, which the page test does not read. The answer lines (sealed, sold-out card, first line of the lists, most searched card),
 the first FAQ answer and the share texts now give the price, the day and how many stores have it, and name none (`tests/first-line.test.ts`).
 
+## 2026-12-30 · TCGplayer's listings lead every page: down the sides on computers, under the title elsewhere (owner)
+
+"Why are the TCGPlayer ads listings at the bottom of every page. They should be higher up or on the sides." And: "for pages like the homepage where we
+already have the ads we should probably put it on the sides."
+
+- **Why they were at the bottom:** on 21 December the side rails and the top banner went off ("too much of us, repels people"), which left only the block
+  under each page's content. This entry reverses the rails half of that day; the banner above the title stays gone.
+- **Where the window has room for them: the two side rails** are on again, on every page. They stand still (never follow the scroll). On a home page
+  they start under the hero and its two shop ads, which already carry the listings there (`lib/use-rail-top.ts`).
+- **Narrower (phones, tablets, small laptops): one compact strip right under the page's title**, before the list, and no second one below it.
+- **Item pages on computers:** a smaller photo and name, so TCGplayer's own listings under them are in the first screen.
+- Watch: people leaving after one page, and TCGplayer clicks per 100 visits, against 21-30 December. Undo: the two switches (`GUTTER_ADS_ON`, `PHONE_TOP_ON`).
+
 ## 2026-12-30 · The Premium page has one order (owner: "the scroll organisation is messy")
 
 Every feature was told twice before the plans, and the plans started more than six screens down on a computer. The page is now, on every site:
