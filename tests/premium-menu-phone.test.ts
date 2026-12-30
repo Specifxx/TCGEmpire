@@ -35,3 +35,10 @@ test("the account's space on a phone is an unseen copy of the Sign up button, so
   assert.ok(read("UserMenu.tsx").includes(`btn-primary ${size}`), "the real button");
   assert.ok(read("NavUser.tsx").includes(`btn-primary invisible ${size}`), "its copy, the same size");
 });
+
+test("in the phone menu the word Premium is a link to the page, and only the arrow opens the list (owner, 2026-12-30)", () => {
+  const row = code.slice(code.indexOf("export function PremiumMenuList("));
+  assert.match(row, /<a className="pl-mrow-go" href=\{PLAN_SITE\.plansHref\}/);
+  assert.ok(row.indexOf("pl-mrow-go") < row.indexOf("<details"), "beside the list, never inside its summary");
+  assert.match(css, /\.pl-mrow-go \{[^}]*inset: 0 56px auto 0/);
+});
