@@ -28,7 +28,7 @@
       "CA": 114999,
       "EU": 71400,
       "UK": 71999,
-      "US": 81090
+      "US": 83086
     },
     "LGC|Booster Pack": {
       "AU": 999,
@@ -108,21 +108,21 @@
     },
     "OGN|Booster Box": {
       "AU": 34000,
-      "CA": 19499,
+      "CA": 18995,
       "EU": 16990,
       "SG": 20000,
       "UK": 15000,
-      "US": 13850
+      "US": 13412
     },
     "OGN|Booster Case": {
       "AU": 249995,
       "CA": 139999,
       "EU": 58500,
-      "US": 92300
+      "US": 87000
     },
     "OGN|Booster Pack": {
       "AU": 1900,
-      "CA": 999,
+      "CA": 899,
       "EU": 1015,
       "UK": 700,
       "US": 500
@@ -213,7 +213,7 @@
       "EU": 2500,
       "SG": 4152,
       "UK": 2499,
-      "US": 3999
+      "US": 3440
     },
     "OGS|Proving Grounds Case": {
       "US": 30000
@@ -224,7 +224,7 @@
       "EU": 7500,
       "SG": 12000,
       "UK": 6500,
-      "US": 7499
+      "US": 6699
     },
     "RAD|Booster Case": {
       "AU": 110000,
@@ -251,7 +251,7 @@
       "US": 2300
     },
     "RAD|Bundle Case": {
-      "US": 39109
+      "US": 39108
     },
     "RAD|Champion Deck": {
       "EU": 2990
@@ -343,7 +343,7 @@
       "CA": 129999,
       "EU": 59789,
       "UK": 66750,
-      "US": 97599
+      "US": 97595
     },
     "SFD|Booster Pack": {
       "AU": 1200,
@@ -356,7 +356,7 @@
       "US": 999
     },
     "SFD|Bulk Runes Case": {
-      "US": 7399
+      "US": 7700
     },
     "SFD|Bundle": {
       "EU": 11000
@@ -544,7 +544,7 @@
     },
     "VEN|Bundle": {
       "AU": 6499,
-      "CA": 4499,
+      "CA": 4999,
       "EU": 2750,
       "SG": 4225,
       "UK": 2000,
@@ -563,7 +563,7 @@
       "CA": 1500,
       "EU": 250,
       "UK": 400,
-      "US": 567
+      "US": 566
     },
     "VEN|Pre-Rift Event Kit": {
       "US": 41500
@@ -658,7 +658,7 @@
     "riftboundleagueoflegendsarcaneboxset": {
       "AU": 117894,
       "CA": 97000,
-      "US": 35000
+      "US": 32500
     },
     "riftboundleagueoflegendsarcaneboxseteng": {
       "EU": 54499
@@ -728,7 +728,7 @@
       "CA": 139999
     },
     "riftboundworldsbundle2026": {
-      "US": 15501
+      "US": 16599
     },
     "riftboundxkdacouturecollection": {
       "US": 24999
