@@ -7,7 +7,7 @@ import { BROWSE_MAX } from "@/lib/home-ads";
 // "ads that actually look really really cool"). The SAME file on DexCompare, MTG Compare and RiftCompare, styled by home-ads.css, which
 // carries its own colours, so nothing here depends on a site's tokens. Each site's HomeAds.tsx brings the tiles and its own tagged link.
 //
-//   • BrowseAdsView: two wide cards right under the hero, TCGplayer in its blue and eBay on white, each a row of real products.
+//   • BrowseAdsView: two wide cards right under the hero, eBay on white first (owner, 2026-12-30) and TCGplayer in its blue, each a row of real products.
 //   • HeroAdView: two lit display cases at the hero's sides from 1200px; under that one slim strip of two products.
 //   • Browser only: the server's HTML holds an empty box of the final height (home-ads.css), so no crawler reads an ad and nothing moves.
 //   • A tile with no price shows none. Every link is the site's own (A), labelled "Ad".
@@ -94,7 +94,7 @@ function BrowseCard({ shop, side, A }: { shop: "tcg" | "ebay"; side: AdSide; A: 
 /** Right under the hero, the page's full width. Under three tiles a side draws nothing for that side. */
 export function BrowseAdsView({ tcg, ebay, A }: { tcg: AdSide; ebay: AdSide; A: AdLink }) {
   const mounted = useMounted();
-  const sides = ([["tcg", tcg], ["ebay", ebay]] as const).filter(([, s]) => s.tiles.length >= 3);
+  const sides = ([["ebay", ebay], ["tcg", tcg]] as const).filter(([, s]) => s.tiles.length >= 3);
   if (mounted && !sides.length) return null;
   return (
     <div className="ha-browse" data-ad={mounted ? "home-browse" : undefined} data-n={sides.length}>
@@ -129,8 +129,8 @@ export function HeroAdView({ tcg, ebay, A }: { tcg: AdTile | null; ebay: AdTile 
   const mounted = useMounted();
   return (
     <div className="ha-hero" data-ad={mounted && (tcg || ebay) ? "home-hero" : undefined}>
-      {mounted && tcg && <Case shop="tcg" t={tcg} A={A} />}
       {mounted && ebay && <Case shop="ebay" t={ebay} A={A} />}
+      {mounted && tcg && <Case shop="tcg" t={tcg} A={A} />}
     </div>
   );
 }

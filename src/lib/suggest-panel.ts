@@ -43,7 +43,7 @@ export const SUGGEST = {
 export type SuggestStore = "tcgplayer" | "ebay";
 
 /**
- * One list from both shops, taking turns from the start (TCGplayer first), each shop's own order kept, no product twice; when one
+ * One list from both shops, taking turns from the start (eBay first since 2026-12-30), each shop's own order kept, no product twice; when one
  * runs out the other goes on. Pure.
  */
 export function mixStores<T extends { key: string }>(tcg: readonly T[], ebay: readonly T[]): (T & { store: SuggestStore })[] {
@@ -59,8 +59,8 @@ export function mixStores<T extends { key: string }>(tcg: readonly T[], ebay: re
     return true;
   };
   for (let more = true; more; ) {
-    const a = next("tcgplayer");
-    const b = next("ebay");
+    const a = next("ebay");
+    const b = next("tcgplayer");
     more = a || b;
   }
   return out;

@@ -7,10 +7,11 @@
 // today. One coin per browser (localStorage `tg1-arm`, 50/50), tossed by TG1_BOOT_SCRIPT in <head> before the first paint, which marks
 // <html data-tg1="<arm>">. Event `rift_tg1` k = "<arm>:<stage>": seen (a list with a TCGplayer row was drawn, once a visit), then the
 // visit's first buy, paid and tcg click. Reader line "rc-tg1" (lib/earnings/experiments.ts), pooled by hand with the xp test tg1 on
-// Dex, MTG and TCG Prices. Goal TCGplayer clicks per visit, guard paid. 19 Dec 2026 to 2 Jan 2027, sequential.
+// Dex, MTG and TCG Prices. Goal TCGplayer clicks per visit, guard paid. 19 Dec to 30 Dec 2026, sequential.
 export const TG1_KEY = "tg1-arm";
 export const TG1_START = "2026-12-19T00:00:00Z";
-export const TG1_END = "2027-01-02T00:00:00Z";
+/** Ended three days early (owner, 2026-12-30: "Why are we sending triple the buy clicks to TCGPlayer than eBay"): only TCGplayer's row was lit. */
+export const TG1_END = "2026-12-30T07:00:00Z";
 export type Tg1Arm = "off" | "glow";
 /** The OutboundLink surfaces that are rows of a price list (card table, sealed list, the quick views, the US row). */
 export const TG1_SURFACES: ReadonlySet<string> = new Set(["table", "table_pinned", "sealed_row", "sealed_pinned", "modal"]);

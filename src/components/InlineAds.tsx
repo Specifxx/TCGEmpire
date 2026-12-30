@@ -226,7 +226,7 @@ function PhoneTcgAds({ pageType, className = "", at, setCode = "" }: { pageType:
   }, [narrow, setCode]);
   const tiles = data ? phoneTcgTiles(data, country) : [];
   if (narrow === false || data === null || (data && tiles.length === 0) || (at === "top" ? !TOP_DRAWS : at === "bottom" && TOP_DRAWS)) return null;
-  if (at === "top") return <PhoneTopStrip tiles={data ? tiles : null} pageType={pageType} className={className} country={country} />;
+  if (at === "top") return <PhoneTopStrip tiles={data ? topStripTiles(data, country) : null} pageType={pageType} className={className} country={country} />;
   const box = `phone-tcg-ads ${phoneTcgHide()}${className}`;
   if (!data) return <div className={box} style={{ height: PHONE_TCG_H }} aria-hidden="true" />;
   const pt = `phone-${pageType}`;
@@ -263,32 +263,42 @@ function PhoneTcgAds({ pageType, className = "", at, setCode = "" }: { pageType:
   );
 }
 
-/** The first-screen strip: compact, one row of small sealed tiles scrolling sideways, Ad label, Browse button. Every width under the rails. */
-function PhoneTopStrip({ tiles, pageType, className, country }: { tiles: Tile[] | null; pageType: string; className: string; country: ReturnType<typeof useCountry>["country"] }) {
+type StripTile = Tile & { shop: "eBay" | "TCGplayer" };
+
+/** The strip under the title: eBay's live listings and TCGplayer's sealed products take turns, eBay first (owner, 2026-12-30: "get more eBay
+ *  ads more attention"). Where one runs out the other goes on, up to PHONE_TCG_MAX. Pure. */
+export function topStripTiles(data: MiniData, country: string): StripTile[] {
+  const ebay = railTiles(data, country, "phone").ebay.filter((t) => t.image).map((t): StripTile => ({ ...t, key: `e${t.key}`, shop: "eBay" }));
+  const tcg = phoneTcgTiles(data, country).map((t): StripTile => ({ ...t, key: `t${t.key}`, shop: "TCGplayer" }));
+  const out: StripTile[] = [];
+  for (let n = 0; n < Math.max(ebay.length, tcg.length); n++) out.push(...ebay.slice(n, n + 1), ...tcg.slice(n, n + 1));
+  return out.slice(0, PHONE_TCG_MAX);
+}
+
+/** The first-screen strip: compact, one row of small tiles scrolling sideways, Ad label, Browse button. Every width under the rails. */
+function PhoneTopStrip({ tiles, pageType, className, country }: { tiles: StripTile[] | null; pageType: string; className: string; country: ReturnType<typeof useCountry>["country"] }) {
   const box = `phone-tcg-ads phone-tcg-top ${phoneTcgHide()}${className}`;
   if (!tiles) return <div className={box} style={{ height: PHONE_TOP_H }} aria-hidden="true" />;
   const pt = `phone-top-${pageType}`;
   return (
-    <aside data-ad="phone-top" aria-label="Ad: Riftbound sealed on TCGplayer" className={`${box} card-surface flex min-w-0 flex-col overflow-hidden p-2`} style={{ height: PHONE_TOP_H }}>
+    <aside data-ad="phone-top" aria-label="Ad: Riftbound on eBay and TCGplayer" className={`${box} card-surface flex min-w-0 flex-col overflow-hidden p-2`} style={{ height: PHONE_TOP_H }}>
       <div className="flex h-5 shrink-0 items-center justify-between gap-2">
         <p className="flex min-w-0 items-center gap-1.5">
           <span className="text-[10px] leading-3 text-slate-500">Ad</span>
-          <span className="truncate text-xs font-bold tracking-tight text-white">Top sealed · TCGplayer{country !== "US" ? " · in US$" : ""}</span>
+          <span className="truncate text-xs font-bold tracking-tight text-white">Top picks · eBay and TCGplayer</span>
         </p>
-        <OutboundLink href={affiliateUrl(TCG_SEARCH, "tcg_phone", `/${pt}`)} retailer="tcgplayer_phone" country={country} pageType={pt} surface="phone_tcg_ads" className="shrink-0 whitespace-nowrap text-[11px] font-semibold text-slate-300 hover:text-white">
-          Browse →
-        </OutboundLink>
       </div>
       <ul role="list" className="mt-1.5 flex h-[120px] shrink-0 snap-x gap-2 overflow-x-auto overflow-y-hidden">
         {tiles.map((t, i) => (
           <li key={`top-${t.key}`} className="w-[84px] shrink-0 snap-start sm:w-auto sm:min-w-[84px] sm:flex-1">
-            <OutboundLink href={t.href} retailer="tcgplayer_phone" country={country} cardId={t.cardId} cardName={t.name} price={t.cents / 100} pageType={pt} surface="phone_tcg_ads" className="group flex h-full flex-col" aria-label={`${t.name}, ${t.price}, on TCGplayer (sponsored)`}>
-              <span className="relative block h-[78px] w-full overflow-hidden rounded-md bg-white/5">
+            <OutboundLink href={t.href} retailer={t.shop === "eBay" ? "ebay_phone" : "tcgplayer_phone"} country={country} cardId={t.cardId} cardName={t.name} price={t.cents / 100} pageType={pt} surface="phone_tcg_ads" className="group flex h-full flex-col" aria-label={`${t.name}, ${t.price}, on ${t.shop} (sponsored)`}>
+              <span className="relative block h-[66px] w-full overflow-hidden rounded-md bg-white/5">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={t.image!} alt="" aria-hidden="true" width={84} height={78} loading={i < 3 ? "eager" : "lazy"} decoding="async" className="absolute inset-0 h-full w-full object-contain" />
+                <img src={t.image!} alt="" aria-hidden="true" width={84} height={66} loading={i < 3 ? "eager" : "lazy"} decoding="async" className="absolute inset-0 h-full w-full object-contain" />
               </span>
               <span className="mt-1 block h-[14px] truncate text-[10px] font-semibold leading-[14px] text-slate-200 group-hover:text-white">{t.name}</span>
               <span className="num block h-4 truncate text-xs font-bold leading-4 text-white">{t.price}</span>
+              <span className={`mt-0.5 block h-[14px] shrink-0 truncate rounded-sm text-center text-[10px] font-bold leading-[14px] ${t.shop === "eBay" ? "bg-[#0064d2] text-[#ffffff]" : "border border-ink-700 text-slate-200"}`}>{t.shop}</span>
             </OutboundLink>
           </li>
         ))}

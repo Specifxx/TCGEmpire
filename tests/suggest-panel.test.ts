@@ -35,10 +35,10 @@ test("slugs are read from product, card and set pages only", () => {
   assert.equal(addSeen(Array.from({ length: 12 }, (_, i) => `s${i}`), "/sets/new-set").length, 12);
 });
 
-test("TCGplayer and eBay take turns, no product twice, and one shop alone still fills the panel", () => {
+test("eBay and TCGplayer take turns (eBay first), no product twice, and one shop alone still fills the panel", () => {
   const t = ["a", "b", "c"].map((key) => ({ key }));
   const e = ["a", "d", "b", "e"].map((key) => ({ key }));
-  assert.deepEqual(mixStores(t, e).map((x) => `${x.store[0]}:${x.key}`), ["t:a", "e:d", "t:b", "e:e", "t:c"]);
+  assert.deepEqual(mixStores(t, e).map((x) => `${x.store[0]}:${x.key}`), ["e:a", "t:b", "e:d", "t:c", "e:e"]);
   assert.deepEqual(mixStores([], t).map((x) => x.store), ["ebay", "ebay", "ebay"]);
   assert.deepEqual(mixStores(t, []).length, 3);
 });
