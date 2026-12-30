@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { isGoldFile, viewOf, type GoldFile, type ToolId } from "@/lib/gold-tools";
 import { GOLD_TOOLS, TIER_NAME, has, toolById, type PlanLevel } from "@/lib/plans";
 import { PLAN_SITE } from "@/lib/plan-config";
+import { DayBar } from "./DayBar";
 import { ToolRows } from "./ToolPage";
 import { keepPlan, openBilling, signOut, track, useMemberInfo, useMyWatches, type MemberInfo } from "./plan-adapter";
 import "./plans.css";
@@ -115,6 +116,7 @@ export function MemberHome({ member: given, region, views, welcome = false, extr
       {note && <p className="pl-error" role="alert">{note}</p>}
 
       {market && <Today market={market} region={region} level={m.level} watchHref={views[0]?.href} onUpgrade={() => show()} />}
+      {m.source === "pass" && <DayBar place="member" />}
       {extra}
       <Tools level={m.level} region={region} onUpgrade={() => show()} />
 

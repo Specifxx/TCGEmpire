@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { DayRow, keepDay, type DayState } from "@/components/plans/DayBar";
+import { afterClaim, track, useAccount } from "@/components/plans/day-bar-adapter";
 
-// Member rewards (lib/loyalty.ts, owner 2026-11-26): the member's points, daily streak, level and the rewards they can take.
-// On /profile only. It asks /api/loyalty once on mount; the check-in and a reward happen only when the member presses them.
-// Nothing opens by itself and nothing shows on any other page (UX guard: at most one prompt a visit, and this is not one).
+// Member rewards (lib/loyalty.ts, owner 2026-11-26): the member's points, daily streak, level and the day of Premium they can claim.
+// On /profile (the home page has only the slim row, plans/DayBar.tsx). It asks /api/loyalty once on mount; the check-in and a reward happen only when the member presses them.
+// Nothing opens by itself (UX guard: at most one prompt a visit, and this is not one).
 
-type Reward = { key: string; title: string; points: number; available: boolean; reason: string | null };
 type Level = { key: string; name: string; min: number };
 type Me = {
   balance: number;
@@ -19,7 +20,8 @@ type Me = {
   next: Level | null;
   toNext: number;
   streakCap: number;
-  rewards: Reward[];
+  goal: DayState["goal"];
+  premiumUntil: string | null;
   note?: string | null;
 };
 
@@ -29,8 +31,9 @@ async function call(body: Record<string, unknown>): Promise<{ ok: boolean; j: Re
 }
 
 export function MemberRewardsCard() {
+  const who = useAccount();
   const [me, setMe] = useState<Me | null>(null);
-  const [busy, setBusy] = useState<string | null>(null);
+  const [busy, setBusy] = useState<"checkin" | "redeem" | null>(null);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
 
   useEffect(() => {
@@ -39,13 +42,20 @@ export function MemberRewardsCard() {
       .catch(() => {});
   }, []);
 
+  // The home page's row and the header's dot read the same copy.
+  useEffect(() => {
+    if (who && me) keepDay(who, me);
+  }, [who, me]);
+
   async function act(action: "checkin" | "redeem", reward?: string) {
-    setBusy(reward ?? action);
+    setBusy(action);
     setMsg(null);
     try {
       const { ok, j } = await call({ action, reward });
       if (ok && j.ok) {
         setMe(j as unknown as Me);
+        track(action === "redeem" ? "loyalty_claim" : "loyalty_checkin", { place: "account", streak: Number(j.streak) || 0 });
+        if (action === "redeem") await afterClaim();
         if (typeof j.note === "string") setMsg({ ok: true, text: j.note });
       } else setMsg({ ok: false, text: typeof j.error === "string" ? j.error : "Couldn't do that. Try again." });
     } catch {
@@ -77,12 +87,12 @@ export function MemberRewardsCard() {
           <div className="text-[11px] text-slate-400">{me.checkedInToday ? "tomorrow" : "today"}</div>
         </div>
       </div>
-      <button type="button" onClick={() => act("checkin")} disabled={me.checkedInToday || busy !== null} className="btn-primary mt-3 w-full">
-        {me.checkedInToday ? `✓ Checked in · come back tomorrow for +${me.tomorrow}` : busy === "checkin" ? "Checking in…" : `Check in · +${me.today}`}
-      </button>
+      <div className="pl pl-daily mt-3">
+        <DayRow s={me} busy={busy} note={null} onCheckIn={() => act("checkin")} onClaim={() => act("redeem", me.goal?.reward)} />
+      </div>
       <p className="mt-2 text-xs text-slate-400">
         Day 1 of a streak is 1 point, day 2 is 2, and so on up to {me.streakCap} a day. Miss a day and it starts again at 1. Votes, flags, pulse
-        answers and pull logs earn points too. The same points work on every one of our sites.
+        answers and pull logs earn points too. A day of Premium takes 28 points, one a week at most. The same points work on every one of our sites.
       </p>
       {me.next && (
         <div className="mt-3">
@@ -92,19 +102,6 @@ export function MemberRewardsCard() {
           <p className="mt-1 text-xs text-slate-400">{me.toNext} more lifetime points to {me.next.name}.</p>
         </div>
       )}
-      <ul className="mt-4 space-y-2">
-        {me.rewards.map((r) => (
-          <li key={r.key} className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-ink-700 p-3">
-            <div className="min-w-0">
-              <div className="text-sm font-semibold text-white">{r.title}</div>
-              <div className="text-xs text-slate-400">{r.points} points{!r.available && r.reason ? ` · ${r.reason}` : ""}</div>
-            </div>
-            <button type="button" onClick={() => act("redeem", r.key)} disabled={!r.available || busy !== null} className="btn-ghost shrink-0 text-sm">
-              {busy === r.key ? "…" : "Redeem"}
-            </button>
-          </li>
-        ))}
-      </ul>
       {msg && <p className={`mt-2 text-sm ${msg.ok ? "text-emerald-400" : "text-red-400"}`} role="status">{msg.text}</p>}
       <p className="mt-3 text-[11px] text-slate-500">Points have no cash value and can&apos;t be bought. Spending them never changes your giveaway tickets.</p>
     </div>

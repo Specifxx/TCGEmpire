@@ -1336,6 +1336,29 @@ export async function storePlansUnlinked(d: OpsDeps): Promise<CheckResult> {
   }
 }
 
+// The daily check-in and the free day of Premium it earns (lib/loyalty.ts, 2026-12-30). Every site's bar reads one service, so a day
+// with no check-in anywhere means the service or the bar broke, not that nobody came.
+export async function memberCheckins(d: OpsDeps): Promise<CheckResult> {
+  const id = "loyalty:checkins";
+  const title = "Member check-ins";
+  if (!d.db?.loyalty) return unknown(d, id, "site", title, "No database to read it from.");
+  try {
+    const l = await d.db.loyalty();
+    const h = hoursSince(l.newest, d.now);
+    const sev = ageSeverity(h, 30, 54);
+    return result(d, {
+      id,
+      area: "site",
+      title,
+      severity: sev,
+      summary: h == null ? "No check-in yet." : `Last one ${humanAge(h)} ago. This week: ${l.checkins7d} by ${l.members7d} members, ${l.claims7d} free Premium days claimed.`,
+      action: sev === "ok" ? undefined : "Nobody has checked in on any site for over a day, so the check-in or /api/loyalty is probably broken. Tell Claude: \"the daily check-in has stopped\".",
+    });
+  } catch (e) {
+    return unknown(d, id, "site", title, `Could not read it (${msg(e)}).`);
+  }
+}
+
 // Store partner codes hide themselves CODE_RECHECK_DAYS after their last check
 // at the store's checkout (lib/store-partner-deals.ts). Warn a week ahead, so a
 // partner's code is re-tested before it silently drops off its rows.
@@ -1782,6 +1805,7 @@ export async function runChecks(d: OpsDeps): Promise<CheckResult[]> {
   await add("money:premium-passes", "money", "Premium passes (Day, Week, Month) and Founder Lifetime", () => premiumPasses(d));
   await add("money:deal-alerts", "money", "Premium deal alerts", () => dealAlerts(d));
   await add("money:partners", "money", "Partner programme (guide writers and creators)", () => partnerProgramme(d));
+  await add("loyalty:checkins", "site", "Member check-ins", async () => memberCheckins(d));
   await add("stores:codes", "money", "Store partner codes", async () => storeCodesRecheck(d));
   await add("amazon:prices", "money", "Amazon prices (Creators API)", () => amazonPrices(d));
   await add("fetchtcg:row", "money", "Fetch TCG row (card pages)", () => fetchtcgRow(d));
