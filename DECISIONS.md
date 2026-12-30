@@ -31301,3 +31301,9 @@ The live check after the release found Riftbound's Legacy page with TCGplayer on
 Legacy has no eBay listings before it is out. `/api/mini-picks` now tops a set up from other sets' stored listings (the set the site leads with, then the
 newest released ones), per market and only to the five a side rail holds, so the page's own listings always show (`lib/ebay-top-up.ts`). No eBay call added.
 It also covers the days when Legacy becomes the set every page leads with. `tests/ebay-attention.test.ts`.
+
+## 2026-12-30 · The Gift of the Rift article says what the bundle costs (owner: "take a look at google trends and lets target some important keywords")
+
+"Gift of the Rift" was the fastest-rising Riftbound search on Google Trends this month (US), and our article still said Riot had not given a price. It now
+opens with Riot's US$109 (its 22 October 2026 announcement) and what the stores we compare asked on 30 December, by market, and links the bundle's own page for
+today's prices. Same address, no new page. The table is dated on the page: it is a reading of that day, not a live block.
