@@ -3,6 +3,7 @@
 // The two ad blocks every quick view opens with (owner, 2026-12-28: "they should be at the very, very top of the quick view"):
 // eBay's live listings as a sideways row of large tiles (the right column's first block) and TCGplayer's as a list under the photo
 // (one sideways row on a phone). Listings we already hold only: a block with none is not drawn. No Amazon here, ever. Browser only.
+// Each tile ends in a solid "View on eBay" button (owner, 2026-12-30: "get more eBay ads more attention").
 import { useEffect, useState } from "react";
 import { formatMoney } from "@/lib/format";
 import type { Country } from "@/lib/country";
@@ -80,10 +81,11 @@ export function QuickEbayListings({
         <div className="flex gap-2 overflow-hidden pb-1" aria-hidden="true">
           {[0, 1, 2, 3].map((i) => (
             <span key={i} className="qv-ebay-tile rounded-lg border border-ink-700 p-2">
-              <Skeleton className="aspect-square w-full" />
+              <Skeleton className="aspect-[5/4] w-full" />
               <span className="mt-1.5 block h-8" />
               <span className="mt-1 block h-5" />
               <span className="block h-4" />
+              <span className="mt-1.5 block h-8" />
             </span>
           ))}
         </div>
@@ -102,7 +104,7 @@ export function QuickEbayListings({
                 surface="ebay_carousel"
                 className="flex h-full flex-col rounded-lg border border-ink-700 bg-ink-900 p-2 transition-colors hover:border-[#0064d2]/60 hover:bg-ink-800"
               >
-                <span className="block aspect-square w-full overflow-hidden rounded bg-white">
+                <span className="block aspect-[5/4] w-full overflow-hidden rounded bg-white">
                   {t.imageUrl && (
                     // eslint-disable-next-line @next/next/no-img-element -- eBay's photo hosts are not a fixed list
                     <img src={t.imageUrl} alt="" aria-hidden="true" loading="lazy" decoding="async" className="h-full w-full object-contain" />
@@ -111,6 +113,7 @@ export function QuickEbayListings({
                 <span className="mt-1.5 line-clamp-2 min-h-8 text-xs leading-4 text-slate-300">{t.title}</span>
                 <span className="num mt-1 text-sm font-extrabold text-white">{formatMoney(t.priceCents, t.currency)}</span>
                 <span className="min-h-4 text-xs leading-4 text-slate-400">{t.shippingCents === 0 ? "Free postage" : ""}</span>
+                <span className="mt-1.5 flex h-8 items-center justify-center whitespace-nowrap rounded-md bg-[#0064d2] text-xs font-bold text-[#ffffff]">View on eBay</span>
               </OutboundLink>
             </li>
           ))}

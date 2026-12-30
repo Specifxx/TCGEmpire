@@ -249,7 +249,7 @@ export const EXPERIMENTS: readonly Experiment[] = [
   // Dex/MTG/TCG Prices lib/xp.ts: the TCGplayer row of a price list gets a soft blue wash, a left edge and a ring on its button (glow)
   // vs today (off). TCGplayer clicks decide; paid clicks guard, because eBay's untagged app sales make an eBay click worth more than
   // its tags say. RiftCompare's twin is rc-tg1 (lib/tcg-glow.ts), its own coin `tg1-arm`, event `rift_tg1` k = "<arm>:<stage>".
-  { id: "tg1", area: "revenue", what: "price lists: the TCGplayer row glows (soft blue wash, left edge, ring on its button) vs today (off)", sites: ["dex", "mtg", "tcgprices"], event: "xp", kit: true, arms: ["off", "glow"], seen: "seen", goals: ["tcg", "paid", "buy", "ebay"], guard: "paid", from: "2026-12-19", to: "2027-01-01", sequential: true },
+  { id: "tg1", area: "revenue", what: "price lists: the TCGplayer row glows (soft blue wash, left edge, ring on its button) vs today (off)", sites: ["dex", "mtg", "tcgprices"], event: "xp", kit: true, arms: ["off", "glow"], seen: "seen", goals: ["tcg", "paid", "buy", "ebay"], guard: "paid", from: "2026-12-19", to: "2026-12-30", endedByOwner: "owner asked for more eBay clicks: only TCGplayer's row was lit", sequential: true },
   // lb1, the leaderboard ad (owner, 2026-12-29: "a leaderboard ad to either eBay or TCGPlayer that's nicely designed and do some testing to
   // see if it actually earns money on tcgprices and dexcompare"; both sites' lib/xp.ts lb1, components/Leaderboard.tsx): one wide ad bar
   // above the title of the shopping pages. A third of visitors each: none (off, the control), eBay's, TCGplayer's. Exposure: a shopping page,
@@ -260,7 +260,7 @@ export const EXPERIMENTS: readonly Experiment[] = [
   // sealed quick view entry opens the pop-up (on, the control) or goes straight to the product page (off). Seen = the visit's first such
   // tap in either arm; buy/paid/tcg = the rest of the visit, wherever the click happens (whole visit). Coin `qv0-arm`, event `rift_qv0`.
   { id: "rc-qv0", area: "revenue", what: "Rift quick view: tap opens the pop-up (on) vs goes straight to the product page (off)", sites: ["rc"], event: "rift_qv0", kit: false, arms: ["on", "off"], seen: "seen", goals: ["buy", "paid", "tcg"], guard: "buy", from: "2026-12-29", to: "2027-01-11", sequential: true },
-  { id: "rc-tg1", area: "revenue", what: "Rift price lists: the TCGplayer row glows vs today (off)", sites: ["rc"], event: "rift_tg1", kit: false, arms: ["off", "glow"], seen: "seen", goals: ["tcg", "paid", "buy"], guard: "paid", from: "2026-12-19", to: "2027-01-01", sequential: true },
+  { id: "rc-tg1", area: "revenue", what: "Rift price lists: the TCGplayer row glows vs today (off)", sites: ["rc"], event: "rift_tg1", kit: false, arms: ["off", "glow"], seen: "seen", goals: ["tcg", "paid", "buy"], guard: "paid", from: "2026-12-19", to: "2026-12-30", endedByOwner: "owner asked for more eBay clicks: only TCGplayer's row was lit", sequential: true },
   // RiftCompare's f1 (TCGEmpire #1061, lib/fold-test.ts) had no line here and no countable events until the 17 Dec audit: one event
   // `rift_f1` k = "<arm>:<stage>", seen once a visit, then the visit's first buy and first paid click. Counted from the release that
   // carries it (18 Dec).
