@@ -351,7 +351,7 @@ export default async function MoversPage() {
         </div>
       </section>
 
-      <PremiumLine at="deals" />
+      <PremiumLine at="movers" />
 
       <AdSlot height={100} />
 
