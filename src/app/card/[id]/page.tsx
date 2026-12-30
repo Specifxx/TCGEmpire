@@ -1048,7 +1048,7 @@ export default async function CardPage({ params }: { params: { id: string } }) {
       <ItemLayout
         head={
           <div data-mobile-price="" className="flex items-start gap-4 xl:flex-col">
-            <div className="pp-art card-surface w-[112px] shrink-0 p-0 sm:w-[180px] xl:mx-auto xl:w-[260px]" style={{ "--dc": domainInfo(card.domain).color } as React.CSSProperties}>
+            <div className="pp-art card-surface w-[112px] shrink-0 p-0 sm:w-[180px] xl:mx-auto xl:w-[190px]" style={{ "--dc": domainInfo(card.domain).color } as React.CSSProperties}>
               <CardImage card={card} full priority className="aspect-[5/7] w-full" />
             </div>
           <div className="pp-info min-w-0 flex-1 xl:w-full">
@@ -1412,7 +1412,7 @@ export default async function CardPage({ params }: { params: { id: string } }) {
       <div className="mt-6 min-w-0">
           {/* The page's one ad block, after the prices and their history and before the reading matter (owner, 2026-12-27: "smarter ad
               placements"), this card's set first. It sat at the very end of the page until then. Never above a price. */}
-          <InlineAds setCode={card.setCode} pageType="card_detail" className="mt-6" at="bottom" />
+          <InlineAds setCode={card.setCode} pageType="card_detail" className="mt-6" />
 
           {/* ── OUR OWN ANALYSIS ────────────────────────────────────────────
               Still leads over the FAQ, the prices-by-market table and — most

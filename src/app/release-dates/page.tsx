@@ -3,6 +3,7 @@ import Link from "next/link";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 import { pageAlternates, pageOpenGraph } from "@/lib/seo";
 import { NewsletterSignup } from "@/components/NewsletterSignup";
+import { InlineAds } from "@/components/InlineAds";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ReleaseCountdownTimer } from "@/components/ReleaseCountdownTimer";
 import { CopyPostButton } from "@/components/CopyPostButton";
@@ -284,6 +285,8 @@ export default function ReleaseDatesPage() {
           </p>
         )}
       </div>
+
+      <InlineAds at="top" pageType="release_dates" className="mt-6" />
 
       {next && nextHref && (
         <Link

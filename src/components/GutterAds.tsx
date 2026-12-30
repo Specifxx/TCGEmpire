@@ -11,6 +11,7 @@
 //   • Labelled "Ad" in tiny print, rel sponsored through OutboundLink, tagged tcg_gutter, surface gutter_ads. TCGplayer only, never Amazon.
 //     Premium members see it like everyone (owner, 2026-12-02). Routes without the banners (adBlockAllowed) get none.
 import { useEffect, useState } from "react";
+import { useRailTop } from "@/lib/use-rail-top";
 import { usePathname } from "next/navigation";
 import { OutboundLink } from "./OutboundLink";
 import { AD_USD_NOTE } from "@/lib/fx";
@@ -47,9 +48,9 @@ export function GutterAds() {
   return <GutterAdsOn />;
 }
 
-function Rail({ side, tiles, pageType, country, featured }: { side: "left" | "right"; tiles: Tile[]; pageType: string; country: string; featured?: FeaturedTile | null }) {
+function Rail({ side, tiles, pageType, country, featured, top }: { side: "left" | "right"; tiles: Tile[]; pageType: string; country: string; featured?: FeaturedTile | null; top?: number }) {
   return (
-    <div className={`gutter-ads gutter-ads-${side}`} data-ad="rail">
+    <div className={`gutter-ads gutter-ads-${side}`} data-ad="rail" style={top ? { top } : undefined}>
       <p className="gutter-ad-label" title={country !== "US" ? AD_USD_NOTE : undefined}>Ad</p>
       <ul role="list" className="gutter-list">
         {featured && (
@@ -104,7 +105,8 @@ function GutterAdsOn() {
       live = false;
     };
   }, [on, pathname]);
-  if (!on || !data) return null;
+  const top = useRailTop(on && !!data, pathname);
+  if (!on || !data || top === null) return null;
   const tiles: Tile[] = railTiles(data, country, "gutter").tcg.filter((t) => t.image);
   // The sponsor's Featured tile (lib/featured-tile.ts; off while the list is empty) takes the top left slot, one TCGplayer tile fewer.
   const featured = activeFeatured(country);
@@ -114,8 +116,8 @@ function GutterAdsOn() {
   const pageType = `gutter-${pathname?.split("/")[1] || "home"}`;
   return (
     <>
-      <Rail side="left" tiles={left} pageType={pageType} country={country} featured={featured} />
-      <Rail side="right" tiles={right} pageType={pageType} country={country} />
+      <Rail side="left" tiles={left} pageType={pageType} country={country} featured={featured} top={top} />
+      <Rail side="right" tiles={right} pageType={pageType} country={country} top={top} />
     </>
   );
 }

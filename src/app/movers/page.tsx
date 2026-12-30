@@ -21,6 +21,7 @@ import { AdSlot } from "@/components/AdSlot";
 import { MoversToolsCta } from "@/components/MoversToolsCta";
 import { NewsletterSignup } from "@/components/NewsletterSignup";
 import { EbayBuyCta } from "@/components/EbayBuyCta";
+import { InlineAds } from "@/components/InlineAds";
 import { HubIntro } from "@/components/HubIntro";
 import { RelatedGuides } from "@/components/RelatedGuides";
 import { guidesForTool } from "@/lib/content/tool-guides";
@@ -236,6 +237,7 @@ export default async function MoversPage() {
             <RisersShop cards={movers.spiking.slice(0, 3).map((m) => m.card)} />
           </div>
         )}
+        <InlineAds at="top" pageType="movers" className="mt-4" />
       </div>
 
       {pricingBreak && (
@@ -267,7 +269,7 @@ export default async function MoversPage() {
 
           {/* How the lists are built and the guide behind them (2026-09-26, "Blog and tools, joined up"):
               lib/content/hub-intros.ts. Under the lists since 2026-12-22. */}
-          <HubIntro path="/movers" className="-mt-4 max-w-3xl space-y-2.5 text-sm leading-relaxed text-slate-400" />
+          <HubIntro path="/movers" ad={false} className="-mt-4 max-w-3xl space-y-2.5 text-sm leading-relaxed text-slate-400" />
 
           {/* The panels' rows in one list with search and a % sort (visitor
               feedback, 2026-11-18). Same data, nothing new loaded. */}
