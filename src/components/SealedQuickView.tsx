@@ -234,7 +234,7 @@ function SealedQuickViewModal({ group, currency, onClose }: { group: SealedGroup
   );
 }
 
-const TCG_SEALED_SEARCH = "https://www.tcgplayer.com/search/riftbound-league-of-legends-trading-card-game/product?ProductTypeName=Sealed+Products";
+export const TCG_SEALED_SEARCH = "https://www.tcgplayer.com/search/riftbound-league-of-legends-trading-card-game/product?ProductTypeName=Sealed+Products";
 
 /**
  * A sealed product's price comparison: every tracked store, cheapest in-stock first. The quick view and the product

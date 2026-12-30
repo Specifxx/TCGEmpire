@@ -56,11 +56,11 @@ test("P1 15: a broken image retries once, then shows the site mark", async () =>
   assert.match(code("src/app/layout.tsx"), /__html: IMG_FALLBACK_SCRIPT/);
 });
 
-test("P1 13: the card page has jump links to sections that exist", () => {
+test("P1 13: the card page keeps its section ids; its one jump link is to the price rows (2026-12-30)", () => {
   const page = code("src/app/card/[id]/page.tsx");
   for (const id of ["price-history", "about-card", "card-faq", "card-details"]) {
-    assert.match(page, new RegExp(`"#${id}"`), id);
     assert.match(page, new RegExp(`id="${id}"`), id);
   }
+  assert.match(page, /href="#price-comparison"/);
   assert.match(code("src/components/CardMarketSection.tsx"), /id="price-comparison"/);
 });

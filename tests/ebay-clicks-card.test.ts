@@ -236,7 +236,7 @@ test("QuickView keeps its order: eBay tabs, their disclosure, the alert, then th
 
 test("the card page panel and the popup report distinct EPN sources and page types", () => {
   const panel = read("src/components/EbayCardPanelLive.tsx");
-  assert.equal((panel.match(/pageType="card_detail" source="card-panel" preRelease=\{preRelease\}/g) ?? []).length, 2);
+  assert.equal((panel.match(/pageType="card_detail" source="card-panel" preRelease=\{preRelease\}/g) ?? []).length, 1);
   assert.match(read("src/components/EbayCardPanel.tsx"), /preRelease=\{preRelease\}/);
   // One source per placement across this package's eBay paths.
   const sources = ["card-fallback", "card-panel", "card-prerelease", "card-resale", "quickview", "quickview-panel"];

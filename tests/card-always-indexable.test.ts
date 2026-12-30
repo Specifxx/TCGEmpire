@@ -144,11 +144,11 @@ test("a card with no listings at all has neither figure", () => {
 test("the hero tile relabels itself rather than passing a stale price off as live", () => {
   const code = codeOnly(read("src/components/CardMarketSection.tsx"));
   assert.match(code, /Last seen · \$\{place\}/);
-  assert.match(code, /m\.lastSeen \? fmt\(m\.lastSeen\.priceCents\)/);
+  assert.match(code, /value=\{fmt\(m\.lastSeen\.priceCents\)\}/);
   assert.match(code, /"out of stock"/);
   // A relative time here would be a hydration mismatch: no `mounted` guard in
   // this component and the page is ISR with revalidate=86400.
-  const tile = code.slice(code.indexOf("Cheapest price · ${place}") - 400, code.indexOf("In stock at · ${place}"));
+  const tile = code.slice(code.indexOf("Last seen · ${place}") - 400, code.indexOf("In stock at · ${place}"));
   assert.doesNotMatch(tile, /timeAgo/);
 });
 

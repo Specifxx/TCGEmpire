@@ -164,7 +164,7 @@ test("the headline renders it muted under 'No live price', with the fine print, 
   assert.doesNotMatch(value![1], /text-accent/, "never the price accent");
 });
 
-test("a live price always wins in the headline, even if a last known one were passed", async () => {
+test("with a live price the tiles never show a last known one, even if it were passed", async () => {
   const { CardPriceMetrics } = await import("../src/components/CardMarketSection");
   const html = renderToStaticMarkup(
     createElement(CardPriceMetrics, {
@@ -175,8 +175,7 @@ test("a live price always wins in the headline, even if a last known one were pa
       lastKnown: { cents: 420, day: "2026-09-12" },
     }),
   );
-  assert.match(html, /Cheapest price/);
-  assert.doesNotMatch(html, /Last known price|No live price|4\.20/);
+  assert.doesNotMatch(html, /Cheapest price|Last known price|No live price|4\.20/);
 });
 
 // ── Display-only: nothing that ranks, prices, indexes or describes reads it ──

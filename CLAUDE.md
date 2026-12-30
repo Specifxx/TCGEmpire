@@ -128,6 +128,11 @@ median, and the CDN holds the answer six hours: nothing is stored, the row shows
 price, a deal, an alert, a watch, history or the quick view. Credentials `AMAZON_CREATORS_AU_*` are Vercel Production
 variables only; `tests/amazon-api.test.ts` and the ops monitor's `amazon:prices` check pin it.
 
+## Item page order (owner, 2026-12-30)
+
+The quick view's order (`components/ItemLayout.tsx`): left photo and name, TCGplayer's listings, the alert; right eBay's listings, price history, then the
+price rows. No best-price box, no jump links; an empty block is not drawn. `tests/item-page-order.test.ts`.
+
 ## URL freeze, and no surprise navigation (owner, 2026-11-17; Grok growth report, items 5 and 9)
 
 - **Public URLs are frozen.** No mass path change (renaming a path pattern, moving a folder of pages, a new slug scheme) ships

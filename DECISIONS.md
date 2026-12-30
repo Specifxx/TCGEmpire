@@ -31146,3 +31146,18 @@ tcgprices and dexcompare"
 - `lb1` runs on DexCompare and TCG Prices from 31 Dec 2026 to 13 Jan 2027: a third of visitors see no bar, a third eBay's, a third TCGplayer's.
 - Two reader lines, `lb1-ebay` and `lb1-tcg`, each against the same visitors with no bar, at half the usual p bounds. Paid clicks decide, buy
   clicks guard, and the whole-visit rule applies: a bar whose clicks only replace clicks further down the page is not kept.
+
+## 2026-12-30 · The item page follows the quick view (owner)
+
+"I want that structure for our item pages as well. Right now we have the best price on the item page. I don't like that ... We don't need to
+have that there. Yeah, have the same format, please."
+
+- Left: the photo and the name, TCGplayer's listings, the price alert. Right: eBay's live listings, the price history, then the price rows. A
+  block with nothing in it is not drawn. A phone reads one column: product, eBay, TCGplayer, history, alert, rows.
+- The best-price box and the jump links are gone. The one-line answer under the name stays (search and AI assistants quote it), with one link
+  down to the price rows.
+- The listings are the quick view's own blocks and data: no new call to eBay or TCGplayer, never a price row, a rank or "the cheapest".
+- Unchanged: addresses, titles, the h1, JSON-LD, the order of the price rows.
+- Card, sealed and Pokémon pages, all through `components/ItemLayout.tsx`. TCGplayer clicks from here carry `tcg_item` (Pokémon
+  `pkmn_tcg_item`), sealed eBay searches `sealed-page`.
+- `tests/item-page-order.test.ts`.

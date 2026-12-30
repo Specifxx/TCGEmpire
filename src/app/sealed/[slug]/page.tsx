@@ -86,7 +86,6 @@ export default async function SealedProductPage({ params }: { params: { slug: st
   }
   const set = g.setCode ? SETS.find((s) => s.code === g.setCode) ?? null : null;
   const preorder = isPreorderSetCode(g.setCode);
-  const listedIn = (Object.keys(byMarket) as Country[]).length;
   // The same set's case page (lib/case-link.ts, 2026-12-17): a Booster Box or Bundle page links it when any market lists it.
   const caseKey = caseKeyFor(g);
   const caseSlug = caseKey ? sealedSlug(caseKey) : null;
@@ -148,7 +147,8 @@ export default async function SealedProductPage({ params }: { params: { slug: st
           { name: g.name, href: `/sealed/${params.slug}` },
         ]}
       />
-      <header className="relative mb-5">
+      <SealedProductView byMarket={byMarket} bf={bfStripByMarket(byMarket, g.setCode)} slug={params.slug}>
+      <header className="relative">
         <div className="flex min-h-11 flex-wrap items-center gap-1.5 pr-28 sm:min-h-0 sm:pr-0">
           <span className="chip bg-brand-500/15 font-semibold text-brand-300">{g.productType}</span>
           {g.setCode && <span className="chip bg-ink-800 text-slate-300">{set?.name ?? g.setCode}</span>}
@@ -162,18 +162,14 @@ export default async function SealedProductPage({ params }: { params: { slug: st
             {answer.sentence}
           </p>
         )}
-        {/* Phones skip this line (design pass 2026-12-16): the price table's own heading says the same, and it held the table
-            84px lower on a 390px phone. It stays in the server HTML. */}
-        <p className="mt-1 hidden max-w-2xl text-sm text-slate-400 sm:block">
-          Every store we track that lists the {g.name}, cheapest in-stock first, with eBay and TCGplayer
-          {listedIn > 1 ? `, in your market (we track it in ${listedIn} markets).` : "."}
-        </p>
         {/* Phones: at the end of the chips, so the photo and the price start a row higher. */}
         <div className="absolute right-0 top-0 sm:static sm:mt-2">
           <ShareButton name={g.name} medium="sealed" />
         </div>
+      </header>
+      </SealedProductView>
         {answer && answer.rows.length > 0 && (
-          <details className="mt-2 max-w-xl text-sm">
+          <details className="mt-4 max-w-xl text-sm">
             <summary className="cursor-pointer text-slate-300 hover:text-white">
               Price table: {answer.rows.length === 1 ? "the store" : `${answer.rows.length} cheapest stores`} in {answerPlace}
             </summary>
@@ -198,12 +194,6 @@ export default async function SealedProductPage({ params }: { params: { slug: st
             </table>
           </details>
         )}
-      </header>
-
-      {/* Phones only: the compact TCGplayer strip on the first screen (owner, 2026-12-10: ads "should appear without having to scroll"). */}
-      <InlineAds at="top" pageType="sealed_page" className="mt-4" />
-
-      <SealedProductView byMarket={byMarket} bf={bfStripByMarket(byMarket, g.setCode)} />
       {caseTcg && caseByMarket.US && (
         <CaseLine input={{ box: { priceCents: boxTcg?.priceCents ?? null }, kase: { name: caseByMarket.US.name, url: caseTcg.url, priceCents: caseTcg.priceCents, inStock: caseTcg.inStock } }} />
       )}

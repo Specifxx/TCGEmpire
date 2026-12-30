@@ -273,19 +273,7 @@ export function CardPriceMetrics({
     // the desktop column: it broke over three lines on a phone and two on a desktop, beside empty space. Each tile now
     // takes the width its one-line label needs and the row wraps; the price tile still leads.
     <div className="pp-facts mt-4 flex flex-wrap gap-y-3">
-      {/* ONE cheapest-price figure, pinned to DEFAULT_COUNTRY (see the note
-          above `place`) — this used to split into "Standard from" + a
-          separate "✦ Foil from" tile whenever the card had any foil listing,
-          which became an outright contradiction once the table below stopped
-          splitting by finish: on a card whose cheapest copy IS the foil, the
-          header read "Standard from US$12.00" directly above a table whose #1
-          row was badged "Cheapest" at US$5.00. The foil premium is still
-          spelled out — in the generated About prose, which has room to
-          explain it, and on each foil row's own ✦ chip.
-          No `sub` reference conversion here (unlike the price table's own
-          rows): that only ever applies to a live UK-market-shown-as-EUR
-          session, and this tile never shows a market other than the fixed
-          US baseline. */}
+      {/* No "Cheapest price" tile (owner, 2026-12-30: no best price on the item page): the answer line and the price rows say it. */}
       {/* A SOLD-OUT CARD SHOWS ITS LAST PRICE, not an em dash. The listing is
           still there and still priced; filtering out-of-stock rows out of the
           summary and rendering nothing threw away the only figure the page had.
@@ -310,13 +298,8 @@ export function CardPriceMetrics({
           className="max-sm:w-full"
         />
       ) : (
-        <Metric
-          label={m.lowest == null && m.lastSeen ? `Last seen · ${place}` : `Cheapest price · ${place}`}
-          value={m.lowest != null ? fmt(m.lowest) : m.lastSeen ? fmt(m.lastSeen.priceCents) : "—"}
-          sub={m.lowest == null && m.lastSeen ? "out of stock" : undefined}
-          highlight
-          className="max-sm:w-full"
-        />
+        m.lowest == null &&
+        m.lastSeen && <Metric label={`Last seen · ${place}`} value={fmt(m.lastSeen.priceCents)} sub="out of stock" highlight className="max-sm:w-full" />
       )}
       <Metric
         label={`In stock at · ${place}`}
