@@ -135,7 +135,7 @@
 .pl.pv-promo > a:hover { background: var(--p-raise); }
 @media (max-width: 560px) { .pl.pv-promo { flex-wrap: wrap; } .pl.pv-promo > a { width: 100%; justify-content: center; } }
 .pl.pv-intro { border: 1px solid var(--p-line); border-radius: 16px; background: var(--p-card); padding: 22px 20px; }
-.pv-intro h2 { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; }
+.pv-intro h1, .pv-intro h2 { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; }
 .pv-intro > p { margin-top: 6px; color: var(--p-mut); }
 .pv-intro ul { display: grid; gap: 16px; margin: 20px 0; }
 @media (min-width: 720px) { .pv-intro ul { grid-template-columns: repeat(3, 1fr); } }
