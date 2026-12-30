@@ -1,5 +1,6 @@
 import { cachedEbayPicks, defaultPicksSet } from "@/components/EbayPicks";
 import { setByCode } from "@/lib/constants";
+import { ebaySetOrder, ebayWithTopUp } from "@/lib/ebay-top-up";
 import { HOME_DEMAND } from "@/lib/home-demand";
 import { getSealedGroups } from "@/lib/sealed-import";
 import { sealedTcgPicks } from "@/lib/sealed-tcg-picks";
@@ -17,7 +18,8 @@ export async function GET(req: Request) {
   const asked = new URL(req.url).searchParams.get("set") ?? "";
   const code = setByCode(asked) ? asked : defaultPicksSet();
   const [ebay, tcg] = await Promise.all([
-    cachedEbayPicks(code, LIMIT).catch(() => []),
+    // A set with too few eBay listings (Legacy before release) is topped up from other sets, so eBay keeps its place (lib/ebay-top-up.ts).
+    ebayWithTopUp(ebaySetOrder(code, defaultPicksSet()), (c) => cachedEbayPicks(c, LIMIT)),
     getSealedGroups("US")
       // An asked set is the page's own: its case and box lead the TCGplayer tiles (boxes and cases plan W4, 2026-12-18).
       .then((groups) => sealedTcgPicks(groups, HOME_DEMAND, LIMIT, undefined, undefined, asked && setByCode(asked) ? asked : null))

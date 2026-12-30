@@ -31294,3 +31294,10 @@ Every feature was told twice before the plans, and the plans started more than s
 - **The new side rails and the strip under the title carry both shops:** eBay on the left with a solid button, TCGplayer on the right; in the strip they take
   turns, eBay first, and each tile names its shop. eBay's tiles are the live listings the rails' own request already brings; with fewer than five, TCGplayer keeps both sides. No eBay call added, and the strip keeps its height, so nothing moves.
 - `tests/ebay-attention.test.ts`.
+
+## 2026-12-30 · eBay keeps its place on a set that has no eBay listings yet
+
+The live check after the release found Riftbound's Legacy page with TCGplayer on both sides and in the whole strip: the ads ask for the page's own set, and
+Legacy has no eBay listings before it is out. `/api/mini-picks` now tops a set up from other sets' stored listings (the set the site leads with, then the
+newest released ones), per market and only to the five a side rail holds, so the page's own listings always show (`lib/ebay-top-up.ts`). No eBay call added.
+It also covers the days when Legacy becomes the set every page leads with. `tests/ebay-attention.test.ts`.
