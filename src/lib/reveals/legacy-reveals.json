@@ -127,7 +127,10 @@
       "setCode": "LGC",
       "collectorNumber": "205/239",
       "name": "Singed, Mad Chemist",
-      "domains": ["Fury", "Mind"],
+      "domains": [
+        "Fury",
+        "Mind"
+      ],
       "revealedAt": "2026-12-13T20:30:00Z",
       "kind": "stream",
       "shownBy": "Riot Games, on the Convergence Fest stage",
@@ -149,7 +152,10 @@
       "collectorNumber": "214/239",
       "name": "Upgrade!!!",
       "typeLine": "Signature Spell, Heimerdinger",
-      "domains": ["Calm", "Mind"],
+      "domains": [
+        "Calm",
+        "Mind"
+      ],
       "revealedAt": "2026-12-13T20:30:00Z",
       "kind": "stream",
       "shownBy": "Riot Games, on the Convergence Fest stage",
@@ -170,7 +176,10 @@
       "setCode": "LGC",
       "collectorNumber": "223/239",
       "name": "Lux, Light of Demacia",
-      "domains": ["Mind", "Order"],
+      "domains": [
+        "Mind",
+        "Order"
+      ],
       "revealedAt": "2026-12-13T20:30:00Z",
       "kind": "stream",
       "shownBy": "Riot Games, on the Convergence Fest stage",
@@ -211,7 +220,10 @@
       "setCode": "LGC",
       "collectorNumber": "252/239",
       "name": "Singed, Mad Chemist",
-      "domains": ["Fury", "Mind"],
+      "domains": [
+        "Fury",
+        "Mind"
+      ],
       "revealedAt": "2026-12-13T20:30:00Z",
       "kind": "stream",
       "shownBy": "Riot Games, on the Convergence Fest stage",
@@ -346,6 +358,46 @@
       "image": "/legacy-spoilers/lgc-r06a-order-rune.jpg",
       "imageFrom": "https://static.dotgg.gg/riftbound/cards/LGC-R06A.webp",
       "note": "Stained-glass alternate-art rune (Showcase)."
+    },
+    {
+      "externalId": "spoiler-lgc-t06-scrap",
+      "setCode": "LGC",
+      "collectorNumber": "T06",
+      "name": "Scrap",
+      "typeLine": "Gear Token",
+      "revealedAt": "2026-12-13T20:30:00Z",
+      "kind": "stream",
+      "shownBy": "Riot Games, on the Convergence Fest stage",
+      "source": {
+        "name": "Riot Games, Convergence Fest stage (Las Vegas)",
+        "url": "https://riftbound.gg/riftbound-legacy-sneak-peek-all-card-spoilers-from-convergence-fest/"
+      },
+      "imageVia": {
+        "name": "riftbound.org",
+        "url": "https://riftbound.org/previews/lgc-legacy"
+      },
+      "image": "/legacy-spoilers/lgc-t06-scrap.jpg",
+      "imageFrom": "https://riftbound.org/storage/cards/lgc/lgc-t06.webp"
+    },
+    {
+      "externalId": "spoiler-lgc-t07-scrap",
+      "setCode": "LGC",
+      "collectorNumber": "T07",
+      "name": "Scrap",
+      "typeLine": "Gear Token",
+      "revealedAt": "2026-12-13T20:30:00Z",
+      "kind": "stream",
+      "shownBy": "Riot Games, on the Convergence Fest stage",
+      "source": {
+        "name": "Riot Games, Convergence Fest stage (Las Vegas)",
+        "url": "https://riftbound.gg/riftbound-legacy-sneak-peek-all-card-spoilers-from-convergence-fest/"
+      },
+      "imageVia": {
+        "name": "riftbound.org",
+        "url": "https://riftbound.org/previews/lgc-legacy"
+      },
+      "image": "/legacy-spoilers/lgc-t07-scrap.jpg",
+      "imageFrom": "https://riftbound.org/storage/cards/lgc/lgc-t07.webp"
     }
   ]
 }
