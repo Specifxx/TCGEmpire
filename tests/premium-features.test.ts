@@ -19,11 +19,11 @@ const NOW = new Date("2026-10-09T12:00:00Z");
 
 // ── Full price history ──────────────────────────────────────────────────────
 
-test("free sees the last 90 days and is told where the older part starts", () => {
+test("free sees the last 7 days and is told where the older part starts", () => {
   const now = NOW.getTime();
-  const pts = [200, 95, 91, 89, 10, 1].map((d) => ({ t: now - d * DAY, v: 100 + d }));
-  assert.equal(FREE_HISTORY_DAYS, 90, "90 days free since 2026-10-26 (was 30)");
-  assert.deepEqual(recentWindow(pts, now).map((p) => p.v), [189, 110, 101]);
+  const pts = [200, 95, 91, 8, 7, 1].map((d) => ({ t: now - d * DAY, v: 100 + d }));
+  assert.equal(FREE_HISTORY_DAYS, 7, "7 days free since 2026-12-30 (was 90)");
+  assert.deepEqual(recentWindow(pts, now).map((p) => p.v), [107, 101]);
   assert.equal(olderFrom(pts, now), now - 200 * DAY);
   assert.equal(olderFrom(recentWindow(pts, now), now), null, "nothing hidden, nothing to unlock");
   assert.equal(olderFrom([], now), null);

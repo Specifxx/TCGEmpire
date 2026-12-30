@@ -220,7 +220,7 @@ function SealedQuickViewModal({ group, currency, onClose }: { group: SealedGroup
           pageType="quickview"
         />
       }
-      history={<QuickHistory points={extra ? extra.history : null} where={country} currency={COUNTRIES[country].currency} nowOverrideCents={lowest} />}
+      history={<QuickHistory points={extra ? extra.history : null} where={country} currency={COUNTRIES[country].currency} nowOverrideCents={lowest} older={extra?.olderFrom ?? null} fullSrc={`/api/sealed-quick/${encodeURIComponent(slug)}/history?country=${country}`} />}
       rows={<SealedOffers group={group} currency={currency} amazon tcgUsd={country === "AU" ? extra?.tcg ?? null : null} />}
       rest={
         <>

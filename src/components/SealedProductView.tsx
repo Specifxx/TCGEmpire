@@ -155,7 +155,7 @@ export function SealedProductView({
           </>
         ) : null
       }
-      history={<QuickHistory points={extra ? extra.history : null} where={country} currency={COUNTRIES[country].currency} nowOverrideCents={own ? lowest : null} />}
+      history={<QuickHistory points={extra ? extra.history : null} where={country} currency={COUNTRIES[country].currency} nowOverrideCents={own ? lowest : null} older={extra?.olderFrom ?? null} fullSrc={`/api/sealed-quick/${encodeURIComponent(slug)}/history?country=${country}`} />}
       rows={
       <div id={SEALED_BOARD_ID} className="card-surface min-w-0 p-4 sm:p-5">
         {!own && (

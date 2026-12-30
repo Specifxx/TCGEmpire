@@ -2,17 +2,12 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useCountry } from "@/components/CountryProvider";
-import { PriceChart } from "@/components/PriceChart";
+import { GatedPriceChart } from "@/components/GatedPriceChart";
 import { currencyOf, type Country } from "@/lib/country";
-import { formatDayUtc } from "@/lib/format";
 import { gbpCentsToEur } from "@/lib/fx";
 import { computeMarket, type MarketRow } from "@/lib/market-rows";
 import type { PricePoint } from "@/lib/price-history";
 import { useMe } from "@/lib/use-me";
-import { usePremiumDialog } from "@/components/PremiumDialog";
-import { PremiumButton } from "@/components/PremiumButton";
-import { FREE_HISTORY_DAYS } from "@/lib/history-access";
-import { ENTRY_TIER_NAME } from "@/lib/site";
 
 // Steam-style localized price history using REAL per-market data — genuinely
 // tracked for AU/US/UK/SG, and historySource()-derived (a currency conversion
@@ -52,29 +47,24 @@ export function LocalizedPriceHistory({
   const [market, setMarket] = useState<PricePoint[]>(initialMarket);
   const [loaded, setLoaded] = useState<Country>(initialCountry);
   const [loading, setLoading] = useState(false);
-  // Plus and Premium read the whole series (./history/full); everyone else the
-  // free 30-day window the page rendered with.
+  // The free week for everyone; a member's press on a longer range reads the whole series (./history/full, GatedPriceChart).
   const me = useMe();
   const member = me.loaded && me.premium;
-  const [fullFor, setFullFor] = useState<Country | null>(null);
   const [older, setOlder] = useState<number | null>(initialOlderFrom);
-  const { open } = usePremiumDialog();
 
   useEffect(() => {
-    const wantFull = member && fullFor !== country;
-    if (country === loaded && !wantFull) return;
+    if (country === loaded) return;
     let cancelled = false;
     setLoading(true);
     const base = `/api/card/${encodeURIComponent(cardId)}/history`;
-    fetch(member ? `${base}/full?country=${country}` : `${base}?country=${country}`)
+    fetch(`${base}?country=${country}`)
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
         if (!cancelled && d && Array.isArray(d.points)) {
           setPoints(d.points);
           setMarket(Array.isArray(d.market) ? d.market : []);
           setLoaded(country);
-          if (d.full) setFullFor(country);
-          else setOlder(typeof d.olderFrom === "number" ? d.olderFrom : null);
+          setOlder(typeof d.olderFrom === "number" ? d.olderFrom : null);
         }
       })
       .catch(() => {})
@@ -84,7 +74,7 @@ export function LocalizedPriceHistory({
     return () => {
       cancelled = true;
     };
-  }, [country, loaded, cardId, member, fullFor]);
+  }, [country, loaded, cardId]);
 
   // Label with the currency of the data currently shown (not the pending selection),
   // so numbers and currency never disagree mid-fetch. Real history is only ever
@@ -118,15 +108,16 @@ export function LocalizedPriceHistory({
         </span>
       </h2>
       <div className="mt-3">
-        <PriceChart
-          key={member ? "full" : "free"}
+        <GatedPriceChart
           points={chartPoints}
           reference={marketPoints}
           referenceLabel={loaded === "US" && !showEur ? "TCGplayer market" : "TCGplayer market (converted)"}
           currency={currency}
           nowOverrideCents={liveLowestCents}
           rawCardHistory
-          onLockedRange={!member && older != null ? () => open("gate:price-history", { tier: "plus" }) : undefined}
+          older={older}
+          fullSrc={`/api/card/${encodeURIComponent(cardId)}/history/full?country=${loaded}`}
+          map={showEur ? gbpCentsToEur : undefined}
         />
       </div>
       {member ? (
@@ -138,16 +129,6 @@ export function LocalizedPriceHistory({
           >
             Download price history (CSV)
           </a>
-        </p>
-      ) : older != null ? (
-        <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-slate-400">
-          <span>
-            Showing the last {FREE_HISTORY_DAYS} days. {ENTRY_TIER_NAME} shows the full history since{" "}
-            {formatDayUtc(older, true)} and downloads it as CSV.
-          </span>
-          <PremiumButton tier="plus" surface="gate:price-history" className="btn-ghost min-h-11 px-3 text-xs">
-            See full history
-          </PremiumButton>
         </p>
       ) : null}
     </section>

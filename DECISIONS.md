@@ -31147,6 +31147,25 @@ tcgprices and dexcompare"
 - Two reader lines, `lb1-ebay` and `lb1-tcg`, each against the same visitors with no bar, at half the usual p bounds. Paid clicks decide, buy
   clicks guard, and the whole-visit rule applies: a bar whose clicks only replace clicks further down the page is not kept.
 
+## 2026-12-30 · Price charts: 1 and 7 days free, the full history is Premium (owner)
+
+Bill: "for non-premium accounts, they can only see like a 1-day change and a 7-day change. Whereas for premium users, they get the full
+price history data. So the site should default to a 7-day change", and a press on 30 days, 3 months or All should "show like, get premium now".
+
+- Every chart opens on 7 days, for members too. 30D, 3M and All are shown with a small padlock; a press opens one quiet line in place with a
+  link to `/premium?from=price_history`. It never opens by itself. A range the record cannot fill yet is not offered (3M needs more than 91
+  recorded days), and a product with a week or less has nothing locked. Rules: `src/lib/history-access.ts`, `components/GatedPriceChart.tsx`.
+- Pages and the quick views' data are one CDN copy for everyone, so they carry only the last week and when the older part starts. A member's
+  browser asks for the rest from the session-checked routes (`/api/card/[id]/history/full`, new `/api/sealed-quick/[slug]/history`). The lock
+  is a convenience gate, as since 9 October: the day files are public and the documented open API is left as it is.
+- **What the paid ranges draw.** TCGplayer's market line stays in the free 1 and 7 days: its terms do not let its data be sold. Sealed products
+  draw the independent stores' own series (`store-sealed`, from 9 October). Single cards keep the lowest-price series members have been reading
+  since October (it starts on 6 June and, in the US, counts TCGplayer's marketplace as a seller): taking those months away from people who
+  already pay was the worse choice, and the store-only card series is 13 MB, too much for every function bundle. Open point for the owner.
+- A Pokémon product's quick view has only TCGplayer's price, so it shows 1D and 7D with nothing locked.
+- The Index charts, a member's own portfolio chart, the graded chart (already members only) and guide texts are not changed.
+- The "Showing the last 90 days ... See full history" line under the card chart is gone: the padlocks say it.
+
 ## 2026-12-30 · The item page follows the quick view (owner)
 
 "I want that structure for our item pages as well. Right now we have the best price on the item page. I don't like that ... We don't need to

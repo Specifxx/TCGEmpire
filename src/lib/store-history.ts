@@ -131,3 +131,14 @@ export function readStoreSeries(sub: string, root = PRICE_HISTORY_DIR): StoreDay
   }
   return names.map((n) => JSON.parse(fs.readFileSync(path.join(dir, n), "utf8")) as StoreDayFile);
 }
+
+let sealedDays: { t: number; prices: StoreDayFile["prices"] }[] | null = null;
+
+/** One sealed product's store-only series in one market, oldest first (about 10 KB a day; read once per running function). */
+export function storeSealedSeries(groupKey: string, country: Country): { t: number; v: number }[] {
+  sealedDays ??= readStoreSeries(STORE_SEALED_SUBDIR).map((d) => ({ t: Date.parse(`${d.day}T00:00:00Z`), prices: d.prices }));
+  return sealedDays.flatMap((d) => {
+    const p = d.prices[groupKey]?.[country];
+    return p ? [{ t: d.t, v: p[0] }] : [];
+  });
+}

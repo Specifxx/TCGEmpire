@@ -29,5 +29,5 @@ export function PokemonItemEbay({ quick, name }: { quick: PkQuickExtras; name: s
 }
 
 export function PokemonItemHistory({ quick }: { quick: PkQuickExtras }) {
-  return <QuickHistory points={quick.history.map((h) => ({ t: Date.parse(h.day), v: h.cents }))} where="TCGplayer market price, US$" currency="USD" />;
+  return <QuickHistory points={quick.history.map((h) => ({ t: Date.parse(h.day), v: h.cents }))} where="TCGplayer market price, US$" currency="USD" older={null} />;
 }

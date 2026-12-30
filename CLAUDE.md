@@ -159,6 +159,12 @@ or its entry in `src/content/article-photos.ts`, written by `npx tsx scripts/art
 That photo is its card thumbnail, its header picture and its link preview (`lib/og/article-og.tsx`). Never a drawn text-only
 cover, a generic illustration or AI art as the picture. `tests/article-photos.test.ts` fails an article without one.
 
+## Price history is a Premium feature (owner, 2026-12-30)
+
+Everyone sees 1D and 7D, 7D first; 30D, 3M and All are locked and a press opens a quiet Premium line in place, never by itself
+(`lib/history-access.ts`, `components/GatedPriceChart.tsx`). Never send more than the free week in a page or the quick view's data. A paid
+range never draws TCGplayer's market line, and a sealed one reads the store-only series. `tests/price-chart-free-window.test.ts`.
+
 ## Checks
 
 ```
