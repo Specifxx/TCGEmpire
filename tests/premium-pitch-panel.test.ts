@@ -67,24 +67,6 @@ test("one tagline, on every surface that carries the Premium headline", () => {
   for (const retired of [/[Pp]ower tools for buyers/, /unfair edge/i]) {
     assert.ok(!retired.test(read("src/app/premium/page.tsx")), `/premium still carries a retired tagline (${retired})`);
   }
-  for (const file of [
-    "src/components/PremiumDialog.tsx",
-    // PremiumSlideIn carried it too until its removal on 2026-09-28.
-    // SignupPromoPopup (removed 2026-09-30) was deliberately NOT here from 2026-09-16: it sold the
-    // free account and names no price, so it carries no Premium headline, no
-    // tagline and no lock-in copy to keep in sync. Premium lives on the three
-    // surfaces below plus PremiumSlideIn for signed-in visitors.
-  ]) {
-    const src = read(file);
-    // 2026-09-14: "Get an unfair edge buying and selling" retired in favour of a
-    // saving the reader makes rather than an advantage over other buyers. See
-    // DECISIONS.md and tests/premium-positioning.test.ts, which guards the tone
-    // the new line establishes. "Power tools for buyers" was the one before that.
-    assert.match(src, /\{PREMIUM_PROMISE\}/, `${file} must carry the current tagline`);
-    for (const retired of [/[Pp]ower tools for buyers/, /unfair edge/i]) {
-      assert.ok(!retired.test(src), `${file} still carries a retired tagline (${retired})`);
-    }
-  }
 });
 
 test("/premium's CTA is one big green button, with the price in the line beneath it", () => {
@@ -108,12 +90,10 @@ test("/premium's CTA is one big green button, with the price in the line beneath
   assert.match(trialDisclosure(30, 100, "$2.99/mo"), /card is required/i);
   assert.match(src, /const thenPrice = priceLabel \|\|/, "the price must appear in the small print under the button");
 
-  // The dialog and the gated-tool wall keep gold — the split is one page deep.
-  assert.match(read("src/components/PremiumDialog.tsx"), /bg-white px-4 py-2.5 text-sm font-bold text-ink-950/, "the dialog has one plain solid button (owner, 2026-12-28: more subtle)");
-  assert.match(read("src/components/PremiumButton.tsx"), /bg-white px-4 py-2 text-sm font-bold text-ink-950/, "and so has the tool wall");
+  assert.match(read("src/components/PremiumButton.tsx"), /bg-white px-4 py-2 text-sm font-bold text-ink-950/, "the tool wall has one plain solid button (owner, 2026-12-28: more subtle)");
 });
 
-test("TrialPriceBlock kept its compact size and its honesty contract — still used by the dialog's trial flow", () => {
+test("TrialPriceBlock kept its compact size and its honesty contract", () => {
   // /premium itself stopped using TrialPriceBlock on 2026-09-11 (see
   // DECISIONS.md and PremiumPricingCards.tsx's own header): its "$0" headline
   // was the exact framing "maybe the $0 was a bad idea" retired, in favour of
@@ -127,9 +107,6 @@ test("TrialPriceBlock kept its compact size and its honesty contract — still u
   assert.match(src, /premiumTrialFee\(feeCents\)/, "must still render the shared fee helper (the $1 due today)");
   assert.match(src, /after your \$\{dayPhrase\} free trial|after your \{dayPhrase\} free trial/, "a genuinely free trial (fee 0) still states the real price and when it starts in the same block");
   assert.match(src, /for your first \$\{trialDaysPhrase\(trialDays\)\}, then/, "the $1 trial states the real price and when it starts in the same block as the $1");
-
-  const dialog = read("src/components/PremiumDialog.tsx");
-  assert.match(dialog, /<TrialPriceBlock plan=\{activePlan\}/, "the dialog's trial-eligible branch must still render the shared block");
 
   const page = read("src/app/premium/page.tsx");
   assert.ok(!/<TrialPriceBlock/.test(page), "/premium no longer leads with the $0-headline block");

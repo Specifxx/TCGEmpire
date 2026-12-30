@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { prisma } from "@/lib/db";
@@ -133,16 +134,44 @@ const HEADLINE_TICK_ROWS = [
   "Price history",
 ];
 
-export default async function PremiumPage({ searchParams }: { searchParams?: { keep?: string; code?: string } }) {
+// WHO GETS WHICH PAGE (2026-12-30, owner: "it takes forever to load"). A visitor with no session, no remembered creator code and no
+// ?code= never reaches this file: next.config.js serves /premium from ./plans, a stored copy that waits for nothing. This one reads the
+// account, its passes and Stripe, so it sends the frame at once and fills it in when they answer.
+export default function PremiumPage({ searchParams }: { searchParams?: { keep?: string; code?: string } }) {
+  return (
+    <Suspense fallback={<PremiumLoading />}>
+      <PremiumAccount searchParams={searchParams} />
+    </Suspense>
+  );
+}
+
+function PremiumLoading() {
+  return (
+    <div className="mx-auto max-w-7xl" aria-busy="true" data-premium-loading>
+      <Breadcrumbs trail={[{ name: "Premium", href: "/premium" }]} />
+      <p className="sr-only" role="status">Loading your Premium page</p>
+      <div className="mx-auto mt-10 h-10 w-72 max-w-full animate-pulse rounded-lg bg-ink-800 motion-reduce:animate-none" />
+      <div className="mx-auto mt-4 h-4 w-96 max-w-full animate-pulse rounded bg-ink-800 motion-reduce:animate-none" />
+      <div className="mt-10 grid grid-cols-2 gap-3 lg:grid-cols-4">
+        {Array.from({ length: 8 }, (_, i) => <div key={i} className="h-28 animate-pulse rounded-xl bg-ink-900 motion-reduce:animate-none" />)}
+      </div>
+    </div>
+  );
+}
+
+async function PremiumAccount({ searchParams }: { searchParams?: { keep?: string; code?: string } }) {
   const user = await getCurrentUser();
   // The visitor's market (the existing country resolution, no new geo lookup):
   // US leads with the watches, everywhere else with Best Basket.
   const market = getCountry();
   const already = isPremium(user);
   const checkoutLive = premiumCheckoutEnabled();
-  const dbUser = user
-    ? await prisma.user.findUnique({ where: { id: user.id }, select: { trialStartedAt: true, stripeCustomerId: true } })
-    : null;
+  const [dbUser, passUser] = user
+    ? await Promise.all([
+        prisma.user.findUnique({ where: { id: user.id }, select: { trialStartedAt: true, stripeCustomerId: true } }),
+        prisma.user.findUnique({ where: { id: user.id }, select: PASS_USER_SELECT }).catch(() => null),
+      ])
+    : [null, null];
   const trialEligible = !!user && !already && (await trialOfferedTo(dbUser));
   // A brand-new account has, by definition, never started a trial before — so
   // unlike trialEligible (which requires a signed-in user to check their own
@@ -206,7 +235,6 @@ export default async function PremiumPage({ searchParams }: { searchParams?: { k
   const silverPrice = { month: amount(tierMonthlyAmount("premium")), year: amount(PREMIUM_ANNUAL_AMOUNT) };
   // One-off passes (lib/premium-pass.ts, 2026-12-11): what this account may buy (none for a subscriber), or the open list
   // for a signed-out visitor; and where a member's Premium comes from, so a pass shows its end and no billing button.
-  const passUser = user ? await prisma.user.findUnique({ where: { id: user.id }, select: PASS_USER_SELECT }).catch(() => null) : null;
   const passOffers = !checkoutLive ? [] : passUser ? await passOffersForUser(passUser).catch(() => []) : publicPassOffers();
   const passSource = already && passUser && !user?.isAdmin ? await premiumSourceFor(passUser).catch(() => null) : null;
   const onPass = passSource === "pass" || passSource === "lifetime";

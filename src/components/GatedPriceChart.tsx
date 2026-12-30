@@ -105,7 +105,7 @@ export function GatedPriceChart({
       <span className="min-w-0 flex-1 basis-56">
         <strong className="font-semibold text-white">See the full price history{older != null ? ` since ${formatDayUtc(older)}` : ""}.</strong>{" "}
         <span className="text-slate-400">
-          Part of Premium: US{PREMIUM_PRICE_AMOUNT} a month or US{PREMIUM_ANNUAL_AMOUNT} a year, cancel any time.
+          Part of Premium: 7 days free, then US{PREMIUM_PRICE_AMOUNT} a month or US{PREMIUM_ANNUAL_AMOUNT} a year, cancel any time.
         </span>
       </span>
       <span className="flex items-center gap-3">

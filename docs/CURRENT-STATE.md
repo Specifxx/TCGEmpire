@@ -392,7 +392,8 @@ longer lands on its entry.
   RiftCompare on a sister), listing that site's /premium features; a send grants 3 days extend-only (Counter `gp3:<id>`),
   batches per site by the dispatch-only `premium-gift-pass-send.yml`, sends stop 1 Dec 12:00 UTC; a holder may still subscribe
   ([2026-11-27](../DECISIONS.md#2026-11-27-a-3-day-premium-pass-emailed-per-site-to-free-accounts)).
-- **NO PREMIUM TRIAL since 2026-12-03 (owner: "we already have the 3-day premium thing"):** `PREMIUM_TRIAL_DAYS` is the constant 0, the environment is ignored, checkout charges the plan at once; running trials keep going; free week, 3-day pass, Week Pass and Founder Lifetime unchanged ([entry](../DECISIONS.md#2026-12-03-the-premium-card-gated-trial-is-off-the-free-week-3-day-pass-week-pass-and-founder-lifetime-stay-owner)). The bullet below describes the 5 Nov setup it replaces.
+- **A free 7-day trial since 2026-12-30 (owner: "Let's give people a 7-day trial ... $0 today"):** `PREMIUM_TRIAL_DAYS` is the constant 7 (`lib/trial-config.ts`), card required, one per person, Silver and Gold, monthly and yearly, on every site this account sells for; Diamond and passes have none. It ends the 2026-12-03 and 2026-12-11 "no trials" rules ([entry](../DECISIONS.md#2026-12-30-premium-a-page-that-opens-at-once-a-dashboard-anyone-can-see-and-a-7-day-trial-owner)).
+- **Premium has no dialog (owner, 2026-12-30):** every Premium button, lock and menu word goes to `/premium`. A visitor with no session cookie gets the stored copy (`app/premium/plans`, `next.config.js`), which reads no session and no database ([entry](../DECISIONS.md#2026-12-30-premium-a-page-that-opens-at-once-a-dashboard-anyone-can-see-and-a-7-day-trial-owner)). The bullet below is the 5 Nov setup.
 - **RiftCompare Premium at $4.99/mo or $39.99/yr with a free 14-day trial again (owner,
   2026-11-05: "use something that we used early on which had the best
   retention"; August's setup, 7 of 7 trials paid):** the

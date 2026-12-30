@@ -9,6 +9,7 @@ import { guidesForTool } from "@/lib/content/tool-guides";
 import { faqPage, ldJson, webPage } from "@/lib/jsonld";
 import { pageAlternates, siteOpenGraph } from "@/lib/seo";
 import { FREE_TARGET_ALERT_LIMIT, PLUS_TARGET_ALERT_LIMIT } from "@/lib/alert-limits";
+import { PREMIUM_TRIAL_DAYS, premiumTrialEnabled } from "@/lib/trial-config";
 import { DealFinderName } from "@/components/DealFinderName";
 
 // Watchlists & price alerts had no page of their own. The FEATURE shipped long
@@ -167,6 +168,12 @@ export default function AlertsPage() {
           with their postage and delivered total, and links each listing.
         </p>
       </AnswerBox>
+      <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-3" data-alerts-start>
+        <AlertsSignupCta />
+        <Link href="/premium?from=alerts" prefetch={false} className="text-sm text-brand-400 underline">
+          Name your own price on every card with Premium{premiumTrialEnabled() ? `, free for ${PREMIUM_TRIAL_DAYS} days` : ""}
+        </Link>
+      </div>
 
       <h2 className="mt-8 text-xl font-extrabold text-white">How to set one up</h2>
       <ol className="mt-3 space-y-4">

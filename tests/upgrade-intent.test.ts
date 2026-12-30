@@ -33,10 +33,9 @@ test("the properties carry no personal data", () => {
   assert.match(src, /trackEvent\("upgrade_cta_click", \{ \.\.\.ctx, plan, billing_period: billingPeriod \}\)/);
 });
 
-test("the dialog, the inline prompts and every checkout click fire the events", () => {
+test("the locks, the inline prompts and every checkout click fire the events", () => {
   const read = (p: string) => readFileSync(new URL(`../src/components/${p}`, import.meta.url), "utf8");
-  assert.match(read("PremiumDialog.tsx"), /trackUpgradeOpen\(upgradeContext\(surface/);
-  assert.match(read("PremiumDialog.tsx"), /trackUpgradeCta\(clickContext\(!!user\), sellTier, selected\)/);
+  assert.match(read("usePremiumPage.ts"), /trackUpgradeOpen\(upgradeContext\(surface/);
   assert.match(read("PremiumButton.tsx"), /trackUpgradeOpen\(upgradeContext\(surface, marketFromCookie\(\), signedIn\), \{ inline: true, surface \}\)/);
   assert.match(read("PremiumCta.tsx"), /trackUpgradeCta\(premiumPageContext\(true\), tier, plan\)/);
   assert.match(read("PremiumCta.tsx"), /trackUpgradeCta\(premiumPageContext\(false\), tier, plan\)/);

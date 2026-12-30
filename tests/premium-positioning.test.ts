@@ -42,7 +42,8 @@ const code = (p: string) =>
 // Every surface that sells Premium to someone who hasn't bought it.
 const PITCH_SURFACES = [
   "src/app/premium/page.tsx",
-  "src/components/PremiumDialog.tsx",
+  "src/app/premium/plans/page.tsx",
+  "src/components/plans/PlanPage.tsx",
   // The at-the-limit upgrade surfaces (2026-09-28), which replaced the
   // signed-in PremiumSlideIn and its PremiumPitchPanel.
   "src/components/FreeLimitPanel.tsx",
@@ -109,14 +110,6 @@ test("the tagline is present on the surface that carries it, and /premium leads 
   assert.match(code("src/lib/premium-plan-copy.ts"), /return PLUS_ON_SALE \? "Everything in Plus, plus the cheapest delivered order" : PREMIUM_PROMISE;/, "the plan card's tagline is the promise");
   assert.doesNotMatch(code("src/lib/premium-plan-copy.ts"), /PREMIUM_HERO_HEADLINE = "[^"]*(edge|beat|outsmart)/i, "a saving, not an advantage over other buyers");
   assert.match(code("src/app/premium/page.tsx"), /const META_TITLE = `RiftCompare Premium: /, "/premium's title states the plan");
-  for (const file of [
-    "src/components/PremiumDialog.tsx",
-    // SignupPromoPopup (removed 2026-09-30) was deliberately NOT here from 2026-09-16: it sold the
-    // free account and names no price. PremiumSlideIn and its graphic
-    // PremiumPitchPanel carried it until both were removed on 2026-09-28.
-  ]) {
-    assert.match(code(file), /\{PREMIUM_PROMISE\}/, `${file} must carry the tagline`);
-  }
 });
 
 test("the site states who it is for, and the editorial policy backs it", () => {

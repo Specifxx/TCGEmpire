@@ -31165,3 +31165,21 @@ price history data. So the site should default to a 7-day change", and a press o
 - A Pokémon product's quick view has only TCGplayer's price, so it shows 1D and 7D with nothing locked.
 - The Index charts, a member's own portfolio chart, the graded chart (already members only) and guide texts are not changed.
 - The "Showing the last 90 days ... See full history" line under the card chart is gone: the padlocks say it.
+
+## 2026-12-30 Premium: a page that opens at once, a dashboard anyone can see, and a 7-day trial (owner)
+
+"I click on the premium button, right? And it takes forever to load"; "if I hover over it, it should have the drop down, yes, but if I click
+on it, it should take me to the page"; "there's no point having the quick view open for premium"; "Let's give people a 7-day trial. And then
+like we can just say like $0 today"; "a premium dashboard that even non-premium users can see ... a really cool scroll animation".
+
+- **A press always opens /premium.** The header's word is a plain link (hover, or the arrow key, still shows the list). `PremiumDialog.tsx` is
+  gone, and with it every `openPremium` dialog: locks and gates go to `/premium?from=<gate>` (`components/usePremiumPage.ts`). The pab4 test
+  (a Day Pass button in the dialog) ends here because there is no dialog.
+- **Stored for visitors.** `/premium` read the session, the database and Stripe before its first byte. With no session cookie, no referral cookie
+  and no creator code, `next.config.js` now serves `app/premium/plans`: static, held six hours, no request reads. Signed-in visitors keep the
+  live page, which streams behind a skeleton. The stored page can outlive the 1 January price rise, so `VisitorPlans.tsx` checks the clock.
+- **The dashboard** (`components/plans/PremiumShow.tsx`): every feature with an icon, then a calm scroll show: one feature at a time on a still
+  stage, faded and moved only (opacity and transform), steps listed plainly under reduced motion. Its figures are the shops' own prices, never TCGplayer's or eBay's.
+- **The trial** is 7 days, card required, one per person, for Silver and Gold here and on every sister that sells through this account. The
+  sister status answer carries `trial` so a site never offers a second one. The reminder email before it ends was still running.
+- Collection value is no longer sold as a Premium feature ("that's not even a premium feature"). /alerts opens with both ways in.

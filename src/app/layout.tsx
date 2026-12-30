@@ -35,7 +35,6 @@ import { MegaMenuProvider } from "@/components/MegaMenuProvider";
 import { WatchlistDrawerProvider } from "@/components/WatchlistDrawerProvider";
 import { CountryProvider } from "@/components/CountryProvider";
 import { PremiumProvider } from "@/components/PremiumProvider";
-import { PremiumDialogProvider } from "@/components/PremiumDialog";
 import { DEFAULT_COUNTRY } from "@/lib/country";
 import { DiscordCta } from "@/components/DiscordCta";
 import { BOTTOM_NAV, CONTACT_EMAIL, DISCORD_URL, FACEBOOK_URL, INSTAGRAM_URL, SITE_NAME, SITE_URL, X_URL } from "@/lib/site";
@@ -445,7 +444,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             it must win over every overlay's backdrop, including a modal. */}
         <NextTopLoader color="#1ea65c" height={2} showSpinner={false} shadow={false} zIndex={200} />
         <PremiumProvider>
-        <PremiumDialogProvider>
         <CountryProvider initial={DEFAULT_COUNTRY}>
           <QuickViewProvider providers={enabledProviders()}>
           <SealedQuickViewProvider>
@@ -679,7 +677,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ConsentGatedAnalytics />
         <AiReferralTracker />
         <ShareArrival />
-        </PremiumDialogProvider>
         </PremiumProvider>
         <ReturnBeacon />
         <VisitSignals products={["card", "sealed"]} />
