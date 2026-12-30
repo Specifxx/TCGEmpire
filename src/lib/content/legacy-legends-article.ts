@@ -26,7 +26,7 @@ export const LEGACY_LEGENDS_ARTICLES: Article[] = [
     readMins: 8,
     tags: ["legacy", "legends", "leaks", "spoilers", "news", "deckbuilding"],
     hero: {
-      src: "/legacy-legends/vladimir-crimson-reaper-leaked.jpg",
+      src: "/legacy-legends/flat/vladimir-crimson-reaper-600.jpg",
       alt: "Leaked photo of a store display card: Vladimir, Crimson Reaper, a Riftbound Legacy Legend",
     },
     summary: [
@@ -117,7 +117,7 @@ We write the symbols as words below: Might, Energy, Power, exhaust.
 
 ## Karma, Enlightened One
 
-![Leaked store display card, not confirmed by Riot: Karma, Enlightened One (Calm and Order, 219/239). Photo via Mindwarp on YouTube](/legacy-legends/karma-enlightened-one-leaked.jpg)
+![Leaked store display card, not confirmed by Riot: Karma, Enlightened One (Calm and Order, 219/239). Photo via Mindwarp on YouTube](/legacy-legends/flat/karma-enlightened-one-600.jpg)
 
 > At the end of your turn → Ready up to 1 rune for each card type you've played and/or created this turn. (Unit, gear, and spell are types.)
 
@@ -129,7 +129,7 @@ The word to notice is **created**. A spell that makes a unit token covers two ty
 
 ## Vladimir, Crimson Reaper
 
-![Leaked store display card, not confirmed by Riot: Vladimir, Crimson Reaper (Fury and Order, 211/239). Photo via Mindwarp on YouTube](/legacy-legends/vladimir-crimson-reaper-leaked.jpg)
+![Leaked store display card, not confirmed by Riot: Vladimir, Crimson Reaper (Fury and Order, 211/239). Photo via Mindwarp on YouTube](/legacy-legends/flat/vladimir-crimson-reaper-600.jpg)
 
 > Exhaust, Kill a friendly unit: Put a +1 Might counter on a unit.
 
@@ -143,7 +143,7 @@ Both abilities exhaust him, so expect **one kill per turn**. That makes the fodd
 
 ## Illaoi, Kraken Priestess
 
-![Leaked store display card, not confirmed by Riot: Illaoi, Kraken Priestess (Body and Chaos, LGC 225). Photo via Mindwarp on YouTube](/legacy-legends/illaoi-kraken-priestess-leaked.jpg)
+![Leaked store display card, not confirmed by Riot: Illaoi, Kraken Priestess (Body and Chaos, LGC 225). Photo via Mindwarp on YouTube](/legacy-legends/flat/illaoi-kraken-priestess-600.jpg)
 
 > When you play a card from anywhere other than your hand, you may exhaust me to → Create a 1 Might Bilgewater Tentacle unit token.
 
@@ -159,7 +159,7 @@ Her earlier champion card, *Illaoi, Prophet of the Great Kraken*, brings a Tenta
 
 ## Heimerdinger, Revered Inventor
 
-![Leaked store display card, not confirmed by Riot: Heimerdinger, Revered Inventor (Calm and Mind). Photo via Mindwarp on YouTube](/legacy-legends/heimerdinger-revered-inventor-leaked.jpg)
+![Leaked store display card, not confirmed by Riot: Heimerdinger, Revered Inventor (Calm and Mind). Photo via Mindwarp on YouTube](/legacy-legends/flat/heimerdinger-revered-inventor-600.jpg)
 
 > 2 Energy, Exhaust: Create a Scrap gear token exhausted. (It has "**Reaction**, Exhaust, Kill this: **Add** 1 Energy.")
 
@@ -171,7 +171,7 @@ His signature spell, *Upgrade!!!*, is official, and it explains the Legend. It m
 
 ## Tryndamere, Barbarian King
 
-![Leaked store display card, not confirmed by Riot: Tryndamere, Barbarian King (Fury and Body), with Illaoi's card behind it. Photo via Mindwarp on YouTube](/legacy-legends/tryndamere-barbarian-king-leaked.jpg)
+![Leaked store display card, not confirmed by Riot: Tryndamere, Barbarian King (Fury and Body). Photo via Mindwarp on YouTube](/legacy-legends/flat/tryndamere-barbarian-king-600.jpg)
 
 > When one or more friendly units are dealt non-combat damage and survive, you may exhaust me to → Put a +1 Might counter on each of them.
 
@@ -228,6 +228,6 @@ If you want one of the Proving Grounds four, that box is the simplest way to get
 
 ## What happens next
 
-Riot's overview article is due on 4 January 2027, and new cards follow every day from 5 to 16 January. As each Legend is confirmed, we will replace the photo here with the official card and correct any wording that changed. Every card that Riot or a preview partner has shown is on [the Legacy spoilers page](/blog/riftbound-legacy-spoilers-set-6). Leaks stay on this page only.`,
+Riot's overview article is due on 4 January 2027, and new cards follow every day from 5 to 16 January. As each Legend is confirmed, we will replace the photo here with the official card and correct any wording that changed. Every card that Riot or a preview partner has shown is on [the Legacy spoilers page](/blog/riftbound-legacy-spoilers-set-6). The [Legacy card gallery](/sets/legacy/gallery) shows all of them large, official and leaked, each labelled.`,
   },
 ];

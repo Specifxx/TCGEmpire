@@ -20,6 +20,8 @@ import { ChaseWatchCta } from "@/components/ChaseWatchCta";
 import { getRadianceChaseCards } from "@/lib/radiance-watch";
 import { guidesForSet } from "@/lib/content/related-guides";
 import { packsOpenHere } from "@/lib/pack-pool";
+import { LegacyGalleryPage } from "@/components/sets/LegacyGalleryPage";
+import { LEGACY_GALLERY_PATH, getLegacyGallery, legacyGalleryDescription, legacyGalleryTitle } from "@/lib/reveals/legacy-gallery";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // /sets/<set>/gallery — the visual card gallery
@@ -141,6 +143,29 @@ export async function generateMetadata({ params }: { params: { set: string } }):
   const set = setBySlug(params.set);
   if (!set) return notFoundMetadata("Set");
 
+  // Legacy's gallery is a page of its own in Google (2026-12-30, owner; DECISIONS.md): large pictures of every reveal and leak,
+  // which no other page of ours is. From release day the ordinary gallery below fills it, still under its own address.
+  if (set.slug === "legacy") {
+    const gallery = await getLegacyGallery();
+    if (gallery && gallery.cards.length > 0) {
+      const title = legacyGalleryTitle(gallery);
+      const description = legacyGalleryDescription(gallery);
+      return {
+        title: { absolute: title },
+        description,
+        alternates: pageAlternates(LEGACY_GALLERY_PATH, { languages: { "x-default": `${SITE_URL}${LEGACY_GALLERY_PATH}` } }),
+        robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } },
+        openGraph: pageOpenGraph({
+          title,
+          description,
+          url: LEGACY_GALLERY_PATH,
+          images: [{ url: `${SITE_URL}/legacy-spoilers/gallery-share.jpg`, width: 1200, height: 630, alt: "Riftbound Legacy cards: Vladimir, Lux, Karma, Singed and Illaoi" }],
+        }),
+      };
+    }
+  }
+  const ownPath = set.slug === "legacy" ? LEGACY_GALLERY_PATH : `/sets/${set.slug}`;
+
   // -1, NOT 0 — the same sentinel the parent set page, the facet pages and the
   // store pages all use, and for the reason spelled out at sets/[set]/page.tsx:98:
   // "couldn't count" is not "there is nothing here". Falling back to 0 tripped the
@@ -221,11 +246,11 @@ export async function generateMetadata({ params }: { params: { set: string } }):
     // DECISIONS.md): Search Console showed Google splitting "<set> card list"
     // between this page and /sets/<slug>, both stuck around position 8. The
     // gallery stays for visitors; the set page collects the ranking.
-    alternates: pageAlternates(`/sets/${set.slug}`, {
-      languages: { "x-default": `${SITE_URL}/sets/${set.slug}` },
+    alternates: pageAlternates(ownPath, {
+      languages: { "x-default": `${SITE_URL}${ownPath}` },
     }),
     ...(thin ? { robots: { index: false, follow: true } } : {}),
-    openGraph: pageOpenGraph({ title: `${title} | RiftCompare`, description, url: `/sets/${set.slug}` }),
+    openGraph: pageOpenGraph({ title: `${title} | RiftCompare`, description, url: ownPath }),
   };
 }
 
@@ -236,6 +261,11 @@ export function generateStaticParams() {
 export default async function SetGalleryPage({ params }: { params: { set: string } }) {
   const set = setBySlug(params.set);
   if (!set) notFound();
+
+  if (set.slug === "legacy") {
+    const gallery = await getLegacyGallery();
+    if (gallery && gallery.cards.length > 0) return <LegacyGalleryPage gallery={gallery} />;
+  }
 
   const [cards, promos, chaseCards, packsOpen] = await Promise.all([
     getGalleryCards(set.code),

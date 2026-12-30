@@ -80,6 +80,7 @@ const PRE_RELEASE_LINKS: Record<string, { href: string; label: string }[]> = {
   // Coming soon since 2026-10-25; every link is a page that exists today.
   legacy: [
     { href: "/legacy-preorders", label: "Pre-order prices, every store" },
+    { href: "/sets/legacy/gallery", label: "Card gallery: every reveal and leak" },
     { href: "/blog/riftbound-legacy-spoilers-set-6", label: "Spoilers: what Riot has shown" },
     { href: "/guides/riftbound-legacy-legends", label: "All twelve Legends: shown, leaked, missing" },
     { href: "/blog/riftbound-legacy-signature-cards", label: "Signature cards: the list so far" },

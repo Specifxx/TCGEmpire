@@ -245,6 +245,7 @@ export async function LegacyHub({ country }: { country: Country }) {
       <div className="mt-6">
         <h3 className="text-sm font-bold uppercase tracking-wide text-slate-400">Read before you buy</h3>
         <ul className="mt-2 grid gap-1.5 text-sm sm:grid-cols-2">
+          <li><Link href="/sets/legacy/gallery" className="text-brand-400 hover:underline">Legacy card gallery: every reveal and leak →</Link></li>
           <li><Link href="/blog/riftbound-legacy-spoilers-set-6" className="text-brand-400 hover:underline">Legacy spoilers: what Riot has shown →</Link></li>
           <li><Link href="/guides/riftbound-legacy-legends" className="text-brand-400 hover:underline">The twelve Legends: shown, leaked, missing →</Link></li>
           <li><Link href="/blog/riftbound-legacy-signature-cards" className="text-brand-400 hover:underline">Legacy Signature cards: the list so far →</Link></li>

@@ -135,7 +135,7 @@ export default async function GalleryIndexPage() {
                   <h3 className="text-base font-extrabold text-white">{s.name}</h3>
                   <span className="chip bg-brand-500/15 text-[10px] text-brand-300">Upcoming</span>
                 </div>
-                <p className="text-xs text-slate-500">Every card shown so far, official images</p>
+                <p className="text-xs text-slate-500">{s.slug === "legacy" ? "Every reveal and leak so far, in large pictures" : "Every card shown so far, official images"}</p>
               </div>
               <span className="text-xs font-semibold text-slate-500">{s.cards.toLocaleString()} so far →</span>
             </Link>

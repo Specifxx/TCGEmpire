@@ -9,7 +9,7 @@ name: Reveal images
 on:
   push:
     branches: ["claude/**"]
-    paths: ["src/lib/reveals/*.json"]
+    paths: ["src/lib/reveals/*.json", "scripts/sharpen-reveal-images.py"]
   workflow_dispatch:
 permissions:
   contents: write
@@ -19,12 +19,23 @@ concurrency:
 jobs:
   fetch:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - run: pip install --quiet pillow
       - name: Fetch missing reveal images
         run: python3 scripts/fetch-reveal-images.py
+      # The full-screen copy the Legacy gallery opens (1200 px). Only when a card has none: torch is a 200 MB install.
+      - name: Sharpen the new ones
+        run: |
+          missing=0
+          for f in public/legacy-spoilers/*.jpg; do
+            [ -e "public/legacy-spoilers/hd/$(basename "$f" .jpg).webp" ] || missing=1
+          done
+          if [ "$missing" = 0 ]; then echo "Every card has its full-screen copy."; exit 0; fi
+          pip install --quiet numpy pillow
+          pip install --quiet torch --index-url https://download.pytorch.org/whl/cpu
+          python3 scripts/sharpen-reveal-images.py
       - name: Commit
         run: |
           if [ -z "$(git status --porcelain public)" ]; then echo "No new images."; exit 0; fi

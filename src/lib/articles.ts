@@ -13627,7 +13627,7 @@ There is no Legacy single to buy yet, and no honest price for one. What you can 
       },
       {
         q: "Are there Riftbound Legacy leaks?",
-        a: "Not on this page. Every card here was shown in public, by Riot or by one of its preview partners, and is credited to where it was shown. We do not publish datamined files, private-server screenshots or stolen product, and we have not seen a full Legacy card list that Riot has confirmed. Photos of five Legends on store display cards have been going round since 24 December: they are on our Legacy Legends page, labelled as leaks, because Riot has not confirmed them.",
+        a: "Not on this page. Every card here was shown in public, by Riot or by one of its preview partners, and is credited to where it was shown. We do not publish datamined files, private-server screenshots or stolen product, and we have not seen a full Legacy card list that Riot has confirmed. Photos of five Legends on store display cards have been going round since 24 December: they are in our Legacy card gallery and on our Legacy Legends page, labelled as leaks, because Riot has not confirmed them.",
       },
       {
         q: "Which champions are in Riftbound Legacy?",
@@ -13656,7 +13656,7 @@ Tap a card's name for its own page. Where a card prints a symbol we write the wo
 
 **Singed is a Legend, and he is new to Riftbound** ([what Mad Chemist does](/blog/riftbound-singed-legend-mad-chemist)). He is the first of the "four more friends" Riot promised, and he has never had a Riftbound card in any form. His Legend wants a friendly token to die every turn, which lines up with the Scrap tokens that Heimerdinger's *Upgrade!!!* makes and the Ionian token from *Conflicted Conscript*. His second printing, 252/239, is the first Legacy chase card anyone has seen.
 
-**Five more Legends have leaked.** Photos of store display cards for Karma, Vladimir, Illaoi, Heimerdinger and Tryndamere appeared on 24 December. Riot has not confirmed them, so they are not in the list above. [All twelve Legacy Legends](/guides/riftbound-legacy-legends) has the photos, the text and what is still unknown.
+**Five more Legends have leaked.** Photos of store display cards for Karma, Vladimir, Illaoi, Heimerdinger and Tryndamere appeared on 24 December. Riot has not confirmed them, so they are not in the list above. See them large, beside every official card, in the [Legacy card gallery](/sets/legacy/gallery). [All twelve Legacy Legends](/guides/riftbound-legacy-legends) has the photos, the text and what is still unknown.
 
 **"United" is a new word.** Lux's Legend gives your spells and abilities Repeat during a showdown where you or an ally is United. The reminder text on the card says what that means: the showdown began with two or more friendly units. So Lux pays you for attacking and defending in groups. Riot has not published Legacy's rules update yet, so treat the exact wording as provisional. [Legacy's mechanics explained](/blog/riftbound-legacy-mechanics-explained) goes through each one.
 

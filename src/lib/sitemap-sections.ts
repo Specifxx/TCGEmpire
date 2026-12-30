@@ -458,7 +458,18 @@ async function sets(): Promise<SitemapEntry[]> {
   const sealedEntries = await getSealedProductSlugs()
     .then((rows) => rows.filter((r) => r.indexable).map((r) => ({ url: `${SITE_URL}/sealed/${r.slug}`, changeFrequency: "daily" as const, priority: 0.7, lastModified: day })))
     .catch(() => []);
-  return [...setEntries, ...sealedEntries];
+  return [...setEntries, ...(await legacyGalleryEntry(day)), ...sealedEntries];
+}
+
+// The one gallery with an address of its own in Google (2026-12-30, DECISIONS.md), with its full-screen pictures. Google reads
+// at most 1,000 pictures an address.
+async function legacyGalleryEntry(day: Date | undefined): Promise<SitemapEntry[]> {
+  // Imported here, not at the top: legacy-live reads CONTENT_TAG from revalidate-content, which imports this file.
+  const { LEGACY_GALLERY_PATH, getLegacyGallery } = await import("@/lib/reveals/legacy-gallery");
+  const gallery = await getLegacyGallery().catch(() => null);
+  const newest = gallery?.newest ? new Date(`${gallery.newest}T12:00:00Z`) : day;
+  const images = (gallery?.cards ?? []).flatMap((c) => c.full ?? c.img ?? []).map((src) => (src.startsWith("/") ? `${SITE_URL}${src}` : src));
+  return [{ url: `${SITE_URL}${LEGACY_GALLERY_PATH}`, changeFrequency: "daily", priority: 0.9, lastModified: newest, images: images.slice(0, 1000) }];
 }
 
 async function domains(): Promise<SitemapEntry[]> {

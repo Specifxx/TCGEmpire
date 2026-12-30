@@ -46,7 +46,7 @@ Compare against `src/lib/reveals/legacy-reveals.json`. Anything not in it is a n
    ("Champion Unit, Freljord"), and `domains` for a two-domain card (["Mind", "Order"]).
 3. Push the branch (`claude/*`). `.github/workflows/reveal-images.yml` fetches every
    missing image into `public/legacy-spoilers/` (600 px JPEG, under 150 KB, and a 300 px
-   copy in `thumb/`) and commits it back. Pull, look at each image, then run
+   copy in `thumb/`, and a sharpened 1200 px copy in `hd/` for the gallery's full screen) and commits it back. Pull, look at each image, then run
    `npx tsx --test tests/legacy-reveals.test.ts tests/manual-cards.test.ts`.
 4. Open the PR and merge at once: a card is on the site **about seven minutes after the
    merge**, without a release. `legacy-reveals-live.yml` purges the spoilers post, the
@@ -75,3 +75,11 @@ Compare against `src/lib/reveals/legacy-reveals.json`. Anything not in it is a n
   post in `/mnt/project-files/reddit/launches/<date>-legacy-reveals/posts.md`.
 - If a new Legend appears, update `LEGACY_LEGENDS_CONFIRMED` in `src/lib/sets/legacy.ts`
   only when Riot itself shows it (a capture is a sighting, not a confirmation).
+
+## Public leaks (owner, 2026-12-30)
+
+The owner wants the gallery to hold the leaks too. A leak that is already public (a photo or video anyone can open) goes in
+`src/lib/reveals/legacy-leaks.ts`, never in the reveal log or `prisma/manual-cards.json`: name, what can be read off the photo, the
+source, and the picture squared up in `public/legacy-legends/flat/` (1200 px webp, 600 px jpg). It is labelled "Leaked", has no card
+page and no price, and leaves by itself when the log gets a card with the same name. The rules above still hold: never a private Discord, a datamined
+file or anything its owner asked to be taken down. Never paint in what a photo does not show.
