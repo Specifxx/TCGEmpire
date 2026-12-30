@@ -87,7 +87,7 @@ export function BoxingLanding({ game, items, poster, href, lights, more }: Boxin
                         {item.game && <span className="bxl-game">{item.game}</span>}
                         <span className="bxl-name">{item.name}</span>
                         <span className="bxl-price">{boxingMoney(r, price[0])}</span>
-                        <span className="bxl-shop">{price[1] ? `at ${price[1]}` : "cheapest shop today"}</span>
+                        <span className="bxl-shop">lowest shop price</span>
                         <span className="bxl-bf">
                           {verdict === "new" && "No Black Friday price to compare"}
                           {verdict === "same" && "Same as Black Friday"}

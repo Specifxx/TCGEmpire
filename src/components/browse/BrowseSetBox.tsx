@@ -52,7 +52,7 @@ export function BrowseSetBox({ boxes, setName }: { boxes: Partial<Record<Country
             <p className="text-xs text-slate-400">
               {cheaperElsewhere ? (
                 <>
-                  From <span className="num font-semibold text-slate-200">{formatMoney(b.cheapest.priceCents, cur)}</span> at {b.cheapest.retailerName} ·{" "}
+                  From <span className="num font-semibold text-slate-200">{formatMoney(b.cheapest.priceCents, cur)}</span> ·{" "}
                 </>
               ) : null}
               <Link href={`/sealed/${b.slug}`} prefetch={false} className="text-brand-400 hover:underline">

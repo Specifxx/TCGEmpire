@@ -7,8 +7,8 @@ import { LegacyPreorderCtaView } from "./LegacyPreorderCtaView";
 // every legacy-tagged post and again after its first section, the way
 // RadiancePreorderCta did for Radiance's season (DECISIONS.md, "Legacy season
 // starts", 2026-11-01). Renders nothing from release day; Legacy's posts then
-// link its set page in their own copy. Since 2026-12-22 it names the store with
-// the cheapest open box and links it, and also opens /sets/legacy.
+// link its set page in their own copy. It names no store
+// (owner, 2026-12-30); it also opens /sets/legacy.
 export async function LegacyPreorderCta({
   placement,
   page = "/blog",

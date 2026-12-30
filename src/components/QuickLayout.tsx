@@ -58,8 +58,8 @@ export function QuickHead({ photo, children }: { photo: ReactNode; children: Rea
   );
 }
 
-/** "Cheapest price $X StoreName" on one slim line: the winner the price table crowns. */
-export function QuickCheapest({ label = "Cheapest price", price, store, muted = false, title }: { label?: string; price: string; store?: string | null; muted?: boolean; title?: string }) {
+/** "From $X · N stores" on one slim line. Never a store's name (owner, 2026-12-30): the rows show every store. */
+export function QuickCheapest({ label = "From", price, store, muted = false, title }: { label?: string; price: string; store?: string | null; muted?: boolean; title?: string }) {
   return (
     <p className="mt-1.5 flex flex-wrap items-baseline gap-x-1.5 text-xs text-slate-400" title={title} data-quick-cheapest>
       <span>{label}</span>

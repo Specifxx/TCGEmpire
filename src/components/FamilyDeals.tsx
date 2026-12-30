@@ -49,7 +49,7 @@ function FamilyDealsBlock({ kind, tiles, className }: { kind: "deal" | "preorder
     <section data-family-deals className={`card-surface p-4 ${className}`} aria-labelledby={`family-${kind}`}>
       <h2 id={`family-${kind}`} className="text-lg font-extrabold text-white">{blockHeading("cards", kind)}</h2>
       <p className="mt-1 text-sm leading-relaxed text-slate-400">
-        Today&apos;s best store price for other card games, from our sister sites&apos; own daily price checks.
+        Today&apos;s lowest store price for other card games, from our sister sites&apos; own daily price checks.
       </p>
       <ul className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {tiles.map(({ site, item, more }) => (
@@ -64,8 +64,7 @@ function FamilyDealsBlock({ kind, tiles, className }: { kind: "deal" | "preorder
                 {item.title}
               </a>
               <p>
-                <span className="num font-extrabold text-gold">{familyMoney(item.cents, item.currency)}</span>{" "}
-                <span className="text-xs text-slate-500">at {item.store}</span>
+                <span className="num font-extrabold text-gold">{familyMoney(item.cents, item.currency)}</span>
               </p>
               <p className="text-xs text-slate-400">{tileNote(item)}</p>
               {more ? (

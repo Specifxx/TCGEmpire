@@ -18,7 +18,7 @@ import { formatMoney } from "@/lib/format";
 import { sealedImageAlt } from "@/lib/image-alt";
 import { Dialog } from "./ui/Dialog";
 import { CheckedAgo } from "./CheckedAgo";
-import { headlineOffer, offerStock, offerStockLabel, rankOffers, staleMarketplaceFallbacks } from "@/lib/sealed-offers";
+import { headlineOffer, offerStock, offerStockLabel, rankOffers, staleMarketplaceFallbacks, openStoreCount } from "@/lib/sealed-offers";
 import { TCGPLAYER_AU_NOTE, isPreorderSetCode } from "@/lib/constants";
 import { COUNTRIES } from "@/lib/country";
 import { EMPTY_SEALED_QUICK, type SealedQuick, type SealedTcgUsd } from "@/lib/sealed-quick";
@@ -180,7 +180,7 @@ function SealedQuickViewModal({ group, currency, onClose }: { group: SealedGroup
         >
           <h2 id="sealed-quickview-title" className="break-words text-base font-extrabold leading-tight text-white lg:text-lg">{group.name}</h2>
           {lowest != null ? (
-            <QuickCheapest price={fmt(lowest)} store={best!.retailerName} />
+            <QuickCheapest price={fmt(lowest)} store={`· ${openStoreCount(group.listings)} store${openStoreCount(group.listings) === 1 ? "" : "s"}`} />
           ) : (
             <p className="mt-1.5 text-sm font-extrabold text-down">Currently unavailable</p>
           )}

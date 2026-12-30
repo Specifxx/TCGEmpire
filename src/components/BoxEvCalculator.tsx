@@ -274,7 +274,7 @@ export function BoxEvCalculator({
               inStock
               className="font-semibold text-brand-400 hover:underline"
             >
-              {fmt(offer.priceCents)} at {offer.retailerName} →
+              {fmt(offer.priceCents)} →
             </OutboundLink>{" "}
             · <Link href={`/sealed?type=Booster%20Box&set=${set.setCode}`} className="text-slate-400 hover:underline">compare boxes</Link>
             {usingOffer ? (

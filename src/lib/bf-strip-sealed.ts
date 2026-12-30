@@ -47,7 +47,7 @@ export function bfStripByMarket(
     const cue = lowCue(days, g.lowestPriceCents, today);
     out[country] = {
       label: sale.name,
-      cheapest: best ? `${fmt(best.priceCents)} at ${best.retailerName}` : null,
+      cheapest: best ? fmt(best.priceCents) : null,
       shipping,
       checked: best?.lastSeen ?? null,
       preorder,

@@ -33,7 +33,7 @@ export async function RadiancePreorderCta({
           className="flex items-center justify-between gap-3 rounded-xl border border-ink-700 bg-ink-900 px-4 py-3 text-sm text-slate-300 transition-colors duration-fast hover:border-ink-600"
         >
           <span>
-            <strong className="text-white">Radiance is out.</strong> Every card&apos;s live price, cheapest store first.
+            <strong className="text-white">Radiance is out.</strong> Every card&apos;s live price, store by store.
           </span>
           <span className="shrink-0 font-semibold text-brand-300">See Radiance prices →</span>
         </Link>

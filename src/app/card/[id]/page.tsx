@@ -1388,7 +1388,7 @@ export default async function CardPage({ params }: { params: { id: string } }) {
               <Link href="/methodology#ordering" className="tap-link text-brand-400 hover:underline">How we compare prices →</Link>
             </p>
 
-            <CardStickyBuyBar rows={rows} displayName={displayName} cardId={card.id} />
+            <CardStickyBuyBar rows={rows} cardId={card.id} />
 
             {/* Every Radiance card page carries the release alert (2026-09-26);
                 with no listing in the visitor's market it replaces the empty

@@ -147,15 +147,15 @@ const section = (html: string, key: string) =>
 // It now pins the new order AND the three things that keep it honest: the
 // headline is still the cheapest open offer from anyone, the dearer eBay row
 // still shows its "+N%", and the store rows below keep their price order.
-test("pre-order table: open eBay rows lead each product; stores follow in price-and-stock order", () => {
+test("pre-order table: open eBay, then TCGplayer lead each product; stores follow in price-and-stock order", () => {
   const box = section(render(), "RAD|Booster Box");
   const rows = [...box.matchAll(/<li data-stock="(\w+)"[\s\S]*?<\/li>/g)].map(
     (m) => `${m[0].match(/truncate text-sm[^"]*">([^<]+)</)?.[1]}:${m[1]}`,
   );
   // Sold-out rows are left out since 2026-10-19 (owner: "make sure they're removed").
-  assert.deepEqual(rows, ["ebay_us:open", "gamenerdz:open", "tcgplayer:open"]);
+  assert.deepEqual(rows, ["ebay_us:open", "tcgplayer:open", "gamenerdz:open"]);
   assert.match(box, /1 sold out or unconfirmed, not shown/);
-  assert.match(box, /cheapest open · gamenerdz/, "the headline is still the cheapest open offer, not the pinned eBay row");
+  assert.doesNotMatch(box.split("</summary>")[0], /gamenerdz/, "no store is named above the rows (owner, 2026-12-30)");
   // The true figure stays on the dearer eBay row.
   const ebayRow = box.match(/<li data-stock="open"[\s\S]*?ebay_us[\s\S]*?<\/li>/)?.[0] ?? "";
   assert.match(ebayRow, />\+46%</);
@@ -213,7 +213,7 @@ test("pre-order table: the footnote says what is paid and what is ranked, with t
   assert.match(html, /Links marked (?:&ldquo;|“)Paid link(?:&rdquo;|”), and the blue (?:&ldquo;|“)Search eBay(?:&rdquo;|”) row at the top of each product,\s+earn us a commission/);
   // The pinned eBay rows are disclosed as pinned, paid and often dearer; the
   // neutrality claim now covers only what is still neutral.
-  assert.match(html, /Open eBay listings are shown first in each product\. They are paid links\s+and are often not the cheapest/);
+  assert.match(html, /Open eBay and TCGplayer listings are shown first in each product\. They are paid links\s+and are often not the cheapest/);
   assert.match(html, /Every other row is sorted purely by price, whether it pays us or not, and only offers open at our last check are listed\./);
   assert.doesNotMatch(html, /Every row above is sorted purely by price/, "no longer true of this table");
   assert.match(html, /rows are searches of eBay, not ranked results\./);
