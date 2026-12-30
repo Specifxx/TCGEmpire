@@ -1,3 +1,4 @@
+import { CopyCredit } from "@/components/CopyCredit";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -544,6 +545,8 @@ export default async function SetGalleryPage({ params }: { params: { set: string
           ))}
         </div>
       </section>
+
+      <CopyCredit text={`RiftCompare, Riftbound ${set.name} card gallery: ${SITE_URL}${set.slug === "legacy" ? LEGACY_GALLERY_PATH : `/sets/${set.slug}/gallery`}`} />
 
       {/* The set's own guides (lib/content/related-guides.ts SET_GUIDES, topped
           up with the /sets guides). Was a `set.code === "VEN"` block of four

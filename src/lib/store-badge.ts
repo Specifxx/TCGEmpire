@@ -2,8 +2,8 @@
 // linking to its /stores/[slug] page (2026-09-24 growth pass).
 //
 // PLAIN HTML + INLINE SVG, NOT AN IFRAME, and that is the whole point: a link
-// inside an iframe is a link on OUR document, so it earns the store nothing and
-// us no backlink. This is ordinary markup on the store's own page. No script,
+// inside an iframe is a link on OUR document, not the store's. It is nofollow and
+// names only us since 2026-12-30 (Google's rule on links handed out in widgets). This is ordinary markup on the store's own page. No script,
 // no external image, no tracking — the SVG is inline so nothing is fetched.
 // The same function renders the preview on the store page and the copyable
 // snippet, so what a store sees is exactly what it pastes.
@@ -20,13 +20,16 @@ export function storeBadgeHtml(store: { slug: string; name: string }): string {
   const href = `${SITE_URL}/stores/${encodeURIComponent(store.slug)}`;
   const title = `${store.name} Riftbound prices on RiftCompare`;
   return (
-    `<a href="${href}" title="${esc(title)}" style="display:inline-flex;align-items:center;gap:6px;padding:6px 10px;` +
+    `<a href="${href}" rel="nofollow" title="${esc(title)}" style="display:inline-flex;align-items:center;gap:6px;padding:6px 10px;` +
     `border:1px solid #233047;border-radius:8px;background:#0b0f17;color:#e2e8f0;font:600 12px/1.2 system-ui,sans-serif;text-decoration:none">` +
     `${MARK}<span>Prices tracked on RiftCompare</span></a>`
   );
 }
 
-/** The plain-HTML attribution line that goes UNDER an iframe widget snippet. */
-export function embedAttributionHtml(href: string, label: string): string {
-  return `<p style="margin:4px 0 0;font:12px system-ui,sans-serif"><a href="${href}">${esc(label)}</a></p>`;
+/**
+ * The credit line that goes UNDER an iframe widget snippet: our name only, nofollow (2026-12-30). Google counts a keyword-rich followed
+ * link handed out with a widget as link spam, and one copied to many sites could cost more than it earns. The link still brings readers.
+ */
+export function embedAttributionHtml(href: string, lead: string): string {
+  return `<p style="margin:4px 0 0;font:12px system-ui,sans-serif">${esc(lead)} <a href="${href}" rel="nofollow">RiftCompare</a></p>`;
 }

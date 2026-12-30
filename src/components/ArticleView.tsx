@@ -31,6 +31,7 @@ import { AnswerBox } from "./AnswerBox";
 import { ArticleToc } from "./ArticleToc";
 import { ArticleFaq } from "./ArticleFaq";
 import { ArticleShare } from "./ArticleShare";
+import { CopyCredit } from "./CopyCredit";
 import { ArticleTopValue } from "./ArticleTopValue";
 import { GuideSetBox } from "./GuideSetBox";
 import { getSetBoxes } from "@/lib/card-box-load";
@@ -905,6 +906,9 @@ export async function ArticleView({ article }: { article: Article }) {
           <p className="mt-1.5 text-xs leading-relaxed text-slate-500">{ARTICLE_PROCESS}</p>
         </aside>
       )}
+
+      {/* News posts are what other sites quote; a guide answers its own reader. */}
+      {article.category === "blog" && <CopyCredit className="mt-8" text={`RiftCompare, "${heading}": ${articleUrl}`} />}
 
       {/* Related guides — same-tag articles, so a reader who liked this piece has
           somewhere obvious to go next instead of bouncing. */}

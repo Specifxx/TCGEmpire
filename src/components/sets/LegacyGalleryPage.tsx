@@ -1,3 +1,4 @@
+import { CopyCredit } from "@/components/CopyCredit";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { LaunchGallery } from "@/components/launch-gallery/LaunchGallery";
@@ -162,6 +163,8 @@ export function LegacyGalleryPage({ gallery }: { gallery: LegacyGallery }) {
           ))}
         </ul>
       </section>
+
+      <CopyCredit text={`RiftCompare, Riftbound Legacy card gallery: ${SITE_URL}${LEGACY_GALLERY_PATH}`} />
 
       <RelatedGuides guides={guidesForSet(LEGACY_SET_CODE)} className="card-surface p-5" />
 
