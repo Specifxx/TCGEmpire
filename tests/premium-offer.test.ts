@@ -214,7 +214,7 @@ const email = buildPremiumOfferEmail({
   oneClickUrl: "https://riftcompare.com/api/announcements/unsubscribe?token=abc",
 });
 
-test("the prices are the site's own constants (2027-01-01: $5.99, $4.17 billed yearly)", () => {
+test("the prices are the site's own constants ($5.99 since 1 January 2027, $4.17 billed yearly)", () => {
   assert.equal(premiumEffectiveMonthly("premium"), "$4.17");
   assert.equal(premiumEffectiveMonthly("plus"), "$2.00");
   assert.equal(annualSavingPct("premium"), 30, "$49.99 against 12 × $5.99");
