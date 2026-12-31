@@ -31449,3 +31449,16 @@ The forecast opened at today's quarter and today's year, so at midnight Sydney o
 
 - `forecastQuarters` now opens its months, quarters and years at the first earning and ends four quarters ahead, as before. The curve widens as months are added.
 - The arithmetic is unchanged: the starting point is still the last 28 complete days, across the new year, times the stated scenarios. `tests/earnings.test.ts`.
+
+## 2026-12-30: Bing URL submission covers FigureCompare, Rip the Box and TCG Release Dates (owner: "Bing first")
+
+The owner picked "Bing first" from the 30 Dec opportunities review. Bing already sends more search visitors than Google on
+several sites (DexCompare in December: Bing 737 and DuckDuckGo 344 visitors against Google 556). `data/hq/bing-sites.json`
+(28 Dec) shows three live sites Bing barely holds: Rip the Box 1 page, TCG Release Dates 71, FigureCompare 198 (unpaused on
+18 Dec, so its 9 Dec removal from this list no longer applies). All three join `TARGETS` in `scripts/bing-submit.ts`.
+
+- **FabCompare and SWUCompare stay out on purpose.** The 20 Dec shared-engine check found their pages are one-to-one copies of
+  TCG Prices pages; submitting them would push duplicates to Bing.
+- **The job itself is still switched off** (`bing-submit.yml`, disabled by hand in early December; its last summary is 8 Dec).
+  This change only decides what it works on once someone turns it back on in the Actions tab. Turning it on is the owner's call.
+- `tests/bing-submit.test.ts` pins the three new hosts and the two left out.

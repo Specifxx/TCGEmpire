@@ -61,7 +61,9 @@ export const TARGETS: { host: string; repo: string }[] = [
   { host: "kaeyoung.com", repo: "Specifxx/Kaeyoung" },
   { host: "scentcompare.app", repo: "Specifxx/scentcompare" },
   // SportsCardCompare and MotorCompare left on 2026-12-09: both Vercel projects are paused (owner: cut non-earning sites).
-  // FigureCompare left on 2026-12-09 too: paused once its eBay deletion endpoint moved to TCG Prices.
+  // FigureCompare left on 2026-12-09 too: paused once its eBay deletion endpoint moved to TCG Prices. It came back on
+  // 2026-12-30: unpaused on the Dex look since 18 Dec (owner's card), and Bing held 198 of its pages on 28 Dec.
+  { host: "figurecompare.com", repo: "Specifxx/figurecompare" },
   { host: "wargamecompare.com", repo: "Specifxx/wargamecompare" },
   { host: "gundamcompare.com", repo: "Specifxx/GundamCompare" },
   { host: "lorcanacompare.com", repo: "Specifxx/lorcanacompare" },
@@ -69,6 +71,11 @@ export const TARGETS: { host: string; repo: string }[] = [
   { host: "cyberpunkcompare.com", repo: "Specifxx/cyberpunkcompare" },
   // TCG Prices, the flagship (owner, 2026-11-29: "we need to get tcgprices to blow up"): Bing held 3 of its pages on 23 Nov.
   { host: "tcgprices.app", repo: "Specifxx/tcgcompare" },
+  // Added 2026-12-30 (owner: "Bing first"): two newer sites Bing barely holds (bing-sites.json, 28 Dec: Rip the Box 1 page,
+  // TCG Release Dates 71). FabCompare and SWUCompare are left out on purpose: the 20 Dec shared-engine check found their
+  // pages are one-to-one copies of TCG Prices pages, so pushing them to Bing would push the duplicates.
+  { host: "ripthebox.com", repo: "compare-empire/ripthebox" },
+  { host: "tcgreleasedates.com", repo: "compare-empire/tcgreleasedates" },
 ];
 export const NEVER_HOSTS = ["dexcompare.app", "dexcompare.io", "compareempire.com"];
 
