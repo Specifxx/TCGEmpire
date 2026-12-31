@@ -385,16 +385,34 @@ const NO_ADS = SCENARIOS.map((s) => ({ ...s, adsenseAudCentsPerDay: 0 }));
 test("forecast: flat seasonal earnings project the season; actual days count as earned; scenarios are ordered", () => {
   const f = forecastQuarters([src("ebay", series("2026-07-01", "2026-10-27", (d) => 1000 * season(d)))], "2026-10-28", "AUD", NO_ADS)!;
   assert.equal(f.from, "2026-10-26", "the last two days (eBay's lag) are projected, not counted as earned");
-  assert.deepEqual(f.periods.map((p) => p.label), ["Q4 2026", "Q1 2027", "Q2 2027", "Q3 2027", "Q4 2027"]);
-  assert.equal(f.months.length, 15);
+  assert.deepEqual(f.periods.map((p) => p.label), ["Q3 2026", "Q4 2026", "Q1 2027", "Q2 2027", "Q3 2027", "Q4 2027"]);
+  assert.equal(f.months.length, 18);
   assert.equal(f.perDayNow, 1000);
   assert.equal(f.observedPct28, 0);
-  assert.equal(f.periods[0].actualCents, Math.round(25 * 1000 * season("2026-10-01")));
+  assert.equal(f.periods[1].actualCents, Math.round(25 * 1000 * season("2026-10-01")));
   const dec = f.months.find((m) => m.label === "2026-12")!;
   const jan = f.months.find((m) => m.label === "2027-01")!;
   assert.ok(dec.scenarios.base.cents > jan.scenarios.base.cents * 1.3, "December peak, January dip");
-  for (const p of [...f.periods.slice(1), ...f.years])
+  for (const p of [...f.periods.slice(2), ...f.years])
     assert.ok(p.scenarios.conservative.cents < p.scenarios.base.cents && p.scenarios.base.cents < p.scenarios.optimistic.cents, p.label);
+});
+
+test("forecast: a new year drops no history (owner, 2027-01-01); every earned day is in a month, a quarter and a year", () => {
+  const daily = series("2026-05-20", "2027-01-01", () => 1000);
+  for (const [today, quarters, months, years] of [
+    ["2026-12-31", 7, 20, ["2026", "2027"]],
+    ["2027-01-01", 8, 23, ["2026", "2027", "2028"]],
+    ["2028-02-01", 12, 35, ["2026", "2027", "2028", "2029"]],
+  ] as const) {
+    const f = forecastQuarters([src("ebay", daily)], today, "AUD", NO_ADS)!;
+    assert.equal(f.periods[0].label, "Q2 2026", today);
+    assert.equal(f.periods.length, quarters, today);
+    assert.equal(f.months[0].label, "2026-05", today);
+    assert.equal(f.months.length, months, today);
+    assert.deepEqual(f.years.map((p) => p.label), years, today);
+    const earned = daily.filter((d) => d.label < f.from).length * 1000;
+    for (const group of [f.periods, f.months, f.years]) assert.equal(group.reduce((n, p) => n + p.actualCents, 0), earned, today);
+  }
 });
 
 test("forecast: a business that doubled in six weeks is NOT extrapolated; growth is the scenario's, capped", () => {

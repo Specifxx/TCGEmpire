@@ -31428,3 +31428,11 @@ pockets or four box pockets a page, set tabs, and a card that comes out of its p
 - It never opens by itself. Motion is transforms only, no blur or mask (they lag phones), and off for reduced motion. The phone's Back button closes it.
 - A sheet's `z-index` is React's: a drag must put its own value back, never "", or a sheet let go half way drops under the pile.
 - Event `binder_open` (items). `tests/binder.test.ts`.
+
+## 2027-01-01: The earnings forecast keeps every past month (owner)
+
+Bill: "why did the earnings dashboard forecast lose the data from q4 2026 and 2026 data? ... We need to include all our historical data idc if the year changed".
+The forecast opened at today's quarter and today's year, so at midnight Sydney on 1 January Q4 2026 and the 2026 row left the curve and the table. No stored figure was lost.
+
+- `forecastQuarters` now opens its months, quarters and years at the first earning and ends four quarters ahead, as before. The curve widens as months are added.
+- The arithmetic is unchanged: the starting point is still the last 28 complete days, across the new year, times the stated scenarios. `tests/earnings.test.ts`.

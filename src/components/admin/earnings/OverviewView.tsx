@@ -108,7 +108,7 @@ export async function OverviewView({ ctx, split, own }: { ctx: EarningsCtx; spli
 
       <OverviewBoard board={earningsBoard({ sources: ctx.sources, live, costs, today, display })} display={display} range={ctx.range} split={split} sitesHref={ctx.href({ view: "sites" })} costsHref={`${ctx.href({ view: "setup" })}#costs`} />
 
-      <Fold title="Forecast, the next five quarters" data-earnings-forecast="">
+      <Fold title="Forecast: all earned so far, and four quarters ahead" data-earnings-forecast="">
         {forecast ? <EarningsForecast forecast={forecast} money={money} shortDay={shortDay} /> : <p className="text-sm text-slate-500">Needs at least 30 days of earnings to project.</p>}
       </Fold>
       <p className="mt-3 text-xs text-slate-500">
