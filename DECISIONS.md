@@ -31327,3 +31327,12 @@ clickers 28 of 103 seen visitors (27%) against 48 of 119 (40%) with the quick vi
 0.04, above the cut rule's 0.01, but every goal points the same way and the owner asked to decide now (29 Dec) and to take our
 recommendation (30 Dec). QV0_END = 2026-12-31 00:00Z: everyone gets the quick view. No Dex/MTG holdout follows (it was only to run if
 "off" won).
+
+## 2026-12-31 · Legacy's articles open with the box's price rows (owner: "let's go with this")
+
+In the week to 29 December, 149 sampled phone visitors landed on a Rift guide and 5 pressed a buy link (3%), while about a third of the visitors of
+/legacy-preorders did. The Legacy guides already had a price line near the top, but nothing on it could be bought: it led to another page. On every
+legacy-tagged article the top block is now the booster box's first rows in the visitor's market: eBay (a search with no price where it has no listing),
+TCGplayer, then three stores, in the pre-order table's own order, and a link to every other offer. No store is singled out. The line stays on /sets/legacy, which has its own rows, and
+where a market has no open offer. No new query: the loaders are the ones the line already used. `lib/radiance-cta.ts` `getSetBoxRows`, buy_click surface
+`legacy_guide_rows`, `tests/legacy-box-line.test.ts`. Read it about two weeks after release against the 3%.

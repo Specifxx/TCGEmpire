@@ -824,8 +824,8 @@ longer lands on its entry.
   `hubReady` (LegacyHub, facts in `lib/sets/legacy.ts`), so /sets/legacy is
   indexed with zero cards, and `previewFrom` 2026-12-13 keeps the nav and
   homepage off its empty gallery until previews start (`hasSetGallery`).
-  Every legacy-tagged post carries `LegacyPreorderCta` until release, naming the cheapest open box and its store, and so does
-  /sets/legacy (2026-12-22). Proving
+  Every legacy-tagged post carries `LegacyPreorderCta` until release, naming no store (2026-12-30); on an
+  article its top block is the box's first price rows (2026-12-31). /sets/legacy keeps the one line. Proving
   Grounds 2nd Edition files under LGC as its own type, never OGS. In a store title "legacy"
   names the set only beside "Riftbound"/"League of Legends", or as the bare code
   LGC. `/legacy-preorders` holds its pre-orders. Release alerts take the

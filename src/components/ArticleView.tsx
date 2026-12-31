@@ -360,6 +360,7 @@ export async function ArticleView({ article }: { article: Article }) {
   const preorderCta = carriesRadiancePreorderCta(article);
   // Every legacy-tagged post until Legacy's street date (lib/sets/legacy.ts).
   // Never both: a post tagged for both sets keeps Radiance's block.
+  const isGuide = article.category === "guide";
   const legacyCta = !preorderCta && carriesLegacyPreorderCta(article);
   // A spoilers post opens with every revealed card, and [[reveals]] in its body places their text (2026-12-22; the strip in
   // the body, 2026-11-27, sat over five phone screens down). The Signature page opens with the chase prints alone, and places
@@ -414,7 +415,7 @@ export async function ArticleView({ article }: { article: Article }) {
     <>
       {guideSetName && Object.keys(guideBoxes).length ? <GuideSetBox boxes={guideBoxes} setName={guideSetName} /> : null}
       {preorderCta && <RadiancePreorderCta placement="section" withSignup />}
-      {legacyCta && <LegacyPreorderCta placement="section" />}
+      {legacyCta && <LegacyPreorderCta placement="section" page={isGuide ? "/guides" : "/blog"} />}
     </>
   );
   // Whether the body positions the shop strip itself. The strip is worth far more
@@ -425,7 +426,6 @@ export async function ArticleView({ article }: { article: Article }) {
   const shopPlaced = bodyParts.some((p, i) => i % 3 === 1 && p === "shop");
   const toc = extractToc(article.body);
   const bodyHasFaqSection = /^##+ .*\bFAQ\b/m.test(article.body);
-  const isGuide = article.category === "guide";
   const backHref = isGuide ? "/guides" : "/blog";
   const backLabel = isGuide ? "All guides" : "All posts";
 
@@ -559,9 +559,9 @@ export async function ArticleView({ article }: { article: Article }) {
       {/* The spoilers post answers with the cards; the pre-order line keeps its place high on the page, after the newest day. */}
       {revealsLead &&
         (chase ? (
-          <LegacyChaseLead items={revealItems}>{legacyCta && <LegacyPreorderCta placement="top" />}</LegacyChaseLead>
+          <LegacyChaseLead items={revealItems}>{legacyCta && <LegacyPreorderCta placement="top" page={isGuide ? "/guides" : "/blog"} />}</LegacyChaseLead>
         ) : (
-          <LegacyRevealLead items={revealItems}>{legacyCta && <LegacyPreorderCta placement="top" />}</LegacyRevealLead>
+          <LegacyRevealLead items={revealItems}>{legacyCta && <LegacyPreorderCta placement="top" page={isGuide ? "/guides" : "/blog"} />}</LegacyRevealLead>
         ))}
 
       <div className="mt-4">
@@ -608,7 +608,7 @@ export async function ArticleView({ article }: { article: Article }) {
       {/* Radiance pre-order CTA, first placement: above the TL;DR, so it is on
           the first screen of the site's highest-traffic post. */}
       {preorderCta && <RadiancePreorderCta placement="top" />}
-      {legacyCta && !revealsLead && <LegacyPreorderCta placement="top" />}
+      {legacyCta && !revealsLead && <LegacyPreorderCta placement="top" page={isGuide ? "/guides" : "/blog"} />}
 
       {/* Answer-first TL;DR — the block a featured snippet or an AI answer engine
           lifts. Above the fold, above the first ad. */}

@@ -7,6 +7,7 @@ import type { Country } from "@/lib/country";
 import { CheckedAgo } from "@/components/CheckedAgo";
 import { OpenLinkedProduct } from "@/components/OpenLinkedProduct";
 import { SealedWatchButton } from "@/components/SealedWatchButton";
+import { isEbayRetailer, isTcgRetailer, orderPreorderRows } from "@/lib/preorder-rows";
 import { folds, TOP_STORES } from "@/lib/row-filter";
 import {
   headlineOffer,
@@ -87,6 +88,8 @@ import {
 //    not a ranked result, so it claims no price or stock. It is filled only when
 //    no store has an open offer, where eBay sellers are the only route left.
 
+export { orderPreorderRows };
+
 /** Groups with an OPEN offer — what may be priced in structured data or a CTA. */
 export function pricedPreorderGroups(groups: SealedGroup[]): SealedGroup[] {
   return sortByCheapestOpen(groups.filter((g) => g.lowestPriceCents != null && g.listings.length > 0));
@@ -117,25 +120,6 @@ function sortByCheapestOpen(groups: SealedGroup[]): SealedGroup[] {
   return [...groups].sort(
     (a, b) => leadRank(a) - leadRank(b) || (a.lowestPriceCents ?? Infinity) - (b.lowestPriceCents ?? Infinity),
   );
-}
-
-const isEbayRetailer = (retailer: string) => retailer.startsWith("ebay");
-// TCGplayer stands with eBay above the stores (owner, 2026-12-30: "eBay and TCG Play at the very top").
-const isTcgRetailer = (retailer: string) => retailer.startsWith("tcgplayer");
-
-/**
- * The order a product's rows are drawn in: every OPEN eBay row first (cheapest
- * eBay first), then an open TCGplayer row, then everything else in rankOffers' order — open cheapest first,
- * then unknown, then sold out. See the 2026-10-15 note at the top of this file.
- */
-export function orderPreorderRows<T extends SealedOffer & { retailer: string }>(
-  rows: readonly T[],
-  now: number = Date.now(),
-): T[] {
-  const ranked = rankOffers(rows, now);
-  const open = ranked.filter((r) => offerStock(r, now) === "open");
-  const pinned = [...open.filter((r) => isEbayRetailer(r.retailer)), ...open.filter((r) => isTcgRetailer(r.retailer))];
-  return [...pinned, ...ranked.filter((r) => !pinned.includes(r))];
 }
 
 /** The in-page anchor for a product's section, for the page's jump links. */
