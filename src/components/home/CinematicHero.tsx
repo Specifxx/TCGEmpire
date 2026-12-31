@@ -49,7 +49,7 @@ const WAYS: { href: string; label: string; icon: NavIconName }[] = [
   { href: "/tools/deal-finder", label: "Deals", icon: "deals" },
   { href: "/sets", label: "Sets", icon: "news" },
   { href: "/price-guide", label: "Price guide", icon: "prices" },
-  { href: "/decks", label: "Decks", icon: "decks" },
+  { href: "/sealed?type=Booster+Case", label: "Cases", icon: "decks" },
 ];
 
 /** The entrance order of one part of the hero (globals.css `.rb-rise`): each part rises 80ms after the one before. */

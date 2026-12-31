@@ -184,7 +184,7 @@ of deals on several products may name each row's store. `tests/no-price-spotligh
 
 "Cases first as well. Big ticket items"; "a big push for big ticket items worth $600+ like cases". Shop ads open with a sealed item at US$600 or more, then cheaper
 cases, a box between each (`lib/case-first.ts`, the same file on every card site). A box's page and quick view offer the same set's sealed case between the
-price history and the rows (`components/CaseBuy.tsx`): eBay, then TCGplayer. Never guess a case's box count. `tests/case-first.test.ts`.
+price history and the rows (`components/CaseBuy.tsx`): eBay, then TCGplayer. Never guess a case's box count. The home, the cases list and set pages open with cases too. `tests/case-first.test.ts`.
 
 ## Checks
 

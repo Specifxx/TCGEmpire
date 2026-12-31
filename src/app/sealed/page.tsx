@@ -3,6 +3,9 @@ import Link from "next/link";
 import { COUNTRIES, DEFAULT_COUNTRY } from "@/lib/country";
 import { riftboundEbayQuery } from "@/lib/affiliate";
 import { newestReleasedSet, SETS } from "@/lib/constants";
+import { CaseShelf } from "@/components/CaseBuy";
+import { getCaseShelves } from "@/lib/case-shelf";
+import type { Country } from "@/lib/country";
 import { buildSealedView, isFilteredParams, one, sealedQuery, type SealedParams } from "@/lib/sealed-view";
 import { SealedMarketBoard } from "@/components/SealedMarketBoard";
 import { SealedMarketplaceSearches } from "@/components/SealedMarketplaceSearches";
@@ -74,6 +77,7 @@ export default async function SealedPage({ searchParams }: { searchParams: Seale
   // The baseline market's view goes into the HTML (and the JSON-LD); the island
   // fetches any other market's. The same filters, sort and sold-out mark for both.
   const view = await buildSealedView(DEFAULT_COUNTRY, searchParams);
+  const caseShelves = one(searchParams.type) === "Booster Case" ? await getCaseShelves(8) : null;
   const { groups, priceCountry } = view;
   const q = one(searchParams.q).trim();
   const newest = newestReleasedSet();
@@ -194,6 +198,8 @@ export default async function SealedPage({ searchParams }: { searchParams: Seale
           carries the baseline market's (see the island). */}
       {/* Boxes and cases W4 step 2: "Still looking at …?" for a returning visitor, from 2 Jan, bx-only (components/ReturnCard.tsx). */}
       <ReturnCard className="mt-4" />
+      {/* The cases list opens with cases to buy (owner, 2026-12-31: "a big push for big ticket items worth $600+ like cases"). */}
+      {caseShelves && <MarketSlots slots={Object.fromEntries(Object.entries(caseShelves).map(([c, cases]) => [c, <CaseShelf key={c} title="Popular cases to buy today" cases={cases} country={c as Country} page="cases" className="mb-6" />]))} />}
       <SealedMarketBoard baseline={view} query={sealedQuery(searchParams)} />
 
       {/* Riot's drawing-only boxes: facts and imagery are Riot's, prices are the board's search (owner, 2026-11-16). */}
