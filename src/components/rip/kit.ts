@@ -15,6 +15,8 @@ export interface RipPool {
   /** What a reader calls it: "Epic", "Illustration Rare". */
   label: string;
   foil?: boolean;
+  /** Rare to pull but nothing to look at (a showcase common): only its price can make it a hit. */
+  plain?: boolean;
   cards: RipCard[];
 }
 /** `w`: the chance this slot holds a card of `pool`. A slot is one card, so its picks add up to 1. */

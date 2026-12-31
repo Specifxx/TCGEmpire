@@ -137,6 +137,7 @@ function Panel({ src, product, edits, onChange, money, sign, source, title, clos
     const v = (k: string) => base[k] * poolMean(src.pools[k], ours.floor);
     return new Set([...keys].sort((a, b) => v(b) - v(a)).slice(0, FEW));
   }, [keys, base, src, ours]);
+  const some = keys.some((k) => edits?.odds?.[k] == null); // "Double" changes them all: no reason to list them all
   const have = useMemo(() => copies(now.slots), [now]);
   const avgOurs = packValue(src, ours.slots, ours.floor, 1) * p0.packs;
   const avg = packValue(src, now.slots, now.floor, now.sell) * p.packs;
@@ -178,7 +179,7 @@ function Panel({ src, product, edits, onChange, money, sign, source, title, clos
             </div>
           </div>
           <ul className="rp-rates">
-            {keys.filter((k) => !top || every || top.has(k) || edits?.odds?.[k] != null).map((k) => (
+            {keys.filter((k) => !top || every || top.has(k) || (some && edits?.odds?.[k] != null)).map((k) => (
               <Rate key={k} label={src.pools[k]?.label ?? k} base={base[k]} now={edits?.odds?.[k] ?? base[k]} most={mostCopies(src.slots, k)} perBox={p.packs} unit={p.unit} onChange={(v) => put("odds", k, v)} />
             ))}
           </ul>

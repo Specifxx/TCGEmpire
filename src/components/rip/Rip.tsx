@@ -172,7 +172,7 @@ export function Rip({ src, money, sign, source, product, cardLink, boxLink, onEv
     if (k === "sound") sfx.setSound(n.sound);
   };
 
-  const tierFor = useCallback((x: Pull) => tierOf(x.card.cents, odds[x.pool] ?? 1, src.pools[x.pool]?.foil), [src, odds]);
+  const tierFor = useCallback((x: Pull) => tierOf(x.card.cents, src.pools[x.pool]?.plain ? 1 : odds[x.pool] ?? 1, src.pools[x.pool]?.foil), [src, odds]);
   /** The order the cards sit in the hand: the pack's own slot order, rarer cards moved to the back. */
   const hand = useCallback(
     (p: Pull[]) => p.map((x, i) => ({ x, i, r: RANK[tierFor(x)] })).sort((u, v) => u.r - v.r || u.i - v.i).map((o) => o.x),
