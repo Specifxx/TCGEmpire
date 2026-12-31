@@ -31360,3 +31360,10 @@ The live check of the free day of Premium found one site of twenty refused: Warg
 2026-11-19, but `SISTER_PREMIUM_SITES` never listed it, so its browser calls to `/api/sister-premium/*` and `/api/loyalty` got no CORS
 header. It is listed now, and a test fails when a running shared-alert site is missing from the Premium list (BandaiCompare, merged into
 TCG Prices, is the one exception).
+
+## 2026-12-31: Squarespace shops are read under our own name
+
+Topaz Cards' owner said yes in writing and, on 29 November, asked us to use the RiftCompare user agent so our visits can be found in the shop's
+logs. The reader still sent a browser's name. Every Squarespace request, robots.txt included, now says `RiftCompareBot/1.0`
+(`SQUARESPACE_HEADERS`, `tests/squarespace.test.ts`). Other platforms are unchanged. The shop's robots.txt has refused every crawler since about
+5 December, so nothing is read until its owner opens it again.
