@@ -26,6 +26,7 @@ import { TYPE_FACETS, RARITY_FACETS, PRINTING_FACETS, FACET_THIN_THRESHOLD } fro
 import { STORE_PAGES, STORE_THIN_THRESHOLD } from "./store-pages";
 import { buildCardWhere } from "./cards";
 import { getDuplicateCardIds } from "./card-duplicates";
+import { GOOGLE_QUIET_CARDS } from "./google-quiet-cards";
 import { DEFAULT_COUNTRY } from "./country";
 import { hasAnyMarketPrice } from "./market-rows";
 import { staticPageDate } from "./static-page-dates";
@@ -343,7 +344,8 @@ async function cards(): Promise<SitemapEntry[]> {
   ]);
   // Duplicates are still withheld — that is a "two URLs, one card" rule, not a
   // judgement about whether a card deserves an index slot.
-  return rows.filter((c) => !dupes.has(c.id)).map((c) => {
+  // Second copies Google never showed are left out too (lib/google-quiet-cards.ts, 2026-12-31): a frozen list, not a judgement of today's stock.
+  return rows.filter((c) => !dupes.has(c.id) && !GOOGLE_QUIET_CARDS.has(c.slug ?? "")).map((c) => {
     // "Priced" means priced in ANY market we track, not just the baseline one.
     // The card page localises client-side off a single ISR render, so a card with
     // only a UK price still serves a page whose prices moved with today's import
