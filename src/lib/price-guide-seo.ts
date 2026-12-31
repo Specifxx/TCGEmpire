@@ -7,7 +7,7 @@
 // list" / "all riftbound card prices". It never LEADS a title, H1 or
 // description with "Riftbound Card Prices" — the homepage's head term, settled
 // by three audits (tests/keyword-ownership.test.ts) — never says "Card List"
-// (/browse), "Card Values" (/blog/riftbound-card-values) or "Most Expensive"
+// (/browse), "Card Values" (/browse) or "Most Expensive"
 // (the ranking guides), and never names a store count or a set. N is always the
 // live count of rows the clean view lists, never a typed number.
 import type { RawSearchParams } from "./price-guide-query";

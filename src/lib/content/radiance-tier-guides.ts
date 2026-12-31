@@ -301,13 +301,13 @@ Prices are the cheapest in-stock US listing in our data on **23 October 2026**. 
 
 **Base rarity doesn't decide the alt-art price.** The two dearest alt arts, Riven, Broken Blade and Seraphine, Not Alone, have a Rare and an Epic behind them. Nine of the 18 unsigned alt arts are alternates of Rares, nine of Epics.
 
-**One alt art is a signed Legend.** Seraphine, Starry-Eyed Songstress 174a*/167 combines the alternate art with an artist's signature, and on release day only one US store listed it. [The Seraphine signature guide](/blog/riftbound-radiance-seraphine-signature) covers both of her signed printings.
+**One alt art is a signed Legend.** Seraphine, Starry-Eyed Songstress 174a*/167 combines the alternate art with an artist's signature, and on release day only one US store listed it. [The Radiance Signature list](/blog/riftbound-radiance-signature-cards) covers both of her signed printings.
 
 **A $0.31 Showcase is not a mistake in our table,** it is one store's listing: Jarvan IV, Royal Heir 133a was in stock at 24 stores across the six markets on release day, and the US low was below the base Rare's. One-store lows like this tend not to last, so read the full comparison on the card page before you count on it.
 
 ## Release-day prices in every market
 
-Cheapest in-stock listing in local currency, 23 October 2026. The signed Seraphine is left out here; her prices are in [the Seraphine signature guide](/blog/riftbound-radiance-seraphine-signature).
+Cheapest in-stock listing in local currency, 23 October 2026. The signed Seraphine is left out here; her prices are in [the Radiance Signature list](/blog/riftbound-radiance-signature-cards).
 
 | Alt art | US | Australia | UK | Canada | Singapore | EU |
 | --- | --- | --- | --- | --- | --- | --- |
