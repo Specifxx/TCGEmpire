@@ -30,7 +30,7 @@ export function cardAnswer(view: MarketView, opts: { name: string }): string | n
     const n = new Set(open.map((p) => p.retailer)).size;
     const day = dayOf(best.lastSeen);
     return (
-      `${day ? `As of ${day}: ` : ""}${fmt(best.priceCents)} at ${best.retailerName} is the cheapest in-stock price in ${adjective} stores for ${opts.name}. ` +
+      `${day ? `As of ${day}: ` : ""}${fmt(best.priceCents)} is the lowest in-stock price in ${adjective} stores for ${opts.name}. ` +
       `${n} ${n === 1 ? "store" : "stores"} we track ${n === 1 ? "has" : "have"} it in stock.`
     );
   }
@@ -39,7 +39,7 @@ export function cardAnswer(view: MarketView, opts: { name: string }): string | n
     const last = gone[0];
     const day = dayOf(last.lastSeen);
     return (
-      `${fmt(last.priceCents)} at ${last.retailerName}${day ? ` on ${day}` : ""} was the last ${adjective} store price we saw for ${opts.name}. ` +
+      `${fmt(last.priceCents)}${day ? ` on ${day}` : ""} was the last ${adjective} store price we saw for ${opts.name}. ` +
       `No ${adjective} store we track has it in stock right now.`
     );
   }

@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getMarketIndex, type MarketIndex, type IndexConstituent } from "@/lib/market-index";
-import { COUNTRY_LIST, type Country } from "@/lib/country";
+import type { MarketIndex, IndexConstituent } from "@/lib/market-index";
+import { loadMarketReport, longDay, reportDay, reportLead } from "@/lib/market-report";
 import { formatMoney } from "@/lib/format";
 import { cardHref } from "@/lib/card-url";
 import { SITE_URL } from "@/lib/site";
 import { pageAlternates, siteOpenGraph } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { CopyCredit } from "@/components/CopyCredit";
 import { getFamilyFeeds } from "@/lib/family";
 import { clusterSisters, familyMoney } from "@/lib/family-network";
 
@@ -51,17 +52,30 @@ function movers(idx: MarketIndex, dir: 1 | -1, n = 3): IndexConstituent[] {
 
 export default async function MarketReportPage() {
   const family = await getFamilyFeeds("1d");
-  const results = await Promise.all(
-    COUNTRY_LIST.map(async (c) => ({ info: c, idx: await getMarketIndex(c.code as Country).catch(() => null) })),
-  );
-  const markets = results.filter((r): r is { info: (typeof COUNTRY_LIST)[number]; idx: MarketIndex } => !!r.idx);
-  const asOfMs = Math.max(0, ...markets.map((m) => m.idx.points[m.idx.points.length - 1]?.t ?? 0));
-  const asOf = asOfMs ? new Date(asOfMs) : new Date();
-  const month = MONTH(asOf);
-  const asOfLabel = asOf.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+  const markets = await loadMarketReport();
+  const day = reportDay(markets);
+  const month = MONTH(day ?? new Date());
+  const url = `${SITE_URL}/market/report`;
+  const datasetLd = day && {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    "@id": `${url}#dataset`,
+    name: `Riftbound market report, ${month}`,
+    description: `Price index of the most-searched Riftbound single cards in ${markets.length} markets, each in its own currency, with its 7, 30 and 90-day change and how many cards rose or fell.`,
+    url,
+    creator: { "@type": "Organization", name: "RiftCompare", "@id": `${SITE_URL}/#org`, url: SITE_URL },
+    license: `${url}#quote`,
+    isAccessibleForFree: true,
+    temporalCoverage: `${markets.map((m) => m.idx.startDay).sort()[0]}/${day.toISOString().slice(0, 10)}`,
+    dateModified: day.toISOString().slice(0, 10),
+    spatialCoverage: markets.map((m) => m.info.label),
+    variableMeasured: ["Index level (base 100)", "7-day change", "30-day change", "90-day change"],
+    distribution: { "@type": "DataDownload", encodingFormat: "text/csv", contentUrl: `${url}.csv` },
+  };
 
   return (
     <div className="mx-auto max-w-4xl">
+      {datasetLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(datasetLd) }} />}
       <Breadcrumbs
         trail={[
           { name: "Market", href: "/market" },
@@ -69,11 +83,16 @@ export default async function MarketReportPage() {
         ]}
       />
       <h1 className="font-display text-3xl font-extrabold text-white">Riftbound market report, {month}</h1>
+      {day && (
+        <p data-answer className="mt-2 max-w-3xl leading-relaxed text-slate-200">
+          {reportLead(markets, day)}
+        </p>
+      )}
       <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-400">
         How Riftbound single-card prices moved in each market we track, in that market&apos;s own currency. Each figure
         is the <Link href="/market" className="text-brand-400 hover:underline">RiftCompare Index</Link>: a weighted
         basket of the most-searched cards, priced at the cheapest in-stock offer across every store we compare there.
-        Data as of {asOfLabel}.
+        {day && <> Data as of {longDay(day)}.</>}
       </p>
 
       {markets.length === 0 ? (
@@ -114,7 +133,8 @@ export default async function MarketReportPage() {
           </div>
           <p className="mt-2 text-xs text-slate-500">
             Each market&apos;s index starts at 100 on its own first day and is quoted in its own currency, so compare the
-            percentage changes across markets, not the index levels.
+            percentage changes across markets, not the index levels.{" "}
+            <a href="/market/report.csv" className="text-brand-400 hover:underline">Download this table (CSV)</a>
           </p>
 
           <h2 className="mt-10 text-xl font-extrabold text-white">Biggest movers this week, by market</h2>
@@ -168,7 +188,7 @@ export default async function MarketReportPage() {
                 <span className="text-slate-500">on {site.name}</span>
                 {top ? (
                   <p className="mt-1 text-slate-400">
-                    Best US store deal today: {top.title}, <span className="num text-slate-200">{familyMoney(top.cents, top.currency)}</span> at {top.store} ({top.savingPct}% under the {top.refLabel}).
+                    Best US store deal today: {top.title}, <span className="num text-slate-200">{familyMoney(top.cents, top.currency)}</span> ({top.savingPct}% under the {top.refLabel}).
                   </p>
                 ) : null}
               </li>
@@ -177,10 +197,12 @@ export default async function MarketReportPage() {
         </ul>
       </section>
 
-      <section className="card-surface mt-10 p-5 text-sm leading-relaxed text-slate-400">
+      <CopyCredit className="mt-10" text={`RiftCompare, Riftbound market report, ${month}: ${url}`} />
+
+      <section id="quote" className="card-surface mt-4 p-5 text-sm leading-relaxed text-slate-400">
         <h2 className="font-bold text-white">Quote these numbers</h2>
         <p className="mt-2">
-          Anyone may quote this report with a link to <span className="select-all text-slate-300">{`${SITE_URL}/market/report`}</span>.
+          Anyone may quote this report, or reuse its <a href="/market/report.csv" className="text-brand-400 hover:underline">table</a>, with a link to it.
           Developers and Discord bots can read the same prices from the free{" "}
           <Link href="/api/docs" className="text-brand-400 hover:underline">price API</Link>, and stores and creators can
           show a live price on their own site with an <Link href="/embed" className="text-brand-400 hover:underline">embed</Link>.

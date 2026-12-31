@@ -1,0 +1,33 @@
+/* The day-of-Premium row (DayBar.tsx): one quiet line with a thin bar. Colours are plans.css's own; every state is the same height. */
+.pl-daily { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 18px; width: 100%; border: 1px solid var(--p-line); border-radius: 12px; padding: 12px 16px; min-height: 88px; color: var(--p-ink); text-align: left; }
+.pl .pl-daily-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 12px; font-size: 0.95rem; line-height: 1.35; }
+.pl .pl-daily-top b { font-weight: 650; }
+.pl .pl-daily-top span { font-size: 0.82rem; color: var(--p-mut); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pl-daily-bar { display: block; height: 6px; margin: 7px 0 6px; border-radius: 6px; background: var(--p-line); overflow: hidden; }
+.pl-daily-bar i { display: block; height: 100%; border-radius: 6px; background: var(--p-ink); transition: width 0.5s ease-out; }
+.pl .pl-daily-line { min-height: 1.4em; font-size: 0.85rem; line-height: 1.4; color: var(--p-mut); }
+.pl-daily-act { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; min-width: 104px; }
+.pl .pl-daily-act button, .pl .pl-daily-act a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; border: 1px solid var(--p-line); border-radius: 10px; background: none; padding: 7px 16px; font-size: 0.92rem; font-weight: 600; white-space: nowrap; color: var(--p-ink); }
+.pl .pl-daily-act .is-main { border-color: var(--p-ink); background: var(--p-ink); color: var(--p-bg); }
+.pl .pl-daily-act .is-main:hover { opacity: 0.88; }
+.pl-daily-done { display: block; text-align: right; font-size: 0.88rem; font-weight: 600; line-height: 1.35; }
+.pl-daily-done small { display: block; font-size: 0.8rem; font-weight: 450; color: var(--p-mut); }
+.pl .pl-daily-more { display: none; }
+.pl-daily-dot { display: inline-block; flex: none; width: 8px; height: 8px; margin-left: 5px; border-radius: 50%; background: currentColor; vertical-align: middle; }
+.pl-daily-dot.is-pin { position: absolute; right: -2px; bottom: -2px; margin: 0; background: #16a34a; } /* on the edge of a light or a dark button: a colour that shows on both */
+a:has(> .pl-daily-dot.is-pin) { position: relative; }
+@media (min-width: 768px) {
+  .pl-daily:has(.pl-daily-more) { grid-template-columns: minmax(0, 1fr) auto auto; }
+  .pl .pl-daily-more { display: inline; order: 1; font-size: 0.82rem; color: var(--p-mut); text-decoration: underline; text-underline-offset: 3px; }
+  .pl .pl-daily-act { order: 2; }
+}
+@media (max-width: 479px) {
+  .pl-daily { gap: 4px 12px; padding: 11px 12px; min-height: 102px; }
+  .pl-daily-act { flex-direction: column; }
+  .pl .pl-daily-act button, .pl .pl-daily-act a { padding: 7px 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .pl-daily-bar i { transition: none; } }
+.pl-daily-plans { max-width: 720px; margin: 22px auto 0; }
+/* On a home page: the page's own column, no wider than a line of text needs. */
+.pl-daily-home { max-width: 768px; margin-left: auto; margin-right: auto; }
+.pl-daily-gap { margin-top: 28px; margin-bottom: 28px; }

@@ -32,10 +32,10 @@ test("half price is the price's cents halved, rounded so the charge rounds down"
   assert.equal(999 - introAmountOffCents(999), 499, "Premium $9.99 → $4.99");
   assert.equal(introAmountOffCents(499), 250);
   assert.equal(499 - introAmountOffCents(499), 249, "Plus $4.99 → $2.49");
-  // …and on today's (2026-09-26) prices, should the env ever re-arm the offer.
-  assert.equal(tierIntroMonthlyAmount("premium"), "$2.49", "$4.99 again from 2026-11-05");
+  // …and on today's prices, should the env ever re-arm the offer.
+  assert.equal(tierIntroMonthlyAmount("premium"), "$2.99", "$5.99 since 1 January 2027");
   assert.equal(tierIntroMonthlyAmount("plus"), "$1.49");
-  assert.equal(introPriceLine("premium"), "$2.49/mo for your first 3 months, then $4.99/mo");
+  assert.equal(introPriceLine("premium"), "$2.99/mo for your first 3 months, then $5.99/mo");
   assert.equal(INTRO_MONTHS, 3);
 });
 

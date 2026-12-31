@@ -11,10 +11,10 @@ const row = (retailer: string, retailerName: string, priceCents: number, inStock
   lastSeen: "2026-12-16T03:00:00.000Z", buyHref: "https://example.com", policyUrl: null,
 });
 
-test("names the cheapest STORE, the place and the day; eBay and Amazon never", () => {
+test("gives the lowest store price without naming a store, the place and the day; eBay and Amazon never", () => {
   const v = computeMarket([row("ebay_us", "eBay", 900), row("amazon_us", "Amazon", 950), row("storea", "Store A", 1200), row("storeb", "Store B", 1500)], "US");
   const s = cardAnswer(v, { name: "Jinx, Rebel (OGN 1)" })!;
-  assert.match(s, /^As of 16 Dec 2026: US\$12\.00 at Store A is the cheapest in-stock price in US stores for Jinx, Rebel \(OGN 1\)\. 2 stores we track have it in stock\.$/);
+  assert.match(s, /^As of 16 Dec 2026: US\$12\.00 is the lowest in-stock price in US stores for Jinx, Rebel \(OGN 1\)\. 2 stores we track have it in stock\.$/);
   assert.doesNotMatch(s, /eBay|Amazon/);
 });
 
@@ -29,7 +29,7 @@ test("the price and the day come before the name, so a long name never pushes th
 
 test("sold out: the last store price, labelled as last seen; eBay-only or nothing: no sentence", () => {
   const v = computeMarket([row("ebay_us", "eBay", 900), row("storea", "Store A", 1200, false)], "US");
-  assert.equal(cardAnswer(v, { name: "X" }), "US$12.00 at Store A on 16 Dec 2026 was the last US store price we saw for X. No US store we track has it in stock right now.");
+  assert.equal(cardAnswer(v, { name: "X" }), "US$12.00 on 16 Dec 2026 was the last US store price we saw for X. No US store we track has it in stock right now.");
   assert.equal(cardAnswer(computeMarket([row("ebay_us", "eBay", 900)], "US"), { name: "X" }), null);
   assert.equal(cardAnswer(computeMarket([], "US"), { name: "X" }), null);
 });

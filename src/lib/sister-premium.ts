@@ -64,6 +64,9 @@ export const SISTER_PREMIUM_SITES: PremiumSite[] = [
   // FigureCompare (2026-12-19, owner: Premium and accounts on the new and smaller sites): sign-in and Premium (no pop-ups for members). Its
   // alerts stay in the shared alert service as before; the sign-in email is quiet (never names RiftCompare), from its alert-site entry.
   { key: "figure", name: "FigureCompare", url: "https://figurecompare.com", oldHosts: ["www.figurecompare.com"] },
+  // WargameCompare (2026-12-31): its sign-in and Premium pages shipped on 2026-11-19 with the other sites but it was never added here, so
+  // every sign-in, plan and day-of-Premium call from it was refused by CORS. tests/sister-premium.test.ts now holds the two lists together.
+  { key: "wargame", name: "WargameCompare", url: "https://wargamecompare.com", oldHosts: ["www.wargamecompare.com"] },
   // CamCompare (2026-12-19, owner: "connect it as well"): Premium on the shared account next to its own community sign-in (magic links, its
   // own database), which is unchanged. Apex url with the www host as an old host: the canonical host is www.camcompare.app, and an origin's
   // www is dropped before matching. Sign-in only and quiet (SIGN_IN_ONLY_BRANDS).

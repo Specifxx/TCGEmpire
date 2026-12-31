@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { hasSquarespaceConsent, parseSquarespacePage } from "../src/lib/squarespace";
+import { SQUARESPACE_HEADERS, fetchSquarespaceStoreProducts, hasSquarespaceConsent, parseSquarespacePage } from "../src/lib/squarespace";
 import { SEALED_ONLY_SHOPIFY } from "../src/lib/sealed-stores";
 import { RETAILERS } from "../src/lib/retailers";
 
@@ -74,5 +74,28 @@ test("Squarespace stores are read only with the owner's recorded written consent
   for (const s of stores) {
     assert.ok(hasSquarespaceConsent(s), `${s.key}: squarespace store without squarespaceConsent`);
     assert.ok((s.sealedCollections ?? []).length > 0, `${s.key}: no shop paths`);
+  }
+});
+
+test("Squarespace: every request names RiftCompare, robots.txt included, and a closed robots.txt stops the read", async () => {
+  const real = globalThis.fetch;
+  const seen: { url: string; ua: string }[] = [];
+  let robots = "User-agent: *\nDisallow: /config";
+  globalThis.fetch = (async (url: string | URL, init?: RequestInit) => {
+    seen.push({ url: String(url), ua: new Headers(init?.headers).get("user-agent") ?? "" });
+    return String(url).endsWith("/robots.txt") ? new Response(robots) : new Response(JSON.stringify({ ...MODERN, pagination: undefined }));
+  }) as typeof fetch;
+  try {
+    const store = { ...SEALED_ONLY_SHOPIFY.find((s) => s.key === "topazcards")!, base: "https://open.example" } as any;
+    assert.ok((await fetchSquarespaceStoreProducts(store, ["/shop/riftbound"])).length > 0);
+    assert.equal(seen.length, 2);
+    for (const r of seen) assert.match(r.ua, /^RiftCompareBot\/1\.0 \(\+https:\/\/riftcompare\.com/, r.url);
+    assert.match(SQUARESPACE_HEADERS["User-Agent"], /RiftCompare/);
+    robots = "User-agent: *\nDisallow: /";
+    seen.length = 0;
+    assert.deepEqual(await fetchSquarespaceStoreProducts({ ...store, base: "https://closed.example" }, ["/shop/riftbound"]), []);
+    assert.equal(seen.length, 1);
+  } finally {
+    globalThis.fetch = real;
   }
 });

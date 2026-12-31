@@ -31205,6 +31205,251 @@ The live check after the Premium release found that on sites whose phone header 
 still only opened a list. The owner asked for the page ("if I click on it, it should take me to the page"), so the word is now a link to
 `/premium` and only the arrow beside it opens the list (`PremiumMenuList`, `tests/premium-menu-phone.test.ts`).
 
+## 2026-12-30 A free day of Premium for coming back (owner)
+
+"I think we need a better loyalty system ... we could also give out premium to, the most loyal users ... there should be like a progress bar
+towards like 1 day of premium, and they can claim it ... across our websites."
+
+- **The reward:** 1 day of Premium for 28 points, which is exactly seven check-ins in a row from nothing (1+2+...+7). At most one a Sydney week
+  (`premium-day:<Monday>`, unique per account), so the most a member can earn is about five days a month. This replaces the 6 December rule that
+  Premium is only ever bought, for this reward alone: invites, forms and campaigns still grant none.
+- **Not for link clicks.** The owner also asked to reward members who press a lot of our links. Amazon bans any reward for using its links and
+  eBay allows it only with written approval, which we do not have, so points are for coming back and helping.
+- **The bar** (`components/plans/DayBar.tsx`, the same file on every site): one slim row on the home page under the ads, at the top of Member
+  rewards, and on /premium. It is served as the signed-out row and every state is as tall, so nothing moves. The check-in stays a press: giveaway
+  rules count it as one. The answer is kept in the browser for an hour. A small dot on the account button says today's check-in is waiting.
+- **A day is kept as a pass** (`grantEarnedDays`): it ends, nothing renews, the 7-day trial is not used up, and the member can still buy while it
+  runs. Stripe is asked only when Claim is pressed, and a live subscription, trials included, is refused.
+- A member on a plan sees their streak and level instead of the bar.
+- Ops check "Member check-ins" (`loyalty:checkins`): amber after 30 hours without one on any site. Read on 27 January: members checking in 7+ days a
+  month, claims, and how many who claimed went on to buy.
+
+## 2026-12-30 · Legacy's card gallery is a page of its own, with the leaks in it (owner)
+
+"We got to have like a card gallery that has pretty much all the leaks that is formatted in a much nicer way. We crop the images ... and we
+boost the resolution ... and those have to be indexed as well ... riftbound legacy leaks or riftbound legacy card gallery."
+
+- **`/sets/legacy/gallery` is canonical to itself and in the sitemap, with its pictures.** The one exception to "one page per set in Google"
+  (2026-10-27): "riftbound legacy leaks" had 597 impressions in 30 days with no page of ours made for it, and the galleries that rank leave the leaks
+  out. The spoilers post keeps "spoilers" (day by day) and the Legends guide keeps what each Legend does. After release the ordinary priced
+  gallery fills the same address. Read about 28 February 2027: if Google splits a search between it and `/sets/legacy`, fold it back.
+- **Leaks live in their own file** (`lib/reveals/legacy-leaks.ts`), labelled on every tile, never in the reveal log, the catalogue or a price,
+  and drop out when Riot shows the card. Only what is already public.
+- **Pictures.** The leaked photos were taken at an angle: each card is squared up by its four corners. Every reveal gets a 1200 px copy from
+  its original (~744 px) with Real-ESRGAN, blended 55/45 with a plain enlargement, because the model alone repainted eyes and small type.
+  Nothing is drawn in: a corner the photo misses stays blank, and the page says how the pictures were made.
+- `components/launch-gallery/` names no game and is copied to the sister sites; only the first CSS block differs.
+
+## 2026-12-30 · No page spotlights the best price or the store that has it (owner)
+
+"we should not have like an area saying like just specifically spotlighting the best price, like buy from, like cheapest at this site [...] It should be like
+a non-biased price row where you have all the price rows, and we still just have eBay and TCG Play at the very top [...] I think it should be like global
+standard."
+
+- Gone everywhere: a box, sticky bar, button, tile line, answer sentence, FAQ answer, share text or link picture that names one store as the cheapest.
+- In their place: "From $X · N stores" and a link to the price rows. On a phone the bar at the bottom says "See all prices" and goes to the rows.
+- Kept: the rows themselves with the small Best price tag, paid rows on top, lists of deals on several products, carts and basket plans, price alerts.
+- `/legacy-preorders` and every sale page: the summary box with one store and its button is gone; the stores table follows straight on.
+- Expect fewer one-tap clicks to stores from the release date: the short cuts to one store are gone. It is not a fault.
+- `tests/no-price-spotlight.test.ts`.
+
+**Later the same day.** The live check found the sealed page's answer line still naming one store ("US$39.99 at The Castle Games"): the sentence is
+built in `lib/sealed-answer.ts`, which the page test does not read. The answer lines (sealed, sold-out card, first line of the lists, most searched card),
+the first FAQ answer and the share texts now give the price, the day and how many stores have it, and name none (`tests/first-line.test.ts`).
+
+## 2026-12-30 · TCGplayer's listings lead every page: down the sides on computers, under the title elsewhere (owner)
+
+"Why are the TCGPlayer ads listings at the bottom of every page. They should be higher up or on the sides." And: "for pages like the homepage where we
+already have the ads we should probably put it on the sides."
+
+- **Why they were at the bottom:** on 21 December the side rails and the top banner went off ("too much of us, repels people"), which left only the block
+  under each page's content. This entry reverses the rails half of that day; the banner above the title stays gone.
+- **Where the window has room for them: the two side rails** are on again, on every page. They stand still (never follow the scroll). On a home page
+  they start under the hero and its two shop ads, which already carry the listings there (`lib/use-rail-top.ts`).
+- **Narrower (phones, tablets, small laptops): one compact strip right under the page's title**, before the list, and no second one below it.
+- **Item pages on computers:** a smaller photo and name, so TCGplayer's own listings under them are in the first screen.
+- Watch: people leaving after one page, and TCGplayer clicks per 100 visits, against 21-30 December. Undo: the two switches (`GUTTER_ADS_ON`, `PHONE_TOP_ON`).
+
+## 2026-12-30 · The Premium page has one order (owner: "the scroll organisation is messy")
+
+Every feature was told twice before the plans, and the plans started more than six screens down on a computer. The page is now, on every site:
+
+- The offer with the price note; "What Premium does"; the four plans; "Not ready for a plan?" (the ways in without one); "Every feature, by plan" with the
+  folded comparison under it; the questions. One heading each, one gap between them.
+- The scroll show keeps the list of its features in view and changes only what is inside one still card. One feature leaves before the next arrives, and each
+  takes about half a screen of scroll. A screen under 620px high, no scripts or reduced motion: plain cards one under the other.
+- `PremiumShow.tsx` and `show.css` are the same files on every site (OP Compare's import differs). `tests/premium-open.test.ts` pins the order.
+
+## 2026-12-30 · eBay's ads get the attention TCGplayer's had (owner)
+
+"Why are we sending triple the buy clicks to TCGPlayer than eBay can we fix that pls - get more eBay ads more attention"
+
+- eBay's row was already first in every price list, and most boxes have an eBay listing, so neither was the cause. What was: TCGplayer's listings came first
+  in the home page's ads and the "Suggested for you" panel, and eBay's tiles in the quick view and on product pages had no button.
+- Each eBay tile there now shows its name, price and a solid "View on eBay" button (`QuickAds.tsx`).
+- eBay comes first in the home page's ads and in "Suggested for you" (`mixStores`, the same file on every card site); the two still take turns.
+- The tg1 test ended on 30 December, three days early: half of all visitors saw TCGplayer's row lit up in blue, and eBay's never was.
+- No row moved, no price changed, no eBay call was added, and nothing names a cheapest shop. TCGplayer keeps every spot it has: the aim is more eBay
+  clicks, not fewer TCGplayer ones. Read both together two weeks after release.
+- **The new side rails and the strip under the title carry both shops:** eBay on the left with a solid button, TCGplayer on the right; in the strip they take
+  turns, eBay first, and each tile names its shop. eBay's tiles are the live listings the rails' own request already brings; with fewer than five, TCGplayer keeps both sides. No eBay call added, and the strip keeps its height, so nothing moves.
+- `tests/ebay-attention.test.ts`.
+
+## 2026-12-30 · eBay keeps its place on a set that has no eBay listings yet
+
+The live check after the release found Riftbound's Legacy page with TCGplayer on both sides and in the whole strip: the ads ask for the page's own set, and
+Legacy has no eBay listings before it is out. `/api/mini-picks` now tops a set up from other sets' stored listings (the set the site leads with, then the
+newest released ones), per market and only to the five a side rail holds, so the page's own listings always show (`lib/ebay-top-up.ts`). No eBay call added.
+It also covers the days when Legacy becomes the set every page leads with. `tests/ebay-attention.test.ts`.
+
+## 2026-12-30 · A one-tap credit line on news posts and card galleries
+
+Outside sites link to us for dated news (the November ban list) and card pictures, and some of those credits name us with no address.
+`CopyCredit` on every blog post, Legacy's gallery and each set's gallery copies the page's name and address in one tap. Guides do not
+have it. Asking by email stays off (owner, 4 November).
+
+## 2026-12-30 · Our widgets' credit line is our name, nofollow
+
+Google counts a keyword-rich, followed link handed out inside a widget as link spam, and every snippet we gave away had one ("X price on
+RiftCompare"). The line under each widget now names only RiftCompare, with `rel="nofollow"`, and so does the store badge. It still brings readers; it no
+longer asks search engines for anything. Links worth having come from pages people quote, not from widgets.
+
+## 2026-12-30 · The Gift of the Rift article says what the bundle costs (owner: "take a look at google trends and lets target some important keywords")
+
+"Gift of the Rift" was the fastest-rising Riftbound search on Google Trends this month (US), and our article still said Riot had not given a price. It now
+opens with Riot's US$109 (its 22 October 2026 announcement) and what the stores we compare asked on 30 December, by market, and links the bundle's own page for
+today's prices. Same address, no new page. The table is dated on the page: it is a reading of that day, not a live block.
+
+## 2026-12-31: Rift quick view holdout (qv0) ended early, quick view stays
+
+The ops monitor flagged rc-qv0 red (per visit). Read per visitor (Vercel, 29-31 Dec): "off" (tap goes to the product page) had buy
+clickers 28 of 103 seen visitors (27%) against 48 of 119 (40%) with the quick view, paid 12 vs 26, TCGplayer 5 vs 15. That is p about
+0.04, above the cut rule's 0.01, but every goal points the same way and the owner asked to decide now (29 Dec) and to take our
+recommendation (30 Dec). QV0_END = 2026-12-31 00:00Z: everyone gets the quick view. No Dex/MTG holdout follows (it was only to run if
+"off" won).
+
+## 2026-12-31 · Legacy's articles open with the box's price rows (owner: "let's go with this")
+
+In the week to 29 December, 149 sampled phone visitors landed on a Rift guide and 5 pressed a buy link (3%), while about a third of the visitors of
+/legacy-preorders did. The Legacy guides already had a price line near the top, but nothing on it could be bought: it led to another page. On every
+legacy-tagged article the top block is now the booster box's first rows in the visitor's market: eBay (a search with no price where it has no listing),
+TCGplayer, then three stores, in the pre-order table's own order, and a link to every other offer. No store is singled out. The line stays on /sets/legacy, which has its own rows, and
+where a market has no open offer. No new query: the loaders are the ones the line already used. `lib/radiance-cta.ts` `getSetBoxRows`, buy_click surface
+`legacy_guide_rows`, `tests/legacy-box-line.test.ts`. Read it about two weeks after release against the 3%.
+
+## 2026-12-31 · A fast scroll speeds the home page's scroll animations up and skips none (owner)
+
+"if I scroll relatively or moderately fast then it skips a lot of the animations which sucks - it should just speed it up but not skip them".
+Measured: even a steady 500 pixels a second showed step 1 and then nothing until the scroll rested, because a passing scroll was kept from
+changing anything (2026-12-29) and then went straight to the last. That rule is gone.
+
+- `components/home/use-moving-stage.ts` (the same file on every site): the steps follow the scroll one after another, up or down, none left out.
+  When the scroll is quicker than they are, every animation on the stage runs quicker (its playback rate, at most 6 times, no step under 240 ms)
+  and is back at its calm pace once it has caught up. A tap still goes straight there; reduced motion is unchanged.
+- The stage stands still a little longer (56% of a screen for a step of the story, was 42; 44% for a board of moving prices where there is one,
+  was 38), so that a quick scroll has room for all of them.
+- The story's search results had been there before the search was typed (the CSS variable they wait for was out of their reach). They now arrive as
+  it is typed, and the typing is a fifth quicker.
+- Checked at 500 to 5,000 pixels a second, with thumb flicks on a slowed phone and with a wheel: every step shows up to about 1,500 a second and
+  on repeated flicks. A single sweep of three or more screens a second can carry the stage off the screen before its last step.
+  `tests/price-story.test.ts`.
+
+## 2026-12-31: WargameCompare joins the Premium sites it was left out of
+
+The live check of the free day of Premium found one site of twenty refused: WargameCompare has had sign-in and Premium pages since
+2026-11-19, but `SISTER_PREMIUM_SITES` never listed it, so its browser calls to `/api/sister-premium/*` and `/api/loyalty` got no CORS
+header. It is listed now, and a test fails when a running shared-alert site is missing from the Premium list (BandaiCompare, merged into
+TCG Prices, is the one exception).
+
+## 2026-12-31 · Cases first, and a push for items at US$600 and up (owner)
+
+"More booster boxes and cases need buy click links pls. We need to advertise those. Cases first as well. Big ticket items. One case purchase can reach
+out entire day target." Then: "we need a big push for big ticket items worth $600+ like cases and try to get the buy_clicks there and users to purchase
+those items."
+
+- **One rule for every shop ad** (`lib/case-first.ts`, the same file on every card site): sealed items at US$600 and up lead, then cheaper cases, a box or
+  another product between each; anything past US$4,000 waits at the end. The home page's ads show a case in one shop and a box in the other. "Suggested for
+  you" and the browse row follow the same order. It replaces "nobody is met by a US$1,000 case first".
+- **"Get the sealed case"** (`components/CaseBuy.tsx`): on a box's page and in its quick view, one slim band between the price history and the price rows, with
+  a buy button at eBay and one at TCGplayer. Everyone sees it. The same set's case only; each price is that shop's own, in its own currency, or "See price".
+  A price per box appears only when the case's own title says how many boxes it holds. Tagged Ad; never a store row, "the cheapest", an alert or the feed.
+- Every case's ad tile says "Case" on the photo, because the name under it is cut off and a US$700 case read as a dear box.
+- "Booster Display Case" was read as a storage case, so those cases ranked as boxes (`lib/sealed-rank.ts`). Fixed. So is
+  the count: "Vol.2 - Booster Box Case" read as two boxes, and the box price came out wrong.
+- The band replaces the case line that was to start on 2 January and the plain case link under the ads. Test cm1 (Dex and MTG) is removed from the reader: it never ran.
+- No eBay call was added and no price changed. Read it by `buy_click` / placement `case-buy` and tier `case`, mid-January.
+- `tests/case-first.test.ts`, `tests/case-buy.test.ts`.
+- **Round two, the same day (owner: "the big push for this shouldn't just be for TCG prices, but for all of our TCG websites"):** "Cases" is a way in under
+  the home search and, where three real cases can be bought, the first board of "See what's moving"; the cases list and a set's page open with sealed cases, each
+  with its own eBay and TCGplayer button and tag. US$600 and up first, then what most stores have; none past US$4,000; with none to buy, nothing is drawn.
+
+## 2026-12-31: Squarespace shops are read under our own name
+
+Topaz Cards' owner said yes in writing and, on 29 November, asked us to use the RiftCompare user agent so our visits can be found in the shop's
+logs. The reader still sent a browser's name. Every Squarespace request, robots.txt included, now says `RiftCompareBot/1.0`
+(`SQUARESPACE_HEADERS`, `tests/squarespace.test.ts`). Other platforms are unchanged. The shop's robots.txt has refused every crawler since about
+5 December, so nothing is read until its owner opens it again.
+
+## Second copies of a card leave Google's list (2026-12-31)
+
+Bill: "lets cut down on stuff to make our SEO better - less is more". RiftCompare is our strongest site in Google (1,246 of 2,598 listed addresses shown in 28 days), so this is a
+light trim: 295 card pages that are a second or third printing of a card, that Google had not shown once in 90 days, while another page of the same card stays.
+
+- `src/lib/google-quiet-cards.ts` is a frozen list. The page says noindex to Google by name only and leaves `/sitemaps/cards.xml`; it stays live, linked from `/cards/all`
+  and open to every other engine.
+- Never by stock or price: that was the old rule `tests/card-always-indexable.test.ts` removed. No Legacy card, no card under 60 days old, and no card loses its last page.
+- 392 never-shown pages that are a card's only page were left alone. Sets, sealed, guides, stores and the launch pages are untouched. To give a page back, delete its line.
+
+## 2026-12-31: Edit values, and a pack that opens like a pack (owner: "a little button where it says like edit values ... adjust the calculators based on people's own odds"; "make it feel like a real pack opening experience")
+
+- `components/rip/` is ONE kit, the same files on every site with a pack opener (first copy: `compare-empire/ripthebox`; change it there first). The site's own part is
+  `lib/rip-source.ts` (cards, slots, price) and the colours on `.rip` in `globals.css`.
+- `/games/pack-sim`: a box of packs, a foil pack you tear by swiping, cards turned one by one, a hit kept face down until pressed. Sound, Fast and Motion are switches;
+  reduced motion turns the 3D off. The wrapper is our own drawing: never Riot's art or logo. The set's cards come once from `/api/games/pack-pool` (held by the CDN) and
+  every pack is dealt in the browser; `/api/games/pack` stays for tabs still open.
+- **Edit values** (simulator and `/tools/box-ev`): odds of each rarity, packs, price paid, smallest card worth counting, what cards sell for. Riot's rates and our two
+  estimates stay the defaults, sit beside every changed value, and come back with one press. Kept in the visitor's browser per set and shared by both pages. What a slot
+  holds most often fills what is left, so a slot always sums to 1. The calculator's default numbers did not change.
+- Events: `pack_sim_*` as before. `tests/rip-kit.test.ts` (the same file on every site), `tests/rip-source.test.ts`.
+
+## 2026-12-31 · CI build uses the runner's own PostgreSQL
+
+AWS's public mirror refused the postgres image ("Data limit exceeded") as Docker Hub had on 16 December, so every CI build failed before its first step. `ci-build.yml`
+now starts the PostgreSQL that comes with the runner and makes its own empty database: the same throwaway, local-only database, with nothing to pull.
+
+## 2026-12-31: The collection opens as a binder (owner)
+
+Bill: "for the collection as well, I kind of want it to like, feel like a binder ... You can kind of like click on a button and it opens it as a
+binder and like makes it look nice." `/portfolio` has an "Open my binder" button: a cover that opens, pages that turn by drag, arrow or key, nine card
+pockets or four box pockets a page, set tabs, and a card that comes out of its pocket with its links. The list below is unchanged.
+
+- `components/binder/Binder.tsx`, `binder.css` and `lib/binder.ts` are the same files on all 11 card sites with a collection: change every copy. `components/binder/PortfolioBinder.tsx` hands it the holdings the page already drew;
+  the binder fetches and prices nothing of its own.
+- It never opens by itself. Motion is transforms only, no blur or mask (they lag phones), and off for reduced motion. The phone's Back button closes it.
+- A sheet's `z-index` is React's: a drag must put its own value back, never "", or a sheet let go half way drops under the pile.
+- Event `binder_open` (items). `tests/binder.test.ts`.
+
+## 2026-12-31: Twenty quiet articles, and a report worth quoting
+
+Bill: "lets continue to make changes to get more SEO and AEO authority keeping in mind the low value content and spam filters". RiftCompare had 142 articles; about 40 had
+no Google click in 90 days, and many answered a question a stronger page already answers.
+
+- **Twenty folded, none lost.** Each old address 301s to the stronger page on the same question (`next.config.js`), and what only the weaker one had moved there: the
+  dated Signature and overnumbered price tables, the marketplace checklist and red flags, the three conversion fees, a rip-or-buy table. Before writing a new article, look
+  for the page that already answers it and improve that one.
+- Kept on purpose though quiet: the country buying guides (one hreflang cluster), each set's contents guide, the September and November ban posts, every Legacy page.
+- **`/market/report` is the page to be quoted.** It opens with the 30-day change in every market and its date, carries Dataset markup, a credit line, and
+  `/market/report.csv`: index levels, changes and counts, never a price (`lib/market-report.ts`), because a market's cheapest price can be a marketplace's.
+- `tests/quiet-articles.test.ts`.
+
+## 2027-01-01: The earnings forecast keeps every past month (owner)
+
+Bill: "why did the earnings dashboard forecast lose the data from q4 2026 and 2026 data? ... We need to include all our historical data idc if the year changed".
+The forecast opened at today's quarter and today's year, so at midnight Sydney on 1 January Q4 2026 and the 2026 row left the curve and the table. No stored figure was lost.
+
+- `forecastQuarters` now opens its months, quarters and years at the first earning and ends four quarters ahead, as before. The curve widens as months are added.
+- The arithmetic is unchanged: the starting point is still the last 28 complete days, across the new year, times the stated scenarios. `tests/earnings.test.ts`.
+
 ## 2026-12-30: Bing URL submission covers FigureCompare, Rip the Box and TCG Release Dates (owner: "Bing first")
 
 The owner picked "Bing first" from the 30 Dec opportunities review. Bing already sends more search visitors than Google on

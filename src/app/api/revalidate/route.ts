@@ -33,7 +33,7 @@ async function handle(req: Request) {
   // A Legacy card was committed to main (legacy-reveals-live.yml): the spoilers post and its feed read the reveal log from
   // there, so this one purge does change them in files mode too, and it touches nothing else.
   if (new URL(req.url).searchParams.get("scope") === LEGACY_REVEALS_TAG) {
-    const paths = [`/blog/${LEGACY_SPOILERS_SLUG}`, `/blog/${LEGACY_SIGNATURES_SLUG}`, "/feeds/legacy-reveals.xml"];
+    const paths = [`/blog/${LEGACY_SPOILERS_SLUG}`, `/blog/${LEGACY_SIGNATURES_SLUG}`, "/sets/legacy/gallery", "/feeds/legacy-reveals.xml"];
     revalidateTag(LEGACY_REVEALS_TAG);
     for (const p of paths) revalidatePath(p);
     return NextResponse.json({ ok: true, revalidated: paths, at: new Date().toISOString() });

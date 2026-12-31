@@ -298,7 +298,7 @@ export default async function DealFinderPage({ searchParams }: { searchParams: D
             Above the access split, so signed-out visitors and crawlers get it. */}
         <HubIntro path="/tools/deal-finder" />
         {/* The seasonal sale pages in season: this page is their way in (crawl audit, 2026-12-22: only the sitemap led to them). */}
-        <p className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
+        <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm">
           {salesInSeason(CORE_SALES, new Date().toISOString().slice(0, 10)).map((x) => (
             <Link key={x.slug} href={`/${x.slug}`} prefetch={false} className="font-semibold text-brand-400 underline-offset-2 hover:underline">{x.linkLabel}</Link>
           ))}

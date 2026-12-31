@@ -25,7 +25,7 @@
 export const BLOG_PICKS: readonly string[] = [
   "are-riftbound-cards-cheaper-in-another-country",
   "most-expensive-riftbound-cards",
-  "how-to-choose-a-riftbound-marketplace",
+  "best-riftbound-marketplaces",
 ];
 
 /** "Editor's picks" on /guides, in order. Guides only. */

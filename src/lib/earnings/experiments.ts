@@ -249,7 +249,7 @@ export const EXPERIMENTS: readonly Experiment[] = [
   // Dex/MTG/TCG Prices lib/xp.ts: the TCGplayer row of a price list gets a soft blue wash, a left edge and a ring on its button (glow)
   // vs today (off). TCGplayer clicks decide; paid clicks guard, because eBay's untagged app sales make an eBay click worth more than
   // its tags say. RiftCompare's twin is rc-tg1 (lib/tcg-glow.ts), its own coin `tg1-arm`, event `rift_tg1` k = "<arm>:<stage>".
-  { id: "tg1", area: "revenue", what: "price lists: the TCGplayer row glows (soft blue wash, left edge, ring on its button) vs today (off)", sites: ["dex", "mtg", "tcgprices"], event: "xp", kit: true, arms: ["off", "glow"], seen: "seen", goals: ["tcg", "paid", "buy", "ebay"], guard: "paid", from: "2026-12-19", to: "2027-01-01", sequential: true },
+  { id: "tg1", area: "revenue", what: "price lists: the TCGplayer row glows (soft blue wash, left edge, ring on its button) vs today (off)", sites: ["dex", "mtg", "tcgprices"], event: "xp", kit: true, arms: ["off", "glow"], seen: "seen", goals: ["tcg", "paid", "buy", "ebay"], guard: "paid", from: "2026-12-19", to: "2026-12-30", endedByOwner: "owner asked for more eBay clicks: only TCGplayer's row was lit", sequential: true },
   // lb1, the leaderboard ad (owner, 2026-12-29: "a leaderboard ad to either eBay or TCGPlayer that's nicely designed and do some testing to
   // see if it actually earns money on tcgprices and dexcompare"; both sites' lib/xp.ts lb1, components/Leaderboard.tsx): one wide ad bar
   // above the title of the shopping pages. A third of visitors each: none (off, the control), eBay's, TCGplayer's. Exposure: a shopping page,
@@ -259,8 +259,10 @@ export const EXPERIMENTS: readonly Experiment[] = [
   // rc-qv0, the quick view holdout (owner 22 Dec, card "Rift 50/50 test, 29 Dec-12 Jan"; lib/qv-holdout-boot.ts): a tap on a card or
   // sealed quick view entry opens the pop-up (on, the control) or goes straight to the product page (off). Seen = the visit's first such
   // tap in either arm; buy/paid/tcg = the rest of the visit, wherever the click happens (whole visit). Coin `qv0-arm`, event `rift_qv0`.
-  { id: "rc-qv0", area: "revenue", what: "Rift quick view: tap opens the pop-up (on) vs goes straight to the product page (off)", sites: ["rc"], event: "rift_qv0", kit: false, arms: ["on", "off"], seen: "seen", goals: ["buy", "paid", "tcg"], guard: "buy", from: "2026-12-29", to: "2027-01-11", sequential: true },
-  { id: "rc-tg1", area: "revenue", what: "Rift price lists: the TCGplayer row glows vs today (off)", sites: ["rc"], event: "rift_tg1", kit: false, arms: ["off", "glow"], seen: "seen", goals: ["tcg", "paid", "buy"], guard: "paid", from: "2026-12-19", to: "2027-01-01", sequential: true },
+  // qv0 ENDED 31 Dec 2026 (owner asked to decide; ops cut alarm): by visitor, buy 28/103 off vs 48/119 on (-33%, p~0.04), paid 12 vs 26
+  // (-47%, p~0.045). Not under the cut rule's p<0.01 per visitor, but every goal points the same way: the quick view stays for everyone.
+  { id: "rc-qv0", area: "revenue", what: "Rift quick view: tap opens the pop-up (on) vs goes straight to the product page (off)", sites: ["rc"], event: "rift_qv0", kit: false, arms: ["on", "off"], seen: "seen", goals: ["buy", "paid", "tcg"], guard: "buy", from: "2026-12-29", to: "2026-12-30", sequential: true },
+  { id: "rc-tg1", area: "revenue", what: "Rift price lists: the TCGplayer row glows vs today (off)", sites: ["rc"], event: "rift_tg1", kit: false, arms: ["off", "glow"], seen: "seen", goals: ["tcg", "paid", "buy"], guard: "paid", from: "2026-12-19", to: "2026-12-30", endedByOwner: "owner asked for more eBay clicks: only TCGplayer's row was lit", sequential: true },
   // RiftCompare's f1 (TCGEmpire #1061, lib/fold-test.ts) had no line here and no countable events until the 17 Dec audit: one event
   // `rift_f1` k = "<arm>:<stage>", seen once a visit, then the visit's first buy and first paid click. Counted from the release that
   // carries it (18 Dec).
@@ -289,10 +291,8 @@ export const EXPERIMENTS: readonly Experiment[] = [
   { id: "bx-rc", area: "revenue", what: "boxes and cases programme on Rift (on vs hold)", sites: ["rc"], event: "bx", kit: false, arms: ["hold", "on"], seen: "seen", goals: ["sealed", "paid", "buy", "case"], guard: "buy", from: "2026-12-22", to: "2027-01-15", variantShare: 0.8, sequential: true },
   { id: "bx-dex", area: "revenue", what: "boxes and cases programme on Dex (on vs hold)", sites: ["dex"], event: "bx", kit: false, arms: ["hold", "on"], seen: "seen", goals: ["sealed", "paid", "buy", "case"], guard: "buy", from: "2026-12-22", to: "2027-01-15", variantShare: 0.8, sequential: true },
   { id: "bx-mtg", area: "revenue", what: "boxes and cases programme on MTG (on vs hold)", sites: ["mtg"], event: "bx", kit: false, arms: ["hold", "on"], seen: "seen", goals: ["sealed", "paid", "buy", "case"], guard: "buy", from: "2026-12-22", to: "2027-01-15", variantShare: 0.8, sequential: true },
-  // cm1, the case step-up (Dex/MTG lib/xp.ts cm1, components/CaseLine.tsx): on a booster box's price list and quick view, one line under
-  // the paid rows, "Case of 6: $X at TCGplayer (≈ $Y a box)" with its buy button (line) vs today (off, the 17 Dec case link stays).
-  // Starts 2 Jan, after f1 and k1 end on 31 Dec. Paid clicks decide, buy guards, case clicks are the second metric.
-  { id: "cm1", area: "revenue", what: 'box price lists + quick views: "Case of N: $X at TCGplayer (≈ $Y a box)" line under the paid rows (line) vs today (off)', sites: ["dex", "mtg"], event: "xp", kit: true, arms: ["off", "line"], seen: "seen", goals: ["paid", "buy", "tcg"], guard: "buy", from: "2027-01-02", to: "2027-01-15", sequential: true },
+  // cm1 (half of visitors on Dex and MTG, from 2 Jan) never started: on 31 Dec 2026 the owner asked for cases first, so the sealed case
+  // is offered above every box's price rows for everyone (components/CaseBuy.tsx). Read it by buy_click placement "case-buy".
   // pb1, the deals bubble against the pop-up on PHONES (owner, 2026-12-19: "a little bubble in the bottom left ... TCG player deals ...
   // the three dots and then dismiss ... it's either the pop-up ads or that ... do it on our flagship websites"; lib/deals-bubble.ts,
   // the same file on all four sites). A phone the takeover's holdout did not take is dealt "popup" (the toned-down k3 takeover, the

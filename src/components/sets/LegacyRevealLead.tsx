@@ -125,6 +125,11 @@ export function LegacyRevealLead({ items, children }: { items: RevealItem[]; chi
         {nextLegacyDate()} Tap a card for its page.
       </p>
       <p className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-sm">
+        {children && (
+          <a href="#legacy-box-prices" className="tap-link font-semibold text-brand-400 underline-offset-2 hover:underline">
+            Box prices ↓
+          </a>
+        )}
         <a href={`#${headingId(LEGACY_CARD_TEXT_HEADING)}`} className="tap-link font-semibold text-brand-400 underline-offset-2 hover:underline">
           Card text ↓
         </a>

@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { signSisterSignIn, signInSite } from "../src/lib/sister-sign-in";
 import { maskEmail, SISTER_PREMIUM_SITES, premiumSite, premiumSiteForOrigin, premiumCors, signPremiumSession, verifyPremiumSession } from "../src/lib/sister-premium";
+import { SISTER_ALERT_SITES } from "../src/lib/sister-alerts/sites";
 import { evaluateAlert, isRestockTarget, RESTOCK_TARGET_CENTS } from "../src/lib/sister-alerts/evaluate";
 import { buildAlertEmail, buildConfirmEmail } from "../src/lib/sister-alerts/email";
 
@@ -18,11 +19,18 @@ test("only DexCompare's exact https origin may ask", () => {
   }
   assert.equal(premiumCors("https://evil.com")["Access-Control-Allow-Origin"], undefined);
   assert.equal(premiumCors("https://dexcompare.io")["Access-Control-Allow-Origin"], "https://dexcompare.io");
-  assert.deepEqual(SISTER_PREMIUM_SITES.map((s) => s.key), ["dex", "mtg", "tcgprices", "gundam", "ygo", "scent", "kaeyoung", "lorcana", "cyberpunk", "wax", "ce", "brick", "fab", "swu", "figure", "cam", "trd", "rtb"]);
+  assert.deepEqual(SISTER_PREMIUM_SITES.map((s) => s.key), ["dex", "mtg", "tcgprices", "gundam", "ygo", "scent", "kaeyoung", "lorcana", "cyberpunk", "wax", "ce", "brick", "fab", "swu", "figure", "wargame", "cam", "trd", "rtb"]);
   assert.equal(premiumSiteForOrigin("https://brickcompare.app")?.key, "brick");
   assert.equal(premiumSiteForOrigin("https://www.gundamcompare.com")?.key, "gundam");
   assert.equal(premiumSiteForOrigin("https://tcgprices.app")?.key, "tcgprices");
   assert.equal(premiumSiteForOrigin("https://mtgcompare.app")?.key, "mtg");
+});
+
+test("every shared-alert site is a premium site too, so none ships a sign-in that is refused (WargameCompare, 2026-12-31)", () => {
+  const premium = new Set(SISTER_PREMIUM_SITES.map((s) => s.key));
+  // BandaiCompare is merged into TCG Prices: it has no pages left to sign in on.
+  assert.deepEqual(SISTER_ALERT_SITES.map((s) => s.key as string).filter((k) => !premium.has(k)), ["bandai"]);
+  for (const o of ["https://wargamecompare.com", "https://www.wargamecompare.com"]) assert.equal(premiumCors(o)["Access-Control-Allow-Origin"], o);
 });
 
 test("a premium session verifies for its own site and address only; a sign-in link never stands in", async () => {

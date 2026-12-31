@@ -60,7 +60,7 @@ const WIDGETS: Widget[] = [
     who: "Set reviews, buyer guides and community sites. Choose the market your readers shop in.",
     snippet:
       '<iframe src="https://riftcompare.com/embed/boxes?market=US" width="100%" height="300" style="border:0" loading="lazy" title="Riftbound booster box prices"></iframe>\n' +
-      embedAttributionHtml("https://riftcompare.com/sealed", "Riftbound booster box prices on RiftCompare"),
+      embedAttributionHtml("https://riftcompare.com/sealed", "Prices from"),
     height: 300,
     options: [{ param: "?market=US", detail: "Replace US with AU, UK, CA, SG or EU for local prices. The widget refreshes from the price feed every six hours." }],
   },
@@ -73,7 +73,7 @@ const WIDGETS: Widget[] = [
       "Deck guides and set reviews. Drop one under each card you mention and the page tells readers what that card costs today, without you maintaining a price table.",
     snippet:
       '<iframe src="https://riftcompare.com/embed/card/CARD-SLUG" width="100%" height="150" style="border:0" loading="lazy" title="Riftbound card price"></iframe>\n' +
-      embedAttributionHtml("https://riftcompare.com/card/CARD-SLUG", "CARD NAME on RiftCompare"),
+      embedAttributionHtml("https://riftcompare.com/card/CARD-SLUG", "Price from"),
     height: 150,
     options: [
       {
@@ -84,10 +84,6 @@ const WIDGETS: Widget[] = [
         param: "CARD-SLUG",
         detail:
           "The last part of any card’s RiftCompare URL. Open the card page and copy what follows /card/. It appears twice: in the widget and in the link under it.",
-      },
-      {
-        param: "CARD NAME",
-        detail: "The card’s name as you would write it, e.g. “Irelia, Fervent on RiftCompare”.",
       },
     ],
   },
@@ -100,7 +96,7 @@ const WIDGETS: Widget[] = [
       "News sites, newsletters and sidebars. One line that makes a page feel current every day without anyone updating it.",
     snippet:
       '<iframe src="https://riftcompare.com/embed/index" width="100%" height="120" style="border:0" loading="lazy" title="Riftbound market index"></iframe>\n' +
-      embedAttributionHtml("https://riftcompare.com/market", "Riftbound market index on RiftCompare"),
+      embedAttributionHtml("https://riftcompare.com/market", "Market index by"),
     height: 120,
     options: [
       { param: "?market=UK", detail: "AU, US, UK, SG, CA or EU. Unrecognised values fall back to the default market." },
@@ -115,7 +111,7 @@ const WIDGETS: Widget[] = [
       "Community sites and Discord-linked blogs, especially during a preview season. Names no set in code, so it moves to the next release by itself the day the current one ships.",
     snippet:
       '<iframe src="https://riftcompare.com/embed/release-countdown" width="100%" height="140" style="border:0" loading="lazy" title="Riftbound set release countdown"></iframe>\n' +
-      embedAttributionHtml("https://riftcompare.com/release-dates", "Riftbound release dates on RiftCompare"),
+      embedAttributionHtml("https://riftcompare.com/release-dates", "Release dates from"),
     height: 140,
     options: [],
   },

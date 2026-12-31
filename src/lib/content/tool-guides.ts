@@ -73,7 +73,7 @@ export const TOOL_GUIDES = {
     guides: [
       { slug: "best-basket-cheapest-riftbound-deck", reason: "A worked example: pricing a whole deck as one order instead of card by card" },
       { slug: "cheapest-way-to-start-riftbound", reason: "Every way into the game compared on cost, from a ready-made deck to singles" },
-      { slug: "currency-conversion-fees", reason: "What an overseas store's currency conversion adds to the total" },
+      { slug: "are-riftbound-cards-cheaper-in-another-country", reason: "What an overseas store's currency conversion adds to the total" },
     ],
   },
   "/tools/deal-finder": {
@@ -155,8 +155,8 @@ export const TOOL_GUIDES = {
     label: "Stores",
     guides: [
       { slug: "where-to-buy-riftbound-cards", reason: "How the stores in each of the six markets compare" },
-      { slug: "how-to-choose-a-riftbound-marketplace", reason: "Seven things to check before you buy from a store you do not know" },
-      { slug: "currency-conversion-fees", reason: "The cost of paying an overseas store in its own currency" },
+      { slug: "best-riftbound-marketplaces", reason: "Seven things to check before you buy from a store you do not know" },
+      { slug: "are-riftbound-cards-cheaper-in-another-country", reason: "The cost of paying an overseas store in its own currency" },
     ],
   },
   "/stores/tracked": {
@@ -219,7 +219,7 @@ export const TOOL_GUIDES = {
   "/auctions": {
     label: "eBay auctions ending soon",
     guides: [
-      { slug: "ebay-bidding-strategies", reason: "Proxy bidding, sniping and setting a maximum you can defend" },
+      { slug: "best-riftbound-marketplaces", reason: "How auctions compare with stores, and seven things to check before you bid" },
       { slug: "how-to-sell-riftbound-cards", reason: "Where and how to sell when you are on the other side of an auction" },
     ],
   },
@@ -228,7 +228,7 @@ export const TOOL_GUIDES = {
     guides: [
       { slug: "understanding-the-riftcompare-index-methodology", reason: "The Index's basket, weighting and weekly method in full" },
       { slug: "riftbound-card-condition-guide", reason: "The five condition grades, and what each is worth against Near Mint" },
-      { slug: "currency-conversion-fees", reason: "What currency conversion adds when you buy from another market" },
+      { slug: "are-riftbound-cards-cheaper-in-another-country", reason: "What currency conversion adds when you buy from another market" },
     ],
   },
   "/singles": {

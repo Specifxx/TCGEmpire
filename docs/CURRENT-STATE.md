@@ -256,6 +256,9 @@ longer lands on its entry.
   bundle (live paid rows only; replaces strict popularity on the rails); one 80/20 `bx` holdout 22 Dec-16 Jan (then 5%); every ad
   unit names its placement, `ad_seen` sampled 1 in 5, `buy_click` carries `sealed_tier`; Monday email "Placements" section.
   [2026-12-18](../DECISIONS.md#2026-12-18-boxes-and-cases-everywhere-one-ranking-file-one-8020-programme-holdout-placements-counted)
+- **Cases first, US$600 and up (owner, 2026-12-31):** every shop ad leads with sealed items at US$600+, then cheaper cases, a box between
+  each (`lib/case-first.ts`); a box's page and quick view offer the set's sealed case above the price rows (`CaseBuy`, placement `case-buy`).
+  [2026-12-31](../DECISIONS.md#2026-12-31-cases-first-and-a-push-for-items-at-us600-and-up-owner)
 - **Deal alerts are Premium (owner, 2026-12-16):** one saved Deal Finder filter per member, a daily digest of new matches by email
   for Premium only, sends from 27 Dec 2026; the free top 3 and every price stay. The one change to the Premium feature freeze.
   [2026-12-16](../DECISIONS.md#2026-12-16-deal-alerts-pricempires-smart-alerts-as-a-premium-feature)
@@ -338,8 +341,8 @@ longer lands on its entry.
   [2026-11-06](../DECISIONS.md#L22539)
   A growth line sits under the columns; eBay's Today shows its latest reported
   day, dated, because EPN has no same-day data. [2026-10-28](../DECISIONS.md#L20647)
-  A forecast panel projects this quarter and the next four (and this year and
-  next) month by month under three stated scenarios (−4%, +2%, +6% a month on
+  A forecast panel shows every month since the first earning (never cut at a new
+  year) and projects this quarter and the next four month by month under three stated scenarios (−4%, +2%, +6% a month on
   the last 28 days' run rate, capped at 8%, times a monthly season), with the
   store sales each implies at 4.5% commission; never a fitted curve.
   [2026-11-01](../DECISIONS.md#L21309)
@@ -415,7 +418,7 @@ longer lands on its entry.
   OFF since 2026-12-22: no uninvited card at all, the giveaway corner card included ([2026-12-22](../DECISIONS.md#2026-12-22-nothing-uninvited-floats-over-the-page-any-more-owner-i-want-all-the-intrusive-stuff-removed)).
   Before that, while a giveaway is open its corner card shares that one slot (from a visit's second page, at most three times two
   days apart, never on the home page, giveaway, account or Premium pages, never after an entry), and the home page
-  carries a small sign at the hero's top right since 2026-12-28 ([2026-11-22](../DECISIONS.md#2026-11-22-giveaway-on-the-home-page-and-one-corner-card); entries are points, one RiftCompare account for five sites' giveaways (Rift, Dex, MTG, YGO, OP), every two months, drawn from a public drand number, the winner claiming by a private address form ([2026-11-22](../DECISIONS.md#2026-11-22-giveaways-on-five-sites-by-points-drawn-in-public)); winners are announced in a public Winners spotlight by the name they chose, claim by a private form that also confirms their email, get reminders at 7 and 2 days, and a prize unclaimed after 14 days is redrawn automatically (twice at most), and the next round opens the second the last closes ([2026-12-03](../DECISIONS.md#2026-12-03-giveaway-winners-in-the-spotlight-a-contact-and-fallback-system-and-the-next-round-straight-away)); from the rounds after December 2026 a check-in compounds (1, 2, 3 ... up to 10 a day, a missed day starts again), and one shared-account Member rewards balance (streak + contribution points, spent only on cash-free rewards: 7 days of Premium a month, never for payers, never touching tickets) sits on the profile page, no prompt ([2026-11-26](../DECISIONS.md#2026-11-26-compounding-daily-streaks-and-member-rewards));
+  carries a small sign at the hero's top right since 2026-12-28 ([2026-11-22](../DECISIONS.md#2026-11-22-giveaway-on-the-home-page-and-one-corner-card); entries are points, one RiftCompare account for five sites' giveaways (Rift, Dex, MTG, YGO, OP), every two months, drawn from a public drand number, the winner claiming by a private address form ([2026-11-22](../DECISIONS.md#2026-11-22-giveaways-on-five-sites-by-points-drawn-in-public)); winners are announced in a public Winners spotlight by the name they chose, claim by a private form that also confirms their email, get reminders at 7 and 2 days, and a prize unclaimed after 14 days is redrawn automatically (twice at most), and the next round opens the second the last closes ([2026-12-03](../DECISIONS.md#2026-12-03-giveaway-winners-in-the-spotlight-a-contact-and-fallback-system-and-the-next-round-straight-away)); from the rounds after December 2026 a check-in compounds (1, 2, 3 ... up to 10 a day, a missed day starts again), and one shared-account Member rewards balance (streak + contribution points, spent only on a day of Premium a week, never for payers, never touching tickets) sits on the profile page, with one slim row on the home page, no prompt ([2026-11-26](../DECISIONS.md#2026-11-26-compounding-daily-streaks-and-member-rewards));
   a tapped star counts even when the form is closed unsent ([2026-10-28](../DECISIONS.md#L20608)); one rating-and-review form everywhere (corner card,
   footer panel, a "Rate us" row at the end of every page except the home pages (2026-11-13), /feedback), reviews
   shown unless unticked, still admin-approved ([2026-10-27](../DECISIONS.md#L20240)); no floating button ([2026-10-27](../DECISIONS.md#L20201)); the Premium page shows the
@@ -426,8 +429,9 @@ longer lands on its entry.
   reviewer at /giveaway/review ([2026-12-22](../DECISIONS.md#2026-12-22-the-ebay-purchase-bonus-is-built-and-off-until-ebay-approves-it)). TCGplayer and Amazon purchases are never rewarded.
 - **Member rewards and invites:** daily check-ins compound (1, 2, 3 … up to 10 a day; a missed Sydney day starts at 1) from the
   giveaway rounds after December 2026, which stay flat at 5 ([2026-11-26](../DECISIONS.md#2026-11-26--compounding-daily-streaks-and-member-rewards)).
-  One points balance on the shared account; the only reward is 7 Premium days for 300 points, once a month, never for a paying
-  subscriber, and no points for buying. Invites: points only (since 2026-12-05: no Premium week for either side), the inviter 100 points once the friend has
+  One points balance on the shared account; the only reward is 1 day of Premium for 28 points (seven check-ins in a row), one a Sydney
+  week, never for a paying subscriber, and no points for buying or for pressing an eBay, Amazon or TCGplayer link
+  ([2026-12-30](../DECISIONS.md#2026-12-30-a-free-day-of-premium-for-coming-back-owner)). Invites: points only (since 2026-12-05: no Premium week for either side), the inviter 100 points once the friend has
   confirmed and checked in on 3 days, 10 friends a month ([2026-11-29](../DECISIONS.md#2026-11-29-member-invites-in-member-rewards-dex-compare-first); [2026-12-05](../DECISIONS.md#2026-12-05-referrals-earn-member-points-not-premium)).
 - **Every sister site's ratings and reviews live here (2026-11-03):** the same
   corner card on each sister site posts to `/api/site-reviews`; stars count in
@@ -823,8 +827,8 @@ longer lands on its entry.
   `hubReady` (LegacyHub, facts in `lib/sets/legacy.ts`), so /sets/legacy is
   indexed with zero cards, and `previewFrom` 2026-12-13 keeps the nav and
   homepage off its empty gallery until previews start (`hasSetGallery`).
-  Every legacy-tagged post carries `LegacyPreorderCta` until release, naming the cheapest open box and its store, and so does
-  /sets/legacy (2026-12-22). Proving
+  Every legacy-tagged post carries `LegacyPreorderCta` until release, naming no store (2026-12-30); on an
+  article its top block is the box's first price rows (2026-12-31). /sets/legacy keeps the one line. Proving
   Grounds 2nd Edition files under LGC as its own type, never OGS. In a store title "legacy"
   names the set only beside "Riftbound"/"League of Legends", or as the bare code
   LGC. `/legacy-preorders` holds its pre-orders. Release alerts take the
@@ -846,7 +850,7 @@ longer lands on its entry.
 - **"Suggested for you" (owner, 2026-12-27 and 28):** one floating ad for every visitor who isn't Premium, TCGplayer and eBay taking turns: no timer, opens
   itself once a visit from the second page, never over a buy button, minimises to a tab on the right edge. The test sg1 ended 28 Dec
   ([2026-12-28](../DECISIONS.md#2026-12-28--ads-right-under-the-hero-falling-cards-a-small-giveaway-sign-and-suggested-for-you-for-everyone-owner)).
-- **No-click ad placements off (owner, 2026-12-03):** `InlineAds`, `GutterAds`, `PhoneDockAds` and Journey (`MEDIAVINE_ON`) are
+- **No-click ad placements off (owner, 2026-12-03; the rails are on again since 2026-12-30):** `InlineAds`, `PhoneDockAds` and Journey (`MEDIAVINE_ON`) are
   switched off: about 1 click per 1,000 visitors, under the pop-up bar ([2026-12-03](../DECISIONS.md#2026-12-03-ad-placements-that-get-no-clicks-are-switched-off-owner)).
 - **AdSense off; Journey on articles only (owner, 2026-11-03; Journey off since 2026-12-03):**
   AdSense was switched off, back on "for now", off again the next day because
@@ -953,6 +957,7 @@ longer lands on its entry.
   the left, eBay's listings on the right above the history and the price rows; one column on a phone (`QuickLayout`, `QuickAds`,
   `tests/quick-view-layout.test.ts`). A block with nothing to show is not drawn. [2026-12-28](../DECISIONS.md#L31028)
 - The card, sealed and Pokémon pages have the same order, with no best-price box (owner, 2026-12-30). [2026-12-30](../DECISIONS.md#L31150)
+- No page names one store as the cheapest or the place to buy: "From $X · N stores" and the rows (owner, 2026-12-30). [2026-12-30](../DECISIONS.md#L31243)
 - **eBay and TCGplayer lead every price list** (owner, 2026-10-27; product pages since 2026-11-24: above): the
   QuickView draws the cheapest eBay row and the
   cheapest TCGplayer row, eBay always on top since [2026-11-06](../DECISIONS.md#2026-11-06--ebay-and-amazon-rows-are-full-price-rows-on-top-outlined) (no
@@ -1039,8 +1044,8 @@ longer lands on its entry.
   no footer pair, no in-page pair, no AdSlot (`AD_FREE_GAME_ROUTES`), and
   Auto ads' requests paused there by the boot script and on every client
   navigation (`syncAdPause`, [2026-10-16](../DECISIONS.md#L17845)).
-  From 1440px one labelled TCGplayer column sits in the empty right side of the window (`GutterAds`, owner 2026-11-25), never over
-  or narrowing the page. [2026-11-25](../DECISIONS.md)
+  From 1440px a labelled TCGplayer rail stands in each empty side of the window (`GutterAds`; both on again 2026-12-30), never over
+  or narrowing the page; narrower, one strip sits under the page's title. [2026-12-30](../DECISIONS.md#L31260)
   [2026-09-26](../DECISIONS.md#L14680), [2026-10-01](../DECISIONS.md#L16105), [2026-10-02](../DECISIONS.md#L16478)
 - **Phones get fewer Google ads (2026-10-16, owner: "reduce the impact of ads
   on a mobile phone"):** below 1024px, no ad intents on any page
@@ -1191,7 +1196,9 @@ longer lands on its entry.
   [2026-10-23](../DECISIONS.md#L19025)
 - **Card pages are always indexable** (09-17 reversed Phase 7a); only
   `getCanonicalTwin` duplicates are noindexed (a metal Prize Wall / Best Of
-  reprint is never a duplicate of its promo). Card titles aim for 60
+  reprint is never a duplicate of its promo). Since 2026-12-31 a frozen list of 295
+  second copies Google never showed is kept from Google by name only
+  (`src/lib/google-quiet-cards.ts`). Card titles aim for 60
   characters, but uniqueness beats length.
   [2026-09-17](../DECISIONS.md#L7393), [2026-09-17](../DECISIONS.md#L7801), [2026-11-18](../DECISIONS.md#L24209)
 - **Set-agnostic code:** nothing names the current set; a new set is a data
@@ -1268,6 +1275,9 @@ longer lands on its entry.
   of the hub's all-sets count), and is the homepage set tile's link. [2026-09-30](../DECISIONS.md#L15834)
 - **One page per set in Google:** `/sets/<slug>/gallery` canonicalises to
   `/sets/<slug>` and is out of the sitemap; the gallery stays for visitors.
+  **One exception, `/sets/legacy/gallery` (owner, 2026-12-30):** its own canonical and sitemap entry, every reveal AND public leak in large
+  pictures, leaks labelled and only from `lib/reveals/legacy-leaks.ts`. Read about 28 February 2027; fold it back if it splits.
+  [2026-12-30](../DECISIONS.md#2026-12-30-legacys-card-gallery-is-a-page-of-its-own-with-the-leaks-in-it-owner)
   Six competing posts were folded into one page each the same day. Before
   splitting an intent across two pages, check "Pages competing in Google" on
   `/admin/growth` (or `gsc-queries`' SPLIT QUERIES); a pair there gets folded. [2026-10-27](../DECISIONS.md#L20384)

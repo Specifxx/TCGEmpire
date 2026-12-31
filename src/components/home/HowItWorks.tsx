@@ -37,7 +37,7 @@ const STEPS = [
     n: 3,
     Icon: CartIcon,
     title: "Buy for the best price",
-    body: "Click straight through to the cheapest shop. Free, independent, and no sign-up needed.",
+    body: "Pick a price and go straight to that shop. Free, independent, and no sign-up needed.",
   },
   {
     n: 4,

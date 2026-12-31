@@ -3,9 +3,9 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { dropText, isStoreRetailer, priceGap, shareText, shareUrl } from "../src/lib/share-link";
 
-test("dropText: the cheapest store's real price and name, pre-orders labelled, or nothing", () => {
+test("dropText: the lowest store price, naming no store, pre-orders labelled, or nothing", () => {
   const fmt = (c: number) => `C$${(c / 100).toFixed(2)}`;
-  assert.equal(dropText("Box", { priceCents: 15999, retailerName: "Shop" }, "Canada", fmt), "Box for C$159.99 at Shop, the cheapest store price we found in Canada. Every store compared on RiftCompare:");
+  assert.equal(dropText("Box", { priceCents: 15999, retailerName: "Shop" }, "Canada", fmt), "Box from C$159.99 in Canada. Every store compared on RiftCompare:");
   assert.match(dropText("Box", { priceCents: 1, retailerName: "S" }, "Canada", fmt, true)!, /^Pre-order: /);
   assert.equal(dropText("X", null, "Canada", fmt), null);
   assert.deepEqual(["ebay", "tcgplayer", "amazon-us", "cherry"].map(isStoreRetailer), [false, false, false, true]);
@@ -24,7 +24,7 @@ test("the price gap needs two sellers and a real spread", () => {
   assert.equal(g.low.retailerName, "Store");
   assert.equal(priceGap([{ priceCents: 400, retailerName: "A" }, { priceCents: 900, retailerName: "A" }]), null);
   assert.equal(priceGap([{ priceCents: 400, retailerName: "A" }]), null);
-  assert.match(shareText("Jinx", g, (c) => `$${c / 100}`), /\$4 at Store, up to \$10 elsewhere \(60% less\)/);
+  assert.match(shareText("Jinx", g, (c) => `$${c / 100}`), /\$4 to \$10 at 2 sellers \(60% less\)/);
 });
 
 test("share buttons, the arrival counter and the robots allow are wired in", () => {

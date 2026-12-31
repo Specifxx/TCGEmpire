@@ -53,7 +53,8 @@ test("rendered: eBay leads, labelled on the row; the headline is still the cheap
   );
   // The stale eBay row is left out since 2026-10-19 (open offers only).
   assert.deepEqual(stores, ["ebay_us", "storeA"]);
-  assert.match(html, /cheapest open · storeA/, "pinning eBay never moves the headline price");
+  assert.match(html, /data-headline[^>]*>US\$130\.00</, "pinning eBay never moves the headline price");
+  assert.doesNotMatch(html.split("<summary")[1].split("</summary>")[0], /storeA/, "no store is named above the rows (owner, 2026-12-30)");
   const ebayRow = html.match(/<li data-stock="open"[\s\S]*?ebay_us[\s\S]*?<\/li>/)?.[0] ?? "";
   assert.match(ebayRow, />\+46%</, "the dearer eBay row still says how much dearer");
   // No wording about the order (owner, 2026-10-30): the pinned row carries its
@@ -62,7 +63,7 @@ test("rendered: eBay leads, labelled on the row; the headline is still the cheap
   // The table's own top line says how it is ordered.
   // Stores taking orders, cheapest first, THEN the unconfirmed and sold-out ones
   // — "every store cheapest first" was inexact (final review, 2026-10-15).
-  assert.match(html, /in each, an eBay search, then open eBay listings \(paid links\),\s+then stores taking pre-orders cheapest first/);
+  assert.match(html, /in each, an eBay search, then open eBay and TCGplayer listings \(paid links\),\s+then stores taking pre-orders cheapest first/);
 });
 
 test("the row says what it IS; 'eBay may have a lower price' is on the SEARCH, where it is true", () => {
@@ -104,7 +105,7 @@ test("a price tie between an eBay row and a store does NOT hand the headline to 
     listings: [L("storeA", 13000), L("ebay_us", 13000)],
   } as unknown as SealedGroup;
   const html = renderToStaticMarkup(createElement(PreorderPriceTable, { groups: [group], country: "US", currency: "USD", now: NOW }));
-  assert.match(html, /cheapest open · storeA/);
+  assert.doesNotMatch(html.split("<summary")[1].split("</summary>")[0], /storeA|eBay/);
   const stores = [...html.matchAll(/<li data-stock="(\w+)"[\s\S]*?<\/li>/g)].map((m) => m[0].match(/truncate text-sm[^"]*">([^<]+)</)?.[1]);
   assert.deepEqual(stores, ["ebay_us", "storeA"], "…while the eBay row is still drawn first");
 });

@@ -249,6 +249,9 @@ export function linearTrend(values: readonly number[]): { start: number; end: nu
 //     absurd sales volume is visible at a glance.
 // The last FORECAST_LAG_DAYS are projected, not counted, because eBay adds a
 // day's sales up to 48 hours late. A projection, never a figure anywhere else.
+// HISTORY NEVER DROPS OFF (owner, 2027-01-01: "We need to include all our historical
+// data idc if the year changed"): periods, months and years open at the first earning,
+// not at today's quarter or year.
 export const FORECAST_RUN_DAYS = 28;
 export const FORECAST_LAG_DAYS = 2;
 /** No scenario may assume more than this compounding growth a month (~2.5× a year). */
@@ -326,11 +329,11 @@ export interface Forecast {
   /** The last 28 days against the 28 before, seasonally adjusted, %; null without both. */
   observedPct28: number | null;
   scenarios: readonly Scenario[];
-  /** This quarter and the four after it. */
+  /** Every quarter from the first earning to this one, and the four after it. */
   periods: ForecastPeriod[];
-  /** The same span month by month, for the curve. */
+  /** Every month from the first earning to the end of the last quarter, for the curve. */
   months: ForecastPeriod[];
-  /** This calendar year and next, whole. */
+  /** Every calendar year from the first earning to next year, whole. */
   years: ForecastPeriod[];
 }
 
@@ -354,8 +357,8 @@ export function growthFactor(monthly: number, k: number): number {
   return Math.pow(1 + Math.max(-0.5, Math.min(FORECAST_MAX_MONTHLY, monthly)), k / 30);
 }
 
-/** The quarter `today` is in and the four after it, projected under each of
- *  SCENARIOS. `sources` are the live sources (key + days). Null with under
+/** Every quarter since the first earning as earned, then the quarter `today` is in
+ *  and the four after it projected under each of SCENARIOS. `sources` are the live sources (key + days). Null with under
  *  FORECAST_RUN_DAYS days since the first earning. */
 export function forecastQuarters(
   sources: readonly Pick<SourceResult, "key" | "days">[],
@@ -417,20 +420,22 @@ export function forecastQuarters(
     return { label, from, to, actualCents: Math.round(actualCents), actualSalesCents: Math.round(actualAff / ASSUMED_COMMISSION), scenarios: out };
   };
   const { y, q } = quarterOf(today);
+  const first = quarterOf(firstDay);
+  const quarters = (y - first.y) * 4 + (q - first.q) + 5; // the past ones, this one, four ahead
   const periods: ForecastPeriod[] = [];
-  for (let i = 0; i < 5; i++) {
-    const qq = ((q - 1 + i) % 4) + 1;
-    const yy = y + Math.floor((q - 1 + i) / 4);
+  for (let i = 0; i < quarters; i++) {
+    const qq = ((first.q - 1 + i) % 4) + 1;
+    const yy = first.y + Math.floor((first.q - 1 + i) / 4);
     const { from, to } = quarterBounds(yy, qq);
     periods.push(period(`Q${qq} ${yy}`, from, to));
   }
   const months: ForecastPeriod[] = [];
-  for (let m = periods[0].from; m <= periods[4].to; ) {
+  for (let m = `${firstDay.slice(0, 7)}-01`; m <= periods[periods.length - 1].to; ) {
     const next = Number(m.slice(5, 7)) === 12 ? `${Number(m.slice(0, 4)) + 1}-01-01` : `${m.slice(0, 5)}${String(Number(m.slice(5, 7)) + 1).padStart(2, "0")}-01`;
     months.push(period(m.slice(0, 7), m, addDays(next, -1)));
     m = next;
   }
-  const years = [y, y + 1].map((yy) => period(String(yy), `${yy}-01-01`, `${yy}-12-31`));
+  const years = Array.from({ length: y + 2 - first.y }, (_, i) => first.y + i).map((yy) => period(String(yy), `${yy}-01-01`, `${yy}-12-31`));
   return {
     from: start,
     runFrom,

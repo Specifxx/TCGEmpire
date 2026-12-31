@@ -25,9 +25,14 @@
 // every listing goes through the sealed importer's title gates and floors.
 import type { ShopifyProduct, ShopifyVariant } from "./price-import";
 import type { RetailerInfo } from "./retailers";
-import { SCRAPE_HEADERS as UA, REQUEST_DELAY_MS, robotsAllows, sleep } from "./scrape-http";
+import { FEED_USER_AGENT } from "./googlefeed-store";
+import { SCRAPE_HEADERS, REQUEST_DELAY_MS, robotsAllows, sleep } from "./scrape-http";
 import { decodeEntities } from "./woocommerce";
 import { currencyOf } from "./country";
+
+/** Our own name on every request, robots.txt included. These owners said yes to RiftCompare by name and look for us in their logs
+ *  (Topaz Cards asked for it on 2026-11-29); a browser's name there hid us. */
+export const SQUARESPACE_HEADERS: Record<string, string> = { ...SCRAPE_HEADERS, "User-Agent": FEED_USER_AGENT, Accept: "application/json" };
 
 export interface SquarespaceListing extends ShopifyProduct {
   url: string;
@@ -112,7 +117,7 @@ async function getJson(url: string): Promise<any | null> {
   for (let attempt = 0; attempt < 2; attempt++) {
     if (attempt > 0) await sleep(REQUEST_DELAY_MS * 4);
     try {
-      const r = await fetch(url, { headers: { ...UA, Accept: "application/json" }, redirect: "follow", cache: "no-store", signal: AbortSignal.timeout(45_000) });
+      const r = await fetch(url, { headers: SQUARESPACE_HEADERS, redirect: "follow", cache: "no-store", signal: AbortSignal.timeout(45_000) });
       const type = r.headers.get("content-type") ?? "";
       if (r.status === 404 || r.status === 429) {
         lastSquarespaceFailure = `HTTP ${r.status}`;
@@ -154,7 +159,7 @@ export async function fetchSquarespaceStoreProducts(store: RetailerInfo, paths: 
     return [];
   }
   const currency = store.currency ?? currencyOf(store.country ?? "AU");
-  const allowed = await robotsAllows(store.base);
+  const allowed = await robotsAllows(store.base, SQUARESPACE_HEADERS);
   const products: ShopifyProduct[] = [];
   const seen = new Set<string>();
   for (const [i, path] of paths.entries()) {

@@ -9,23 +9,26 @@ import { CardImage } from "@/components/CardImage";
 import { OutboundLink } from "@/components/OutboundLink";
 import {
   computeEv,
-  derivedRates,
   isChasePool,
   oneInPacks,
   poolStatsFromPools,
   verdictFor,
   DEFAULT_BASE_RATES,
-  DEFAULT_PACKS,
-  DEFAULT_SPECIALS_PER_BOX,
-  SPECIAL_POOLS,
   POOL_LABEL,
   ULTIMATE_PER_PACK_BY_SET,
   type PoolKey,
 } from "@/lib/box-ev";
 import { NEW_SET_LEAD, newSetWarning } from "@/lib/new-set-prices";
 import { CARDS_PER_PACK, slotCount } from "@/lib/pack-composition";
+import { setByCode } from "@/lib/constants";
+import { trackEvent } from "@/lib/analytics";
+import { RIFT_ODDS_SOURCE, riftSource } from "@/lib/rip-source";
+import { EditValues } from "@/components/rip/EditValues";
+import { applied, change, copies, worth } from "@/components/rip/kit";
+import { useEdits } from "@/components/rip/use-edits";
 
-const isEstimatedPool = (p: PoolKey) => (SPECIAL_POOLS as readonly string[]).includes(p);
+/** Stands in until there is a set to read. */
+const EMPTY = riftSource({ code: "none", name: "", pools: {}, priceCents: null, currency: "USD" });
 
 // The provenance note quotes the numbers the defaults are built from, never a
 // typed copy of them (lib/box-ev.ts DEFAULT_BASE_RATES). Rare and Epic are the
@@ -63,6 +66,8 @@ export interface BoxEvPool {
   topUsdCents: number;
   priced: number;
   total: number;
+  /** Every card's US price in cents (0 when unpriced), so a visitor's own bulk rule can be applied. */
+  cents: number[];
   top: PullCard[];
 }
 
@@ -98,13 +103,8 @@ export function BoxEvCalculator({
 }) {
   const { country, currency, isEurDisplay, fmt } = useCountry();
   const [setCode, setSetCode] = useState(sets[0]?.setCode ?? "");
-  const [packs, setPacks] = useState(DEFAULT_PACKS);
-  const [specialsPerBox, setSpecialsPerBox] = useState(DEFAULT_SPECIALS_PER_BOX);
-  // null = "use the cheapest box we track" (see `offer` below); a string is what
-  // the visitor typed, which wins until they switch set.
-  const [typedPrice, setTypedPrice] = useState<string | null>(null);
-  const [overrides, setOverrides] = useState<Partial<Record<PoolKey, number>>>({});
-  const [showRates, setShowRates] = useState(false);
+  // What the visitor is typing in the price box; null shows their saved price, else the lowest box price we track.
+  const [typed, setTyped] = useState<string | null>(null);
 
   // A link from a sealed box page's "Is this box worth it?" card names its set (?set=RAD). Read after mount, so the
   // ISR page needs no searchParams and no Suspense boundary.
@@ -121,33 +121,42 @@ export function BoxEvCalculator({
   // market shown in EUR converts GBP to EUR for display, as /sealed does).
   const offer = set ? offers[set.setCode]?.[country] ?? null : null;
   const offerDisplayCents = offer ? (isEurDisplay ? gbpCentsToEur(offer.priceCents) : offer.priceCents) : null;
-  const boxPrice = typedPrice ?? (offerDisplayCents != null ? (offerDisplayCents / 100).toFixed(2) : "");
-  const usingOffer = typedPrice == null && offer != null;
+  // The simulator's own source for this set (lib/rip-source.ts), so "Edit values" here and there are the same numbers.
+  const src = useMemo(
+    () => (set ? riftSource({ code: set.setCode, name: set.setName, pools: Object.fromEntries(set.pools.map((p) => [p.pool, p.cents.map((usd) => ({ usd }))])), priceCents: offerDisplayCents, currency }) : null),
+    [set, offerDisplayCents, currency],
+  );
+  const [edits, setEdits] = useEdits(src ?? EMPTY);
+  const now = applied(src ?? EMPTY, edits);
+  const { packs, price } = now.products[0]!;
+  const mine = edits?.price?.box;
+  const boxPrice = typed ?? (price != null ? (price / 100).toFixed(2) : "");
+  const usingOffer = typed == null && mine == null && offer != null;
+  const save = (e: typeof edits) => { setTyped(null); setEdits(e); };
 
   // Local display helpers. `fx` is the multiplier actually applied, printed in
   // the disclosure so the conversion is auditable rather than a black box.
   const fx = USD_TO[currency] ?? 1;
   const money = (usdCents: number) => formatMoney(convertUsdCents(usdCents, currency), currency);
   const usd = (usdCents: number) => formatMoney(usdCents, "USD");
+  const display = (cents: number) => formatMoney(Math.round(cents), currency);
 
   const calc = useMemo(() => {
     if (!set) return null;
-    const stats = poolStatsFromPools(set.pools);
-    const counts = new Map<PoolKey, number>(set.pools.map((p) => [p.pool, p.total]));
-    const base = derivedRates({
-      counts,
-      packs,
-      specialsPerBox,
-      ultimatePerPack: ULTIMATE_PER_PACK_BY_SET[set.setCode],
-      setCode: set.setCode,
-    });
-    const rates = { ...base, ...overrides };
+    const a = applied(src ?? EMPTY, edits);
+    // Our numbers unless the visitor changed what counts: a smallest card, or the share of market they would sell for.
+    const stats = poolStatsFromPools(
+      a.floor > 0 || a.sell !== 1
+        ? set.pools.map((p) => ({ ...p, avgUsdCents: p.total > 0 ? p.cents.reduce((t, c) => t + worth(c * fx, a.floor, a.sell), 0) / fx / p.total : 0 }))
+        : set.pools,
+    );
+    const rates = copies(a.slots) as Record<PoolKey, number>;
     const priceCents = Math.round((parseFloat(boxPrice) || 0) * 100);
     // The box price is typed in the DISPLAY currency; the model works in USD, so
     // convert back rather than comparing two different currencies.
     const priceUsdCents = fx > 0 ? Math.round(priceCents / fx) : 0;
-    return { ...computeEv({ stats, rates, packs, boxPriceCents: priceUsdCents }), rates, base };
-  }, [set, packs, specialsPerBox, overrides, boxPrice, fx]);
+    return { ...computeEv({ stats, rates, packs, boxPriceCents: priceUsdCents }), rates };
+  }, [set, src, edits, packs, boxPrice, fx]);
 
   if (!set || !calc) return null;
 
@@ -175,6 +184,10 @@ export function BoxEvCalculator({
               <div className="mt-1 text-xs text-slate-500">
                 {currency !== "USD" && <>≈ {usd(calc.evBoxCents)} · </>}
                 {money(calc.evPackCents)} per pack · {packs} packs
+              </div>
+              <div className="rip mt-3 flex flex-wrap items-center gap-3">
+                <EditValues src={src!} edits={edits} onChange={save} money={display} sign={display(0).replace(/[\d.,]+/, "").trim()} source={RIFT_ODDS_SOURCE} onOpen={() => trackEvent("box_ev_edit", { set_id: set.setCode })} />
+                <span className="text-xs text-slate-400">{now.mine ? "Using your values" : "Set your own odds, price and bulk rule"}</span>
               </div>
             </div>
 
@@ -243,7 +256,7 @@ export function BoxEvCalculator({
               value={setCode}
               // A price typed for one set's box is not a price for another's:
               // switching set goes back to that set's cheapest tracked box.
-              onChange={(e) => { setSetCode(e.target.value); setTypedPrice(null); }}
+              onChange={(e) => { setSetCode(e.target.value); setTyped(null); }}
               className="input"
             >
               {next && <option disabled value="">{next.name} (from {next.outOn})</option>}
@@ -256,7 +269,12 @@ export function BoxEvCalculator({
             <span className="mb-1 block text-xs font-medium text-slate-400">Box price ({currency})</span>
             <input
               type="number" min="0" step="0.01" value={boxPrice}
-              onChange={(e) => setTypedPrice(e.target.value)}
+              onChange={(e) => {
+                setTyped(e.target.value);
+                const n = parseFloat(e.target.value);
+                setEdits(change(edits, "price", "box", n >= 0 ? Math.round(n * 100) : null));
+              }}
+              onBlur={() => setTyped(null)}
               placeholder="what you'd pay"
               className="input"
             />
@@ -274,7 +292,7 @@ export function BoxEvCalculator({
               inStock
               className="font-semibold text-brand-400 hover:underline"
             >
-              {fmt(offer.priceCents)} at {offer.retailerName} →
+              {fmt(offer.priceCents)} →
             </OutboundLink>{" "}
             · <Link href={`/sealed?type=Booster%20Box&set=${set.setCode}`} className="text-slate-400 hover:underline">compare boxes</Link>
             {usingOffer ? (
@@ -282,7 +300,7 @@ export function BoxEvCalculator({
             ) : (
               <>
                 {" · "}
-                <button type="button" onClick={() => setTypedPrice(null)} className="text-slate-400 hover:underline">
+                <button type="button" onClick={() => save(change(edits, "price", "box", null))} className="text-slate-400 hover:underline">
                   use this price
                 </button>
               </>
@@ -356,95 +374,24 @@ export function BoxEvCalculator({
         </p>
       </div>
 
-      {/* ── Pull rates ──────────────────────────────────────────────────────
-          Collapsed by default: Riot's published odds, the pack count, and the one
-          estimate (Showcase), all of which a visitor can change. */}
-      <div className="card-surface p-5">
-        <button
-          type="button"
-          onClick={() => setShowRates((v) => !v)}
-          aria-expanded={showRates}
-          className="flex w-full items-center justify-between gap-3 text-left"
-        >
-          <span>
-            <span className="block font-bold text-white">Pull rates</span>
-            <span className="mt-0.5 block text-xs text-slate-500">
-              {packs} packs a box at Riot&apos;s published odds. Open to change them.
-            </span>
-          </span>
-          <span className={`shrink-0 text-slate-500 transition-transform ${showRates ? "rotate-180" : ""}`} aria-hidden>▾</span>
-        </button>
-
-        {showRates && (
-          <div className="mt-4 border-t border-ink-800 pt-4">
-            <p className="text-xs leading-relaxed text-slate-400">
-              The base rarity rates are Riot&apos;s published pack contents: {slotCount("common", set.setCode)} common,{" "}
-              {slotCount("uncommon", set.setCode)} uncommon
-              {legendSlots > 0 && <>, {legendSlots} Legend or Battlefield (about half and half)</>} and{" "}
-              {slotCount("rare", set.setCode)} rare-or-better cards a pack, where an Epic replaces a rare about one pack
-              in {EPIC_ONE_IN_PACKS}. That is {DEFAULT_BASE_RATES.Rare} Rare and {DEFAULT_BASE_RATES.Epic} Epic a pack.
-              Alt art, Over-numbered and Signature are Riot&apos;s published rates too, and{" "}
-              {ownUltimate
-                ? `${set.setName}'s Ultimate is reported at about 1 pack in ${Math.round(1 / ownUltimate).toLocaleString("en-US")}`
-                : "an Ultimate comes up as often as a Signature"}
-              . The <Link href="/games/pack-sim" className="text-brand-400 hover:underline">pack simulator</Link> deals
-              from the same table. Only Showcase has no published rate, so that one is our estimate.
-            </p>
-
-            <div className="mt-4 grid max-w-md grid-cols-2 gap-3">
-              <label className="block">
-                <span className="mb-1 block text-xs font-medium text-slate-400">Packs per box</span>
-                <input
-                  type="number" min={1} max={100} value={packs}
-                  onChange={(e) => setPacks(Math.max(1, Math.min(100, Number(e.target.value) || 1)))}
-                  className="input"
-                />
-              </label>
-              <label className="block">
-                <span className="mb-1 block text-xs font-medium text-slate-400">Showcase cards per box</span>
-                <input
-                  type="number" min="0" step="0.01" value={specialsPerBox}
-                  onChange={(e) => { setSpecialsPerBox(Math.max(0, Number(e.target.value) || 0)); setOverrides({}); }}
-                  className="input"
-                />
-                <span className="mt-1 block text-[11px] text-slate-500">Our estimate: one every three boxes.</span>
-              </label>
-            </div>
-
-            <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
-              {calc.lines.map((l) => (
-                <label key={l.pool} className="block">
-                  <span className="mb-1 block text-[11px] font-medium text-slate-400">
-                    {POOL_LABEL[l.pool]}
-                    {isEstimatedPool(l.pool) && <span className="ml-1 text-brand-400">*</span>}
-                  </span>
-                  <input
-                    type="number" min="0" step="0.0001"
-                    value={Number((calc.rates[l.pool] ?? 0).toFixed(5))}
-                    onChange={(e) =>
-                      setOverrides((cur) => ({ ...cur, [l.pool]: Math.max(0, Number(e.target.value) || 0) }))
-                    }
-                    className="input py-1.5 text-sm"
-                  />
-                  <span className="mt-0.5 block text-[10px] text-slate-600">
-                    {oneInPacks(calc.rates[l.pool] ?? 0) ?? "per pack"}
-                  </span>
-                </label>
-              ))}
-            </div>
-            <button
-              type="button"
-              onClick={() => { setOverrides({}); setSpecialsPerBox(DEFAULT_SPECIALS_PER_BOX); setPacks(DEFAULT_PACKS); }}
-              className="mt-3 text-[11px] text-brand-400 hover:underline"
-            >
-              reset to defaults
-            </button>
-            <p className="mt-2 text-[11px] text-slate-500">
-              <span className="text-brand-400">*</span> Our estimate: Riot has not published a Showcase rate.
-            </p>
-          </div>
-        )}
-      </div>
+      {/* ── Pull rates: where ours come from. They are changed in Edit values, above. */}
+      <details className="card-surface p-5">
+        <summary className="cursor-pointer font-bold text-white">Where our pull rates come from</summary>
+        <p className="mt-3 text-xs leading-relaxed text-slate-400">
+          The base rarity rates are Riot&apos;s published pack contents: {slotCount("common", set.setCode)} common,{" "}
+          {slotCount("uncommon", set.setCode)} uncommon
+          {legendSlots > 0 && <>, {legendSlots} Legend or Battlefield (about half and half)</>} and{" "}
+          {slotCount("rare", set.setCode)} rare-or-better cards a pack, where an Epic replaces a rare about one pack in{" "}
+          {EPIC_ONE_IN_PACKS}. That is {DEFAULT_BASE_RATES.Rare} Rare and {DEFAULT_BASE_RATES.Epic} Epic a pack. Alt art,
+          Over-numbered and Signature are Riot&apos;s published rates too, and{" "}
+          {ownUltimate
+            ? `${set.setName}'s Ultimate is reported at about 1 pack in ${Math.round(1 / ownUltimate).toLocaleString("en-US")}`
+            : "an Ultimate comes up as often as a Signature"}
+          . The{" "}
+          <Link href={`/games/pack-sim#${setByCode(set.setCode)?.slug ?? ""}`} className="text-brand-400 hover:underline">pack simulator</Link>{" "}
+          deals from the same table. Only Showcase has no published rate, so that one is our estimate: one every three boxes.
+        </p>
+      </details>
 
       {/* ── What you're actually chasing ────────────────────────────────────
           The point of a box. Real cards, real prices, ordered by value. */}

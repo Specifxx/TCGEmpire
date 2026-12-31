@@ -50,7 +50,7 @@ export default async function ProfilePage() {
       <WelcomeChecklist picks={await getWelcomePicks()} />
       <HeardAboutUs />
 
-      {/* Member rewards (lib/loyalty.ts): points, the daily streak, the level and the rewards. */}
+      {/* Member rewards (lib/loyalty.ts): points, the daily streak, the level and the day of Premium. */}
       <MemberRewardsCard />
 
       {/* My Collection — cards the user owns, valued live (separate from wishlist) */}

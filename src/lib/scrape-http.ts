@@ -118,9 +118,9 @@ interface RobotsRules {
 }
 const robotsCache = new Map<string, Promise<RobotsRules | null>>();
 
-async function fetchRobots(base: string): Promise<RobotsRules | null> {
+async function fetchRobots(base: string, headers: Record<string, string>): Promise<RobotsRules | null> {
   try {
-    const res = await fetch(`${base}/robots.txt`, { headers: SCRAPE_HEADERS });
+    const res = await fetch(`${base}/robots.txt`, { headers });
     if (!res.ok) return null;
     const text = await res.text();
     const lines = text.split(/\r?\n/).map((l) => l.replace(/#.*$/, "").trim());
@@ -151,10 +151,10 @@ async function fetchRobots(base: string): Promise<RobotsRules | null> {
 // "/collections/riftbound-singles/products.json") is allowed for our crawl at
 // this `base`. Cached per base so calling this from multiple functions for the
 // same store costs one fetch. Fails open on any fetch/parse failure (see above).
-export async function robotsAllows(base: string): Promise<(path: string) => boolean> {
+export async function robotsAllows(base: string, headers: Record<string, string> = SCRAPE_HEADERS): Promise<(path: string) => boolean> {
   let pending = robotsCache.get(base);
   if (!pending) {
-    pending = fetchRobots(base);
+    pending = fetchRobots(base, headers);
     robotsCache.set(base, pending);
   }
   const rules = await pending;

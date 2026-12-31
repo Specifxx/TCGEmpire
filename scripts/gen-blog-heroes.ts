@@ -101,28 +101,10 @@ const HEROES: Hero[] = [
     },
   },
   {
-    slug: "riftbound-card-values",
-    kicker: "Explainer · Prices",
-    title: "Riftbound Card Values",
-    chips: ["Live US prices", "Sold comps", "Top movers"],
-  },
-  {
-    slug: "ebay-bidding-strategies",
-    kicker: "How-to · Buying",
-    title: "eBay Bidding Strategies",
-    chips: ["Proxy bidding", "Sniping 3–5s", "Landed cost"],
-  },
-  {
     slug: "tcgplayer-fees",
     kicker: "Explainer · Selling",
     title: "TCGplayer Fees, Explained",
     chips: ["Commission", "Processing", "Your real net"],
-  },
-  {
-    slug: "currency-conversion-fees",
-    kicker: "Explainer · Buying abroad",
-    title: "Currency Conversion Fees",
-    chips: ["FX markup", "Decline DCC", "True landed cost"],
   },
   {
     slug: "most-expensive-riftbound-cards",
@@ -141,18 +123,6 @@ const HEROES: Hero[] = [
     kicker: "Explainer · Price comparison",
     title: "Riftbound Card Price Comparison",
     chips: ["6 markets", "Shipping included", "No hidden fees"],
-  },
-  {
-    slug: "riftcompare-review",
-    kicker: "Review · Marketplace tools",
-    title: "RiftCompare Reviewed",
-    chips: ["What it does", "What it doesn't", "Who it's for"],
-  },
-  {
-    slug: "how-to-choose-a-riftbound-marketplace",
-    kicker: "How-to · Buying",
-    title: "How to Choose a Riftbound Marketplace",
-    chips: ["7 criteria", "Scorecard", "Red flags"],
   },
   {
     slug: "riftbound-variant-glossary",

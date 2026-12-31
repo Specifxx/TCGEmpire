@@ -96,11 +96,12 @@ const BUNDLED = new Set(LEGACY_REVEALS.map((e) => e.externalId));
 export const inThisRelease = (e: RevealEntry): boolean => BUNDLED.has(e.externalId);
 
 /**
- * The picture of a revealed card: ours, full size or the 300 px copy beside it (scripts/fetch-reveal-images.py writes both).
+ * The picture of a revealed card: ours at 600 px, the 300 px copy beside it (scripts/fetch-reveal-images.py writes both), or
+ * the 1200 px one the gallery opens full screen (scripts/sharpen-reveal-images.py).
  * A card newer than this release has its files on main only, so it is drawn from there until the next release hosts it.
  */
-export function revealImageSrc(e: RevealEntry, size: "full" | "thumb" = "full"): string {
+export function revealImageSrc(e: RevealEntry, size: "full" | "thumb" | "hd" = "full"): string {
   if (!e.image.startsWith("/legacy-spoilers/")) return e.image;
-  const path = size === "thumb" ? e.image.replace(/^\/legacy-spoilers\/(.+)\.jpg$/, "/legacy-spoilers/thumb/$1.webp") : e.image;
+  const path = size === "full" ? e.image : e.image.replace(/^\/legacy-spoilers\/(.+)\.jpg$/, `/legacy-spoilers/${size}/$1.webp`);
   return inThisRelease(e) ? path : `${MAIN}/public${path}`;
 }

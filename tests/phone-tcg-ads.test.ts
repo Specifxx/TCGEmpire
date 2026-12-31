@@ -24,8 +24,8 @@ test("it shows only where the rails do not, is TCGplayer only, labelled, sponsor
   assert.equal(PHONE_TCG_ON, true);
   assert.equal(PHONE_TCG_UNTIL, GUTTER_MIN, "the strip hands over to the rails at exactly their width");
   const s = code("src/components/InlineAds.tsx");
-  const strip = s.slice(s.indexOf("function PhoneTcgAds"));
-  assert.match(strip, /phoneTcgHide\(at\)/);
+  const strip = s.slice(s.indexOf("function PhoneTcgAds"), s.indexOf("type StripTile"));
+  assert.match(strip, /phoneTcgHide\(\)/);
   assert.match(strip, /load\(setCode\)/, "the page's own set leads its sealed picks");
   assert.match(strip, />Ad<\/span>/);
   assert.match(strip, /surface="phone_tcg_ads"/);
@@ -34,50 +34,44 @@ test("it shows only where the rails do not, is TCGplayer only, labelled, sponsor
   assert.match(s, /if \(!INLINE_ADS_ON\) return PHONE_TCG_ON \? <PhoneTcgAds/);
 });
 
-test("on phones the strip is on the first screen: a compact top mount under the title, and never two strips at one width", async () => {
-  const { PHONE_TOP_UNTIL } = await import("../src/components/InlineAds");
-  assert.equal(PHONE_TOP_UNTIL, 768, "md: the top strip's md:hidden and the bottom's max-md:hidden meet here");
+// 30 Dec 2026 (owner: "Why are the TCGPlayer ads listings at the bottom of every page. They should be higher up or on the sides").
+test("the listings lead the page: side rails on computers, one strip under the title everywhere else", async () => {
+  const { PHONE_TOP_ON, phoneTcgHide } = await import("../src/components/InlineAds");
+  const { GUTTER_ADS_ON } = await import("../src/lib/gutter-switch");
+  assert.equal(GUTTER_ADS_ON, true);
+  assert.equal(PHONE_TOP_ON, true);
+  assert.equal(phoneTcgHide(), "min-[1440px]:hidden ", "the strip and the rails meet at one width");
   const s = code("src/components/InlineAds.tsx");
   const top = s.slice(s.indexOf("function PhoneTopStrip"));
-  assert.match(top, /md:hidden/);
   assert.match(top, />Ad<\/span>/);
   assert.match(top, /height: PHONE_TOP_H/, "height reserved (CLS 0)");
   assert.match(top, /phone-top-/, "its clicks read on their own");
-  assert.doesNotMatch(top, /amazon|ebay|\bfixed\b|sticky/i);
-  assert.match(s, /at === "bottom" && TOP_DRAWS \? "max-md:hidden "/); // phones skip the bottom strip only while the top one draws
-  // The homes carry their own strip in the hero (components/HomeAds.tsx, 2026-12-28). The item pages lead with the listings themselves since 2026-12-30. Every page that places a top strip keeps its bottom mount for tablets only.
-  for (const f of ["src/app/sets/[set]/page.tsx", "src/components/browse/BrowseView.tsx", "src/app/sealed/page.tsx"]) {
-    assert.match(code(f), /<InlineAds [^>]*at="top"/, `${f} has the phone's top strip`);
+  assert.doesNotMatch(top, /amazon|\bfixed\b|sticky/i);
+  assert.match(s, /at === "top" \? !TOP_DRAWS : at === "bottom" && TOP_DRAWS/, "never two on a page");
+});
+
+test("the strip sits under the page's title, never above it (owner, 2026-12-21: no banner above the title)", () => {
+  for (const f of ["src/app/sets/[set]/page.tsx", "src/app/legacy-preorders/page.tsx", "src/app/release-dates/page.tsx"]) {
+    const s = code(f);
+    assert.ok(s.search(/<InlineAds at="top"/) > s.indexOf("<h1") && s.includes("<h1"), f);
   }
-  for (const f of ["src/app/card/[id]/page.tsx", "src/app/sealed/[slug]/page.tsx", "src/app/sets/[set]/page.tsx", "src/components/home/HomeSections.tsx"]) {
-    assert.match(code(f), /at="bottom"/, `${f}'s lower block skips phones`);
-  }
-  const { phoneTopPlaced } = await import("../src/lib/ad-routes");
-  assert.equal(phoneTopPlaced("/sealed"), true);
-  assert.equal(phoneTopPlaced("/guides/x"), false);
+  assert.match(code("src/components/browse/BrowseView.tsx"), /<InlineAds [^>]*at="top"/);
+  assert.match(code("src/components/HubIntro.tsx"), /<InlineAds at="top"/, "every hub page with an intro");
+  assert.doesNotMatch(code("src/app/layout.tsx"), /at="top"/);
+  assert.match(code("src/components/InlineAdsZone.tsx"), /lead \? "bottom"/, "no second one below the content");
 });
 
-test("the top banner ad is gone for good (owner, 2026-12-21)", async () => {
-  const { PHONE_TOP_ON } = await import("../src/components/InlineAds");
-  assert.equal(PHONE_TOP_ON, false);
+test("a home page's rails start under its hero and shop ads", () => {
+  assert.match(code("src/components/GutterAds.tsx"), /useRailTop/);
+  assert.match(code("src/lib/use-rail-top.ts"), /\.ha-hero, \.ha-browse/);
 });
 
-// 27 Dec 2026 (owner: "smarter ad placements").
-test("the block hides only where another one really draws: with the rails and the top strip off, it shows at every width", async () => {
-  const { phoneTcgHide, PHONE_TOP_ON } = await import("../src/components/InlineAds");
-  const { GUTTER_ADS_ON } = await import("../src/lib/gutter-switch");
-  const { CORE_QUIET } = await import("../src/lib/core-quiet");
-  assert.equal(phoneTcgHide("bottom"), `${PHONE_TOP_ON && !CORE_QUIET ? "max-md:hidden " : ""}${GUTTER_ADS_ON ? "min-[1440px]:hidden " : ""}`);
-});
-
-test("card, sealed and set pages place it after their prices and before the reading matter, their own set first", () => {
+test("card and sealed pages place it after their prices and before the reading matter, their own set first", () => {
   const after = (f: string, before: string, next: string) => {
     const s = code(f);
-    const at = s.search(/<InlineAds [^>]*at="bottom"/);
+    const at = s.search(/<InlineAds [^>]*setCode=/);
     assert.ok(at > s.indexOf(before) && at < s.indexOf(next) && s.indexOf(before) > -1, `${f}: between ${before} and ${next}`);
-    assert.match(s, /<InlineAds [^>]*setCode=/, `${f}: its own set`);
   };
   after("src/app/card/[id]/page.tsx", "<PriceHistoryChart", 'id="about-card"');
   after("src/app/sealed/[slug]/page.tsx", "<SealedProductView", 'aria-labelledby="sealed-faq"');
-  after("src/app/sets/[set]/page.tsx", "<SetMarketBoard", "<RelatedGuides");
 });

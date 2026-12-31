@@ -14,9 +14,14 @@ import { regionFromGeo } from "@/lib/shipping";
 import { COUNTRIES } from "@/lib/country";
 import { ADSENSE_REVIEW_MODE } from "@/lib/adsense";
 import { formatMoney } from "@/lib/format";
-import { CONDITION_MULTIPLIER } from "@/lib/constants";
+import { CONDITION_MULTIPLIER, SETS } from "@/lib/constants";
 import { PriceChart } from "@/components/PriceChart";
 import { MyCollection } from "@/components/MyCollection";
+import { PortfolioBinder } from "@/components/binder/PortfolioBinder";
+import type { BinderItem } from "@/lib/binder";
+import { cardHref } from "@/lib/card-url";
+import { cardDisplayName } from "@/lib/card-name";
+import { cardImageSrc, cardThumbProps } from "@/lib/card-image-url";
 import { CollectionShare } from "@/components/CollectionShare";
 import { HoldingsGrid } from "@/components/HoldingsGrid";
 import { PortfolioReplacementCost } from "@/components/PortfolioReplacementCost";
@@ -184,6 +189,20 @@ export default async function PortfolioPage() {
       : null;
   const canScan = scanAccess(scanConfig(), { isAdmin: user.isAdmin, premium }).ok;
   const movers = portfolioMovers(portfolio.holdings, 3);
+  const binder: BinderItem[] = portfolio.holdings.map((h) => ({
+    id: `${h.cardId}-${h.condition}-${h.isFoil}`,
+    name: cardDisplayName(h.name, h.card),
+    sub: `${h.setCode} · ${h.collectorNumber} · ${h.condition}`,
+    image: cardThumbProps({ imageThumbUrl: h.imageThumbUrl }, "").src ?? null,
+    photo: cardImageSrc(h.card, { full: true }),
+    group: SETS.find((x) => x.code === h.setCode)?.name ?? h.setCode,
+    kind: "card",
+    qty: h.quantity,
+    foil: h.isFoil,
+    value: h.unitCents != null ? formatMoney(h.unitCents, info.currency) : null,
+    cents: h.unitCents,
+    links: [{ label: "See prices", href: cardHref(h.card) }],
+  }));
   const hasMovers = movers.up.length + movers.down.length > 0;
   const ownedNudge = nudge ? nudgeCopy(nudge, "owned", premium ? "member" : "free") : null;
 
@@ -247,6 +266,9 @@ export default async function PortfolioPage() {
           <span className="btn-primary shrink-0 text-sm">See it</span>
         </Link>
       )}
+
+      {/* The cards as a binder with pages that turn (owner, 2026-12-31), above the numbers. */}
+      <PortfolioBinder items={binder} total={portfolio.totalCents > 0 ? formatMoney(portfolio.totalCents, info.currency) : null} site="RiftCompare" />
 
       <PremiumRiseLine member={premium || !premiumCheckoutEnabled()} className="" />
 

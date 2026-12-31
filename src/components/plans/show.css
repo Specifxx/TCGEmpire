@@ -21,52 +21,77 @@
 .pv-cta p b { color: var(--p-ink); font-weight: 600; }
 .pl .pv-cta p a { text-decoration: underline; text-underline-offset: 3px; }
 
-/* Every feature. */
-.pv-board { margin-top: 40px; }
-.pv-board h2, .pv-choose h2 { font-size: 1.3rem; font-weight: 700; letter-spacing: -0.01em; text-align: center; }
-.pv-board ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 18px; }
-@media (min-width: 760px) { .pv-board ul { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; } }
-@media (min-width: 1100px) { .pv-board ul { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-.pv-board li { display: grid; }
-.pl .pv-tile { position: relative; display: flex; flex-direction: column; gap: 3px; border: 1px solid var(--p-line); border-radius: 14px; background: var(--p-card); padding: 16px; scroll-margin: 120px; }
-.pv-tile .pv-ic { margin-bottom: 10px; }
-.pv-tile .pv-tier { position: absolute; top: 16px; right: 14px; }
-.pv-tile b { font-weight: 650; }
-.pv-line { color: var(--p-mut); font-size: 0.88rem; }
-.pv-go { margin-top: auto; padding-top: 10px; display: flex; flex-wrap: wrap; gap: 0 10px; font-size: 0.84rem; font-weight: 600; }
-.pv-go em { font-style: normal; font-weight: 500; color: var(--p-up); font-variant-numeric: tabular-nums; }
-.pl .pv-tile:hover { border-color: var(--p-mut); }
-.pl .pv-tile:target { outline: 2px solid var(--p-ink); outline-offset: 3px; }
+/* The page's parts: one gap between them, one kind of heading over each. */
+.pl .pv-part { margin-top: 64px; }
+.pl .pv-part h2 { font-size: clamp(1.35rem, 3vw, 1.75rem); font-weight: 700; line-height: 1.2; letter-spacing: -0.015em; text-align: center; text-wrap: balance; }
+.pl .pv-part h3 { margin: 0; }
+@media (max-width: 639px) { .pl .pv-part { margin-top: 48px; } }
 
-/* The show. Without scripts, or with reduced motion: the scenes one under the other, drawn. */
-.pv-show { margin-top: 44px; }
-.pv-scenes { display: grid; gap: 44px; }
-.pv-scenes article { --t: 1; --o: 1; --y: 0px; --b: 0px; display: grid; gap: 22px; align-items: center; }
-.pv-copy h2 { margin-top: 18px; font-size: clamp(1.55rem, 4.4vw, 2.7rem); line-height: 1.1; font-weight: 700; letter-spacing: -0.025em; text-wrap: balance; }
-.pl .pv-copy p { margin-top: 12px; max-width: 420px; color: var(--p-mut); font-size: clamp(0.98rem, 1.5vw, 1.12rem); }
-.pl .pv-copy .pv-in { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 0.92rem; }
-.pl .pv-in a { color: var(--p-ink); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
-.pv-screen { border: 1px solid var(--p-line); border-radius: 18px; background: var(--p-card); box-shadow: var(--p-shade); padding: 14px 18px 18px; min-height: 290px; overflow: hidden; }
-.pv-bar-top { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 12px; border-bottom: 1px solid var(--p-line); }
-.pv-bar-top b { font-weight: 650; }
-.pv-bar-top small { color: var(--p-faint); font-size: 0.8rem; }
+/* Every feature, in its plan's group: Silver and Diamond on the left, Gold's longer list on the right. */
+.pv-board { scroll-margin-top: 84px; }
+.pv-groups { display: grid; gap: 14px; margin-top: 22px; }
 @media (min-width: 860px) {
-  .pv-scenes article { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 56px; }
-  .pv-screen { min-height: 380px; padding: 20px 26px 26px; }
+  .pv-groups { grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; }
+  .pv-group.is-gold { grid-column: 2; grid-row: 1 / 3; }
 }
+.pv-group { border: 1px solid var(--p-line); border-radius: 16px; background: var(--p-card); padding: 18px 18px 8px; }
+.pv-group h3 { font-size: 1.05rem; font-weight: 700; }
+.pv-group > p { color: var(--p-mut); font-size: 0.88rem; }
+.pl .pv-group ul { margin-top: 10px; }
+.pv-group li + li { border-top: 1px solid var(--p-line); }
+.pl .pv-item { display: flex; align-items: center; gap: 13px; min-height: 62px; padding: 9px 0; scroll-margin: 120px; }
+.pv-item .pv-ic { width: 38px; height: 38px; border-radius: 10px; }
+.pv-item .pv-ic svg { width: 22px; height: 22px; }
+.pv-item-text { flex: 1; min-width: 0; }
+.pv-item b, .pv-item-text > span { display: block; }
+.pv-item b { font-weight: 650; }
+.pv-item-text > span { color: var(--p-mut); font-size: 0.87rem; line-height: 1.35; }
+.pv-item em { flex: none; font-style: normal; font-size: 0.82rem; font-weight: 500; color: var(--p-up); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pl .pv-item:hover b { text-decoration: underline; text-underline-offset: 3px; }
+.pl .pv-item:target { outline: 2px solid var(--p-ink); outline-offset: 3px; border-radius: 8px; }
 
-.pv-show.is-live { height: calc(var(--n) * 66vh + 100vh); }
-.is-live .pv-stage { position: sticky; top: var(--pv-top, 0px); height: calc(100vh - var(--pv-top, 0px)); height: calc(100svh - var(--pv-top, 0px)); display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
-.is-live .pv-scenes { position: relative; display: block; }
-.is-live .pv-scenes article { position: absolute; inset: 0; align-content: center; opacity: var(--o); transform: translate3d(0, var(--y), 0); will-change: opacity, transform; }
+/* The show: a heading, the list of features, one card. Without scripts, or with reduced motion: the cards one under the other, drawn. */
+.pv-body { margin-top: 22px; }
+.pv-scenes { display: grid; gap: 14px; }
+.pv-scenes article { --t: 1; --o: 1; --y: 0px; --b: 0px; }
+.pv-show:not(.is-live) .pv-scenes { max-width: 720px; margin-inline: auto; }
+.pv-show:not(.is-live) article, .is-live .pv-scenes { border: 1px solid var(--p-line); border-radius: 18px; background: var(--p-card); }
+.pv-scenes article { padding: 20px 18px; }
+.pl .pv-in { display: flex; align-items: center; gap: 10px; font-size: 0.88rem; color: var(--p-mut); }
+.pv-in b { font-weight: 600; }
+.pl .pv-part .pv-copy h3 { margin-top: 10px; font-size: clamp(1.3rem, 2.6vw, 1.85rem); line-height: 1.15; font-weight: 700; letter-spacing: -0.02em; text-wrap: balance; }
+.pl .pv-copy h3 + p { margin-top: 6px; max-width: 56ch; color: var(--p-mut); font-size: 0.97rem; }
+.pv-screen { margin-top: 14px; border-top: 1px solid var(--p-line); padding-top: 4px; }
+.pl .pv-see { display: inline-block; margin-top: 12px; padding: 6px 0; font-size: 0.92rem; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+@media (min-width: 860px) { .pv-scenes article { padding: 28px 34px; } }
+
+/* Held still while the page scrolls past: the block sits in the middle of the screen, and each feature takes half a screen of scroll. */
+.pv-show.is-live { --pv-room: calc(100vh - var(--pv-top, 0px)); --pv-h: min(var(--pv-room), 640px); height: calc(var(--n) * 48vh + var(--pv-h)); }
+@supports (height: 100svh) { .pv-show.is-live { --pv-room: calc(100svh - var(--pv-top, 0px)); } }
+.is-live .pv-stage { position: sticky; top: calc(var(--pv-top, 0px) + (var(--pv-room) - var(--pv-h)) / 2); height: var(--pv-h); display: grid; grid-template-rows: auto minmax(0, 1fr) auto; padding-top: 12px; }
+.is-live .pv-body { display: grid; min-height: 0; grid-template-rows: auto minmax(0, 1fr); gap: 12px; margin-top: 14px; }
+.is-live .pv-scenes { position: relative; display: block; overflow: hidden; }
+.is-live .pv-scenes article { position: absolute; inset: 0; opacity: var(--o); transform: translate3d(0, var(--y), 0); will-change: opacity, transform; }
 @media (min-width: 860px) { .is-live .pv-scenes article { filter: blur(var(--b)); } }
-.pv-steps { display: flex; justify-content: center; gap: 4px; padding: 14px 0 0; }
-.pl .pv-steps button { display: grid; gap: 7px; flex: 1 1 0; max-width: 150px; min-height: 40px; align-content: center; border: 0; background: none; padding: 6px 3px; color: var(--p-faint); font-size: 0.8rem; font-weight: 600; text-align: left; }
-.pv-steps i { display: block; height: 2px; border-radius: 2px; background: var(--p-line); }
-.pv-steps button[aria-current] { color: var(--p-ink); }
+.pv-steps { display: flex; gap: 5px; }
+.pl .pv-steps button { flex: 1 1 0; min-width: 0; min-height: 32px; border: 0; background: none; padding: 0; color: var(--p-mut); text-align: left; }
+.pv-steps i { display: block; height: 3px; border-radius: 3px; background: var(--p-line); }
 .pv-steps button[aria-current] i { background: var(--p-ink); }
-@media (max-width: 859px) { .pv-steps span { display: none; } }
-.pl .pv-skip { justify-self: center; padding: 10px 16px 16px; color: var(--p-mut); font-size: 0.88rem; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 859px) { .pv-steps span, .pv-steps small { display: none; } }
+@media (min-width: 860px) {
+  .is-live .pv-body { grid-template: minmax(0, 1fr) / 270px minmax(0, 1fr); gap: 18px; }
+  .pv-steps { flex-direction: column; gap: 4px; justify-content: center; }
+  .pl .pv-steps button { flex: none; display: flex; align-items: center; gap: 12px; min-height: 58px; border: 1px solid transparent; border-radius: 13px; padding: 8px 12px; font-size: 0.95rem; font-weight: 600; }
+  .pl .pv-steps button.is-first { margin-top: 14px; }
+  .pv-steps i { display: none; }
+  .pv-steps span:not(.pv-ic) { flex: 1; min-width: 0; }
+  .pv-steps .pv-ic { width: 38px; height: 38px; border-radius: 10px; }
+  .pv-steps .pv-ic svg { width: 22px; height: 22px; }
+  .pv-steps small { font-size: 0.78rem; font-weight: 500; color: var(--p-faint); }
+  .pl .pv-steps button:hover { color: var(--p-ink); }
+  .pl .pv-steps button[aria-current] { border-color: var(--p-line); background: var(--p-card); color: var(--p-ink); }
+}
+.pl .pv-skip { justify-self: center; padding: 10px 16px; color: var(--p-mut); font-size: 0.88rem; text-decoration: underline; text-underline-offset: 3px; }
 
 /* What a scene draws; --t runs 0 to 1 with the scroll. */
 .pv-ghosts { display: grid; gap: 12px; padding-top: 18px; }
@@ -108,20 +133,16 @@
 .pv-chart dt { color: var(--p-mut); font-size: 0.8rem; }
 .pv-chart dd { font-weight: 650; font-variant-numeric: tabular-nums; }
 
-.pv-choose { margin-top: 48px; scroll-margin-top: 84px; text-align: center; }
-@media (max-width: 859px) {
-  .is-live .pv-scenes article { gap: 16px; }
-  .is-live .pv-ic.is-big { width: 50px; height: 50px; border-radius: 14px; }
-  .is-live .pv-ic.is-big svg { width: 29px; height: 29px; }
-  .is-live .pv-copy h2 { margin-top: 12px; }
-  .pl .is-live .pv-copy p { margin-top: 8px; }
-  .is-live .pv-chart > svg, .pv-window svg { height: 110px; }
-}
+.pv-choose { scroll-margin-top: 84px; text-align: center; }
+@media (max-width: 859px) { .is-live .pv-chart > svg, .is-live .pv-window svg { height: 104px; } .is-live .pv-rows li:nth-child(n+5) { display: none; } }
+@media (max-height: 720px) { .is-live .pv-rows li:nth-child(n+5) { display: none; } }
+@media (max-width: 859px) and (max-height: 720px), (max-height: 680px) { .is-live .pv-rows li:nth-child(n+4) { display: none; } }
+/* The ways in without a plan. */
+.pl .pv-other .pl-passes { margin-top: 10px; border-top: 0; padding-top: 12px; }
+.pl .pv-other .pl-passes h3 { font-size: 1rem; font-weight: 650; }
+.pl .pv-other .pl-daily-plans { max-width: none; margin-top: 14px; }
 @media (max-width: 480px) {
-  .pv-tile .pv-line { font-size: 0.84rem; }
-  .pl .pv-tile { padding: 13px; }
-  .pv-tile .pv-tier { top: 13px; right: 11px; }
-  .pv-rows li { grid-template-columns: 36px minmax(0, 1fr) minmax(54px, 22%) auto; gap: 9px; }
+  .pv-rows li { grid-template-columns: 36px minmax(0, 1fr) minmax(44px, 15%) auto; gap: 9px; }
 }
 
 /* One quiet line that leads to Premium from a page where it helps (PremiumLine.tsx), and the words a signed-out visitor meets on a
@@ -147,8 +168,5 @@
 /* On a phone the paid plans come before the free one. */
 @media (max-width: 639px) { .pl-hero ~ .pl-cards .is-bronze { order: 1; } }
 /* plans.css clears these margins, and may load after this file. */
-.pl .pv-board ul { margin-top: 18px; }
-.pl .pv-copy h2 { margin-top: 18px; }
-@media (max-width: 859px) { .pl .is-live .pv-copy h2 { margin-top: 12px; } }
 .pl .pv-chart dl { margin-top: 16px; }
 .pl.pv-intro ul { margin: 20px 0; }

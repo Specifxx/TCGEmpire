@@ -9,6 +9,8 @@ import { CheckedAgo } from "./CheckedAgo";
 import { SealedOffers, TCG_SEALED_SEARCH } from "./SealedQuickView";
 import { EMPTY_SEALED_QUICK, sealedTcgUsd, type SealedQuick } from "@/lib/sealed-quick";
 import { sealedPath } from "@/lib/sealed-slug";
+import { CaseBuy } from "./CaseBuy";
+import type { CaseBuyData } from "@/lib/case-buy";
 import { ItemLayout } from "./ItemLayout";
 import { AffiliateDisclosure } from "./AffiliateDisclosure";
 import { QuickEbayListings, QuickTcgListings, type QuickEbayTile, type QuickTcgTile } from "./QuickAds";
@@ -17,12 +19,9 @@ import { StoreSpotlight } from "./advertise/StoreSpotlight";
 import { SealedWatchButton } from "./SealedWatchButton";
 import { SealedBuyFollowUp } from "./SealedBuyFollowUp";
 import { BlackFridayStrip, type BlackFridayStripData } from "./BlackFridayStrip";
-import { headlineOffer, offerStock, rankOffers } from "@/lib/sealed-offers";
+import { headlineOffer, offerStock, rankOffers, openStoreCount } from "@/lib/sealed-offers";
 import { useEffect, useState, type ReactNode } from "react";
-import { OutboundLink } from "./OutboundLink";
 import { affiliateUrl, ebaySearchUrl, riftboundEbayQuery } from "@/lib/affiliate";
-import { isCheckoutLink } from "@/lib/checkout-link";
-import { buyButtonClass } from "./CardMarketSection";
 import { barTestSeen, type BarArm } from "@/lib/bar-test";
 
 /** Where the sealed page's phone buy bar hides: the board and the price card. */
@@ -38,9 +37,12 @@ export function SealedProductView({
   byMarket,
   bf = {},
   slug,
+  kase = {},
   children,
 }: {
   slug: string;
+  /** The same set's sealed case per market (lib/case-buy.ts); {} when it has none. */
+  kase?: Partial<Record<Country, CaseBuyData>>;
   /** The page's server HTML for the head: chips, h1, answer line. */
   children: ReactNode;
   byMarket: Partial<Record<Country, SealedGroup>>;
@@ -100,7 +102,7 @@ export function SealedProductView({
     <ItemLayout
       head={
         <div data-sealed-price="" className="flex items-start gap-4 xl:flex-col">
-        <div className="pp-plate grid aspect-square w-28 shrink-0 place-items-center overflow-hidden p-3 sm:w-40 xl:w-full">
+        <div className="pp-plate grid aspect-square w-28 shrink-0 place-items-center overflow-hidden p-3 sm:w-40 xl:mx-auto xl:w-[210px]">
           {group.imageUrl ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={group.imageUrl} alt={sealedImageAlt(group.name)} className="max-h-full max-w-full object-contain" />
@@ -157,6 +159,8 @@ export function SealedProductView({
       }
       history={<QuickHistory points={extra ? extra.history : null} where={country} currency={COUNTRIES[country].currency} nowOverrideCents={own ? lowest : null} older={extra?.olderFrom ?? null} fullSrc={`/api/sealed-quick/${encodeURIComponent(slug)}/history?country=${country}`} />}
       rows={
+      <>
+      {kase[country] && <CaseBuy data={kase[country]!} country={country} page="item" className="mb-3" />}
       <div id={SEALED_BOARD_ID} className="card-surface min-w-0 p-4 sm:p-5">
         {!own && (
           <p className="mb-3 rounded-lg border border-ink-700 bg-ink-900 px-3 py-2 text-xs text-slate-400">
@@ -174,15 +178,16 @@ export function SealedProductView({
           Every store we track is listed, whether it pays us or not, in price order. <a href="/methodology" className="underline underline-offset-2 hover:text-slate-100">How we compare</a>
         </p>
       </div>
+      </>
       }
     />
-    {arm === "bar" && own && <SealedStickyBuyBar group={own} fmt={fmt} country={shownMarket} />}
+    {arm === "bar" && own && <SealedStickyBuyBar group={own} fmt={fmt} />}
     </>
   );
 }
 
 /** The bar test's "bar" arm: the market's cheapest in-stock listing (the board's own cheapest row and link), pinned below lg. */
-function SealedStickyBuyBar({ group, fmt, country }: { group: SealedGroup; fmt: (cents: number) => string; country: Country }) {
+function SealedStickyBuyBar({ group, fmt }: { group: SealedGroup; fmt: (cents: number) => string }) {
   const best = headlineOffer(group.listings);
   const [show, setShow] = useState(false);
   useEffect(() => {
@@ -205,11 +210,7 @@ function SealedStickyBuyBar({ group, fmt, country }: { group: SealedGroup; fmt: 
     return () => document.body.removeAttribute("data-rc-buybar");
   }, [show]);
   if (!best) return null;
-  const store = best.retailerName.length > 22 ? `${best.retailerName.slice(0, 21)}…` : best.retailerName;
-  // Product page, not checkout (mobile test BUG-01, 2026-12-02): same as the
-  // board rows. If the URL still IS a checkout URL, the button says so.
-  const href = affiliateUrl(best.url, best.retailer, "/sealed", { checkout: false });
-  const checkout = isCheckoutLink(href);
+  const n = openStoreCount(group.listings);
   return (
     <div
       aria-hidden={!show}
@@ -219,21 +220,13 @@ function SealedStickyBuyBar({ group, fmt, country }: { group: SealedGroup; fmt: 
     >
       <div className="mx-auto flex max-w-xl items-center gap-2">
         <div className="min-w-0 flex-1 text-sm">
+          <span className="text-slate-400">From </span>
           <span className="num font-bold text-white">{fmt(best.priceCents)}</span>
-          <span className="text-slate-400"> at {store}</span>
+          {n > 0 && <span className="text-slate-400"> · {n} store{n === 1 ? "" : "s"}</span>}
         </div>
-        <OutboundLink
-          href={href}
-          retailer={best.retailer}
-          country={country}
-          kind="sealed"
-          pageType="sealed"
-          surface="sticky_buy_bar"
-          inStock
-          className={`${buyButtonClass(best.retailer)} shrink-0 justify-center`}
-        >
-          {checkout ? "Go to checkout" : "Buy →"}
-        </OutboundLink>
+        <a href={`#${SEALED_BOARD_ID}`} className="btn-primary shrink-0 justify-center">
+          See all prices
+        </a>
       </div>
     </div>
   );

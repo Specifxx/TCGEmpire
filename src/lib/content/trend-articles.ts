@@ -57,7 +57,7 @@ Radiance's first preorder listings reached our import on 15 October, eight days 
 
 Three things stand out.
 
-**The preorder week was the expensive week.** By release day the Showcase median had already lost 60% of its first-listing value. The buyers who paid the most for Radiance chase cards were not late; they were early. This is the same lesson our [Radiance preorder prices two weeks later](/blog/riftbound-radiance-preorder-prices-two-weeks-later) post drew from sealed boxes, and it holds for singles.
+**The preorder week was the expensive week.** By release day the Showcase median had already lost 60% of its first-listing value. The buyers who paid the most for Radiance chase cards were not late; they were early. This is the same lesson our [Radiance price guide](/blog/riftbound-radiance-price-guide) drew from sealed boxes, and it holds for singles.
 
 **Epics and Rares become a commodity almost immediately.** The Epic median fell from US$19 to under US$2 in eleven days, and Rares went from a US$20 placeholder price to seven cents. This is not weakness in Radiance: Vendetta's Rare median was US$0.27 one day after release and is US$0.05 today. Once a set is being opened at scale, anything printed at a normal rate is worth its playability and nothing more.
 
@@ -106,7 +106,7 @@ A few things this table says plainly:
 - **Unleashed has been the weakest set**, down from US$28 to US$8 in four months. It was printed heavily, it was reprinted, and its best cards were pushed out of the meta by Vendetta and then Radiance.
 - **New sets pull money out of old ones.** Every set's median fell between 1 October and 1 November. Radiance did not create new demand so much as redirect the existing budget. That is normal; Magic, Pokémon and One Piece all show the same thing in a release month.
 
-The sealed side rhymes. Our [Radiance preorder prices two weeks later](/blog/riftbound-radiance-preorder-prices-two-weeks-later) write-up found booster boxes settling under their preorder price within days; the [cheapest Riftbound booster boxes](/guides/cheapest-riftbound-booster-boxes) page shows where each set's box sits today.
+The sealed side rhymes. Our [Radiance price guide](/blog/riftbound-radiance-price-guide) found booster boxes settling under their preorder price within days; the [cheapest Riftbound booster boxes](/guides/cheapest-riftbound-booster-boxes) page shows where each set's box sits today.
 
 ## What is actually "hot" right now
 

@@ -7,6 +7,7 @@ import type { Country } from "@/lib/country";
 import { CheckedAgo } from "@/components/CheckedAgo";
 import { OpenLinkedProduct } from "@/components/OpenLinkedProduct";
 import { SealedWatchButton } from "@/components/SealedWatchButton";
+import { isEbayRetailer, isTcgRetailer, orderPreorderRows } from "@/lib/preorder-rows";
 import { folds, TOP_STORES } from "@/lib/row-filter";
 import {
   headlineOffer,
@@ -30,7 +31,7 @@ import {
 // ONE LIST, ONE LINE A PRODUCT (2026-12-23; DECISIONS.md "Pre-order pages: one
 // line a product"). Every product's whole table used to stand under the last:
 // 17 phone screens for Legacy's 15 products, 29 for Radiance. A product is now
-// one line (its name, its cheapest open store and price, how many offers) that
+// one line (its name, its lowest open price, how many stores and offers; no store named, owner 2026-12-30) that
 // opens to the same rows in the same order. The first one, the booster box, is
 // open; a list of 13 stores or more shows the cheapest ten first, as a card page
 // does (lib/row-filter.ts). Every row is in the HTML, open or closed.
@@ -87,6 +88,8 @@ import {
 //    not a ranked result, so it claims no price or stock. It is filled only when
 //    no store has an open offer, where eBay sellers are the only route left.
 
+export { orderPreorderRows };
+
 /** Groups with an OPEN offer — what may be priced in structured data or a CTA. */
 export function pricedPreorderGroups(groups: SealedGroup[]): SealedGroup[] {
   return sortByCheapestOpen(groups.filter((g) => g.lowestPriceCents != null && g.listings.length > 0));
@@ -117,22 +120,6 @@ function sortByCheapestOpen(groups: SealedGroup[]): SealedGroup[] {
   return [...groups].sort(
     (a, b) => leadRank(a) - leadRank(b) || (a.lowestPriceCents ?? Infinity) - (b.lowestPriceCents ?? Infinity),
   );
-}
-
-const isEbayRetailer = (retailer: string) => retailer.startsWith("ebay");
-
-/**
- * The order a product's rows are drawn in: every OPEN eBay row first (cheapest
- * eBay first), then everything else in rankOffers' order — open cheapest first,
- * then unknown, then sold out. See the 2026-10-15 note at the top of this file.
- */
-export function orderPreorderRows<T extends SealedOffer & { retailer: string }>(
-  rows: readonly T[],
-  now: number = Date.now(),
-): T[] {
-  const ranked = rankOffers(rows, now);
-  const pinned = ranked.filter((r) => isEbayRetailer(r.retailer) && offerStock(r, now) === "open");
-  return [...pinned, ...ranked.filter((r) => !pinned.includes(r))];
 }
 
 /** The in-page anchor for a product's section, for the page's jump links. */
@@ -189,7 +176,7 @@ export function PreorderPriceTable({
     <div>
       <p className="text-xs text-slate-500">
         {shown.length} product{shown.length === 1 ? "" : "s"} · {storeCount} store{storeCount === 1 ? "" : "s"} {taking}
-        {" "}· open a product for every price · in each, an eBay search, then open eBay listings (paid links),
+        {" "}· open a product for every price · in each, an eBay search, then open eBay and TCGplayer listings (paid links),
         then stores {taking} cheapest first
       </p>
 
@@ -210,7 +197,7 @@ export function PreorderPriceTable({
           const open = openStoreCount(rows, now);
           const none = released ? "No store has it in stock right now" : "No store is taking pre-orders right now";
           // The pinned eBay rows are never folded away; the stores after them are, past the cheapest ten.
-          const pins = rows.filter((l) => isEbayRetailer(l.retailer)).length;
+          const pins = rows.filter((l) => isEbayRetailer(l.retailer) || isTcgRetailer(l.retailer)).length;
           const cut = folds(rows.length - pins) ? pins + TOP_STORES : rows.length;
           const row = (l: (typeof rows)[number], rank: number) => {
             const overPct =
@@ -278,7 +265,7 @@ export function PreorderPriceTable({
                   <span className="min-w-0">
                     <h3 className="font-bold leading-snug text-white">{g.name}</h3>
                     <span className={`mt-0.5 block truncate text-xs text-slate-400 ${headline ? "" : "max-sm:hidden"}`}>
-                      {headline ? <>cheapest open · {headline.retailerName}</> : none}
+                      {headline ? open > 0 ? `${open} store${open === 1 ? "" : "s"} ${taking}` : "open on eBay" : none}
                     </span>
                   </span>
                   <span className="shrink-0 text-right">
@@ -372,7 +359,7 @@ export function PreorderPriceTable({
       <p className="mt-2 text-[11px] leading-snug text-slate-400">
         Links marked &ldquo;Paid link&rdquo;, and the blue &ldquo;Search eBay&rdquo; row at the top of each product,
         earn us a commission if you buy through them, at no extra cost to you.
-        Open eBay listings are shown first in each product. They are paid links
+        Open eBay and TCGplayer listings are shown first in each product. They are paid links
         and are often not the cheapest, so compare the price beside each one. Every other row is sorted purely by
         price, whether it pays us or not, and only offers open at our last check are listed. The &ldquo;Search
         eBay&rdquo; rows are searches of eBay, not ranked results.

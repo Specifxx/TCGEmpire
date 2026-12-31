@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "rift",
- "generatedAt": "2026-12-30T01:50:12.033Z",
+ "generatedAt": "2026-12-31T16:44:12.937Z",
  "links": {
   "US": {
    "deals": "https://riftcompare.com/black-friday",
@@ -158,9 +158,23 @@
    "currency": "CAD",
    "store": "Let's Play! Cards and Games",
    "image": "https://cdn.shopify.com/s/files/1/0327/1016/4618/files/raw_6d171276-5129-4dca-8c31-f68a469fb880.png?v=1770835313",
-   "refCents": 4172,
+   "refCents": 4199,
    "refLabel": "median store price",
    "savingPct": 45
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "CA",
+   "title": "Riftbound Vendetta Bundle",
+   "url": "https://riftcompare.com/sealed?q=Riftbound%20Vendetta%20Bundle",
+   "cents": 3245,
+   "currency": "CAD",
+   "store": "L'Atelier TCG",
+   "image": "https://ateliertcg.com/img/13729-df649f3d/l.webp",
+   "refCents": 5500,
+   "refLabel": "median store price",
+   "savingPct": 41
   },
   {
    "kind": "deal",
@@ -180,6 +194,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "CA",
+   "title": "Riftbound Radiance Showdown Decks",
+   "url": "https://riftcompare.com/sealed?q=Riftbound%20Radiance%20Showdown%20Decks",
+   "cents": 2495,
+   "currency": "CAD",
+   "store": "401 Games",
+   "image": "https://cdn.shopify.com/s/files/1/1704/1809/files/RadianceShowdownDeck.png?v=1780582965",
+   "refCents": 3995,
+   "refLabel": "median store price",
+   "savingPct": 38
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "CA",
    "title": "Riftbound Spirit Forged Champion Deck (Rumble)",
    "url": "https://riftcompare.com/sealed?q=Riftbound%20Spirit%20Forged%20Champion%20Deck%20(Rumble)",
    "cents": 1899,
@@ -187,20 +215,6 @@
    "store": "Fantasy Forged",
    "image": "https://cdn.shopify.com/s/files/1/0549/9876/1695/files/i22_5bc1e35a-a97f-474c-97b0-63d3b6928526.png?v=1789756715",
    "refCents": 2999,
-   "refLabel": "median store price",
-   "savingPct": 37
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "CA",
-   "title": "Riftbound Radiance Showdown Decks",
-   "url": "https://riftcompare.com/sealed?q=Riftbound%20Radiance%20Showdown%20Decks",
-   "cents": 2495,
-   "currency": "CAD",
-   "store": "401 Games",
-   "image": "https://cdn.shopify.com/s/files/1/1704/1809/files/RadianceShowdownDeck.png?v=1780582965",
-   "refCents": 3947,
    "refLabel": "median store price",
    "savingPct": 37
   },
@@ -217,20 +231,6 @@
    "refCents": 3997,
    "refLabel": "median store price",
    "savingPct": 37
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "CA",
-   "title": "Riftbound Origins Champion Deck (Lee Sin)",
-   "url": "https://riftcompare.com/sealed?q=Riftbound%20Origins%20Champion%20Deck%20(Lee%20Sin)",
-   "cents": 2899,
-   "currency": "CAD",
-   "store": "Enter the Battlefield",
-   "image": "https://cdn.shopify.com/s/files/1/0496/0098/7297/files/raw_c57a235e-7f6e-4697-b56d-2b98bec803a5.png?v=1746227150",
-   "refCents": 4497,
-   "refLabel": "median store price",
-   "savingPct": 36
   },
   {
    "kind": "preorder",
@@ -322,9 +322,9 @@
    "currency": "EUR",
    "store": "La Gilda di Busto",
    "image": "https://cdn.shopify.com/s/files/1/0663/5736/2928/files/booster_display_24x_cd443aa4-5b6b-4fff-8ac0-9b548566178f.png?v=1744471069",
-   "refCents": 24497,
+   "refCents": 24997,
    "refLabel": "median store price",
-   "savingPct": 31
+   "savingPct": 32
   },
   {
    "kind": "deal",

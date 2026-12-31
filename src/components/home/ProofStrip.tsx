@@ -74,15 +74,8 @@ export function ProofStrip({ pickByCountry }: { pickByCountry: Record<Country, P
               price={s.deliveredCents / 100}
               positionInList={i + 1}
               pageType="homepage"
-              className={`flex flex-col items-center gap-1 rounded-lg border p-2.5 text-center transition-colors sm:p-3 ${
-                i === 0
-                  ? "border-brand-500 bg-brand-500/10 hover:bg-brand-500/15"
-                  : "border-ink-700 bg-ink-900 hover:border-ink-600 hover:bg-ink-800"
-              }`}
+              className="flex flex-col items-center gap-1 rounded-lg border border-ink-700 bg-ink-900 p-2.5 text-center transition-colors hover:border-ink-600 hover:bg-ink-800 sm:p-3"
             >
-              {i === 0 && (
-                <span className="chip bg-buy text-[10px] font-bold text-ink-950">Cheapest</span>
-              )}
               <span className="line-clamp-1 text-[11px] text-slate-400">{s.retailerName}</span>
               <span className="num text-base font-extrabold text-white sm:text-lg">{fmt(s.deliveredCents)}</span>
             </OutboundLink>

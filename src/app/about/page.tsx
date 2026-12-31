@@ -134,7 +134,7 @@ export default async function AboutPage() {
         {/* Only what the code supports: retailers.ts still defaults a store to
             "AU" "for the original stores", and the launch post
             (/blog/welcome-to-riftcompareau) 301s here (next.config.js). The EU
-            date is the launch post's (/blog/riftcompare-launches-in-the-eu). */}
+            date is the launch post's (/eu). */}
         <section className="space-y-2">
           <h2 className="text-lg font-bold text-white">How it started</h2>
           <p>

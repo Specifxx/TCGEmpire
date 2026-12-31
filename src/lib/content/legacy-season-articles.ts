@@ -183,7 +183,7 @@ Marketplace listings for an unreleased set are sellers' prices for stock they ha
 - **TCGplayer:** cheapest Legacy booster display US$234.15, against a US$120 MSRP; cheapest Vault Bundle US$119.68, against US$34.99; a six-box case US$1,378.67.
 - **eBay (US):** cheapest Legacy booster box listing US$231.66.
 
-That is roughly double the store price for a box and more than three times it for a Vault. Radiance went the same way: TCGplayer's cheapest Radiance display was about US$227 in late September and **US$149.97** two weeks later, still before release, and its Vault Bundle fell from about US$134 to US$53.83. **[Radiance pre-order prices two weeks later](/blog/riftbound-radiance-preorder-prices-two-weeks-later)** has the whole story.
+That is roughly double the store price for a box and more than three times it for a Vault. Radiance went the same way: TCGplayer's cheapest Radiance display was about US$227 in late September and **US$149.97** two weeks later, still before release, and its Vault Bundle fell from about US$134 to US$53.83. **[The Radiance price guide](/blog/riftbound-radiance-price-guide)** has where it went next.
 
 So a marketplace pre-order three months out is the most expensive way to get a Legacy box, and the one most likely to look bad by January.
 
@@ -739,7 +739,7 @@ Radiance's Signatures were dearest in their first days on sale, before the set w
 | 18 December | US$308 | US$69 |
 | 21 December | US$319 | US$62 |
 
-Only nine of the Signatures were for sale on 17 October; from 20 October all 16 were. By release day the middle Signature had lost 41% of its 20 October price, and by 21 December 74%. [Radiance Signature prices](/blog/riftbound-radiance-signature-prices-now) has the first weeks card by card.
+Only nine of the Signatures were for sale on 17 October; from 20 October all 16 were. By release day the middle Signature had lost 41% of its 20 October price, and by 21 December 74%. [Radiance Signature prices](/blog/riftbound-radiance-signature-cards) has the first weeks card by card.
 
 Earlier sets took other paths. **Vendetta** was still at US$744 on 9 October, ten weeks after release and close to the US$790 of its second day, and has more than halved since, to US$355. **Unleashed** nearly doubled first, from about US$300 in the middle of June to US$581 on 16 October, and is back at US$407.
 
@@ -761,7 +761,7 @@ So if you want one particular Signature, buy the card itself. If you are opening
 - **Look for the foil.** The signature is printed across the art in foil, not written in pen. On a Legend it is the artist's. On Radiance's six HEARTSTEEL cards it is the band member's name.
 - **Check the price against the unsigned card.** A "Signature" that costs about the same as its unsigned twin is probably the unsigned twin.
 
-[The signed Seraphine post](/blog/riftbound-radiance-seraphine-signature) goes through each check with examples.
+[The Radiance Signature list](/blog/riftbound-radiance-signature-cards) goes through each check with examples.
 
 ## The rest of the set
 

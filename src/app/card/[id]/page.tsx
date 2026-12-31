@@ -1,3 +1,4 @@
+import { GOOGLE_QUIET_CARDS, NOT_FOR_GOOGLE } from "@/lib/google-quiet-cards";
 import { metalKindOf } from "@/lib/metal-cards";
 import { InlineAds } from "@/components/InlineAds";
 import { CardSpotlight } from "@/components/CardSpotlight";
@@ -321,7 +322,8 @@ export async function generateMetadata({ params }: { params: { id: string } }): 
   return {
     title: { absolute: title },
     description,
-    ...(noindex ? { robots: { index: false, follow: true } } : {}),
+    // A second copy Google never showed is kept from Google only (lib/google-quiet-cards.ts, 2026-12-31).
+    ...(noindex ? { robots: { index: false, follow: true } } : GOOGLE_QUIET_CARDS.has(card.slug ?? "") ? { robots: NOT_FOR_GOOGLE } : {}),
     // pageAlternates(), not a bare object: a hand-rolled `alternates` here
     // shallow-replaces the root's, which was silently dropping this route's
     // RSS/JSON-Feed auto-discovery links on every one of its ~1,000+ pages —
@@ -1048,7 +1050,7 @@ export default async function CardPage({ params }: { params: { id: string } }) {
       <ItemLayout
         head={
           <div data-mobile-price="" className="flex items-start gap-4 xl:flex-col">
-            <div className="pp-art card-surface w-[112px] shrink-0 p-0 sm:w-[180px] xl:mx-auto xl:w-[260px]" style={{ "--dc": domainInfo(card.domain).color } as React.CSSProperties}>
+            <div className="pp-art card-surface w-[112px] shrink-0 p-0 sm:w-[180px] xl:mx-auto xl:w-[190px]" style={{ "--dc": domainInfo(card.domain).color } as React.CSSProperties}>
               <CardImage card={card} full priority className="aspect-[5/7] w-full" />
             </div>
           <div className="pp-info min-w-0 flex-1 xl:w-full">
@@ -1388,7 +1390,7 @@ export default async function CardPage({ params }: { params: { id: string } }) {
               <Link href="/methodology#ordering" className="tap-link text-brand-400 hover:underline">How we compare prices →</Link>
             </p>
 
-            <CardStickyBuyBar rows={rows} displayName={displayName} cardId={card.id} />
+            <CardStickyBuyBar rows={rows} cardId={card.id} />
 
             {/* Every Radiance card page carries the release alert (2026-09-26);
                 with no listing in the visitor's market it replaces the empty
@@ -1412,7 +1414,7 @@ export default async function CardPage({ params }: { params: { id: string } }) {
       <div className="mt-6 min-w-0">
           {/* The page's one ad block, after the prices and their history and before the reading matter (owner, 2026-12-27: "smarter ad
               placements"), this card's set first. It sat at the very end of the page until then. Never above a price. */}
-          <InlineAds setCode={card.setCode} pageType="card_detail" className="mt-6" at="bottom" />
+          <InlineAds setCode={card.setCode} pageType="card_detail" className="mt-6" />
 
           {/* ── OUR OWN ANALYSIS ────────────────────────────────────────────
               Still leads over the FAQ, the prices-by-market table and — most

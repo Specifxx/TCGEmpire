@@ -2750,7 +2750,7 @@ model LoyaltyDay {
   @@index([userId])
 }
 
-// A reward a member took with their points (lib/loyalty.ts REWARDS). `slot` makes "one Premium reward a month" race-proof. Private.
+// A reward a member took with their points (lib/loyalty.ts REWARDS). `slot` makes "one Premium day a week" race-proof. Private.
 model LoyaltyRedemption {
   id        String   @id @default(cuid())
   userId    String

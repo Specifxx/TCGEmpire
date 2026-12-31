@@ -2,6 +2,8 @@
 
 import { CartAddButton } from "@/components/cart/CartAddButton";
 import { StoreVote } from "./StoreVote";
+import { CaseBuy, CaseBuyWait } from "./CaseBuy";
+import { caseKeyFor } from "@/lib/case-link";
 import { cloneElement, createContext, useCallback, useContext, useEffect, useRef, useState, type ReactElement } from "react";
 import { trackEvent } from "@/lib/analytics";
 import { f1Opened, f1Seen } from "@/lib/fold-test";
@@ -18,7 +20,7 @@ import { formatMoney } from "@/lib/format";
 import { sealedImageAlt } from "@/lib/image-alt";
 import { Dialog } from "./ui/Dialog";
 import { CheckedAgo } from "./CheckedAgo";
-import { headlineOffer, offerStock, offerStockLabel, rankOffers, staleMarketplaceFallbacks } from "@/lib/sealed-offers";
+import { headlineOffer, offerStock, offerStockLabel, rankOffers, staleMarketplaceFallbacks, openStoreCount } from "@/lib/sealed-offers";
 import { TCGPLAYER_AU_NOTE, isPreorderSetCode } from "@/lib/constants";
 import { COUNTRIES } from "@/lib/country";
 import { EMPTY_SEALED_QUICK, type SealedQuick, type SealedTcgUsd } from "@/lib/sealed-quick";
@@ -180,7 +182,7 @@ function SealedQuickViewModal({ group, currency, onClose }: { group: SealedGroup
         >
           <h2 id="sealed-quickview-title" className="break-words text-base font-extrabold leading-tight text-white lg:text-lg">{group.name}</h2>
           {lowest != null ? (
-            <QuickCheapest price={fmt(lowest)} store={best!.retailerName} />
+            <QuickCheapest price={fmt(lowest)} store={`· ${openStoreCount(group.listings)} store${openStoreCount(group.listings) === 1 ? "" : "s"}`} />
           ) : (
             <p className="mt-1.5 text-sm font-extrabold text-down">Currently unavailable</p>
           )}
@@ -221,7 +223,13 @@ function SealedQuickViewModal({ group, currency, onClose }: { group: SealedGroup
         />
       }
       history={<QuickHistory points={extra ? extra.history : null} where={country} currency={COUNTRIES[country].currency} nowOverrideCents={lowest} older={extra?.olderFrom ?? null} fullSrc={`/api/sealed-quick/${encodeURIComponent(slug)}/history?country=${country}`} />}
-      rows={<SealedOffers group={group} currency={currency} amazon tcgUsd={country === "AU" ? extra?.tcg ?? null : null} />}
+      rows={
+        <>
+          {/* The same set's sealed case, right above the rows (owner, 2026-12-31). */}
+          {extra?.kase ? <CaseBuy data={extra.kase} country={country} page="quickview" className="mb-3" /> : extra === null && caseKeyFor(group) ? <div className="mb-3"><CaseBuyWait /></div> : null}
+          <SealedOffers group={group} currency={currency} amazon tcgUsd={country === "AU" ? extra?.tcg ?? null : null} />
+        </>
+      }
       rest={
         <>
           {/* Watch it (Plus/Premium, 2026-09-29): restock, at-RRP, target and drop emails from lib/sealed-watch.ts. */}

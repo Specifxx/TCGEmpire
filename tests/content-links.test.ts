@@ -220,15 +220,10 @@ test("no NEW content-pack article duplicates its FAQ in the body", () => {
   // The pack is the clean baseline: structured `faq` is the single source, and
   // nothing hand-writes a second copy. The legacy articles are migrating.
   const packSlugs = new Set([
-    "riftbound-card-values",
-    "ebay-bidding-strategies",
     "tcgplayer-fees",
-    "currency-conversion-fees",
     "most-expensive-riftbound-cards",
     "best-riftbound-marketplaces",
     "riftbound-card-price-comparison",
-    "riftcompare-review",
-    "how-to-choose-a-riftbound-marketplace",
     "riftbound-variant-glossary",
   ]);
   const offenders = ARTICLES.filter(
@@ -258,12 +253,9 @@ test("every country buying guide forms a complete hreflang cluster", () => {
   }
 });
 
-test("the five briefed articles are published under their briefed slugs", () => {
+test("the briefed articles still standing are published under their briefed slugs", () => {
   const required = [
-    "riftbound-card-values",
-    "ebay-bidding-strategies",
     "tcgplayer-fees",
-    "currency-conversion-fees",
     "most-expensive-riftbound-cards",
   ];
   const slugs = new Set(getArticles().map((a) => a.slug));
@@ -271,14 +263,12 @@ test("the five briefed articles are published under their briefed slugs", () => 
 });
 
 test("the AI-visibility target pages exist and carry a FAQ", () => {
-  // These four pages exist to be CITED by answer engines. A structured FAQ is
+  // These pages exist to be CITED by answer engines. A structured FAQ is
   // the single most liftable block on them, so an edit that drops it defeats the
   // page's whole reason for existing.
   const targets = [
     "best-riftbound-marketplaces",
     "riftbound-card-price-comparison",
-    "riftcompare-review",
-    "how-to-choose-a-riftbound-marketplace",
   ];
   for (const slug of targets) {
     const a = ARTICLES.find((x) => x.slug === slug);
@@ -293,15 +283,10 @@ test("every content-pack article links to at least three tool or category pages"
   // so three links to the same page don't pass.
   const TOOL_OR_CATEGORY = /^\/(browse|sets|champions|movers|tools|trade|alerts|cards|sealed|market|stores|premium|singles|deck|domains|keywords|portfolio)(\/|$)/;
   const packSlugs = new Set([
-    "riftbound-card-values",
-    "ebay-bidding-strategies",
     "tcgplayer-fees",
-    "currency-conversion-fees",
     "most-expensive-riftbound-cards",
     "best-riftbound-marketplaces",
     "riftbound-card-price-comparison",
-    "riftcompare-review",
-    "how-to-choose-a-riftbound-marketplace",
     "riftbound-variant-glossary",
   ]);
   const byArticle = new Map<string, Set<string>>();

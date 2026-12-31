@@ -64,24 +64,6 @@ jobs:
     # for GitHub's six-hour default.
     timeout-minutes: 30
 
-    services:
-      postgres:
-        # The same official image from AWS's public mirror: Docker Hub refused the anonymous pull on
-        # 16 Dec 2026 (429, then an auth error) and failed every CI build at "Initialize containers".
-        image: public.ecr.aws/docker/library/postgres:16
-        env:
-          # Not a secret: a throwaway container that lives for this job only
-          # and is reachable only from this runner.
-          POSTGRES_PASSWORD: ci
-          POSTGRES_DB: tcg_ci
-        ports:
-          - 5432:5432
-        options: >-
-          --health-cmd "pg_isready -U postgres -d tcg_ci"
-          --health-interval 5s
-          --health-timeout 5s
-          --health-retries 12
-
     env:
       # All three names the app and the Prisma CLI can resolve a database from
       # point at the service: DATABASE_URL is what `prisma db push` and the
@@ -106,6 +88,15 @@ jobs:
       NEXT_TELEMETRY_DISABLED: 1
 
     steps:
+      # The runner's own PostgreSQL (it comes with ubuntu-latest), not a container: anonymous image pulls were refused by Docker Hub on
+      # 16 Dec 2026 and by AWS's public mirror on 31 Dec ("Data limit exceeded"), and each time every CI build failed before it began.
+      # Not a secret: a throwaway database that lives for this job only and is reachable only from this runner.
+      - name: Start the service database
+        run: |
+          sudo systemctl start postgresql.service
+          for i in $(seq 30); do pg_isready -h localhost && break; sleep 1; done
+          sudo -u postgres psql -v ON_ERROR_STOP=1 -c "ALTER USER postgres PASSWORD 'ci'" -c "CREATE DATABASE tcg_ci"
+
       - uses: actions/checkout@v4
 
       - uses: actions/setup-node@v4

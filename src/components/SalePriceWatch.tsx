@@ -71,7 +71,7 @@ export async function SalePriceWatch({ country, currency, pageType, source }: { 
                   {r.store ? (
                     <>
                       <span className="font-extrabold text-white">{formatMoney(r.store.priceCents, currency)}</span>
-                      <span className="block text-[11px] text-slate-500">cheapest store · {r.store.retailerName}</span>
+                      <span className="block text-[11px] text-slate-500">lowest store price</span>
                     </>
                   ) : (
                     <span className="text-xs text-slate-500">No store in stock</span>

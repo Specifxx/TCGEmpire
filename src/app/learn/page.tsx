@@ -343,7 +343,7 @@ export default async function LearnPage() {
             </dl>
             <p className="mt-3 text-xs text-slate-500">
               See the difference in practice:{" "}
-              <Link href="/guides/most-valuable-riftbound-cards" className="font-semibold text-brand-400 hover:underline">
+              <Link href="/blog/most-expensive-riftbound-cards" className="font-semibold text-brand-400 hover:underline">
                 what makes a card valuable →
               </Link>
             </p>

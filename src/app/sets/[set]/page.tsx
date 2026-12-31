@@ -80,6 +80,7 @@ const PRE_RELEASE_LINKS: Record<string, { href: string; label: string }[]> = {
   // Coming soon since 2026-10-25; every link is a page that exists today.
   legacy: [
     { href: "/legacy-preorders", label: "Pre-order prices, every store" },
+    { href: "/sets/legacy/gallery", label: "Card gallery: every reveal and leak" },
     { href: "/blog/riftbound-legacy-spoilers-set-6", label: "Spoilers: what Riot has shown" },
     { href: "/guides/riftbound-legacy-legends", label: "All twelve Legends: shown, leaked, missing" },
     { href: "/blog/riftbound-legacy-signature-cards", label: "Signature cards: the list so far" },
@@ -103,6 +104,8 @@ import { revealsPicture } from "@/lib/og/reveals-picture";
 import { FamilyDeals } from "@/components/FamilyDeals";
 import { SetUsBuyersRead } from "@/components/sets/SetUsBuyersRead";
 import { buildUsSetRead } from "@/lib/set-us-read";
+import { CaseShelf } from "@/components/CaseBuy";
+import { getCaseShelves } from "@/lib/case-shelf";
 import { getSealedGroups } from "@/lib/sealed-import";
 import { InlineSignupPrompt } from "@/components/InlineSignupPrompt";
 
@@ -495,6 +498,7 @@ export default async function SetPage({
   // when the answer text is actually on the page, and every other set has none.
   const faqLd = set.slug === "radiance" ? faqPage(RADIANCE_FAQ) : set.slug === "legacy" ? faqPage(LEGACY_FAQ) : set.slug === "the-reckoning" ? faqPage(RECKONING_FAQ) : null;
 
+  const caseShelves = await getCaseShelves(1, set.code);
   return (
     <SetOwnedProvider setCode={set.code} enabled={trackerOpen}>
     <SetViewProvider baseline={view} query={query} pinned={pinned} setSlug={set.slug}>
@@ -537,8 +541,8 @@ export default async function SetPage({
             Riftbound {set.name} card list &amp; prices
           </h1>
           <ShareButton className="mt-3" name={`Riftbound ${set.name} card list & prices`} medium="set" />
-          {/* Phones only: the compact TCGplayer strip on the first screen (owner, 2026-12-10: ads "should appear without having to scroll"). */}
-          <InlineAds at="top" pageType="set_hub" className="mt-3" />
+          {/* The TCGplayer strip right under the title, this set first, wherever the side rails do not reach (owner, 2026-12-30). */}
+          <InlineAds at="top" pageType="set_hub" setCode={set.code} className="mt-3" />
           <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-400">
             {!live ? (
               <>
@@ -711,6 +715,9 @@ export default async function SetPage({
           </div>
         </div>
       ) : (
+        <>
+        {/* The set's own sealed case, with its buy buttons (owner, 2026-12-31; lib/case-shelf.ts). */}
+        <MarketSlots slots={Object.fromEntries(Object.entries(caseShelves).map(([c, cases]) => [c, <CaseShelf key={c} title={`Buy ${set.name} by the case`} cases={cases} country={c as Country} page="set" className="" />]))} />
         <SetMarketBoard
           setSlug={set.slug}
           setName={set.name}
@@ -723,6 +730,7 @@ export default async function SetPage({
           query={query}
           rbs={<RbsSetLink href={rbsSetUrl(await rbsLinks, set.code)} name={set.name} />}
         />
+        </>
       )}
 
       {/* The page's one ad block, right after the set's cards and prices (owner, 2026-12-27: "smarter ad placements"), this set first.

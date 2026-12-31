@@ -116,7 +116,7 @@ const group = (listings: SealedGroup["listings"], extra: Partial<SealedGroup> = 
 const NOW = Date.parse("2026-12-14T12:00:00Z");
 const fresh = "2026-12-14T06:00:00Z";
 
-test("the answer names the cheapest open STORE offer with its day, never eBay or Amazon", () => {
+test("the answer gives the lowest open STORE price with its day and names no store, never eBay or Amazon", () => {
   const a = sealedAnswer(
     {
       US: group([
@@ -132,7 +132,7 @@ test("the answer names the cheapest open STORE offer with its day, never eBay or
   assert.equal(a.market, "US");
   assert.equal(
     a.sentence,
-    "Cheapest in-stock price for the Unleashed Booster Box in the United States (checked 14 Dec 2026): US$139.99 at Double Infinity Gaming. 2 of the 3 stores we track have it in stock. MSRP US$120.00.",
+    "The Unleashed Booster Box costs from US$139.99 in the United States (checked 14 Dec 2026). 2 of the 3 stores we track have it in stock. MSRP US$120.00.",
   );
   assert.deepEqual(a.rows.map((r) => r.store), ["Double Infinity Gaming", "Other Store"]);
   assert.deepEqual(a.aggregate, { lowCents: 13999, highCents: 15999, count: 2 });
