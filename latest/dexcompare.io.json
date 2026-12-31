@@ -1,6 +1,6 @@
 {
   "origin": "https://dexcompare.io",
-  "at": "2026-12-30T14:10:22.208Z",
+  "at": "2026-12-31T00:59:31.356Z",
   "home": {
     "status": 200,
     "final": "https://dexcompare.io/",
@@ -102,7 +102,7 @@
       "h1Text": "Compare Pokémon sealed prices, cheapest first.",
       "kb": 469,
       "mainStartsAtKb": 46,
-      "textChars": 15110,
+      "textChars": 15169,
       "priceInHtml": true,
       "answer": " Cheapest Delta Reign Booster Box in US stores on 30 Dec 2026 : $159.99 .",
       "answerAge": 1,
@@ -160,9 +160,9 @@
       "h1Text": "Best Pokémon Booster Boxes to Buy Right Now (December 2026)",
       "kb": 487,
       "mainStartsAtKb": 46,
-      "textChars": 14751,
+      "textChars": 14744,
       "priceInHtml": true,
-      "answer": " Best booster box in the US on 30 Dec 2026 : Perfect Order, $159.95 ($4.44 a pack, 73 stores).",
+      "answer": " Best booster box in the US on 30 Dec 2026 : Perfect Order, $159.95 ($4.44 a pack, 72 stores).",
       "answerAge": 1,
       "ldTypes": [
         "BreadcrumbList",
@@ -222,9 +222,9 @@
       "h1Text": "Chaos Rising or Perfect Order? Which Pokémon Set Is Cheaper",
       "kb": 512,
       "mainStartsAtKb": 46,
-      "textChars": 15303,
+      "textChars": 15345,
       "priceInHtml": true,
-      "answer": " Too close to call in the US on 30 Dec 2026: the cheapest pack is $4.44 in Chaos Rising and $4.44 in Perfect Order, within 3% of each other.",
+      "answer": " Perfect Order is cheaper per pack in the US on 30 Dec 2026: $4.44 in its booster box, against $4.72 in Chaos Rising’s booster box, $0.28 a pack less.",
       "answerAge": 1,
       "ldTypes": [
         "BreadcrumbList",
@@ -339,18 +339,18 @@
     {
       "url": "https://dexcompare.io/us/p/delta-reign-elite-trainer-box",
       "final": "https://dexcompare.io/us/p/delta-reign-elite-trainer-box",
-      "title": "Pokémon Delta Reign Elite Trainer Box — from $59.99 at 97 US stores",
-      "description": "Pokémon Delta Reign Elite Trainer Box: in stock at 97 US stores and on TCGplayer, from $59.99 today. Every store's price and stock, checked about twice a day.",
+      "title": "Pokémon Delta Reign Elite Trainer Box — from $59.99 at 95 US stores",
+      "description": "Pokémon Delta Reign Elite Trainer Box: in stock at 95 US stores and on TCGplayer, from $59.99 today. Every store's price and stock, checked about twice a day.",
       "canonical": "https://dexcompare.io/us/p/delta-reign-elite-trainer-box",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
       "h1Text": "Pokémon Delta Reign Elite Trainer Box",
-      "kb": 640,
+      "kb": 639,
       "mainStartsAtKb": 46,
-      "textChars": 15061,
+      "textChars": 15090,
       "priceInHtml": true,
-      "answer": " Cheapest in-stock price for Pokémon Delta Reign Elite Trainer Box in US stores (checked by DexCompare 30 Dec 2026 ): $59.99 , 97 of 136 US stores in stock.",
+      "answer": " Cheapest in-stock price for Pokémon Delta Reign Elite Trainer Box in US stores (checked by DexCompare 30 Dec 2026 ): $59.99 , 95 of 135 US stores in stock.",
       "answerAge": 1,
       "ldTypes": [
         "BreadcrumbList",
@@ -403,8 +403,8 @@
     {
       "url": "https://dexcompare.io/us/p/perfect-order-booster-bundle",
       "final": "https://dexcompare.io/us/p/perfect-order-booster-bundle",
-      "title": "Pokémon Perfect Order Booster Bundle — from $29.99 at 35 US stores",
-      "description": "Pokémon Perfect Order Booster Bundle: in stock at 35 US stores and on TCGplayer, from $29.99 today. Every store's price and stock, checked about twice a day.",
+      "title": "Pokémon Perfect Order Booster Bundle — from $29.99 at 36 US stores",
+      "description": "Pokémon Perfect Order Booster Bundle: in stock at 36 US stores and on TCGplayer, from $29.99 today. Every store's price and stock, checked about twice a day.",
       "canonical": "https://dexcompare.io/us/p/perfect-order-booster-bundle",
       "selfCanonical": true,
       "noindex": false,
@@ -412,9 +412,9 @@
       "h1Text": "Pokémon Perfect Order Booster Bundle",
       "kb": 595,
       "mainStartsAtKb": 46,
-      "textChars": 14873,
+      "textChars": 14857,
       "priceInHtml": true,
-      "answer": " Cheapest in-stock price for Pokémon Perfect Order Booster Bundle in US stores (checked by DexCompare 30 Dec 2026 ): $29.99 , 35 of 90 US stores in stock.",
+      "answer": " Cheapest in-stock price for Pokémon Perfect Order Booster Bundle in US stores (checked by DexCompare 30 Dec 2026 ): $29.99 , 36 of 91 US stores in stock.",
       "answerAge": 1,
       "ldTypes": [
         "BreadcrumbList",
@@ -465,20 +465,20 @@
       }
     },
     {
-      "url": "https://dexcompare.io/us/p/phantasmal-flames-pokemon-center-elite-trainer-box",
-      "final": "https://dexcompare.io/us/p/phantasmal-flames-pokemon-center-elite-trainer-box",
-      "title": "Phantasmal Flames Pokémon Center Elite Trainer Box — US from $218",
-      "description": "Phantasmal Flames Pokémon Center Elite Trainer Box: in stock at 17 US stores and on TCGplayer, from $218 today. Every store's price and stock, checked about twice a day.",
-      "canonical": "https://dexcompare.io/us/p/phantasmal-flames-pokemon-center-elite-trainer-box",
+      "url": "https://dexcompare.io/us/p/mega-evolution-pokemon-center-elite-trainer-box",
+      "final": "https://dexcompare.io/us/p/mega-evolution-pokemon-center-elite-trainer-box",
+      "title": "Mega Evolution Pokémon Center Elite Trainer Box — US from $174.99",
+      "description": "Mega Evolution Pokémon Center Elite Trainer Box: in stock at 17 US stores and on TCGplayer, from $174.99 today. Every store's price and stock, checked about twice a day.",
+      "canonical": "https://dexcompare.io/us/p/mega-evolution-pokemon-center-elite-trainer-box",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
-      "h1Text": "Phantasmal Flames Pokémon Center Elite Trainer Box",
-      "kb": 548,
+      "h1Text": "Mega Evolution Pokémon Center Elite Trainer Box",
+      "kb": 546,
       "mainStartsAtKb": 46,
       "textChars": 14241,
       "priceInHtml": true,
-      "answer": " Cheapest in-stock price for Phantasmal Flames Pokémon Center Elite Trainer Box in US stores (checked by DexCompare 30 Dec 2026 ): $222.56 ( $218 on TCGplayer) , 17 of 42 US stores in stock.",
+      "answer": " Cheapest in-stock price for Mega Evolution Pokémon Center Elite Trainer Box in US stores (checked by DexCompare 30 Dec 2026 ): $174.99 , 17 of 35 US stores in stock.",
       "answerAge": 1,
       "ldTypes": [
         "BreadcrumbList",
@@ -500,11 +500,11 @@
       "schemaProblems": [],
       "sameAs": true,
       "buyLinks": {
-        "total": 26,
-        "tagged": 26,
+        "total": 29,
+        "tagged": 29,
         "ebay": [
-          10,
-          10
+          13,
+          13
         ],
         "tcgplayer": [
           15,
@@ -517,7 +517,7 @@
         "untaggedSample": []
       },
       "geo": {
-        "qHeads": 5,
+        "qHeads": 6,
         "faq": true,
         "freshLd": true,
         "metaDesc": true,
@@ -588,8 +588,8 @@
     {
       "url": "https://dexcompare.io/us/sets/chaos-rising",
       "final": "https://dexcompare.io/us/sets/chaos-rising",
-      "title": "Pokémon Chaos Rising: booster box from $159.99 in the US",
-      "description": "Pokémon Chaos Rising in the US: cheapest booster box $159.99; 19 of 19 products in stock; released 22 May 2026. Is it worth it? Compare stores.",
+      "title": "Pokémon Chaos Rising: booster box from $169.95 in the US",
+      "description": "Pokémon Chaos Rising in the US: cheapest booster box $169.95; 19 of 19 products in stock; released 22 May 2026. Is it worth it? Compare stores.",
       "canonical": "https://dexcompare.io/us/sets/chaos-rising",
       "selfCanonical": true,
       "noindex": false,
@@ -597,9 +597,9 @@
       "h1Text": "Pokémon Chaos Rising: cheapest price and where to buy now",
       "kb": 474,
       "mainStartsAtKb": 46,
-      "textChars": 8808,
+      "textChars": 8784,
       "priceInHtml": true,
-      "answer": " Cheapest Pokémon Chaos Rising prices in the US on 30 Dec 2026 : Booster Box $159.99 (59 stores) , Elite Trainer Box $64.99 (66 stores) .",
+      "answer": " Cheapest Pokémon Chaos Rising prices in the US on 30 Dec 2026 : Booster Box $169.95 (58 stores) , Elite Trainer Box $64.99 (65 stores) .",
       "answerAge": 1,
       "ldTypes": [
         "BreadcrumbList",
@@ -660,7 +660,7 @@
       "mainStartsAtKb": 46,
       "textChars": 7732,
       "priceInHtml": true,
-      "answer": " Cheapest Pokémon Black Bolt prices in the US on 30 Dec 2026 : Elite Trainer Box $149.99 (16 stores) , Booster Bundle $95.00 (6 stores) .",
+      "answer": " Cheapest Pokémon Black Bolt prices in the US on 30 Dec 2026 : Elite Trainer Box $149.99 (13 stores) , Booster Bundle $95.00 (6 stores) .",
       "answerAge": 1,
       "ldTypes": [
         "BreadcrumbList",
@@ -905,7 +905,7 @@
       "h1Text": "Pokémon Booster Boxes in the US",
       "kb": 527,
       "mainStartsAtKb": 46,
-      "textChars": 9199,
+      "textChars": 9191,
       "priceInHtml": true,
       "answer": " The lowest in-stock price DexCompare found in the US on 30 Dec 2026 is $159.95 USD for Perfect Order Booster Box .",
       "answerAge": 1,
@@ -966,7 +966,7 @@
       "h1Text": "Pokémon Elite Trainer Boxes in the US",
       "kb": 550,
       "mainStartsAtKb": 46,
-      "textChars": 10209,
+      "textChars": 10212,
       "priceInHtml": true,
       "answer": " The lowest in-stock price DexCompare found in the US on 30 Dec 2026 is $59.99 USD for Delta Reign Elite Trainer Box .",
       "answerAge": 1,
@@ -1027,7 +1027,7 @@
       "h1Text": "Pokémon Center Elite Trainer Boxes in the US",
       "kb": 484,
       "mainStartsAtKb": 46,
-      "textChars": 9108,
+      "textChars": 9109,
       "priceInHtml": true,
       "answer": " The lowest in-stock price DexCompare found in the US on 30 Dec 2026 is $102.98 USD for Perfect Order Pokémon Center Elite Trainer Box .",
       "answerAge": 1,
@@ -1202,7 +1202,7 @@
       "h1Text": "Compare Pokémon sealed prices, cheapest first.",
       "kb": 469,
       "mainStartsAtKb": 46,
-      "textChars": 15110,
+      "textChars": 15169,
       "priceInHtml": true,
       "answer": " Cheapest Delta Reign Booster Box in US stores on 30 Dec 2026 : $159.99 .",
       "answerAge": 1,
@@ -1260,10 +1260,10 @@
       "h1Text": "Pokémon sealed price report, December 2026",
       "kb": 367,
       "mainStartsAtKb": 44,
-      "textChars": 7431,
+      "textChars": 7413,
       "priceInHtml": true,
       "answer": "Product Release week Now Change Delta Reign Elite Trainer Box Out 6 November 2026 $75.00 $54.99 −27% Delta Reign Booster Bundle Out 6 November 2026 $30.76 $24.99 −19% Delta Reign Booster Box Out 6 November 2026 $180 $159",
-      "answerAge": 1,
+      "answerAge": 0,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem",
@@ -1335,8 +1335,8 @@
     "3 of 3 product answer lines don't name the store (\"$X at Store\")"
   ],
   "agentLinks": {
-    "total": 253,
-    "tagged": 139,
+    "total": 256,
+    "tagged": 142,
     "pct": 55
   }
 }
