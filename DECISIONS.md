@@ -31411,3 +31411,8 @@ light trim: 295 card pages that are a second or third printing of a card, that G
   estimates stay the defaults, sit beside every changed value, and come back with one press. Kept in the visitor's browser per set and shared by both pages. What a slot
   holds most often fills what is left, so a slot always sums to 1. The calculator's default numbers did not change.
 - Events: `pack_sim_*` as before. `tests/rip-kit.test.ts` (the same file on every site), `tests/rip-source.test.ts`.
+
+## 2026-12-31 · CI build uses the runner's own PostgreSQL
+
+AWS's public mirror refused the postgres image ("Data limit exceeded") as Docker Hub had on 16 December, so every CI build failed before its first step. `ci-build.yml`
+now starts the PostgreSQL that comes with the runner and makes its own empty database: the same throwaway, local-only database, with nothing to pull.
