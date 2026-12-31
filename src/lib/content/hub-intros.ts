@@ -167,7 +167,7 @@ export const HUB_INTROS: Record<string, HubIntro> = {
   "/auctions": {
     paragraphs: [
       "We sweep eBay's own auction listings for each market every four hours and keep the high-value Riftbound lots about to close, so you can watch the serious ones finish without re-running the same search all day. Every lot links straight to its listing: bidding, payment and postage all happen on eBay, and RiftCompare is never the seller.",
-      "Before you bid on one, [eBay bidding strategies](/blog/ebay-bidding-strategies) covers proxy bids, sniping and setting a maximum you will stick to.",
+      "Before you bid on one, set the most you will pay, postage included, and stop there: [the marketplace checklist](/blog/best-riftbound-marketplaces) has seven more things to check.",
     ],
   },
   "/decks": {

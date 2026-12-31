@@ -339,6 +339,27 @@ const nextConfig = {
         destination: "/guides/riftbound-rules-explained",
         permanent: true,
       },
+      // Articles hardly anyone found, folded into the stronger page on the same question (2026-12-31, "Twenty quiet articles" in DECISIONS.md).
+      { source: "/guides/most-valuable-riftbound-cards", destination: "/blog/most-expensive-riftbound-cards", permanent: true },
+      { source: "/blog/riftbound-card-values", destination: "/browse", permanent: true },
+      { source: "/blog/riftbound-vendetta-chase-cards-so-far", destination: "/guides/riftbound-vendetta-overnumbers-explained", permanent: true },
+      { source: "/blog/riftbound-vendetta-unit-gear-decrees", destination: "/sets/vendetta", permanent: true },
+      { source: "/guides/building-for-riftbound-vendetta", destination: "/guides/best-riftbound-vendetta-decks", permanent: true },
+      { source: "/blog/riftbound-radiance-preorder-prices-two-weeks-later", destination: "/blog/riftbound-radiance-price-guide", permanent: true },
+      { source: "/blog/riftbound-radiance-signature-prices-now", destination: "/blog/riftbound-radiance-signature-cards", permanent: true },
+      { source: "/blog/riftbound-radiance-seraphine-signature", destination: "/blog/riftbound-radiance-signature-cards", permanent: true },
+      { source: "/blog/riftbound-july-2026-ban-list-update", destination: "/guides/riftbound-banlist-explained", permanent: true },
+      { source: "/blog/riftbound-august-2026-state-of-the-game-takeaways", destination: "/blog/riftbound-2027-set-roadmap", permanent: true },
+      { source: "/blog/riftbound-meta-shift-radiance-singapore", destination: "/guides/riftbound-deck-archetypes-guide", permanent: true },
+      { source: "/blog/riftbound-2026-regional-qualifier-los-angeles", destination: "/guides/riftbound-regional-championships-2026", permanent: true },
+      { source: "/blog/how-to-choose-a-riftbound-marketplace", destination: "/blog/best-riftbound-marketplaces", permanent: true },
+      { source: "/blog/ebay-bidding-strategies", destination: "/blog/best-riftbound-marketplaces", permanent: true },
+      { source: "/blog/currency-conversion-fees", destination: "/blog/are-riftbound-cards-cheaper-in-another-country", permanent: true },
+      { source: "/blog/riftcompare-launches-in-the-eu", destination: "/eu", permanent: true },
+      { source: "/blog/buying-singles-vs-opening-packs", destination: "/guides/riftbound-booster-box-ev-worth-ripping-or-buying-singles", permanent: true },
+      { source: "/guides/riftbound-singles-vs-sealed", destination: "/guides/riftbound-booster-box-ev-worth-ripping-or-buying-singles", permanent: true },
+      { source: "/guides/jayce-mel-riftbound-empower-explained", destination: "/guides/riftbound-empower-explained", permanent: true },
+      { source: "/blog/riftcompare-review", destination: "/about", permanent: true },
       // Competing pages folded into one (2026-10-27, "Competing pages folded" in DECISIONS.md).
       { source: "/blog/riftbound-heartsteel-cards", destination: "/blog/riftbound-heartsteel-overnumbered-cards", permanent: true },
       { source: "/blog/riftbound-radiance-preview-week-one", destination: "/blog/riftbound-radiance-spoilers", permanent: true },
@@ -500,7 +521,7 @@ const nextConfig = {
       { source: "/blog/riftbound-price-movers-how-to-track", destination: "/movers", permanent: true },
       { source: "/blog/riftbound-vendetta-everything-you-need-to-know", destination: "/sets/vendetta", permanent: true },
       { source: "/blog/riftbound-vendetta-new-mechanics-flow-burn-empower", destination: "/guides/riftbound-empower-explained", permanent: true },
-      { source: "/blog/riftbound-vendetta-synergies-with-existing-cards", destination: "/guides/building-for-riftbound-vendetta", permanent: true },
+      { source: "/blog/riftbound-vendetta-synergies-with-existing-cards", destination: "/guides/best-riftbound-vendetta-decks", permanent: true },
       // The tool is called "Deal Finder" in its own H1, nav entry, metadata and
       // every internal link — only the URL still said "arbitrage", a word no
       // buyer searches for. Renamed to /tools/deal-finder; this 301 preserves

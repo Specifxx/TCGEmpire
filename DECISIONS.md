@@ -31428,3 +31428,16 @@ pockets or four box pockets a page, set tabs, and a card that comes out of its p
 - It never opens by itself. Motion is transforms only, no blur or mask (they lag phones), and off for reduced motion. The phone's Back button closes it.
 - A sheet's `z-index` is React's: a drag must put its own value back, never "", or a sheet let go half way drops under the pile.
 - Event `binder_open` (items). `tests/binder.test.ts`.
+
+## 2026-12-31: Twenty quiet articles, and a report worth quoting
+
+Bill: "lets continue to make changes to get more SEO and AEO authority keeping in mind the low value content and spam filters". RiftCompare had 142 articles; about 40 had
+no Google click in 90 days, and many answered a question a stronger page already answers.
+
+- **Twenty folded, none lost.** Each old address 301s to the stronger page on the same question (`next.config.js`), and what only the weaker one had moved there: the
+  dated Signature and overnumbered price tables, the marketplace checklist and red flags, the three conversion fees, a rip-or-buy table. Before writing a new article, look
+  for the page that already answers it and improve that one.
+- Kept on purpose though quiet: the country buying guides (one hreflang cluster), each set's contents guide, the September and November ban posts, every Legacy page.
+- **`/market/report` is the page to be quoted.** It opens with the 30-day change in every market and its date, carries Dataset markup, a credit line, and
+  `/market/report.csv`: index levels, changes and counts, never a price (`lib/market-report.ts`), because a market's cheapest price can be a marketplace's.
+- `tests/quiet-articles.test.ts`.

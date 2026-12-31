@@ -99,7 +99,7 @@ export const SET_GUIDES: Readonly<Record<string, readonly GuideRef[]>> = {
   SFD: [{ slug: "whats-in-the-riftbound-spirit-forged-set", reason: "Spirit Forged by rarity, domain and card type, with its Legends and cost curve" }],
   UNL: [{ slug: "whats-in-the-riftbound-unleashed-set", reason: "Unleashed by rarity, domain and card type, with its Legends and cost curve" }],
   VEN: [
-    { slug: "riftbound-vendetta-chase-cards-so-far", reason: "Every Vendetta chase tier, from Signature Legends and Overnumbers to the Epic sleepers" },
+    { slug: "riftbound-vendetta-overnumbers-explained", reason: "Vendetta's Overnumbered and Signature cards: what the numbers mean and which cards have them" },
     { slug: "riftbound-empower-explained", reason: "Vendetta's Empower mechanic step by step, and every card that carries it" },
     { slug: "riftbound-flow-explained", reason: "Where Flow lets you play cards from, what it costs, and every Flow card in the set" },
   ],
@@ -299,7 +299,7 @@ const RULES: Rule[] = [
   },
   {
     when: () => true,
-    prefer: ["buying-singles-vs-opening-packs"],
+    prefer: ["riftbound-booster-box-ev-worth-ripping-or-buying-singles"],
     match: ["singles", "packs", "value", "buying"],
     reason: () => "Whether to buy this single or chase it in packs — the maths, with real prices",
   },

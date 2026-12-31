@@ -21,9 +21,6 @@ const TOOL_OR_DATA =
 const LINK = /(?<!!)\[[^\]]*\]\((\/[^)\s]*)\)/g;
 
 const ALLOWLIST: Record<string, string> = {
-  // An event post for 25–27 Sep 2026: once the event passes it is a
-  // retirement candidate (Phase 26), not a page to deepen.
-  "riftbound-2026-regional-qualifier-los-angeles": "event post, due for retirement after the event",
 };
 
 function toolLinks(a: ReturnType<typeof getArticles>[number]): string[] {

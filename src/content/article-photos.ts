@@ -107,16 +107,6 @@ export const ARTICLE_PHOTOS: Record<string, ArticlePhoto[]> = {
       "alt": "Last Caress (Radiance) card"
     }
   ],
-  "riftbound-radiance-preorder-prices-two-weeks-later": [
-    {
-      "src": "https://tcgplayer-cdn.tcgplayer.com/product/711365_in_1000x1000.jpg",
-      "alt": "Radiance - Booster Display: product photo"
-    },
-    {
-      "src": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/3dca5e04ff8dff983993f87d5a82a7fd56d7bc9c-744x1039.png?accountingTag=RB",
-      "alt": "Amateur Demolitionist (Radiance) card"
-    }
-  ],
   "riftbound-radiance-chase-cards": [
     {
       "src": "https://tcgplayer-cdn.tcgplayer.com/product/711365_in_1000x1000.jpg",
@@ -143,20 +133,6 @@ export const ARTICLE_PHOTOS: Record<string, ArticlePhoto[]> = {
     {
       "src": "/radiance-spoilers/mordekaiser-iron-revenant-signature.jpg",
       "alt": "Mordekaiser, Iron Revenant (Radiance) card"
-    }
-  ],
-  "riftbound-radiance-seraphine-signature": [
-    {
-      "src": "/radiance-spoilers/seraphine-starry-eyed-songstress-signature.jpg",
-      "alt": "Seraphine, Starry-Eyed Songstress (Radiance) card"
-    },
-    {
-      "src": "/radiance-spoilers/seraphine-starry-eyed-songstress-174a-signature.jpg",
-      "alt": "Seraphine, Starry-Eyed Songstress (Radiance) card"
-    },
-    {
-      "src": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/88f6970ac5639bdd47552befcb575a6f73c6dcdb-744x1039.png?accountingTag=RB",
-      "alt": "Seraphine, Starry-Eyed Songstress (Radiance) card"
     }
   ],
   "riftbound-kda-cards": [
@@ -391,16 +367,6 @@ export const ARTICLE_PHOTOS: Record<string, ArticlePhoto[]> = {
       "alt": "Garen, Commander (Origins: Proving Grounds) card"
     }
   ],
-  "buying-singles-vs-opening-packs": [
-    {
-      "src": "https://tcgplayer-cdn.tcgplayer.com/product/711362_in_1000x1000.jpg",
-      "alt": "Radiance - Booster Pack: product photo"
-    },
-    {
-      "src": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/3dca5e04ff8dff983993f87d5a82a7fd56d7bc9c-744x1039.png?accountingTag=RB",
-      "alt": "Amateur Demolitionist (Radiance) card"
-    }
-  ],
   "how-to-store-and-protect-riftbound-cards": [
     {
       "src": "https://tcgplayer-cdn.tcgplayer.com/product/711365_in_1000x1000.jpg",
@@ -475,16 +441,6 @@ export const ARTICLE_PHOTOS: Record<string, ArticlePhoto[]> = {
       "alt": "Amateur Demolitionist (Radiance) card"
     }
   ],
-  "most-valuable-riftbound-cards": [
-    {
-      "src": "https://tcgplayer-cdn.tcgplayer.com/product/711365_in_1000x1000.jpg",
-      "alt": "Radiance - Booster Display: product photo"
-    },
-    {
-      "src": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/3dca5e04ff8dff983993f87d5a82a7fd56d7bc9c-744x1039.png?accountingTag=RB",
-      "alt": "Amateur Demolitionist (Radiance) card"
-    }
-  ],
   "riftbound-psa-bgs-grading-guide": [
     {
       "src": "https://tcgplayer-cdn.tcgplayer.com/product/711365_in_1000x1000.jpg",
@@ -533,16 +489,6 @@ export const ARTICLE_PHOTOS: Record<string, ArticlePhoto[]> = {
     {
       "src": "https://cdn.riftscribe.gg/cards/thumbnails/large/ogs-013-024-933e1af55302e71b.webp",
       "alt": "Garen, Commander (Origins: Proving Grounds) card"
-    }
-  ],
-  "riftbound-singles-vs-sealed": [
-    {
-      "src": "https://tcgplayer-cdn.tcgplayer.com/product/711365_in_1000x1000.jpg",
-      "alt": "Radiance - Booster Display: product photo"
-    },
-    {
-      "src": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/3dca5e04ff8dff983993f87d5a82a7fd56d7bc9c-744x1039.png?accountingTag=RB",
-      "alt": "Amateur Demolitionist (Radiance) card"
     }
   ],
   "budget-riftbound-decks": [
@@ -619,30 +565,6 @@ export const ARTICLE_PHOTOS: Record<string, ArticlePhoto[]> = {
       "alt": "Baccai Sandspinner (Vendetta) card"
     }
   ],
-  "riftbound-vendetta-unit-gear-decrees": [
-    {
-      "src": "https://tcgplayer-cdn.tcgplayer.com/product/693380_in_1000x1000.jpg",
-      "alt": "Vendetta - Booster Display: product photo"
-    },
-    {
-      "src": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/d8abab7f0df7c8ec9fff8c8dfa71c732e1ce2e6a-744x1039.png?accountingTag=RB",
-      "alt": "Baccai Sandspinner (Vendetta) card"
-    }
-  ],
-  "building-for-riftbound-vendetta": [
-    {
-      "src": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/3907dc56d3a639e62f5222eaa0fd589c7a582da6-744x1039.png?accountingTag=RB",
-      "alt": "Ambessa, The Wolf (Vendetta) card"
-    },
-    {
-      "src": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/123e949085a63fdb6e1590ff0e519cab5758688b-744x1039.png?accountingTag=RB",
-      "alt": "Jayce, Brilliant Inventor (Vendetta) card"
-    },
-    {
-      "src": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/7d794234d8efef9ad647046d1e2cd3736441899f-744x1039.png?accountingTag=RB",
-      "alt": "Mel, Newly Awakened (Vendetta) card"
-    }
-  ],
   "best-riftbound-vendetta-decks": [
     {
       "src": "https://tcgplayer-cdn.tcgplayer.com/product/693380_in_1000x1000.jpg",
@@ -669,20 +591,6 @@ export const ARTICLE_PHOTOS: Record<string, ArticlePhoto[]> = {
     {
       "src": "https://cdn.riftscribe.gg/cards/thumbnails/large/ogn-077-298-703c4a07f4c421fc.webp",
       "alt": "Zhonya's Hourglass (Origins) card"
-    }
-  ],
-  "riftbound-july-2026-ban-list-update": [
-    {
-      "src": "https://cdn.riftscribe.gg/cards/thumbnails/large/ogn-177-298-337b22d12dee7d8e.webp",
-      "alt": "Stealthy Pursuer (Origins) card"
-    },
-    {
-      "src": "https://cdn.riftscribe.gg/cards/thumbnails/large/ogn-290-298-8d0f1870e1a60240.webp",
-      "alt": "The Arena's Greatest (Origins) card"
-    },
-    {
-      "src": "https://tcgplayer-cdn.tcgplayer.com/product/693380_in_1000x1000.jpg",
-      "alt": "Vendetta - Booster Display: product photo"
     }
   ],
   "riftbound-november-2026-bans-riven-baited-hook": [
@@ -739,20 +647,6 @@ export const ARTICLE_PHOTOS: Record<string, ArticlePhoto[]> = {
     {
       "src": "/t1-worlds-cards/xin-zhao-vigilant-t1s002.jpg",
       "alt": "Xin Zhao, Vigilant (T1 2025 Worlds Champion Collection) card"
-    }
-  ],
-  "jayce-mel-riftbound-empower-explained": [
-    {
-      "src": "https://cdn.riftscribe.gg/cards/thumbnails/large/sfd-084-221-b5b907047044cdd4.webp",
-      "alt": "Jayce, Man of Progress (Spirit Forged) card"
-    },
-    {
-      "src": "https://tcgplayer-cdn.tcgplayer.com/product/704486_in_1000x1000.jpg",
-      "alt": "Jayce, Man of Progress (Spirit Forged) card"
-    },
-    {
-      "src": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/be6d6a608c5bee9d2012e24d9e6f6f1d1977a37a-744x1039.png?accountingTag=RB",
-      "alt": "Jayce, Man of Progress (Vendetta) card"
     }
   ],
   "riftbound-empower-explained": [
@@ -839,20 +733,6 @@ export const ARTICLE_PHOTOS: Record<string, ArticlePhoto[]> = {
       "alt": "Nasus, Curator of the Sands (Vendetta) card"
     }
   ],
-  "riftbound-vendetta-chase-cards-so-far": [
-    {
-      "src": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/b227d9f9abc6f165beffba4eaf3b5819cf06eab4-744x1039.png?accountingTag=RB",
-      "alt": "Shen, Leader of the Kinkou Order (Vendetta) card"
-    },
-    {
-      "src": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/06793f17adbd827e468db40d644eb273a3932c7e-744x1039.png?accountingTag=RB",
-      "alt": "Zed, From the Shadows (Vendetta) card"
-    },
-    {
-      "src": "https://cdn.riftscribe.gg/cards/thumbnails/large/sfd-227-221-a2e2c28f5180e329.webp",
-      "alt": "Ahri, Inquisitive (Spirit Forged) card"
-    }
-  ],
   "buy-riftbound-cards-europe": [
     {
       "src": "https://tcgplayer-cdn.tcgplayer.com/product/711365_in_1000x1000.jpg",
@@ -913,16 +793,6 @@ export const ARTICLE_PHOTOS: Record<string, ArticlePhoto[]> = {
       "alt": "Baccai Sandspinner (Vendetta) card"
     }
   ],
-  "riftcompare-launches-in-the-eu": [
-    {
-      "src": "https://tcgplayer-cdn.tcgplayer.com/product/711365_in_1000x1000.jpg",
-      "alt": "Radiance - Booster Display: product photo"
-    },
-    {
-      "src": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/3dca5e04ff8dff983993f87d5a82a7fd56d7bc9c-744x1039.png?accountingTag=RB",
-      "alt": "Amateur Demolitionist (Radiance) card"
-    }
-  ],
   "best-riftbound-price-comparison-sites": [
     {
       "src": "https://tcgplayer-cdn.tcgplayer.com/product/711365_in_1000x1000.jpg",
@@ -941,20 +811,6 @@ export const ARTICLE_PHOTOS: Record<string, ArticlePhoto[]> = {
     {
       "src": "/legacy-spoilers/lgc-029-tryndamere-wrathful.jpg",
       "alt": "Tryndamere, Wrathful (Legacy) card"
-    }
-  ],
-  "riftbound-2026-regional-qualifier-los-angeles": [
-    {
-      "src": "https://cdn.riftscribe.gg/cards/thumbnails/large/ogn-073-298-f70341af6ca253ed.webp",
-      "alt": "Sona, Harmonious (Origins) card"
-    },
-    {
-      "src": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/123e949085a63fdb6e1590ff0e519cab5758688b-744x1039.png?accountingTag=RB",
-      "alt": "Jayce, Brilliant Inventor (Vendetta) card"
-    },
-    {
-      "src": "https://cdn.riftscribe.gg/cards/thumbnails/large/unl-227-star-219-1dcffd70eae8419c.webp",
-      "alt": "Rengar, Pridestalker (Unleashed) card"
     }
   ],
   "riftbound-vendetta-crystal-rose-cards": [
@@ -1037,16 +893,6 @@ export const ARTICLE_PHOTOS: Record<string, ArticlePhoto[]> = {
     {
       "src": "/legacy-spoilers/lgc-029-tryndamere-wrathful.jpg",
       "alt": "Tryndamere, Wrathful (Legacy) card"
-    }
-  ],
-  "riftbound-august-2026-state-of-the-game-takeaways": [
-    {
-      "src": "https://tcgplayer-cdn.tcgplayer.com/product/711365_in_1000x1000.jpg",
-      "alt": "Radiance - Booster Display: product photo"
-    },
-    {
-      "src": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/3dca5e04ff8dff983993f87d5a82a7fd56d7bc9c-744x1039.png?accountingTag=RB",
-      "alt": "Amateur Demolitionist (Radiance) card"
     }
   ],
   "riftbound-vendetta-vault-endless-riches": [
@@ -1207,20 +1053,6 @@ export const ARTICLE_PHOTOS: Record<string, ArticlePhoto[]> = {
       "alt": "Garen, Commander (Origins: Proving Grounds) card"
     }
   ],
-  "riftbound-meta-shift-radiance-singapore": [
-    {
-      "src": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/0eab83392b310417d2630d50a3bfee3dd02b31c4-744x1039.png?accountingTag=RB",
-      "alt": "Kennen, Heart of the Tempest (Vendetta) card"
-    },
-    {
-      "src": "https://cdn.riftscribe.gg/cards/thumbnails/large/unl-234-star-219-e0bb6d3151511444.webp",
-      "alt": "Diana, Scorn of the Moon (Unleashed) card"
-    },
-    {
-      "src": "https://cdn.riftscribe.gg/cards/thumbnails/large/sfd-246-221-b20dcd9fe2da5fe9.webp",
-      "alt": "Irelia, Blade Dancer (Spirit Forged) card"
-    }
-  ],
   "why-riftbound-could-become-a-top-two-tcg": [
     {
       "src": "https://tcgplayer-cdn.tcgplayer.com/product/693380_in_1000x1000.jpg",
@@ -1259,37 +1091,7 @@ export const ARTICLE_PHOTOS: Record<string, ArticlePhoto[]> = {
       "alt": "Tryndamere, Wrathful (Legacy) card"
     }
   ],
-  "riftbound-card-values": [
-    {
-      "src": "https://tcgplayer-cdn.tcgplayer.com/product/635368_in_1000x1000.jpg",
-      "alt": "Origins - Booster Display: product photo"
-    },
-    {
-      "src": "https://cdn.riftscribe.gg/cards/thumbnails/large/ogn-308-star-298-bd5a9d7cee81ba6e.webp",
-      "alt": "Viktor, Herald of the Arcane (Origins) card"
-    }
-  ],
-  "ebay-bidding-strategies": [
-    {
-      "src": "https://tcgplayer-cdn.tcgplayer.com/product/711365_in_1000x1000.jpg",
-      "alt": "Radiance - Booster Display: product photo"
-    },
-    {
-      "src": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/3dca5e04ff8dff983993f87d5a82a7fd56d7bc9c-744x1039.png?accountingTag=RB",
-      "alt": "Amateur Demolitionist (Radiance) card"
-    }
-  ],
   "tcgplayer-fees": [
-    {
-      "src": "https://tcgplayer-cdn.tcgplayer.com/product/711365_in_1000x1000.jpg",
-      "alt": "Radiance - Booster Display: product photo"
-    },
-    {
-      "src": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/3dca5e04ff8dff983993f87d5a82a7fd56d7bc9c-744x1039.png?accountingTag=RB",
-      "alt": "Amateur Demolitionist (Radiance) card"
-    }
-  ],
-  "currency-conversion-fees": [
     {
       "src": "https://tcgplayer-cdn.tcgplayer.com/product/711365_in_1000x1000.jpg",
       "alt": "Radiance - Booster Display: product photo"
@@ -1331,26 +1133,6 @@ export const ARTICLE_PHOTOS: Record<string, ArticlePhoto[]> = {
     {
       "src": "https://cdn.riftscribe.gg/cards/thumbnails/large/ogn-308-star-298-bd5a9d7cee81ba6e.webp",
       "alt": "Viktor, Herald of the Arcane (Origins) card"
-    }
-  ],
-  "riftcompare-review": [
-    {
-      "src": "https://tcgplayer-cdn.tcgplayer.com/product/711365_in_1000x1000.jpg",
-      "alt": "Radiance - Booster Display: product photo"
-    },
-    {
-      "src": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/3dca5e04ff8dff983993f87d5a82a7fd56d7bc9c-744x1039.png?accountingTag=RB",
-      "alt": "Amateur Demolitionist (Radiance) card"
-    }
-  ],
-  "how-to-choose-a-riftbound-marketplace": [
-    {
-      "src": "https://tcgplayer-cdn.tcgplayer.com/product/711365_in_1000x1000.jpg",
-      "alt": "Radiance - Booster Display: product photo"
-    },
-    {
-      "src": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/3dca5e04ff8dff983993f87d5a82a7fd56d7bc9c-744x1039.png?accountingTag=RB",
-      "alt": "Amateur Demolitionist (Radiance) card"
     }
   ],
   "riftbound-variant-glossary": [
@@ -1451,20 +1233,6 @@ export const ARTICLE_PHOTOS: Record<string, ArticlePhoto[]> = {
     {
       "src": "/radiance-spoilers/riven-the-exile-signature.jpg",
       "alt": "Riven, The Exile (Radiance Signature, 173*/167) card"
-    }
-  ],
-  "riftbound-radiance-signature-prices-now": [
-    {
-      "src": "https://tcgplayer-cdn.tcgplayer.com/product/711365_in_1000x1000.jpg",
-      "alt": "Radiance - Booster Display: product photo"
-    },
-    {
-      "src": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/399262205b15aa3b6306eb1d80a308791dcbe2ca-744x1039.png?accountingTag=RB",
-      "alt": "Seraphine, Starry-Eyed Songstress (Radiance) card"
-    },
-    {
-      "src": "/collab-cards/evelynn-agony-s-embrace-kdc-002-005-k-da-couture.jpg",
-      "alt": "Evelynn, Agony's Embrace (Riftbound x K/DA: Couture Collection) card"
     }
   ],
   "riftbound-radiance-price-guide": [
