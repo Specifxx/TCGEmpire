@@ -341,8 +341,8 @@ longer lands on its entry.
   [2026-11-06](../DECISIONS.md#L22539)
   A growth line sits under the columns; eBay's Today shows its latest reported
   day, dated, because EPN has no same-day data. [2026-10-28](../DECISIONS.md#L20647)
-  A forecast panel projects this quarter and the next four (and this year and
-  next) month by month under three stated scenarios (−4%, +2%, +6% a month on
+  A forecast panel shows every month since the first earning (never cut at a new
+  year) and projects this quarter and the next four month by month under three stated scenarios (−4%, +2%, +6% a month on
   the last 28 days' run rate, capped at 8%, times a monthly season), with the
   store sales each implies at 4.5% commission; never a fitted curve.
   [2026-11-01](../DECISIONS.md#L21309)

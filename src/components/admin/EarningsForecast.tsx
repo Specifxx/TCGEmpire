@@ -1,14 +1,13 @@
 import { ASSUMED_COMMISSION, FORECAST_LAG_DAYS, FORECAST_RUN_DAYS, type Forecast, type ForecastPeriod } from "@/lib/earnings/core";
 
-// The earnings forecast (/admin/earnings, 2026-10-28): month by month from this
-// quarter to the end of the fifth, as a curve (earned so far solid, the base
+// The earnings forecast (/admin/earnings, 2026-10-28): month by month from the first
+// earning (owner, 2027-01-01) to four quarters ahead, as a curve (earned so far solid, the base
 // scenario dashed, conservative to optimistic as a band), then a table with each
 // quarter and year under all three scenarios and the store sales each implies.
 // Scenarios with stated assumptions since 2026-11-01 (owner: the fitted curve
 // was "a bit too ambitious"). lib/earnings/core.ts forecastQuarters does the
 // arithmetic; this only draws it.
 
-const W = 960;
 const H = 240;
 const PAD = { top: 22, right: 16, bottom: 30, left: 72 };
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -20,9 +19,11 @@ export function EarningsForecast({ forecast, money, shortDay }: { forecast: Fore
   const low = (m: ForecastPeriod) => m.scenarios.conservative.cents;
   const high = (m: ForecastPeriod) => m.scenarios.optimistic.cents;
   const peak = Math.max(1, ...months.map(high));
+  const n = months.length;
+  // Wider as history grows, so the months never crowd.
+  const W = Math.max(960, n * 46);
   const iw = W - PAD.left - PAD.right;
   const ih = H - PAD.top - PAD.bottom;
-  const n = months.length;
   const x = (i: number) => PAD.left + (n === 1 ? iw / 2 : (i / (n - 1)) * iw);
   const y = (c: number) => PAD.top + ih - (Math.max(0, c) / peak) * ih;
   const ticks = [0, 0.5, 1].map((f) => f * peak);
@@ -72,7 +73,7 @@ export function EarningsForecast({ forecast, money, shortDay }: { forecast: Fore
     <div>
       {/* Drawn wide: a phone scrolls it sideways rather than shrinking its words out of reading. */}
       <div className="overflow-x-auto">
-      <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full min-w-[42rem]" role="img" aria-label="Earnings forecast by month">
+      <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" style={{ minWidth: `${Math.round(W * 0.7)}px` }} role="img" aria-label="Earnings forecast by month">
         {ticks.map((t) => (
           <g key={t}>
             <line x1={PAD.left} x2={W - PAD.right} y1={y(t)} y2={y(t)} stroke="rgb(var(--c-ink-600))" strokeWidth={1} strokeDasharray={t ? "2 4" : undefined} />

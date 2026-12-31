@@ -31441,3 +31441,11 @@ no Google click in 90 days, and many answered a question a stronger page already
 - **`/market/report` is the page to be quoted.** It opens with the 30-day change in every market and its date, carries Dataset markup, a credit line, and
   `/market/report.csv`: index levels, changes and counts, never a price (`lib/market-report.ts`), because a market's cheapest price can be a marketplace's.
 - `tests/quiet-articles.test.ts`.
+
+## 2027-01-01: The earnings forecast keeps every past month (owner)
+
+Bill: "why did the earnings dashboard forecast lose the data from q4 2026 and 2026 data? ... We need to include all our historical data idc if the year changed".
+The forecast opened at today's quarter and today's year, so at midnight Sydney on 1 January Q4 2026 and the 2026 row left the curve and the table. No stored figure was lost.
+
+- `forecastQuarters` now opens its months, quarters and years at the first earning and ends four quarters ahead, as before. The curve widens as months are added.
+- The arithmetic is unchanged: the starting point is still the last 28 complete days, across the new year, times the stated scenarios. `tests/earnings.test.ts`.
