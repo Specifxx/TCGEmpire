@@ -3220,6 +3220,17 @@ div.ha-browse { position: relative; z-index: 20; width: 100%; margin-block: 0; }
   [data-item-page] [data-item="head"] h1 { font-size: 1.625rem !important; line-height: 1.2 !important; }
 }
 
+/* The pack opener and Edit values (components/rip) in our colours, both themes. */
+.rip {
+  --rip-panel: rgb(var(--c-ink-900));
+  --rip-ink: rgb(var(--c-white));
+  --rip-mut: rgb(var(--c-slate-400));
+  --rip-line: rgb(var(--c-ink-700));
+  --rip-soft: rgb(var(--c-ink-850));
+  --rip-acc: #34d17e;
+  --rip-acc-ink: #0a0c10;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .gw-flash { animation: none; }
   .gw-prize, .gw-prize:hover { transform: none; transition: none; }

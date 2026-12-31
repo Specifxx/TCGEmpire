@@ -90,9 +90,12 @@ test("ci-build.yml references no secrets, so it can never reach a production dat
   }
 });
 
-test("ci-build.yml builds against a postgres service, not an external database", () => {
-  assert.match(live, /^\s+services:\s*\n\s+postgres:\s*\n(?:\s+#.*\n)*\s+image:\s*(?:public\.ecr\.aws\/docker\/library\/)?postgres:\d+/m, "a postgres service container is the job's only database");
-  assert.match(live, /--health-cmd/, "the service needs a health check, or the schema push races the container's startup");
+test("ci-build.yml builds against a throwaway postgres on the runner, not an external database", () => {
+  // The runner's own PostgreSQL since 2026-12-31: both public registries had refused the image (16 and 31 Dec), failing every build.
+  assert.match(live, /systemctl start postgresql\.service/, "the runner's own postgres is the job's only database");
+  assert.match(live, /CREATE DATABASE tcg_ci/, "the job makes its own empty database");
+  assert.doesNotMatch(live, /^\s+image:/m, "no image pull: a refused pull fails the build before it begins");
+  assert.ok(live.indexOf("pg_isready") < live.indexOf("prisma db push"), "the database must be up before the schema push");
   // The schema and the synthetic seed are what give the build real pages to
   // prerender; without them every DB-backed page renders its error state.
   assert.match(live, /npx prisma db push --skip-generate/);
