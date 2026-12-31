@@ -182,7 +182,9 @@ test("the announced copy names the decided 1 January 2027 date; the steady state
     // match on the shared helper OR the literal, whichever that surface uses.
     const banner = /(Price increasing soon|premiumLockInHeadline\(\))[\s\S]{0,500}/.exec(src);
     assert.ok(banner, `${f}: expected the price-increase banner`);
-    assert.ok(!datePattern.test(banner![0].replaceAll("1 January 2027", "")), `${f}: the price-increase banner must not hard-code any other date`);
+    // Dated code comments below the banner are not copy anyone reads.
+    const shown = banner![0].replace(/^\s*\/\/.*$/gm, "");
+    assert.ok(!datePattern.test(shown), `${f}: the price-increase banner must not hard-code a date`);
   }
 });
 
