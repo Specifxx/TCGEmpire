@@ -59,7 +59,7 @@ test("caseCount: only a count printed in the title", () => {
   assert.equal(caseCount("Origins Booster Box Case"), null, "no number, no count");
   assert.equal(caseCount("Edge of Eternities Play Booster Box Case (6 Boxes)"), 6);
   assert.equal(caseCount("OP-13 Booster Box Case of 12"), 12);
-  assert.equal(caseCount("Cyberpunk TCG 6 Booster Box Case"), 6);
+  assert.equal(caseCount("Cyberpunk TCG 6 Booster Box Case"), null, "reads the same as \"TEKKEN 8 Booster Box Case\": the 6 may be the name's own number, so no count is claimed");
   assert.equal(caseCount("12-Box Case Phantom Nightmare"), 12);
   assert.equal(caseCount("Mega Evolution Elite Trainer Box Case of 10"), 10);
   assert.equal(caseCount("Booster Case - 1st Edition"), null);

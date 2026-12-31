@@ -180,6 +180,12 @@ you have all the price rows, and we still just have eBay and TCG Play at the ver
 names ONE store as the cheapest or the place to buy. Say "From $X · N stores" and link to the rows. Only the rows name stores, with their small tag; a list
 of deals on several products may name each row's store. `tests/no-price-spotlight.test.ts`.
 
+## Cases first in every ad (owner, 2026-12-31)
+
+"Cases first as well. Big ticket items"; "a big push for big ticket items worth $600+ like cases". Shop ads open with a sealed item at US$600 or more, then cheaper
+cases, a box between each (`lib/case-first.ts`, the same file on every card site). A box's page and quick view offer the same set's sealed case between the
+price history and the rows (`components/CaseBuy.tsx`): eBay, then TCGplayer. Never guess a case's box count. `tests/case-first.test.ts`.
+
 ## Checks
 
 ```

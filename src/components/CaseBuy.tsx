@@ -1,0 +1,45 @@
+"use client";
+// "Buy the case" (owner, 2026-12-31; lib/case-buy.ts): one slim band between a box's price history and its price rows, on its page and in
+// its quick view, for everyone. Its name opens our case page, where every store is listed; eBay then TCGplayer, each its own price in its
+// own currency or "See price". Tagged ads (data-ad / data-tier); never "the cheapest", a store row, JSON-LD or the feed.
+import Link from "next/link";
+import { affiliateUrl, ebaySearchUrl, riftboundEbayQuery } from "@/lib/affiliate";
+import type { CaseBuyData } from "@/lib/case-buy";
+import { COUNTRIES, type Country } from "@/lib/country";
+import { formatMoney } from "@/lib/format";
+import { adPriceUsd } from "@/lib/fx";
+import { OutboundLink } from "./OutboundLink";
+
+const BTN = "flex min-h-11 min-w-0 flex-1 flex-col items-center justify-center rounded-lg px-3 py-1 text-xs font-semibold leading-4 sm:flex-none sm:min-w-[7.5rem]";
+
+export function CaseBuy({ data, country, page, className = "" }: { data: CaseBuyData; country: Country; page: "item" | "quickview"; className?: string }) {
+  const at = `/sealed/${data.slug}`;
+  const href = data.ebay ? affiliateUrl(data.ebay.url, `ebay_case_${page}`, at) : ebaySearchUrl(country, riftboundEbayQuery(data.name), `case-${page}`);
+  const price = data.ebay ? formatMoney(data.ebay.priceCents, COUNTRIES[country].currency) : null;
+  const link = { country, kind: "sealed" as const, pageType: page === "item" ? "sealed_page" : "quickview", surface: "case_buy" as const, cardId: data.slug, cardName: data.name };
+  return (
+    <div data-ad="case-buy" data-tier="case" role="group" aria-label={`Ad: ${data.name}`} className={`flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border border-ink-700 bg-ink-900 p-3 ${className}`}>
+      <div className="min-w-0 flex-1 basis-52">
+        <p className="text-xs text-slate-400">Ad · Buying several? Get the sealed case</p>
+        <Link href={at} prefetch={false} data-case-link="" className="line-clamp-2 text-sm font-semibold leading-5 text-white underline-offset-2 hover:underline">
+          {data.name}
+        </Link>
+      </div>
+      <div className="flex w-full gap-2 sm:w-auto">
+        <OutboundLink {...link} href={href} retailer="ebay" price={data.ebay ? data.ebay.priceCents / 100 : undefined} className={`${BTN} bg-[#0064d2] text-[#ffffff] hover:brightness-110`} aria-label={`${data.name} on eBay${price ? `, ${price}` : ""}`}>
+          <span>eBay</span>
+          <b className="num text-sm">{price ?? "See price"}</b>
+        </OutboundLink>
+        {data.tcg && (
+          <OutboundLink {...link} href={affiliateUrl(data.tcg.url, `tcg_case_${page}`, at)} retailer="tcgplayer" price={data.tcg.priceCents / 100} className={`${BTN} border border-ink-700 text-white hover:border-[#1f6fe5]`} aria-label={`${data.name} on TCGplayer, ${adPriceUsd(data.tcg.priceCents)}`}>
+            <span>TCGplayer</span>
+            <b className="num text-sm">{adPriceUsd(data.tcg.priceCents)}</b>
+          </OutboundLink>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/** The band's space while the quick view waits for its answer, so nothing jumps. */
+export const CaseBuyWait = () => <div aria-hidden="true" className="h-[7.75rem] rounded-xl border border-ink-700 bg-ink-900 sm:h-[4.75rem]" />;

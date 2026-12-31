@@ -9,6 +9,8 @@ import { CheckedAgo } from "./CheckedAgo";
 import { SealedOffers, TCG_SEALED_SEARCH } from "./SealedQuickView";
 import { EMPTY_SEALED_QUICK, sealedTcgUsd, type SealedQuick } from "@/lib/sealed-quick";
 import { sealedPath } from "@/lib/sealed-slug";
+import { CaseBuy } from "./CaseBuy";
+import type { CaseBuyData } from "@/lib/case-buy";
 import { ItemLayout } from "./ItemLayout";
 import { AffiliateDisclosure } from "./AffiliateDisclosure";
 import { QuickEbayListings, QuickTcgListings, type QuickEbayTile, type QuickTcgTile } from "./QuickAds";
@@ -35,9 +37,12 @@ export function SealedProductView({
   byMarket,
   bf = {},
   slug,
+  kase = {},
   children,
 }: {
   slug: string;
+  /** The same set's sealed case per market (lib/case-buy.ts); {} when it has none. */
+  kase?: Partial<Record<Country, CaseBuyData>>;
   /** The page's server HTML for the head: chips, h1, answer line. */
   children: ReactNode;
   byMarket: Partial<Record<Country, SealedGroup>>;
@@ -154,6 +159,8 @@ export function SealedProductView({
       }
       history={<QuickHistory points={extra ? extra.history : null} where={country} currency={COUNTRIES[country].currency} nowOverrideCents={own ? lowest : null} older={extra?.olderFrom ?? null} fullSrc={`/api/sealed-quick/${encodeURIComponent(slug)}/history?country=${country}`} />}
       rows={
+      <>
+      {kase[country] && <CaseBuy data={kase[country]!} country={country} page="item" className="mb-3" />}
       <div id={SEALED_BOARD_ID} className="card-surface min-w-0 p-4 sm:p-5">
         {!own && (
           <p className="mb-3 rounded-lg border border-ink-700 bg-ink-900 px-3 py-2 text-xs text-slate-400">
@@ -171,6 +178,7 @@ export function SealedProductView({
           Every store we track is listed, whether it pays us or not, in price order. <a href="/methodology" className="underline underline-offset-2 hover:text-slate-100">How we compare</a>
         </p>
       </div>
+      </>
       }
     />
     {arm === "bar" && own && <SealedStickyBuyBar group={own} fmt={fmt} />}

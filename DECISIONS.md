@@ -31336,3 +31336,22 @@ legacy-tagged article the top block is now the booster box's first rows in the v
 TCGplayer, then three stores, in the pre-order table's own order, and a link to every other offer. No store is singled out. The line stays on /sets/legacy, which has its own rows, and
 where a market has no open offer. No new query: the loaders are the ones the line already used. `lib/radiance-cta.ts` `getSetBoxRows`, buy_click surface
 `legacy_guide_rows`, `tests/legacy-box-line.test.ts`. Read it about two weeks after release against the 3%.
+
+## 2026-12-31 · Cases first, and a push for items at US$600 and up (owner)
+
+"More booster boxes and cases need buy click links pls. We need to advertise those. Cases first as well. Big ticket items. One case purchase can reach
+out entire day target." Then: "we need a big push for big ticket items worth $600+ like cases and try to get the buy_clicks there and users to purchase
+those items."
+
+- **One rule for every shop ad** (`lib/case-first.ts`, the same file on every card site): sealed items at US$600 and up lead, then cheaper cases, a box or
+  another product between each; anything past US$4,000 waits at the end. The home page's ads show a case in one shop and a box in the other. "Suggested for
+  you" and the browse row follow the same order. It replaces "nobody is met by a US$1,000 case first".
+- **"Get the sealed case"** (`components/CaseBuy.tsx`): on a box's page and in its quick view, one slim band between the price history and the price rows, with
+  a buy button at eBay and one at TCGplayer. Everyone sees it. The same set's case only; each price is that shop's own, in its own currency, or "See price".
+  A price per box appears only when the case's own title says how many boxes it holds. Tagged Ad; never a store row, "the cheapest", an alert or the feed.
+- Every case's ad tile says "Case" on the photo, because the name under it is cut off and a US$700 case read as a dear box.
+- "Booster Display Case" was read as a storage case, so those cases ranked as boxes (`lib/sealed-rank.ts`). Fixed. So is
+  the count: "Vol.2 - Booster Box Case" read as two boxes, and the box price came out wrong.
+- The band replaces the case line that was to start on 2 January and the plain case link under the ads. Test cm1 (Dex and MTG) is removed from the reader: it never ran.
+- No eBay call was added and no price changed. Read it by `buy_click` / placement `case-buy` and tier `case`, mid-January.
+- `tests/case-first.test.ts`, `tests/case-buy.test.ts`.

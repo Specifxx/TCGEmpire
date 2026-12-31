@@ -30,7 +30,8 @@ const has = (t: string, words: readonly string[]) => words.some((w) => new RegEx
 export function sealedTier(typeOrName: string, opts: TierOptions = {}): SealedTier {
   const t = typeOrName.toLowerCase();
   if (/\bbulk runes\b|\binsert\b|\bsleeves?\b|\bplaymat\b|\bbinder\b|\bdeck box\b/.test(t)) return 3;
-  if (/\bcase\b/.test(t) && !/\bcarrying case\b|\bstorage case\b|\bdisplay case\b/.test(t)) return 0;
+  // A "Booster Display Case" is a sealed case (every Magic and Riftbound one is named so); until 31 Dec 2026 it was read as a storage case.
+  if (/\bcase\b/.test(t) && !/\b(?:carrying|storage|acrylic|magnetic|protective) (?:display )?case\b|\bcase (?:fresh|files?)\b|\bfresh from (?:the )?case\b/.test(t)) return 0;
   if (opts.boxAlso && has(t, opts.boxAlso)) return 1;
   if (/\bbooster box\b|\bdisplay\b|\bbooster display\b|\bhobby box\b/.test(t)) return 1;
   if (/\bbundle\b|\bbox set\b|\bcollection\b|\bkit\b|\belite trainer box\b|\betb\b|\bgift box\b|\bproving grounds\b|\bstarter set\b|\bcommander deck display\b|\bedition\b|\bchampion'?s box\b|\btin display\b/.test(t))
@@ -126,12 +127,13 @@ export function pinContext<T>(items: readonly T[], get: (t: T) => { set: string 
 /** How many boxes (or packs, displays…) the product's own title says the case holds, or null. Pure. */
 export function caseCount(title: string): number | null {
   const t = title.toLowerCase();
-  // Most specific first; a set code ("OP-13", "EB-02") is never a count.
+  // Most specific first; a set code ("OP-13", "EB-02") is never a count, nor a volume or a name's own number before "Booster Box Case"
+  // ("Vol.2 - Booster Box Case", "TEKKEN 8 Booster Box Case": read as 2 and 8 boxes until 2026-12-31).
   const pats = [
     /\bcase\s+of\s+(\d{1,2})\b/,
     /\((\d{1,2})\s+(?:booster\s+)?(?:box(?:es)?|displays?|bundles?)\)/,
     /\bcase\s*\((\d{1,2})\s*(?:x|boxes|ct)?\)/,
-    /(?<![a-z0-9]-)(?<![a-z0-9])(\d{1,2})[\s-]*(?:booster\s+)?(?:box(?:es)?|displays?|bundles?)\s+(?:booster\s+)?case\b/,
+    /(?<![a-z0-9]-)(?<![a-z0-9])(\d{1,2})(?:\s+|-)?(?:box(?:es)?|displays?|bundles?)\s+(?:booster\s+)?case\b/,
     /(?<![a-z0-9]-)(?<![a-z0-9])(\d{1,2})[\s-]*(?:ct|count|pack)\s+(?:display\s+)?case\b/,
   ];
   for (const p of pats) {
