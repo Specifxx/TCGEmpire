@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "rift",
- "generatedAt": "2026-12-31T02:22:30.802Z",
+ "generatedAt": "2026-12-31T16:44:12.937Z",
  "links": {
   "US": {
    "deals": "https://riftcompare.com/black-friday",
@@ -158,7 +158,7 @@
    "currency": "CAD",
    "store": "Let's Play! Cards and Games",
    "image": "https://cdn.shopify.com/s/files/1/0327/1016/4618/files/raw_6d171276-5129-4dca-8c31-f68a469fb880.png?v=1770835313",
-   "refCents": 4172,
+   "refCents": 4199,
    "refLabel": "median store price",
    "savingPct": 45
   },
