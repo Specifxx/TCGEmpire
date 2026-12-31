@@ -12,7 +12,6 @@ import { packPool } from "@/lib/pack-pool";
 import { preorderRouteForSet, releaseDateLabel, releaseDayLabel } from "@/lib/release-calendar";
 import {
   CARDS_PER_PACK,
-  EPIC_UPGRADE_PER_RARE_SLOT,
   FOIL_UPGRADE_CHANCE,
   lastSetBeforeLegendSlot,
   LEGACY_PACK_SOURCE,
@@ -79,7 +78,11 @@ const faqsFor = (sets: OpenableSet[]) => [
   },
   {
     q: "Is this pack simulator accurate?",
-    a: "The slot structure and the published rates are Riot's, and the cards are the real cards of the set you pick. Two details are ours and are labelled as such on this page: how the two rare-or-better slots split between Rare and Epic, and how often the foil slot upgrades. Riot has never published either.",
+    a: "The slot structure and the published rates are Riot's, and the cards are the real cards of the set you pick. Three details are ours and are labelled as such on this page: how the slots share the Epics, how often the foil slot upgrades, and how often a Showcase card turns up in a set that has them. Riot has never published any of them, and Edit values lets you use your own.",
+  },
+  {
+    q: "Can I use my own pull rates?",
+    a: "Yes. Press Edit values above the box and set how often each rarity turns up, the packs in the box, what you pay and which cards are worth counting. The packs and the average follow your numbers, our box EV calculator opens with the same ones, and one press brings ours back.",
   },
   {
     q: "Does opening a virtual pack cost anything?",
@@ -91,7 +94,7 @@ const faqsFor = (sets: OpenableSet[]) => [
   },
   {
     q: "Are the prices on the pulled cards real?",
-    a: "Yes. Every card is priced at the cheapest live listing we track in your market, the same figure its card page shows, so the pack total is what those cards would cost you to buy.",
+    a: "Yes. Every card counts at its TCGplayer US market price, converted into your currency, the same price our box EV calculator uses. A card nobody has priced yet counts as nothing.",
   },
   {
     q: "Is opening real Riftbound booster boxes worth it?",
@@ -160,7 +163,8 @@ export default async function PackSimPage() {
         <p className="mt-2 text-sm leading-relaxed text-slate-400">
           Open free virtual Riftbound booster packs, with no account and no limit. Each one is dealt to Riot&apos;s
           real {CARDS_PER_PACK}-card structure from the real cards of the set you pick, and every card shows its live
-          price, so the total is what that pack would have been worth.
+          price, so the total is what that pack would have been worth. Tear them open one by one, and press Edit values to use
+          your own pull rates.
           {current?.upcomingOn && (
             <>
               {" "}
@@ -278,15 +282,17 @@ export default async function PackSimPage() {
           <p className="mt-2 text-sm leading-relaxed text-slate-400">
             It fills the slots above from the real cards of the set you picked. Alternate arts, over-numbers and
             signatures come up at the rates in the table, promos are left out, and no card appears twice in one pack.
-            Every card is then priced at the cheapest live listing we track in your market, the same number its{" "}
-            <Link href="/browse" className="text-brand-400 hover:underline">card page</Link> shows.
+            Every card then counts at its TCGplayer US market price in your currency, the same price the{" "}
+            <Link href="/tools/box-ev" className="text-brand-400 hover:underline">box EV calculator</Link> uses. The average
+            here is a little higher than the calculator&apos;s, because the plain foil in each pack counts here too.
           </p>
           <p className="mt-3 text-sm leading-relaxed text-slate-400">
-            <strong className="text-slate-200">Two numbers here are ours, not Riot&apos;s.</strong> Riot says an Epic lands
-            in about 1 in 4 packs and replaces a card in a rare slot, but not how the two slots share them. We give each
-            one a 1 in {Math.round(1 / EPIC_UPGRADE_PER_RARE_SLOT)} chance, which adds up to Riot&apos;s figure and keeps
-            the two-Epic pack Riot says is possible. Riot also says the foil slot is &ldquo;most of the time&rdquo; a common
-            or uncommon, without a number. We upgrade it {Math.round(FOIL_UPGRADE_CHANCE * 100)}% of the time.
+            <strong className="text-slate-200">Three numbers here are ours, not Riot&apos;s.</strong> Riot says the foil slot is
+            &ldquo;most of the time&rdquo; a common or uncommon, without a number: we upgrade it{" "}
+            {Math.round(FOIL_UPGRADE_CHANCE * 100)}% of the time. Riot also says an Epic lands in about 1 in 4 packs, but not
+            which slot it comes from: we share that figure between the two rare slots and the upgraded foil, so the pack
+            as a whole keeps it and two Epics stay possible. And a Showcase card, in a set that has them, turns up about
+            once in three boxes. Any of them can be changed under Edit values.
           </p>
           <p className="mt-3 text-sm leading-relaxed text-slate-400">
             One thing is left out rather than guessed: the rune slot deals ordinary runes only. Riot says a special

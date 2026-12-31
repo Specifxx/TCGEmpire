@@ -57,20 +57,15 @@ test("pack_sim_open fires once per mount; pack_sim_pack_opened fires once a real
   const openStart = src.indexOf('trackEvent("pack_sim_open"');
   assert.ok(openStart > -1, "expected a pack_sim_open trackEvent call");
   // The set the picker opened on: the one a set page's link asked for, else the newest.
-  assert.match(src, /trackEvent\("pack_sim_open", \{ set_id: asked\?\.code \?\? setCode \}\)/);
+  assert.match(src, /const first = asked \?\? sets\[0\];[\s\S]*trackEvent\("pack_sim_open", \{ set_id: first\?\.code \?\? "" \}\)/);
   // Its effect must have an empty dep array — once per page view, not once per
   // set change.
   const effectEnd = src.slice(openStart).match(/\}, \[[^\]]*\]\);/)?.[0];
   assert.equal(effectEnd, "}, []);");
 
-  const openPackStart = src.indexOf("const openPack");
-  const openPackCatch = src.indexOf("} catch {", openPackStart + "const openPack".length);
-  assert.ok(openPackCatch > openPackStart, "expected to find openPack's own catch block after its declaration");
-  const openPackBody = src.slice(openPackStart, openPackCatch);
-  // Must be inside the try block, after the fetched cards are confirmed
-  // non-empty (the `if (!d.cards?.length) throw` above it) — never fired for a
-  // failed/empty pack.
-  assert.match(openPackBody, /if \(!d\.cards\?\.length\) throw new Error\(\);[\s\S]*trackEvent\("pack_sim_pack_opened", \{ set_id: d\.setCode \?\? setCode \}\)/);
+  // The shared opener says "rip" when a pack leaves the box, dealt and in hand: never for a set that did not load.
+  assert.match(src, /name === "rip" \? "pack_sim_pack_opened" : `pack_sim_\$\{name\}`/);
+  assert.match(src, /\{src \? \(\s*<Rip/);
 });
 
 test("deck_create fires only on a real user click, not the auto-price-from-shared-link or the market-change re-price", () => {
