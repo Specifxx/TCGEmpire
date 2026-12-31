@@ -10,7 +10,8 @@
 // control "on" first. Goals buy and paid, guard buy; the cut rule applies from day 2. 29 Dec 2026 to 12 Jan 2027, sequential.
 export const QV0_KEY = "qv0-arm";
 export const QV0_START = "2026-12-29T00:00:00Z";
-export const QV0_END = "2027-01-12T00:00:00Z";
+// Ended early 31 Dec 2026: the "off" arm lost (buy clickers per seen visitor 27% off vs 40% on, paid 12% vs 22%); everyone keeps the quick view.
+export const QV0_END = "2026-12-31T00:00:00Z";
 export type Qv0Arm = "on" | "off";
 
 export const QV0_BOOT_SCRIPT = `(function(){try{var n=Date.now();if(n<${Date.parse(QV0_START)}||n>=${Date.parse(QV0_END)})return;var v=localStorage.getItem("${QV0_KEY}");if(v!=="on"&&v!=="off"){v=Math.random()<0.5?"on":"off";localStorage.setItem("${QV0_KEY}",v);}document.documentElement.setAttribute("data-qv0",v);}catch(e){}})();`;
