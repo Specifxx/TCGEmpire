@@ -23,11 +23,11 @@ import { PREMIUM_ANNUAL_AMOUNT, PREMIUM_PRICE_AMOUNT, annualSavingPct, premiumEf
 const read = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
 const T0 = 1_800_000_000_000;
 
-test("Premium is $4.99 a month or $39.99 a year ($3.33 a month) again from 2026-11-05, August's price", () => {
-  assert.equal(PREMIUM_PRICE_AMOUNT, "$4.99");
-  assert.equal(PREMIUM_ANNUAL_AMOUNT, "$39.99");
-  assert.equal(premiumEffectiveMonthly("premium"), "$3.33");
-  assert.equal(annualSavingPct("premium"), 33, "$39.99 against 12 × $4.99 = $59.88");
+test("Premium is $5.99 a month or $49.99 a year ($4.17 a month) from 2027-01-01", () => {
+  assert.equal(PREMIUM_PRICE_AMOUNT, "$5.99");
+  assert.equal(PREMIUM_ANNUAL_AMOUNT, "$49.99");
+  assert.equal(premiumEffectiveMonthly("premium"), "$4.17");
+  assert.equal(annualSavingPct("premium"), 30, "$49.99 against 12 × $5.99 = $71.88");
 });
 
 const V = { pages: 2, otherPromptShown: false };
