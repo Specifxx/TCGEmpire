@@ -31382,3 +31382,10 @@ those items."
 - **Round two, the same day (owner: "the big push for this shouldn't just be for TCG prices, but for all of our TCG websites"):** "Cases" is a way in under
   the home search and, where three real cases can be bought, the first board of "See what's moving"; the cases list and a set's page open with sealed cases, each
   with its own eBay and TCGplayer button and tag. US$600 and up first, then what most stores have; none past US$4,000; with none to buy, nothing is drawn.
+
+## 2026-12-31: Squarespace shops are read under our own name
+
+Topaz Cards' owner said yes in writing and, on 29 November, asked us to use the RiftCompare user agent so our visits can be found in the shop's
+logs. The reader still sent a browser's name. Every Squarespace request, robots.txt included, now says `RiftCompareBot/1.0`
+(`SQUARESPACE_HEADERS`, `tests/squarespace.test.ts`). Other platforms are unchanged. The shop's robots.txt has refused every crawler since about
+5 December, so nothing is read until its owner opens it again.
