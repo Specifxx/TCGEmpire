@@ -31319,3 +31319,11 @@ longer asks search engines for anything. Links worth having come from pages peop
 "Gift of the Rift" was the fastest-rising Riftbound search on Google Trends this month (US), and our article still said Riot had not given a price. It now
 opens with Riot's US$109 (its 22 October 2026 announcement) and what the stores we compare asked on 30 December, by market, and links the bundle's own page for
 today's prices. Same address, no new page. The table is dated on the page: it is a reading of that day, not a live block.
+
+## 2026-12-31: Rift quick view holdout (qv0) ended early, quick view stays
+
+The ops monitor flagged rc-qv0 red (per visit). Read per visitor (Vercel, 29-31 Dec): "off" (tap goes to the product page) had buy
+clickers 28 of 103 seen visitors (27%) against 48 of 119 (40%) with the quick view, paid 12 vs 26, TCGplayer 5 vs 15. That is p about
+0.04, above the cut rule's 0.01, but every goal points the same way and the owner asked to decide now (29 Dec) and to take our
+recommendation (30 Dec). QV0_END = 2026-12-31 00:00Z: everyone gets the quick view. No Dex/MTG holdout follows (it was only to run if
+"off" won).
