@@ -31390,6 +31390,16 @@ logs. The reader still sent a browser's name. Every Squarespace request, robots.
 (`SQUARESPACE_HEADERS`, `tests/squarespace.test.ts`). Other platforms are unchanged. The shop's robots.txt has refused every crawler since about
 5 December, so nothing is read until its owner opens it again.
 
+## Second copies of a card leave Google's list (2026-12-31)
+
+Bill: "lets cut down on stuff to make our SEO better - less is more". RiftCompare is our strongest site in Google (1,246 of 2,598 listed addresses shown in 28 days), so this is a
+light trim: 295 card pages that are a second or third printing of a card, that Google had not shown once in 90 days, while another page of the same card stays.
+
+- `src/lib/google-quiet-cards.ts` is a frozen list. The page says noindex to Google by name only and leaves `/sitemaps/cards.xml`; it stays live, linked from `/cards/all`
+  and open to every other engine.
+- Never by stock or price: that was the old rule `tests/card-always-indexable.test.ts` removed. No Legacy card, no card under 60 days old, and no card loses its last page.
+- 392 never-shown pages that are a card's only page were left alone. Sets, sealed, guides, stores and the launch pages are untouched. To give a page back, delete its line.
+
 ## 2026-12-31: Edit values, and a pack that opens like a pack (owner: "a little button where it says like edit values ... adjust the calculators based on people's own odds"; "make it feel like a real pack opening experience")
 
 - `components/rip/` is ONE kit, the same files on every site with a pack opener (first copy: `compare-empire/ripthebox`; change it there first). The site's own part is

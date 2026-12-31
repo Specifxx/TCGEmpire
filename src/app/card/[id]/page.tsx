@@ -1,3 +1,4 @@
+import { GOOGLE_QUIET_CARDS, NOT_FOR_GOOGLE } from "@/lib/google-quiet-cards";
 import { metalKindOf } from "@/lib/metal-cards";
 import { InlineAds } from "@/components/InlineAds";
 import { CardSpotlight } from "@/components/CardSpotlight";
@@ -321,7 +322,8 @@ export async function generateMetadata({ params }: { params: { id: string } }): 
   return {
     title: { absolute: title },
     description,
-    ...(noindex ? { robots: { index: false, follow: true } } : {}),
+    // A second copy Google never showed is kept from Google only (lib/google-quiet-cards.ts, 2026-12-31).
+    ...(noindex ? { robots: { index: false, follow: true } } : GOOGLE_QUIET_CARDS.has(card.slug ?? "") ? { robots: NOT_FOR_GOOGLE } : {}),
     // pageAlternates(), not a bare object: a hand-rolled `alternates` here
     // shallow-replaces the root's, which was silently dropping this route's
     // RSS/JSON-Feed auto-discovery links on every one of its ~1,000+ pages —
