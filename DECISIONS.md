@@ -31354,6 +31354,13 @@ changing anything (2026-12-29) and then went straight to the last. That rule is 
   on repeated flicks. A single sweep of three or more screens a second can carry the stage off the screen before its last step.
   `tests/price-story.test.ts`.
 
+## 2026-12-31: WargameCompare joins the Premium sites it was left out of
+
+The live check of the free day of Premium found one site of twenty refused: WargameCompare has had sign-in and Premium pages since
+2026-11-19, but `SISTER_PREMIUM_SITES` never listed it, so its browser calls to `/api/sister-premium/*` and `/api/loyalty` got no CORS
+header. It is listed now, and a test fails when a running shared-alert site is missing from the Premium list (BandaiCompare, merged into
+TCG Prices, is the one exception).
+
 ## 2026-12-31 · Cases first, and a push for items at US$600 and up (owner)
 
 "More booster boxes and cases need buy click links pls. We need to advertise those. Cases first as well. Big ticket items. One case purchase can reach
