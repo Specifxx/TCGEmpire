@@ -44,13 +44,11 @@ test("what a visitor without a plan reads is what it was, and Rising says Score,
   assert.equal(all.find((b) => b.id === "rising")!.rows[0].badge, "Score 20");
 });
 
-test("the boards change calmly on one still stage: in place, one change at a time, none played on a fast flick (owner, 2026-12-29)", () => {
+test("the boards change calmly on one still stage: in place, one change at a time, a fast scroll plays them quicker and skips none (owner, 2026-12-29 and 31)", () => {
   const stage = read("src/components/home/use-moving-stage.ts");
   assert.deepEqual([-1, 0, 0.2, 0.5, 0.99, 3].map((p) => boardAt(p, 6)), [0, 0, 1, 3, 5, 5]);
   assert.match(boards, /useMovingStage\(count, /);
   assert.doesNotMatch(boards + stage, /setInterval|scrollIntoView|preventDefault\(\);\s*scroll/);
-  assert.match(stage, /const GAP_MS = 900;/, "a board stays long enough to be seen");
-  assert.match(stage, /set\(want\)/, "straight to the board the scroll rests on, never through the ones between");
   assert.match(stage, /prefers-reduced-motion: reduce/, "plain tabs, nothing pinned");
   assert.ok(block.length > 500);
   assert.match(block, /\.mv-pin\[data-pin="on"\] > \.mv-stage \{ position: sticky/);

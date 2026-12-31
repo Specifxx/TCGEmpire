@@ -57,3 +57,11 @@ test("the scene moves by opacity and transform, follows the scroll only through 
   assert.doesNotMatch(tries, /\.submit\(|requestSubmit|router/, "a try fills the box; the visitor decides what to open");
   assert.match(tries, /prefers-reduced-motion/);
 });
+
+test("a fast scroll speeds the steps up and skips none (owner, 2026-12-31)", () => {
+  const stage = read("src/components/home/use-moving-stage.ts");
+  assert.match(stage, /set\(now\.current \+ Math\.sign\(want - now\.current\)\)/, "one step at a time, up or down");
+  assert.equal(stage.split("set(want)").length, 2, "straight to the last only where nobody can see the stage");
+  assert.match(stage, /updatePlaybackRate\(/, "the motion itself runs quicker, it is not cut short");
+  assert.match(stage, /const LEAST_MS = 240;/);
+});

@@ -15,8 +15,8 @@ import { has } from "@/lib/plans";
 import { useMe } from "@/lib/use-me";
 import { useMovingStage, useSwipe } from "./use-moving-stage";
 
-// The boards lie on one stage that stands still while the page scrolls by; one fades into the next where it is, slowly, and a fast flick
-// goes straight to the last (use-moving-stage.ts; owner, 2026-12-29). The visitor's tap, key or sideways swipe picks a board. Under reduced
+// The boards lie on one stage that stands still while the page scrolls by; one fades into the next where it is, slowly, and a fast
+// scroll plays them quicker but skips none (use-moving-stage.ts; owner, 2026-12-29 and 31). The visitor's tap, key or sideways swipe picks a board. Under reduced
 // motion, or where the stage does not fit the window, they are plain tabs. Every row is a real link in the server's HTML, and a plain click
 // opens the quick view where the product has one.
 function Row({ row, n, faded, board }: { row: MovingRow; n: number; faded: boolean; board: string }) {
