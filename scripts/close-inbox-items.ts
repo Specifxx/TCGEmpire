@@ -1,5 +1,5 @@
 /**
- * Closes the inbox items worked on 2026-10-30, and ONLY those — every row is
+ * Closes the inbox items worked on 2026-12-31, and ONLY those — every row is
  * named by id (a contact message, which has no id in the audit, by its exact
  * date and subject), with the status it actually earned.
  *
@@ -38,11 +38,18 @@ type Close = { id: string; from: string; to: string; what: string; why: string }
 // ── Store suggestions ────────────────────────────────────────────────────────
 const SUGGESTIONS: Close[] = [
   {
-    id: "cmvv1ftfc0000bbjvtwwivspw",
+    id: "cmy3s4hdl0000ldz35oz5wdqx",
     from: "pending",
     to: "added",
-    what: "The Card Hive (UK), https://thecardhive.co.uk",
-    why: "a Firebase shop, not Shopify: read by lib/cardhive.ts and listed as thecardhive in lib/retailers.ts (DECISIONS.md, 2026-10-30)",
+    what: "Gamer's Guild",
+    why: "already listed on RiftCompare",
+  },
+  {
+    id: "cmy89i6ug000171lvsfl5bph6",
+    from: "pending",
+    to: "rejected",
+    what: "a store suggestion (row cmy89i6u…)",
+    why: "looked at and not added; the shop has had its answer by email",
   },
 ];
 
