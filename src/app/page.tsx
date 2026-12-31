@@ -19,6 +19,7 @@ import { HomeFeaturedListing } from "@/components/home/HomeFeaturedListing";
 import { getHomeBoxLine } from "@/lib/home-box-load";
 import { RIOT_DRAWINGS } from "@/lib/riot-drawings";
 import { HomeStory } from "@/components/home/HomeStory";
+import { getCaseRows } from "@/lib/case-shelf";
 import { HomeMoving } from "@/components/home/HomeMoving";
 import { HomeReads } from "@/components/home/HomeReads";
 import { COUNTRIES } from "@/lib/country";
@@ -289,6 +290,7 @@ export default async function HomePage() {
     topDealsArr,
     recentlyUpdated,
     moversArr,
+    casesByCountry,
   ] = await Promise.all([
     // Per-market stat tiles + the "Prices updated Xh ago" freshness signal —
     // shared with the 4 region home pages (see lib/home-stats.ts) so they read
@@ -321,6 +323,8 @@ export default async function HomePage() {
     // six fresh DB scans. moversByCountry[country] (the baseline) also feeds the
     // popular-cards carousel's "Movers" tab below, unchanged from before.
     Promise.all(COUNTRY_CODES.map((c) => getPriceMovers(c, 30).then((m) => featuredMovers(m, c, 6)))),
+    // The "Cases" board (owner, 2026-12-31; lib/case-shelf.ts): the same cached sealed groups, no new query.
+    getCaseRows(),
   ]);
   // HOME RANKING (owner, 2026-11-18; lib/home-rank.ts, DECISIONS.md "Home pages rank items by demand"): the most-searched 24
   // are ordered by what visitors did with each card (page views and buy clicks, data/demand.json) times what a click can earn
@@ -371,7 +375,7 @@ export default async function HomePage() {
       </div>
 
       {/* One section of moving prices (owner, 2026-12-28; HomeMoving.tsx), in place of the boxes shelf, Today's Top Deals and the Premium block. */}
-      <HomeMoving dealsByCountry={topDealsByCountry} />
+      <HomeMoving dealsByCountry={topDealsByCountry} casesByCountry={casesByCountry} />
 
       {/* The newest guides and posts with their photos, high on the page again (owner, 2026-12-20: "very easily accessible"). */}
       <HomeReads />

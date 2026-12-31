@@ -104,6 +104,8 @@ import { revealsPicture } from "@/lib/og/reveals-picture";
 import { FamilyDeals } from "@/components/FamilyDeals";
 import { SetUsBuyersRead } from "@/components/sets/SetUsBuyersRead";
 import { buildUsSetRead } from "@/lib/set-us-read";
+import { CaseShelf } from "@/components/CaseBuy";
+import { getCaseShelves } from "@/lib/case-shelf";
 import { getSealedGroups } from "@/lib/sealed-import";
 import { InlineSignupPrompt } from "@/components/InlineSignupPrompt";
 
@@ -496,6 +498,7 @@ export default async function SetPage({
   // when the answer text is actually on the page, and every other set has none.
   const faqLd = set.slug === "radiance" ? faqPage(RADIANCE_FAQ) : set.slug === "legacy" ? faqPage(LEGACY_FAQ) : set.slug === "the-reckoning" ? faqPage(RECKONING_FAQ) : null;
 
+  const caseShelves = await getCaseShelves(1, set.code);
   return (
     <SetOwnedProvider setCode={set.code} enabled={trackerOpen}>
     <SetViewProvider baseline={view} query={query} pinned={pinned} setSlug={set.slug}>
@@ -712,6 +715,9 @@ export default async function SetPage({
           </div>
         </div>
       ) : (
+        <>
+        {/* The set's own sealed case, with its buy buttons (owner, 2026-12-31; lib/case-shelf.ts). */}
+        <MarketSlots slots={Object.fromEntries(Object.entries(caseShelves).map(([c, cases]) => [c, <CaseShelf key={c} title={`Buy ${set.name} by the case`} cases={cases} country={c as Country} page="set" className="" />]))} />
         <SetMarketBoard
           setSlug={set.slug}
           setName={set.name}
@@ -724,6 +730,7 @@ export default async function SetPage({
           query={query}
           rbs={<RbsSetLink href={rbsSetUrl(await rbsLinks, set.code)} name={set.name} />}
         />
+        </>
       )}
 
       {/* The page's one ad block, right after the set's cards and prices (owner, 2026-12-27: "smarter ad placements"), this set first.

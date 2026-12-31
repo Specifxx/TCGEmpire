@@ -2,6 +2,8 @@
 
 import { CartAddButton } from "@/components/cart/CartAddButton";
 import { StoreVote } from "./StoreVote";
+import { CaseBuy, CaseBuyWait } from "./CaseBuy";
+import { caseKeyFor } from "@/lib/case-link";
 import { cloneElement, createContext, useCallback, useContext, useEffect, useRef, useState, type ReactElement } from "react";
 import { trackEvent } from "@/lib/analytics";
 import { f1Opened, f1Seen } from "@/lib/fold-test";
@@ -221,7 +223,13 @@ function SealedQuickViewModal({ group, currency, onClose }: { group: SealedGroup
         />
       }
       history={<QuickHistory points={extra ? extra.history : null} where={country} currency={COUNTRIES[country].currency} nowOverrideCents={lowest} older={extra?.olderFrom ?? null} fullSrc={`/api/sealed-quick/${encodeURIComponent(slug)}/history?country=${country}`} />}
-      rows={<SealedOffers group={group} currency={currency} amazon tcgUsd={country === "AU" ? extra?.tcg ?? null : null} />}
+      rows={
+        <>
+          {/* The same set's sealed case, right above the rows (owner, 2026-12-31). */}
+          {extra?.kase ? <CaseBuy data={extra.kase} country={country} page="quickview" className="mb-3" /> : extra === null && caseKeyFor(group) ? <div className="mb-3"><CaseBuyWait /></div> : null}
+          <SealedOffers group={group} currency={currency} amazon tcgUsd={country === "AU" ? extra?.tcg ?? null : null} />
+        </>
+      }
       rest={
         <>
           {/* Watch it (Plus/Premium, 2026-09-29): restock, at-RRP, target and drop emails from lib/sealed-watch.ts. */}

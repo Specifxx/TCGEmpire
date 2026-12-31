@@ -14,8 +14,9 @@ test("no case for a case, another type or a set-less product", () => {
   assert.equal(caseKeyFor({ productType: "Booster Box", setCode: null }), null);
 });
 
-test("the sealed page draws the case link only when the case group is listed", () => {
+test("the sealed page offers the case only when the case group is listed", () => {
   const src = readFileSync("src/app/sealed/[slug]/page.tsx", "utf8");
   assert.match(src, /caseKeyFor\(g\)/);
-  assert.match(src, /data-case-link/);
+  assert.match(src, /caseBuyFor\(caseByMarket, c\)/);
+  assert.match(readFileSync("src/components/CaseBuy.tsx", "utf8"), /data-case-link/);
 });

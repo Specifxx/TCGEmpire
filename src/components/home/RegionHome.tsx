@@ -16,6 +16,7 @@ import { getHomeBoxLine } from "@/lib/home-box-load";
 import { HomeFeaturedListing } from "./HomeFeaturedListing";
 import { HomeSections } from "./HomeSections";
 import { HomeStory } from "./HomeStory";
+import { getCaseRows } from "@/lib/case-shelf";
 import { HomeMoving } from "./HomeMoving";
 import { HomeReads } from "./HomeReads";
 import { webPage, faqPage, breadcrumb, ldJson } from "@/lib/jsonld";
@@ -58,12 +59,15 @@ export async function RegionHome({ region }: { region: CompareRegion }) {
     topDealsArr,
     recentlyUpdated,
     moversArr,
+    casesByCountry,
   ] = await Promise.all([
     getHomeStats(),
     getPopularCards(12, region, undefined, FEATURE_FLOOR_CENTS[region].card),
     Promise.all(COUNTRY_CODES.map((c) => getCachedTopDeals(c))),
     getRecentlyUpdated(region, 24),
     Promise.all(COUNTRY_CODES.map((c) => getPriceMovers(c, 30).then((m) => featuredMovers(m, c, 6)))),
+    // The "Cases" board (owner, 2026-12-31; lib/case-shelf.ts): the same cached sealed groups, no new query.
+    getCaseRows(),
   ]);
   const stat = statsByCountry[region];
   const storeWord = stat.stores === 1 ? "store" : "stores";
@@ -112,7 +116,7 @@ export async function RegionHome({ region }: { region: CompareRegion }) {
       {/* A free day of Premium for coming back (owner, 2026-12-30; components/plans/DayBar.tsx): one slim row, as tall in every state. */}
       <div className="container-app w-full"><DayBar place="home" className="pl-daily-home" /></div>
       {/* One section of moving prices (owner, 2026-12-28; HomeMoving.tsx), in place of the boxes shelf, Today's Top Deals and the Premium block. */}
-      <HomeMoving dealsByCountry={topDealsByCountry} />
+      <HomeMoving dealsByCountry={topDealsByCountry} casesByCountry={casesByCountry} />
 
       {/* A featured eBay listing, until it ends, as on "/" (owner, 2026-11-07). */}
       <HomeFeaturedListing />

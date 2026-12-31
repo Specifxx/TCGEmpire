@@ -13,6 +13,7 @@
 import { useEffect, useState } from "react";
 import { useRailTop } from "@/lib/use-rail-top";
 import { usePathname } from "next/navigation";
+import { CaseTag } from "./CaseTag";
 import { OutboundLink } from "./OutboundLink";
 import { AD_USD_NOTE } from "@/lib/fx";
 import { useCountry } from "./CountryProvider";
@@ -71,6 +72,7 @@ function Rail({ side, shop, tiles, pageType, country, featured, top }: { side: "
               <span className="relative block aspect-[3/4] w-full overflow-hidden rounded-md">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={t.image!} alt="" aria-hidden="true" width={160} height={213} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-contain opacity-90 transition-opacity group-hover:opacity-100" />
+                <CaseTag name={t.name} />
               </span>
               <span className="mt-1 line-clamp-1 block text-[11px] leading-4 opacity-70">{t.name}</span>
               <span className="block text-xs font-semibold tabular-nums opacity-80">{t.price}</span>
