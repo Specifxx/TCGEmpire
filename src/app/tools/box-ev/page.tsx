@@ -197,6 +197,8 @@ export default async function BoxEvPage() {
         return {
           pool,
           avgUsdCents: cell.total > 0 ? Math.round(cell.sum / cell.total) : 0,
+          // Every card's price alone, so a visitor's own bulk rule can be applied in the browser. Dearest first: it packs small.
+          cents: cell.cards.map((c) => c.usdCents ?? 0).sort((x, y) => y - x),
           topUsdCents: cell.top,
           priced: cell.priced,
           total: cell.total,

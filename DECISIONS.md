@@ -31389,3 +31389,15 @@ Topaz Cards' owner said yes in writing and, on 29 November, asked us to use the 
 logs. The reader still sent a browser's name. Every Squarespace request, robots.txt included, now says `RiftCompareBot/1.0`
 (`SQUARESPACE_HEADERS`, `tests/squarespace.test.ts`). Other platforms are unchanged. The shop's robots.txt has refused every crawler since about
 5 December, so nothing is read until its owner opens it again.
+
+## 2026-12-31: Edit values, and a pack that opens like a pack (owner: "a little button where it says like edit values ... adjust the calculators based on people's own odds"; "make it feel like a real pack opening experience")
+
+- `components/rip/` is ONE kit, the same files on every site with a pack opener (first copy: `compare-empire/ripthebox`; change it there first). The site's own part is
+  `lib/rip-source.ts` (cards, slots, price) and the colours on `.rip` in `globals.css`.
+- `/games/pack-sim`: a box of packs, a foil pack you tear by swiping, cards turned one by one, a hit kept face down until pressed. Sound, Fast and Motion are switches;
+  reduced motion turns the 3D off. The wrapper is our own drawing: never Riot's art or logo. The set's cards come once from `/api/games/pack-pool` (held by the CDN) and
+  every pack is dealt in the browser; `/api/games/pack` stays for tabs still open.
+- **Edit values** (simulator and `/tools/box-ev`): odds of each rarity, packs, price paid, smallest card worth counting, what cards sell for. Riot's rates and our two
+  estimates stay the defaults, sit beside every changed value, and come back with one press. Kept in the visitor's browser per set and shared by both pages. What a slot
+  holds most often fills what is left, so a slot always sums to 1. The calculator's default numbers did not change.
+- Events: `pack_sim_*` as before. `tests/rip-kit.test.ts` (the same file on every site), `tests/rip-source.test.ts`.

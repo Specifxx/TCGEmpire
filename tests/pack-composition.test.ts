@@ -188,16 +188,11 @@ test("a set's page and gallery lead to its own packs, and only when they can be 
   assert.match(read("src/components/games/PackSim.tsx"), /`#\$\{s\.slug\}` === window\.location\.hash/);
 });
 
-test("a pack opens whole on the screen: the scroll starts after the render, and the pressed button keeps the focus", () => {
-  // Chrome drops a smooth scroll when the same render takes the focus from the pressed button, as `disabled` does. There the
-  // pack opened half behind the bottom bar (2026-12-22); Safari was right, so only this shape keeps both right.
+test("the opener is the shared kit, and it reserves its room while the set loads", () => {
   const src = read("src/components/games/PackSim.tsx");
-  const open = src.slice(src.indexOf("const openPack = "), src.indexOf("const priced = "));
-  assert.ok(open.length > 0 && !open.includes("scrollIntoView"), "never scroll while the pack is being asked for");
-  assert.match(src, /if \(!loading \|\| !box[^\n]*\n(?:[^\n]*\n){0,3}\s*\}, \[loading\]\);/, "scroll in the effect that follows `loading`");
-  assert.match(open, /if \(loading\) return;/, "a second press does nothing while a pack is on its way");
-  assert.doesNotMatch(src, /<button onClick=\{openPack\}[^>]* disabled=/);
-  assert.match(src, /<button onClick=\{openPack\} aria-disabled=\{loading\}/);
+  assert.match(src, /<Rip\s/);
+  assert.match(src, /min-h-\[680px\]/, "nothing below may move when the cards arrive");
+  assert.match(src, /source=\{RIFT_ODDS_SOURCE\}/, "Edit values says where our own odds come from");
 });
 
 test("the pack simulator is in the sitemap, rated as a tool rather than a mini-game", () => {
@@ -270,7 +265,7 @@ test("what the page promises about a deal is what tests/pack-deal.test.ts measur
   // A set with no runes catalogued yields 13 cards, not the 14 the page
   // promises. That is allowed, but it must be reported rather than hidden.
   assert.match(read("src/app/api/games/pack/route.ts"), /runeSlotDealt/, "a 13-card pack must be flagged in the response");
-  assert.match(read("src/components/games/PackSim.tsx"), /!opened\.runeSlotDealt/, "and said on the page");
+  assert.match(read("src/components/games/PackSim.tsx"), /!hasRunes &&/, "and said on the page");
 });
 
 test("no keywords meta — the site banned it, and this page had reintroduced it", () => {
