@@ -214,10 +214,10 @@ const email = buildPremiumOfferEmail({
   oneClickUrl: "https://riftcompare.com/api/announcements/unsubscribe?token=abc",
 });
 
-test("the prices are the site's own constants (2026-11-05: $4.99, $3.33 billed yearly)", () => {
-  assert.equal(premiumEffectiveMonthly("premium"), "$3.33");
+test("the prices are the site's own constants ($5.99 since 1 January 2027, $4.17 billed yearly)", () => {
+  assert.equal(premiumEffectiveMonthly("premium"), "$4.17");
   assert.equal(premiumEffectiveMonthly("plus"), "$2.00");
-  assert.equal(annualSavingPct("premium"), 33, "$39.99 against 12 × $4.99");
+  assert.equal(annualSavingPct("premium"), 30, "$49.99 against 12 × $5.99");
   assert.equal(annualSavingPct("plus"), 33);
   assert.equal(premiumOfferSubject(), "9 new Riftbound price tools in Premium");
   assert.equal(email.subject, premiumOfferSubject());

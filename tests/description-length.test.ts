@@ -95,7 +95,6 @@ const REWRITTEN = [
   "riftbound-price-comparison-singapore",
   "best-riftbound-price-comparison-sites",
   "riftbound-banlist-explained",
-  "riftbound-singles-vs-sealed",
 ];
 
 test("the rewritten CTR pages stay within the description cap", () => {

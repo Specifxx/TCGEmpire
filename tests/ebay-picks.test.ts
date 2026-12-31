@@ -110,9 +110,8 @@ test("the unit is on all five requested pages", () => {
   assert.match(read("src/components/home/HomeSections.tsx"), /<InlineAds pageType="homepage" arm="low" at="bottom" home=\{adPair\} \/>/, "/ must render the in-page ad block (2026-11-13; below the deals since 2026-11-19)");
   assert.match(read("src/components/browse/BrowseView.tsx"), /<InlineAds /, "/browse must render it");
 
-  // The three articles opt in through data, not a slug check in the view.
+  // The articles opt in through data, not a slug check in the view.
   const wanted = [
-    "riftbound-vendetta-chase-cards-so-far",
     "riftbound-empower-explained",
   ];
   const bySlug = new Map(getArticles().map((a) => [a.slug, a]));
@@ -132,13 +131,11 @@ test("it stays opt-in — not silently applied to every article", () => {
   // a new article silently gaining the unit, and an existing one silently losing
   // it. Add a slug here only alongside a reason it belongs.
   const ALLOWED = new Set([
-    // Vendetta chase content — readers are shopping by sight.
-    "riftbound-vendetta-chase-cards-so-far",
     "riftbound-empower-explained",
     // Same reason: a chase-card listicle whose readers arrive to buy a printing,
     // not to learn a rule. It is also the guide the tailored unit suits best —
     // the article IS a list of the cards the strip shows.
-    "most-valuable-riftbound-cards",
+    "most-expensive-riftbound-cards",
   ]);
   const optedIn = getArticles().filter((a) => a.ebayPicks).map((a) => a.slug);
   const unexpected = optedIn.filter((s) => !ALLOWED.has(s));

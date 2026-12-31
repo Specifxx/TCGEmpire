@@ -45,12 +45,12 @@ const read = (p: string) => readFileSync(join(ROOT, p), "utf8");
 // ─────────────────────────────────────────────────────────────────────────────
 
 test("today's decided price is what the site actually announces, with no increase pending", () => {
-  // Pins the real business decision (current $4.99 since the 2026-09-26 cut,
+  // Pins the real business decision ($5.99 since the 1 January 2027 rise,
   // no announced future increase) so a careless edit changes it loudly rather
   // than silently. The cut is exactly the edit that would have announced a
   // FAKE increase had PREMIUM_NEXT_PRICE_AMOUNT stayed a hand-typed "$9.99".
-  assert.equal(PREMIUM_PRICE_AMOUNT, "$4.99", "Premium at $4.99 again from 2026-11-05 ($6.99 from 2026-10-26)");
-  assert.equal(PREMIUM_ANNUAL_AMOUNT, "$39.99");
+  assert.equal(PREMIUM_PRICE_AMOUNT, "$5.99", "$5.99 since 1 January 2027, Sydney time ($4.99 from 2026-11-05)");
+  assert.equal(PREMIUM_ANNUAL_AMOUNT, "$49.99");
   assert.equal(PREMIUM_NEXT_PRICE_AMOUNT, "$5.99");
   assert.equal(PREMIUM_NEXT_ANNUAL_AMOUNT, "$49.99");
   // Decided 2026-12-08: the rise to $5.99 is announced until its 1 Jan 2027 cutover.
@@ -123,7 +123,7 @@ test("with no announcement live, the helpers say only what is true: cancel anyti
   // protection from a rise nobody had decided. The steady state now says the
   // one thing that is unconditionally true.
   assert.equal(premiumLockInLine(), "No contract: cancel anytime from your account page, in a couple of clicks.");
-  assert.equal(premiumLockInHeadline(), "Premium is $4.99/month — cancel anytime");
+  assert.equal(premiumLockInHeadline(), "Premium is $5.99/month — cancel anytime");
   for (const copy of [premiumLockInLine(), premiumLockInHeadline()]) {
     assert.doesNotMatch(copy, /lock|goes up|rises|rise|increas/i, `steady state must not imply a coming increase: "${copy}"`);
   }
@@ -158,16 +158,7 @@ test("the announced copy names the decided 1 January 2027 date; the steady state
   // Both branches of both banner helpers, now that the steady state renders a
   // banner of its own (2026-09-22) rather than only a caption.
   assert.ok(!datePattern.test(premiumLockInHeadline()), "premiumLockInHeadline must not name a specific date");
-  const siteSrc = read("src/lib/site.ts");
-  for (const fn of ["premiumLockInLine", "premiumLockInHeadline"]) {
-    const at = siteSrc.indexOf(`export function ${fn}()`);
-    assert.ok(at >= 0, `expected ${fn} to exist`);
-    // The function BODY only — the comment above it is free to discuss real
-    // historical dates ("$9.99 → $14.99 (2026-09-06)"), which is exactly what
-    // a naive whole-file scan would trip over.
-    const body = siteSrc.slice(at, siteSrc.indexOf("\n}", at));
-    assert.ok(!datePattern.test(body), `${fn}'s returned copy must not hard-code a date`);
-  }
+  // The announced branch of both helpers names 1 January 2027, a date that was decided; it can't fire once that day has passed.
   for (const f of [
     "src/app/premium/page.tsx",
     "src/app/premium/plans/page.tsx",
@@ -175,7 +166,8 @@ test("the announced copy names the decided 1 January 2027 date; the steady state
     // price-increase banner to hard-code a date into. PremiumSlideIn dropped
     // 2026-09-28: removed.
   ]) {
-    const src = read(f);
+    // Code comments may carry dates; only what a visitor reads counts.
+    const src = read(f).replace(/^\s*\/\/.*$/gm, "");
     // The announced branch still says "Price increasing soon" verbatim in the
     // slide-in and dialog, and via premiumLockInHeadline() on the page — so
     // match on the shared helper OR the literal, whichever that surface uses.

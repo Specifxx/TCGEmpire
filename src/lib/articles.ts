@@ -412,7 +412,7 @@ A few mistakes come up every holiday season:
 
 - **Resealed or "mystery" boxes.** Buy sealed product from a real store, not a marketplace seller with a stock photo. A box whose shrink wrap looks wrong, or a "repack" of unknown packs, is not the same product.
 - **The wrong language.** Riftbound is printed in English and Simplified Chinese, and the two look alike in small listing photos. If the person plays at an English-speaking store, check the listing says English.
-- **Paying double for a sold-out product.** Launch-week bundles and Showdown Decks sometimes sell out at stores and appear on marketplaces at twice the MSRP. Usually they return to store shelves within weeks; [the Radiance pre-order follow-up](/blog/riftbound-radiance-preorder-prices-two-weeks-later) showed marketplace premiums falling by a third or more within a fortnight.
+- **Paying double for a sold-out product.** Launch-week bundles and Showdown Decks sometimes sell out at stores and appear on marketplaces at twice the MSRP. Usually they return to store shelves within weeks; [the Radiance price guide](/blog/riftbound-radiance-price-guide) showed marketplace premiums falling by a third or more within a fortnight.
 - **Buying the wrong game.** Riftbound is the League of Legends card game. If you're shopping for someone who plays Legends of Runeterra, the digital game, ask first: [is there a League of Legends card game?](/guides/is-there-a-league-of-legends-card-game) explains the difference.
 
 ## Black Friday and Cyber Monday: what a real deal looks like
@@ -594,7 +594,7 @@ Radiance is built almost exactly like the set before it, which makes the two eas
 
 The rarity split is identical apart from one extra Epic, and both sets have nine Legends and ten Battlefields. The differences are in what the cards do and what the premium tier looks like. Radiance trades Units for Gear (26 Gear cards against Vendetta's 15), it is noticeably more expensive to cast, and it has nearly twice as many Signatures, because the six HEARTSTEEL Units get one as well as every Legend.
 
-That last point matters for collectors. In Vendetta the Signature chase was nine Legends. In Radiance it is sixteen cards, so a Signature is easier to pull in a box but each one is a smaller share of the set's value. If you want the history of how Vendetta's chase tiers priced out, [the Vendetta chase cards post](/blog/riftbound-vendetta-chase-cards-so-far) tracks them.
+That last point matters for collectors. In Vendetta the Signature chase was nine Legends. In Radiance it is sixteen cards, so a Signature is easier to pull in a box but each one is a smaller share of the set's value. If you want the history of how Vendetta's chase tiers priced out, [Vendetta's Overnumbers guide](/guides/riftbound-vendetta-overnumbers-explained) tracks them.
 
 ## What it costs a week after launch
 
@@ -1411,161 +1411,6 @@ For where to play and what a seat costs, our **[Radiance pre-order prices](/radi
   // the Accuracy rule in docs/CURRENT-STATE.md. Re-derive any number from that
   // snapshot (git show 1515c7c:data/public/sealed-listings.json) before changing
   // it. Inbound link from the where-to-buy guide's "Keeping this current" list.
-  {
-    slug: "riftbound-radiance-preorder-prices-two-weeks-later",
-    category: "blog",
-    title: "Radiance Pre-Order Prices, Two Weeks Later",
-    excerpt:
-      "Radiance pre-order prices, 24 September vs 9 October: TCGplayer's premium fell by a third or more, UK boxes fell to £120 and Canada's cheap boxes are gone.",
-    author: "RiftCompare",
-    date: "2026-10-10",
-    readMins: 9,
-    tags: ["radiance", "preorders", "sealed", "prices", "booster box", "where to buy"],
-    hero: {
-      src: "/blog/where-to-buy-riftbound-radiance.jpg",
-      alt: "Riftbound Radiance pre-order prices two weeks before release, with Neeko, Blending In and Seraphine, Starry-Eyed Songstress fanned beside the title",
-    },
-    summary: [
-      "**The marketplace premium fell by a third or more.** TCGplayer's cheapest Radiance Booster Display was about US$227 on 24 September. On 9 October it was **US$149.97**. The Vault Bundle fell from about US$134 to **US$53.83**, and the Showdown Decks from about US$99 to **US$59.01**. All three are still above the US MSRP.",
-      "**The UK fell the most among stores.** Displays were around £150–160 on 24 September. On 9 October five UK stores listed one at **£119.75–£119.99**, and the cheapest open order was **£115** at Roll N Play.",
-      "**Canada went the other way.** 16 of the 20 Canadian display listings we track were closed to orders, including every one under C$245. The four still open were **C$245–C$249.99**.",
-      "**Europe has the most supply.** 17 of 20 eurozone listings were open, from **€119.95**. In Singapore, every store listing we track was closed, and only eBay had a display, at S$189.74.",
-      "**This is a snapshot, not a forecast.** Each figure is a store's own listed price on 9 October 2026, and \"closed\" can mean sold out or pre-orders shut. The [live comparison](/radiance-preorders) updates every day.",
-    ],
-    faq: [
-      {
-        q: "How much is a Riftbound Radiance booster box right now?",
-        a: "On 9 October 2026, the cheapest Radiance Booster Display open to order at a store we track was US$129.97 in the US (Game Nerdz), £115 in the UK (Roll N Play), €119.95 in the eurozone, A$230 in Australia (Mana Market) and C$245 in Canada (EA Collectibles). Singapore had no store open, only an eBay listing at S$189.74. The US distributor MSRP is US$120. Live prices are on RiftCompare's Radiance pre-order page.",
-      },
-      {
-        q: "Have Radiance pre-order prices gone down?",
-        a: "On marketplaces, a lot. TCGplayer's cheapest display went from about US$227 on 24 September to US$149.97 on 9 October, and the Vault Bundle from about US$134 to US$53.83. UK store prices also fell, from around £150–160 to about £120. In Canada the cheaper store pre-orders closed, so the cheapest open display there went up.",
-      },
-      {
-        q: "Is it cheaper to pre-order Radiance or wait for release?",
-        a: "We do not predict prices. What we can say is that, as of 9 October, US, UK and eurozone stores still had displays open (from US$129.97, £115 and €119.95), while TCGplayer's cheapest display, at US$149.97, was still above the US$120 MSRP. In Canada and Singapore, the cheaper store allocations were already closed.",
-      },
-      {
-        q: "How much does a Radiance Pre-Rift event cost?",
-        a: "Stores set their own fees. On 9 October we saw Pre-Rift seats or kits at £25 in the UK (Boards & Swords, Zatu Games), US$25 in the US (Mystery MTG), €34.99 to €42 in the eurozone, C$35 to C$45 in Canada and A$60 in Australia. Pre-Rift events run 16 to 22 October 2026.",
-      },
-      {
-        q: "Why are Radiance boxes so expensive in Canada?",
-        a: "Because the cheaper pre-orders closed first. On 24 September Canadian stores listed displays at C$185–190, and by 9 October listings from C$149.95 to C$229.99 were all closed to orders. The only open listings were C$245 to C$249.99. Our data shows the closures; it cannot tell whether a store sold out or simply stopped taking pre-orders.",
-      },
-    ],
-    shop: [
-      { label: "Radiance booster displays", query: "Riftbound Radiance booster display" },
-      { label: "Radiance Vault Bundle", query: "Riftbound Radiance Vault" },
-      { label: "Seraphine vs Evelynn Showdown Decks", query: "riftbound radiance showdown deck" },
-    ],
-    browseCta: {
-      href: "/radiance-preorders",
-      label: "Compare Radiance pre-order prices →",
-      blurb: "Every tracked store in your market, in your currency, refreshed daily until release day.",
-    },
-    body: `**On 24 September we published a guide to [where to buy Riftbound Radiance](/blog/where-to-buy-riftbound-radiance), with the prices we saw that day.** Two weeks on, with Preview Season over and Pre-Rift a week away, the market looks noticeably different. This post compares the two dates using our own data: every Radiance listing at every store we track, as it stood on **9 October 2026 at 15:06 UTC**.
-
-Two definitions before the numbers. A listing is **open** if the store's own page showed the product as available to order. It is **closed** if the page did not. A closed listing can mean the store sold its allocation or stopped taking pre-orders, and our data cannot tell which. All prices are each store's listed price, before postage, in its own currency.
-
-## The short version
-
-| | 24 September | 9 October |
-| --- | --- | --- |
-| **TCGplayer, cheapest display** | about US$227 | **US$149.97** |
-| **TCGplayer, cheapest Vault Bundle** | about US$134 | **US$53.83** |
-| **TCGplayer, cheapest Showdown Decks** | about US$99 | **US$59.01** |
-| **UK stores, display** | around £150–160 | **£115–£123.50**, three of ten open |
-| **Canadian stores, display** | around C$185–190 | **C$245–C$249.99** open; cheaper listings closed |
-| **Australian stores, display** | A$239.99 | **A$230** open (Mana Market) |
-| **Eurozone stores, display** | about €125 | **€119.95** and up, 17 of 20 open |
-| **Singapore stores, display** | S$160, sold out | every store closed; eBay S$189.74 |
-
-The US distributor MSRP is US$120 for a 24-pack Booster Display, US$34.99 for the Vault Bundle and US$34.99 for the Showdown Decks. No official price has been published outside the US.
-
-## 1. The marketplace premium is mostly gone
-
-Our 24 September guide warned that marketplace prices for an unreleased product are **sellers' asking prices for stock they have not received yet**, and that those prices usually fall once real supply arrives. They fell earlier than that. Two weeks before release, and before any store had shipped a box, TCGplayer's cheapest listings had already dropped a long way:
-
-| Product | 24 Sep | 9 Oct | Change | US MSRP |
-| --- | --- | --- | --- | --- |
-| Booster Display | about US$227 | US$149.97 | about -34% | US$120 |
-| Vault Bundle | about US$134 | US$53.83 | about -60% | US$34.99 |
-| Showdown Decks | about US$99 | US$59.01 | about -40% | US$34.99 |
-
-The Vault Bundle is the clearest example. On 24 September it was listed at almost four times MSRP. On 9 October it was about one and a half times. A display on TCGplayer now costs the same as one at **Miniature Market**, which listed it at US$149.99. Miniature Market itself had been US$139.99 on 24 September.
-
-Why did this happen before release? Our data shows the prices, not the reasons, so the most we can do is offer a likely one. Early marketplace listings come from a few sellers who are confident of their allocation, and they price against nothing. As more sellers confirm their orders and list, the cheapest listing drops toward what stores charge. Even so, the cheapest **US store** display open to order, **US$129.97 at Game Nerdz**, was still US$20 under the cheapest TCGplayer listing. In the US, a store pre-order is still the cheapest way to buy, but by less than it was.
-
-[[shop]]
-
-## 2. The UK fell from about £155 to about £120
-
-UK stores show the biggest change at store level. On 24 September the displays we saw were around **£150–160**. On 9 October, five of the ten UK listings we track were priced between **£119.75 and £119.99**: Card Vault, Zatu Games, Tier Zero Games, Gathering Games and Spellbound Games. So many stores on the same price suggests a common reference point, though we can only see the prices, not why stores chose them.
-
-The catch is that most of those £119.99 listings were closed. Of the ten UK listings, three were open:
-
-- **Roll N Play**, £115, the cheapest open UK display we track
-- **Spellbound Games**, £119.99
-- the cheapest **eBay** listing we track, £123.50
-
-Total Cards had listed a display at £98.96, the lowest UK price we saw, but it was closed. At the top, Monster Card Corner was at £174, also closed. A UK buyer in October should therefore expect about £115–£125 for a display, and should check whether the cheaper listings reopen. Our **[price alerts](/alerts)** can watch a product for you.
-
-## 3. Canada's cheap boxes went first
-
-Canada has more Radiance display listings than any other market we track, 20 in all, and it is the market where the cheap end has emptied out. On 9 October:
-
-- **Closed (16 listings):** Game 3 and [401 Games](/stores/games401) at C$149.95; Card Brawlers, GT Games and [Red Riot Games](/stores/redriotgames) at C$149.99; Crypt MTG at C$159.99; Mad Merchant at C$160; Boutique L'Artefact at C$169.99; Enter the Battlefield at C$179.99; [Hobbiesville](/stores/hobbiesvilleca) at C$189.95; Silver Goblin at C$199.99; Vulcan Collectibles at C$204.99; Sky Fox Games at C$224.99; Card Dynasty and Jack's On Queen at C$229.99; and Banana Games & Hobby at C$249.95.
-- **Open (4 listings):** EA Collectibles at **C$245**, the cheapest eBay listing at C$249.95, Alt F4 at C$249.99 and Face to Face Games at C$249.99.
-
-Every listing under C$245 was closed. On 24 September our guide quoted Hobbiesville at C$189.95 and Sky Fox at C$184.99. Hobbiesville's price has not changed, but its listing is closed. Sky Fox's listing now reads C$224.99 and is closed too.
-
-So the cheapest Radiance display you could order in Canada went from about C$185 to C$245, an increase of about a third. The rise did not come from open listings repricing. The cheaper listings closed one after another until only the dearest were left. For a Canadian buyer, the realistic options now are to pay about C$245, watch whether the closed stores reopen, or wait for release-day stock.
-
-## 4. Europe has the most open listings
-
-The eurozone is the opposite of Canada. Seventeen of its twenty listings were open, and they spread from **€119.95** (EGD Games Meepledin, Factory Cards) through €120 (Fuhrious, G3TCG) and €124.95 (Industria 61, Micelion Games) to a median of **€130**. Only Zillerstore at €115, Mana Vortex Shop at €119.90 and Brickz'n'More at €120 were closed.
-
-The top of the range is worth a note. **[Universe TCG](/stores/universetcg)**, which we quoted at €125 on 24 September, listed its display at **€192** on 9 October. Half the open eurozone listings are at €130 or less, so a price like that is easy to avoid by comparing.
-
-Europe also has the most open Vault Bundles of any market: ten open listings under the Vault name, from **€28.90 at S-Games**, and five more under the Vault Bundle name from €32.95. 
-
-## 5. Australia and Singapore: few listings left
-
-Australia has only four display listings we track. Two were open: **Mana Market at A$230** and the cheapest eBay listing at A$235.93. PokéBox and Vault Games, both at A$239.99, were closed. The A$230 is about A$10 under the A$239.99 we saw on 24 September, but with so few listings, any single store's restock or sell-out moves the cheapest price.
-
-Singapore was already tight on 24 September, when Flagship Games had sold out at S$160. On 9 October **all three Singapore store listings we track were closed**: The Avid Collectors at S$140, Flagship Games at S$160 and Hideout at S$180. The only open listing was eBay, at **S$189.74**. If you are in Singapore and do not already have an order, the eBay price or release-day stock are the options we can see.
-
-## The other products
-
-Booster displays get the attention, but most people's first Radiance purchase is something smaller. Here is the cheapest **open** listing for each, on 9 October:
-
-| Product (US MSRP) | US | UK | Eurozone | Canada | Australia |
-| --- | --- | --- | --- | --- | --- |
-| **Vault Bundle** (US$34.99) | US$45.59 (eBay) | £33.29 (Total Cards) | €28.90 (S-Games) | C$59.99 (Enter the Battlefield) | A$64.99 (Vault Games) |
-| **Showdown Decks** (US$34.99) | US$39.63 (eBay) | £28.29 (Total Cards) | €28.90 (S-Games) | C$39.95 (Banana Games) | A$62.61 (eBay) |
-| **Pre-Rift seat or kit** | US$25 (Mystery MTG) | £25 (Boards & Swords, Zatu Games) | €34.99 (Baruzcard) | C$35 (Mad Merchant) | A$60 (Hobby Collectors Australia) |
-
-The US row stands out. Every US store listing we track for the Showdown Decks was closed, including Fabricator's Forge at US$24.99 and Many Realms and PunkOuter Games at US$34.99, which left eBay and TCGplayer as the open options, both above MSRP. For the Vault Bundle, Kollect Korner at US$49.99 was the one US store still open; Many Realms at US$34.99 and Fabricator's Forge and PunkOuter at US$39.99 were closed. In the UK and the eurozone, both products were open at several stores.
-
-**A Pre-Rift seat is still the cheapest way to open Radiance early.** As our [what we know about Radiance](/blog/riftbound-radiance-what-we-know) post explains, a Pre-Rift kit holds five booster packs, a playable mini-deck with its champion's Legend and Unit, and a promo. At US$25, that is about what the five packs alone cost at MSRP, with the deck and the promo on top. Pre-Rift events run from **16 to 22 October**, and they are played under the [rules update Riot published on 9 October](/blog/riftbound-radiance-patch-notes-errata).
-
-## What this does and does not tell you
-
-It tells you where Radiance could actually be ordered two weeks before release, at what price, and how that differed from two weeks earlier. It does not tell you where prices go next, and we do not publish forecasts. Three limits are worth stating:
-
-- **Store coverage.** These are the stores we track: 68 display listings across six markets. A store we do not track can be cheaper or still open.
-- **Open and closed.** A closed listing may reopen if a store gets more stock, and a store may show a product as open and then cancel orders if its allocation is cut. Read a store's terms before you order.
-- **One moment in time.** These figures are from 9 October at 15:06 UTC. The [live comparison](/radiance-preorders) updates every day, so check it for today's prices.
-
-## If you are buying this week
-
-- **US, UK or eurozone:** stores still have open displays, from US$129.97, £115 and €119.95 on 9 October. Compare on the [pre-order page](/radiance-preorders) and pick a store whose terms you trust.
-- **Canada or Singapore:** the cheap allocations are closed. Decide between today's open price and release-day stock, and set a [price alert](/alerts) so you hear if a closed store reopens.
-- **You want specific cards, not boxes:** singles prices start appearing around Pre-Rift. Our [chase cards post](/blog/riftbound-radiance-chase-cards) shows what Vendetta's chase prices did in launch week. For opening product, the **[Box EV calculator](/tools/box-ev)** is where Radiance's pull rates will go once they are published.
-
-After release, Radiance products move from the pre-order page to **[the sealed comparison](/sealed)**, where the same stores keep being compared every day.`,
-  },
   // RADIANCE CHASE CARDS (2026-10-07, owner: "come up with a useful/insightful
   // blog post on what to expect from radiance in terms of chase cards. I'm
   // looking at Seraphine and Riven will also be worth a lot"). The post is built
@@ -1708,7 +1553,7 @@ Three things stand out.
 | [Sett, Kingpin](/card/sett-kingpin-rad-183s-167) | 183\\* | $1,250 | $387 |
 | [Packed Amphitheater](/card/packed-amphitheater-rad-184-167) | 184/167 | $2,298 | $380 |
 
-Seraphine 174\\*, the card everyone expected to lead the set, had the highest first listing and the biggest fall, 81%. The Chinese-exclusive Seraphine 174a\\* fell least of the Signatures and now sits within $10 of Evelynn. Below the Signatures, the dearest unsigned chase cards are Riven's overnumbered [173/167](/card/riven-the-exile-rad-173-167) at $117 and Evelynn's [175/167](/card/evelynn-agony-s-embrace-rad-175-167) at $115. Each Signature costs four to twelve times its unsigned overnumbered twin. For all sixteen with three dates each, see [Radiance Signature prices now](/blog/riftbound-radiance-signature-prices-now).
+Seraphine 174\\*, the card everyone expected to lead the set, had the highest first listing and the biggest fall, 81%. The Chinese-exclusive Seraphine 174a\\* fell least of the Signatures and now sits within $10 of Evelynn. Below the Signatures, the dearest unsigned chase cards are Riven's overnumbered [173/167](/card/riven-the-exile-rad-173-167) at $117 and Evelynn's [175/167](/card/evelynn-agony-s-embrace-rad-175-167) at $115. Each Signature costs four to twelve times its unsigned overnumbered twin. For all sixteen with three dates each, see [the Radiance Signature list](/blog/riftbound-radiance-signature-cards).
 
 ## The cheaper chase tiers
 
@@ -1808,7 +1653,7 @@ Prices for Radiance singles start appearing around [Pre-Rift events on 16 to 22 
 
 For every Radiance card as it is shown, the [live spoiler tracker](/blog/riftbound-radiance-spoilers) logs each reveal with its date, and the [Radiance set page](/sets/radiance) lists the full card list with prices from release day.
 
-**Update, 17 October:** with real cards in hand, the chase is Seraphine's signed Legend, 174\\*/167. Every Radiance Signature, and the first prices for its chase cards, are in **[Radiance chase card: the Seraphine Signature](/blog/riftbound-radiance-seraphine-signature)**.`,
+**Update, 17 October:** with real cards in hand, the chase is Seraphine's signed Legend, 174\\*/167. Every Radiance Signature, and the first prices for its chase cards, are in **[every Radiance Signature card](/blog/riftbound-radiance-signature-cards)**.`,
   },
   // EVERY RADIANCE SIGNATURE (2026-10-17, owner: "a blog post on all the
   // signature cards in Radiance … with all those embedded … highly SEO
@@ -1828,7 +1673,7 @@ For every Radiance card as it is shown, the [live spoiler tracker](/blog/riftbou
       "Identify all 16 Riftbound Radiance Signature cards by number and signer. Compare store listings and see how prices changed from October to November 2026.",
     author: "RiftCompare",
     date: "2026-10-17",
-    updated: "2026-12-15",
+    updated: "2026-12-31",
     readMins: 12,
     tags: ["radiance", "signature", "chase cards", "collecting", "heartsteel", "price guide"],
     hero: {
@@ -1898,9 +1743,9 @@ For every Radiance card as it is shown, the [live spoiler tracker](/blog/riftbou
     summary: [
       "**Riftbound: Radiance has 16 Signature cards:** the nine overnumbered Legends signed by their artists (168\\* to 176\\*/167), the six HEARTSTEEL Champion Units signed with the band members' names (178\\* to 183\\*/167), and a Chinese-exclusive Seraphine, 174a\\*.",
       "**The asterisk is the Signature.** 174/167 is Seraphine's overnumbered Legend; 174\\*/167 is the same card with the signature in foil. Compare [Seraphine, Starry-Eyed Songstress](/card/seraphine-starry-eyed-songstress-rad-174-167) (174, unsigned), [Seraphine, signed](/card/seraphine-starry-eyed-songstress-rad-174s-167) (174 star) and [Seraphine, Chinese exclusive](/card/seraphine-starry-eyed-songstress-rad-174as-167) (174a star) for current store prices.",
-      "**Prices on 12 November:** every Signature was down from its first listing, by a median of 67%. The dearest were **Evelynn 175\\*** and **Riven 173\\*** at US$900, **Seraphine 174\\*** was US$747 and the cheapest, **K'Sante 178\\***, was US$221. Thirteen were US$1,000 or more on 20 October; none were on 12 November. [Every card, three dates](/blog/riftbound-radiance-signature-prices-now).",
+      "**Prices on 12 November:** every Signature was down from its first listing, by a median of 67%. The dearest were **Evelynn 175\\*** and **Riven 173\\*** at US$900, **Seraphine 174\\*** was US$747 and the cheapest, **K'Sante 178\\***, was US$221. Thirteen were US$1,000 or more on 20 October; none were on 12 November.",
       "**Opening prices, 17 October,** are kept below for the record: **Ziggs 169\\*** at US$5,000, **Seraphine 174\\*** at US$3,606.53, **Evelynn 175\\*** at US$2,778.40 and **Ezreal 180\\*** at US$2,500.",
-      "**The chase is Seraphine 174\\*.** She is Radiance's headline champion; the [Seraphine Signature post](/blog/riftbound-radiance-seraphine-signature) explains why.",
+      "**The chase is Seraphine 174\\*.** She is Radiance's headline champion; her Legend is played as well as collected.",
       "**The 17 October table is a week before release** (23 October 2026), when a handful of sellers set the asking prices.",
     ],
     faq: [
@@ -1956,26 +1801,52 @@ Radiance's Signatures come in two kinds. The nine **Legend Signatures** are sign
 
 On 12 November, every Signature was below its first listing. The table shows the lowest in-stock prices we recorded across Australia, the US, the UK and Singapore, converted to US dollars and sorted by the November price. Select a card for current offers.
 
-| Card | Signature | 20 Oct | 12 Nov |
-|---|---|---|---|
-| [Evelynn, Agony's Embrace](/card/evelynn-agony-s-embrace-rad-175s-167) | 175\\*/167 | US$1,945 | **US$900** |
-| [Riven, The Exile](/card/riven-the-exile-rad-173s-167) | 173\\*/167 | US$3,174 | **US$900** |
-| [Seraphine, Starry-Eyed Songstress](/card/seraphine-starry-eyed-songstress-rad-174s-167) | 174\\*/167 | US$1,582 | **US$747** |
-| [Seraphine, Starry-Eyed Songstress](/card/seraphine-starry-eyed-songstress-rad-174as-167) | 174a\\*/167 | US$930 | **US$718** |
-| [Ziggs, Hexplosives Expert](/card/ziggs-hexplosives-expert-rad-169s-167) | 169\\*/167 | US$1,800 | **US$675** |
-| [Mordekaiser, Iron Revenant](/card/mordekaiser-iron-revenant-rad-170s-167) | 170\\*/167 | US$1,500 | **US$522** |
-| [Orianna, Lady of Clockwork](/card/orianna-lady-of-clockwork-rad-171s-167) | 171\\*/167 | US$1,200 | **US$437** |
-| [Kayn, Unleashed](/card/kayn-unleashed-rad-182s-167) | 182\\*/167 | US$1,266 | **US$400** |
-| [Sett, Kingpin](/card/sett-kingpin-rad-183s-167) | 183\\*/167 | US$1,013 | **US$394** |
-| [Ezreal, Dashing](/card/ezreal-dashing-rad-180s-167) | 180\\*/167 | US$1,300 | **US$380** |
-| [Ekko, Boy Who Shattered Time](/card/ekko-boy-who-shattered-time-rad-168s-167) | 168\\*/167 | US$1,300 | **US$332** |
-| [Jarvan IV, Exemplar of Demacia](/card/jarvan-iv-exemplar-of-demacia-rad-176s-167) | 176\\*/167 | US$1,000 | **US$304** |
-| [Yone, Blademaster](/card/yone-blademaster-rad-181s-167) | 181\\*/167 | US$644 | **US$299** |
-| [K'Sante, Pride of Nazumah](/card/k-sante-pride-of-nazumah-rad-172s-167) | 172\\*/167 | US$1,228 | **US$259** |
-| [Aphelios, Exalted](/card/aphelios-exalted-rad-179s-167) | 179\\*/167 | US$1,150 | **US$250** |
-| [K'Sante, Courageous](/card/k-sante-courageous-rad-178s-167) | 178\\*/167 | US$850 | **US$221** |
+| Card | Signature | 20 Oct | 31 Oct | 12 Nov | Since 20 Oct | Unsigned, 12 Nov | Signed ÷ unsigned |
+|---|---|---|---|---|---|---|---|
+| [Evelynn, Agony's Embrace](/card/evelynn-agony-s-embrace-rad-175s-167) | 175\\*/167 | US$1,945 | US$824 | **US$900** | −54% | US$120 | 7.5× |
+| [Riven, The Exile](/card/riven-the-exile-rad-173s-167) | 173\\*/167 | US$3,174 | US$1,400 | **US$900** | −72% | US$131 | 6.9× |
+| [Seraphine, Starry-Eyed Songstress](/card/seraphine-starry-eyed-songstress-rad-174s-167) | 174\\*/167 | US$1,582 | US$998 | **US$747** | −53% | US$87.67 | 8.5× |
+| [Seraphine, Starry-Eyed Songstress](/card/seraphine-starry-eyed-songstress-rad-174as-167) | 174a\\*/167 | US$930 | US$664 | **US$718** | −23% | – | – |
+| [Ziggs, Hexplosives Expert](/card/ziggs-hexplosives-expert-rad-169s-167) | 169\\*/167 | US$1,800 | US$750 | **US$675** | −62% | US$75.95 | 8.9× |
+| [Mordekaiser, Iron Revenant](/card/mordekaiser-iron-revenant-rad-170s-167) | 170\\*/167 | US$1,500 | US$634 | **US$522** | −65% | US$88.61 | 5.9× |
+| [Orianna, Lady of Clockwork](/card/orianna-lady-of-clockwork-rad-171s-167) | 171\\*/167 | US$1,200 | US$500 | **US$437** | −64% | US$63.99 | 6.8× |
+| [Kayn, Unleashed](/card/kayn-unleashed-rad-182s-167) | 182\\*/167 | US$1,266 | US$458 | **US$400** | −68% | US$35.99 | 11.1× |
+| [Sett, Kingpin](/card/sett-kingpin-rad-183s-167) | 183\\*/167 | US$1,013 | US$500 | **US$394** | −61% | US$60.00 | 6.6× |
+| [Ezreal, Dashing](/card/ezreal-dashing-rad-180s-167) | 180\\*/167 | US$1,300 | US$553 | **US$380** | −71% | US$38.00 | 10.0× |
+| [Ekko, Boy Who Shattered Time](/card/ekko-boy-who-shattered-time-rad-168s-167) | 168\\*/167 | US$1,300 | US$389 | **US$332** | −74% | US$47.99 | 6.9× |
+| [Jarvan IV, Exemplar of Demacia](/card/jarvan-iv-exemplar-of-demacia-rad-176s-167) | 176\\*/167 | US$1,000 | US$440 | **US$304** | −70% | US$37.97 | 8.0× |
+| [Yone, Blademaster](/card/yone-blademaster-rad-181s-167) | 181\\*/167 | US$644 | US$350 | **US$299** | −54% | US$33.90 | 8.8× |
+| [K'Sante, Pride of Nazumah](/card/k-sante-pride-of-nazumah-rad-172s-167) | 172\\*/167 | US$1,228 | US$300 | **US$259** | −79% | US$40.46 | 6.4× |
+| [Aphelios, Exalted](/card/aphelios-exalted-rad-179s-167) | 179\\*/167 | US$1,150 | US$600 | **US$250** | −78% | US$39.99 | 6.3× |
+| [K'Sante, Courageous](/card/k-sante-courageous-rad-178s-167) | 178\\*/167 | US$850 | US$300 | **US$221** | −74% | US$37.35 | 5.9× |
 
-The median fall is 67%, and 13 of the 16 were US$1,000 or more on 20 October. The full table, with 31 October, the unsigned twins and the premium for the signature, is in **[Radiance Signature prices now](/blog/riftbound-radiance-signature-prices-now)**. The table further down is the 17 October snapshot, before release.
+The median fall is 67%, and 13 of the 16 were US$1,000 or more on 20 October. The fall was front-loaded: the median Signature lost 58% between 20 and 31 October and a further 16% by 12 November. By then a Signature cost between 5.9 and 11.1 times its unsigned twin, a median of about seven. These are cheapest listings, not sold prices.
+
+## The unsigned overnumbered cards, 20 October to 12 November
+
+The 17 overnumbered printings, 168/167 to 184/167, fell almost as hard: a median of 61%.
+
+| Card | Number | 20 Oct | 31 Oct | 12 Nov | Since 20 Oct |
+|---|---|---|---|---|---|
+| [Packed Amphitheater](/card/packed-amphitheater-rad-184-167) | 184/167 | US$1,350 | US$500 | **US$380** | −72% |
+| [Riven, The Exile](/card/riven-the-exile-rad-173-167) | 173/167 | US$325 | US$203 | **US$131** | −60% |
+| [Evelynn, Agony's Embrace](/card/evelynn-agony-s-embrace-rad-175-167) | 175/167 | US$283 | US$133 | **US$120** | −58% |
+| [Mordekaiser, Iron Revenant](/card/mordekaiser-iron-revenant-rad-170-167) | 170/167 | US$225 | US$108 | **US$88.61** | −61% |
+| [Seraphine, Starry-Eyed Songstress](/card/seraphine-starry-eyed-songstress-rad-174-167) | 174/167 | US$247 | US$107 | **US$87.67** | −65% |
+| [Ziggs, Hexplosives Expert](/card/ziggs-hexplosives-expert-rad-169-167) | 169/167 | US$175 | US$96.00 | **US$75.95** | −57% |
+| [Orianna, Lady of Clockwork](/card/orianna-lady-of-clockwork-rad-171-167) | 171/167 | US$125 | US$75.28 | **US$63.99** | −49% |
+| [Sett, Kingpin](/card/sett-kingpin-rad-183-167) | 183/167 | US$139 | US$50.00 | **US$60.00** | −57% |
+| [Ekko, Revolutionary](/card/ekko-revolutionary-rad-177-167) | 177/167 | US$210 | US$60.41 | **US$49.00** | −77% |
+| [Ekko, Boy Who Shattered Time](/card/ekko-boy-who-shattered-time-rad-168-167) | 168/167 | US$120 | US$56.86 | **US$47.99** | −60% |
+| [K'Sante, Pride of Nazumah](/card/k-sante-pride-of-nazumah-rad-172-167) | 172/167 | US$92.33 | US$48.77 | **US$40.46** | −56% |
+| [Aphelios, Exalted](/card/aphelios-exalted-rad-179-167) | 179/167 | US$129 | US$45.97 | **US$39.99** | −69% |
+| [Ezreal, Dashing](/card/ezreal-dashing-rad-180-167) | 180/167 | US$140 | US$46.48 | **US$38.00** | −73% |
+| [Jarvan IV, Exemplar of Demacia](/card/jarvan-iv-exemplar-of-demacia-rad-176-167) | 176/167 | US$92.50 | US$60.00 | **US$37.97** | −59% |
+| [K'Sante, Courageous](/card/k-sante-courageous-rad-178-167) | 178/167 | US$120 | US$45.87 | **US$37.35** | −69% |
+| [Kayn, Unleashed](/card/kayn-unleashed-rad-182-167) | 182/167 | US$119 | US$47.50 | **US$35.99** | −70% |
+| [Yone, Blademaster](/card/yone-blademaster-rad-181-167) | 181/167 | US$110 | US$43.00 | **US$33.90** | −69% |
+
+The next table is older: the 17 October snapshot, before release.
 
 ## Radiance Signature prices on 17 October (before release)
 
@@ -2020,7 +1891,7 @@ A Legend is the card a Riftbound deck is built around, so a signed Legend is the
 
 **[Riven, The Exile 173\\*](/card/riven-the-exile-rad-173s-167)**, art by **Charles Liu**. Riven's Legend makes units you play to battlefields you control enter ready. Her unsigned overnumber was the dearest Radiance Legend on 16 October; the signed one had no listing yet.
 
-**[Seraphine, Starry-Eyed Songstress 174\\*](/card/seraphine-starry-eyed-songstress-rad-174s-167)**, art by **Anna Nikonova**. Seraphine lets you exhaust her and three units to make a spell cost 2 less. She leads the Evelynn vs Seraphine Showdown Decks, and her Signature is the chase card of the set: **[why Seraphine is Radiance's chase card](/blog/riftbound-radiance-seraphine-signature)**.
+**[Seraphine, Starry-Eyed Songstress 174\\*](/card/seraphine-starry-eyed-songstress-rad-174s-167)**, art by **Anna Nikonova**. Seraphine lets you exhaust her and three units to make a spell cost 2 less. She leads the Evelynn vs Seraphine Showdown Decks, and her Signature is the chase card of the set: she is the headline champion, and the card is played as well as collected.
 
 **[Evelynn, Agony's Embrace 175\\*](/card/evelynn-agony-s-embrace-rad-175s-167)**, art by **Suzaki**. Evelynn draws a card when you play one from face down, once each turn. Suzaki signs in black across the painting rather than in coloured foil, which makes this one easy to recognise in a listing. Third among the Legends on 17 October, behind Ziggs and Seraphine, at US$2,778.40 and AU$4,170.70.
 
@@ -2069,7 +1940,7 @@ Three patterns stand out from the first week of prices.
 - **Match the language code.** *EN* is the English print; *SC* is the Chinese 174a\\*, a different card at a different price.
 - **Prefer photos of the real card** in a hand, sleeve or top loader over stock images.
 
-The **[Seraphine Signature post](/blog/riftbound-radiance-seraphine-signature)** goes through each check with examples. Every card above has its own page that compares store prices side by side, and a free account emails you when a Signature you are watching is listed or drops in price.
+Every card above has its own page that compares store prices side by side, and a free account emails you when a Signature you are watching is listed or drops in price.
 
 ## Where to see Radiance's other chase cards
 
@@ -2084,186 +1955,6 @@ The next set's are on the **[Legacy Signature cards list](/blog/riftbound-legacy
   // `<card> price`. Signature images are Riot's (168*–171*, 174*) or owner-
   // supplied photos (173*, 179*, 181*, 182*, cropped 17 Oct). Prices in the body
   // are the 16 October snapshot and dated; the embeds are live.
-  {
-    slug: "riftbound-radiance-seraphine-signature",
-    category: "blog",
-    title: "Radiance Chase Card: Seraphine Signature 174*",
-    excerpt:
-      "Seraphine, Starry-Eyed Songstress 174*/167 is the Riftbound: Radiance card collectors are chasing. Every Radiance Signature so far, and what they cost.",
-    author: "RiftCompare",
-    date: "2026-10-17",
-    updated: "2026-11-25", // 25 Nov: release-day tense and one month of prices; 17 Oct first Signature prices
-    readMins: 9,
-    tags: ["radiance", "chase cards", "signature", "collecting", "seraphine", "heartsteel"],
-    // 17 Oct, later: photos of 172*, 175*, 176* and 180* added to the gallery.
-    hero: {
-      src: "/blog/riftbound-radiance-seraphine-signature.jpg",
-      alt: "Seraphine, Starry-Eyed Songstress, the Riftbound: Radiance Signature 174*/167 signed by Anna Nikonova, in front of the Riven 173*, Kayn 182*, Yone 181* and Aphelios 179* Signatures",
-    },
-    shop: [
-      { label: "Seraphine Signature on eBay", query: "Riftbound Seraphine Starry-Eyed Songstress 174*" },
-      { label: "Radiance Signatures on eBay", query: "Riftbound Radiance signature" },
-      { label: "Radiance booster displays", query: "Riftbound Radiance booster display" },
-    ],
-    embeds: [
-      {
-        title: "Seraphine's Legend, from base to Signature",
-        note: "The signed English 174*, the Chinese-exclusive signed 174a* with its own art, the overnumbered printing and the base Legend.",
-        slugs: [
-          "seraphine-starry-eyed-songstress-rad-174s-167",
-          "seraphine-starry-eyed-songstress-rad-174as-167",
-          "seraphine-starry-eyed-songstress-rad-174-167",
-          "seraphine-starry-eyed-songstress-rad-151-167",
-        ],
-      },
-      {
-        title: "Every Radiance Signature we have a card image for",
-        note: "Signed overnumbered printings, marked with an asterisk. Prices fill in as stores list them.",
-        slugs: [
-          "riven-the-exile-rad-173s-167",
-          "kayn-unleashed-rad-182s-167",
-          "yone-blademaster-rad-181s-167",
-          "aphelios-exalted-rad-179s-167",
-          "ekko-boy-who-shattered-time-rad-168s-167",
-          "ziggs-hexplosives-expert-rad-169s-167",
-          "mordekaiser-iron-revenant-rad-170s-167",
-          "orianna-lady-of-clockwork-rad-171s-167",
-          "k-sante-pride-of-nazumah-rad-172s-167",
-          "evelynn-agony-s-embrace-rad-175s-167",
-          "jarvan-iv-exemplar-of-demacia-rad-176s-167",
-          "ezreal-dashing-rad-180s-167",
-          "sett-kingpin-rad-183s-167",
-        ],
-      },
-    ],
-    summary: [
-      "**[Seraphine, Starry-Eyed Songstress 174\\*/167](/card/seraphine-starry-eyed-songstress-rad-174s-167)** is Radiance's chase card: the signed overnumbered printing of the set's headline Legend, art and signature by Anna Nikonova.",
-      "**A Signature is the asterisk.** 174/167 is the overnumbered Legend; 174\\*/167 is the same art carrying the artist's signature in foil, the rarest way to own the card.",
-      "**What it costs:** the first listing of the signed 174\\* we tracked, on 17 October, asked **US$3,606.53**. The unsigned 174/167 was AU$500 and £414 on 16 October, and the Chinese-exclusive signed alternate, 174a\\*, was listed from US$1,299.99.",
-      "**Radiance has more Signatures than any list shows.** Riot's card gallery and TCGplayer list none of them. Our catalogue has 16, one for each of the nine overnumbered Legends and the six HEARTSTEEL cards, plus 174a\\*.",
-      "**Radiance releases 23 October 2026.** Expect the first listings to be the dearest: the median Vendetta overnumbered unit went from $177 four days before release to $81 in launch week.",
-    ],
-    faq: [
-      {
-        q: "What is the chase card in Riftbound: Radiance?",
-        a: "Seraphine, Starry-Eyed Songstress 174*/167, the signed overnumbered printing of Seraphine's Legend. Seraphine is the set's headline champion (she leads the Evelynn vs Seraphine Showdown Decks and has a K/DA special as well), and the Signature is the signed printing of her Legend. In every earlier set the Signatures were the scarcest printings in a pack, and Riot publishes no pull rates for Radiance.",
-      },
-      {
-        q: "What does the asterisk mean on a Radiance card number?",
-        a: "It marks a Signature printing: the overnumbered card with the artist's signature in foil. 174/167 is Seraphine's overnumbered Legend; 174*/167 is the signed one. A letter, as in 174a*, marks an alternate version, here the Chinese-exclusive signed Seraphine.",
-      },
-      {
-        q: "How much is the Seraphine Signature worth?",
-        a: "The first listing we tracked, on 17 October, asked US$3,606.53 for the signed 174*/167. That is an opening asking price a week before release, not a settled value. For scale, on 16 October the unsigned overnumbered 174/167 was AU$500 and £414, and the Chinese-exclusive signed 174a*/167 was listed on eBay from US$1,299.99. The card page compares every store's price as listings appear.",
-      },
-      {
-        q: "Which Radiance cards have Signatures?",
-        a: "Each of the nine overnumbered Legends (168* to 176*: Ekko, Ziggs, Mordekaiser, Orianna, K'Sante, Riven, Seraphine, Evelynn and Jarvan IV) and the six HEARTSTEEL Champion Units (178* to 183*: K'Sante, Aphelios, Ezreal, Yone, Kayn and Sett). Seraphine also has the Chinese-exclusive 174a*.",
-      },
-      {
-        q: "Is Packed Amphitheater rarer than the Seraphine Signature?",
-        a: "Packed Amphitheater, 184/167, is Radiance's Ultimate Rare battlefield, and on 16 October its cheapest US listing was US$2,999.99. It is a battlefield with no champion on it. Collectors chasing a champion are chasing the signed Seraphine.",
-      },
-    ],
-    browseCta: {
-      href: "/sets/radiance",
-      label: "Every Radiance card, with live prices →",
-      blurb: "The whole Radiance card list, Signatures included, compared across every store we track.",
-    },
-    body: `**Seraphine, Starry-Eyed Songstress 174\\*/167 is the Riftbound: Radiance card to chase.** It is the signed overnumbered printing of the set's headline Legend: Anna Nikonova's art of Seraphine mid-song, with her signature in foil across it.
-
-[[embed:0]]
-
-## Why Seraphine
-
-Radiance is Seraphine's set. She leads the **Evelynn vs Seraphine Showdown Decks**, she has a K/DA special, [Seraphine, Not Alone SP5/005](/card/seraphine-not-alone-rad-sp5-005), and she has nine Radiance printings of her own. Her Legend, [Starry-Eyed Songstress](/card/seraphine-starry-eyed-songstress-rad-151-167), is the card the Signature is printed on:
-
-> As an additional cost to play a spell, you may exhaust me and three friendly units to reduce the cost of that spell by 2.
-
-A Signature of the champion a set is built around is the card collectors remember the set by. That is why this one leads.
-
-## A card people will play, not only frame
-
-Some chase cards are pure collecting: a battlefield, or a unit nobody puts in a deck. Seraphine's is a Legend, and Legends are the one card every deck is built around, so the signed printing is also the one a player can sit at the table with.
-
-Her ability rewards going wide. Exhaust her and three of your own units as you cast a spell, and that spell costs 2 less. A Mind deck full of cheap units turns that into an extra spell a turn, and her signature spell, **[Encore](/card/encore-rad-152-167)**, makes two Recruit tokens in one of its four modes, which is exactly the board her discount wants. The Showdown Decks pair her against Evelynn, so a lot of Radiance's first players will learn the set with her deck in their hands.
-
-That matters for price. A card that is both the face of the set and a Legend people play keeps two kinds of buyers: collectors who want the signed copy, and players who want their favourite deck in its best version. The [Seraphine post](/blog/riftbound-seraphine-radiance-spoiler) covers how the Legend plays in more depth.
-
-## What the asterisk means
-
-Radiance's base run stops at 167. Every number above it is a chase printing, and the symbols tell you which kind:
-
-- **174/167** is the overnumbered Legend: new art, foil, numbered above the set.
-- **174\\*/167** is the **Signature**: the same overnumbered card with the artist's signature in foil. That is the one to chase.
-- **174a\\*/167** is a signed **alternate**: the Chinese-exclusive Seraphine, printed in Simplified Chinese (the *SC* after the number) with entirely different art by BlackVIII, a sea-themed Seraphine among goldfish and jellyfish. It is sold in that market only.
-
-When you buy, read the number in the listing's photos, not just the title. A seller can write "signature" on an unsigned 174.
-
-## What Radiance's chase cards cost on 16 October
-
-Radiance singles started trading at the Pre-Rift events, a week before release. In our 16 October snapshot:
-
-| Card | Number | Cheapest listing |
-|---|---|---|
-| [Packed Amphitheater](/card/packed-amphitheater-rad-184-167) (Ultimate Rare) | 184/167 | US$2,999.99 |
-| [Seraphine, Starry-Eyed Songstress](/card/seraphine-starry-eyed-songstress-rad-174as-167) (signed, Chinese exclusive) | 174a\\*/167 | US$1,299.99 on eBay |
-| [Riven, The Exile](/card/riven-the-exile-rad-173-167) | 173/167 | US$1,200 |
-| [Kayn, Unleashed](/card/kayn-unleashed-rad-182-167) (HEARTSTEEL) | 182/167 | US$663.75 |
-| [Yone, Blademaster](/card/yone-blademaster-rad-181-167) (HEARTSTEEL) | 181/167 | US$642.02 |
-| [Seraphine, Starry-Eyed Songstress](/card/seraphine-starry-eyed-songstress-rad-174-167) (unsigned) | 174/167 | AU$500, £414.19 |
-
-The signed 174\\* was not listed on 16 October. On 17 October its first listing asked **US$3,606.53**, about ten times the unsigned printing. Every Radiance Signature's first price is in **[all 16 Radiance Signature cards](/blog/riftbound-radiance-signature-cards)**.
-
-The first listings of a new set are the dearest. The median Vendetta overnumbered unit cost $177 four days before release and $81 in launch week: **[Radiance chase cards: what Vendetta's prices say to expect](/blog/riftbound-radiance-chase-cards)** has the numbers. Watching the card costs nothing, and the price alert emails you when it drops.
-## How to spot a real Signature in a listing
-
-Signatures are where the money is, so they are where listings get careless. Four checks before you pay:
-
-1. **The number on the card, not in the title.** Ask for a photo of the bottom-left corner. A Signature reads *RAD • 174\\*/167 • EN*: the asterisk is printed on the card. An unsigned overnumbered card reads *174/167* with nothing after the number.
-2. **The signature itself.** It sits in foil across the art. On Seraphine it is Anna Nikonova's, in light blue, to the right of her face. On the HEARTSTEEL cards it is the band member's name. A photo taken straight on can hide foil, so ask for one at an angle.
-3. **The language code.** *EN* is the English print. The Chinese-exclusive 174a\\* is a different card with its own number and its own price; a listing that mixes them up is pricing the wrong card.
-4. **Who took the photo.** A real card photographed in a hand, a sleeve or a top loader beats a stock image every time. A seller who uses Riot's preview image for a Signature does not have the card in front of them.
-
-Our card pages match listings on the number, asterisk included, so the signed and unsigned printings never share a price. That is why the [Seraphine Signature page](/card/seraphine-starry-eyed-songstress-rad-174s-167) shows only listings that carry the asterisk.
-
-## The Radiance Signatures, champion by champion
-
-Every overnumbered Legend in Radiance has a signed twin, and so does every HEARTSTEEL card. What we knew about each on 17 October:
-
-- **[Seraphine 174\\*](/card/seraphine-starry-eyed-songstress-rad-174s-167)** and the Chinese-exclusive **[174a\\*](/card/seraphine-starry-eyed-songstress-rad-174as-167)**: the chase. The signed alternate was listed on eBay from US$1,299.99 to US$4,555.55 on 16 October.
-- **[Riven 173\\*](/card/riven-the-exile-rad-173s-167)**: The Exile, art by Charles Liu. Her unsigned [173/167](/card/riven-the-exile-rad-173-167) was the dearest Legend overnumber in our snapshot at US$1,200, which makes the signed one the likeliest to challenge Seraphine.
-- **[Mordekaiser 170\\*](/card/mordekaiser-iron-revenant-rad-170s-167)**: the only Radiance Signature with a live listing in our data on 16 October, at AU$1,499.95 on eBay Australia.
-- **[Ekko 168\\*](/card/ekko-boy-who-shattered-time-rad-168s-167)**, **[Ziggs 169\\*](/card/ziggs-hexplosives-expert-rad-169s-167)** and **[Orianna 171\\*](/card/orianna-lady-of-clockwork-rad-171s-167)**: the first three Signatures Riot showed, in Preview Season's first week. Ziggs 169\\* was the first of them listed, at US$5,000 on 17 October.
-- **[K'Sante 172\\*](/card/k-sante-pride-of-nazumah-rad-172s-167)** (signed by Valentine Tran), **[Evelynn 175\\*](/card/evelynn-agony-s-embrace-rad-175s-167)** (Suzaki) and **[Jarvan IV 176\\*](/card/jarvan-iv-exemplar-of-demacia-rad-176s-167)** (Herman Ng): shown below from photos of real cards, waiting on a first listing.
-- **HEARTSTEEL, [178\\*](/card/k-sante-courageous-rad-178s-167) to [183\\*](/card/sett-kingpin-rad-183s-167)**: K'Sante, Aphelios, Ezreal, Yone, Kayn and Sett, each signed with the member's name. Their unsigned overnumbers were already among the dearest Radiance cards: [Kayn 182/167](/card/kayn-unleashed-rad-182-167) at US$663.75 and [Yone 181/167](/card/yone-blademaster-rad-181-167) at US$642.02.
-
-## Buy the single, or open boxes?
-
-For one named card, buy the single. A Radiance booster display's TCGplayer market price was about US$143 on 17 October, Riot publishes no pull rates, and a Signature is a single printing among dozens of chase cards in the set. Opening boxes for one particular Signature means paying for a lot of boxes that do not contain it.
-
-Opening is still the right call if you want the experience, or a binder of the set, and our **[pull tracker](/tools/pull-tracker/radiance)** values what you open at today's store prices so you can see how your box did. If your box gave you the Seraphine, log it: its price on the day you pulled it is the best record of what it was worth.
-
-## Graded Signatures
-
-Earlier sets show where Signatures end up: in a grading slab. Our eBay data already carries graded Signatures from Origins and Spiritforged, from a Leona, Radiant Dawn 306\\*/298 in a PSA 10 to an Aphelios, Exalted 224\\*/221 in a PCG 10 and a Soraka, Wanderer 239\\*/221 at TAG 10. Signed cards are foil, and foil shows every scratch and print line, so a high grade is never a given.
-
-If you pull a Radiance Signature, sleeve it straight from the pack and put it in a top loader, as the Riven above is. Most damage to a chase card happens in the minute after it is pulled. A penny sleeve and a top loader cost less than a dollar together; a corner ding can cost a grade.
-
-## When to buy
-
-Most of the time, not on the first day. New sets sell their chase cards dearest in their first week, because the people who want them most buy first and supply is still in packs. The median Vendetta overnumbered unit cost $177 four days before release, $81 in launch week and $73 by early October.
-
-Radiance released on **23 October 2026**, and the Seraphine Signature's listings multiplied over the following fortnight: its cheapest fell from about $1,582 on 20 October to $696 at a US store on 25 November. If you want it cheaper still, watch it: a free account emails you when a store lists it and again when the price drops. If you want it first, the card page shows every store's price side by side the moment it appears.
-
-## Every Radiance Signature
-
-Riot's card gallery and TCGplayer list none of Radiance's Signatures, so we added them by hand (every one, card by card, is in **[all 16 Radiance Signature cards](/blog/riftbound-radiance-signature-cards)**): one for each of the nine overnumbered Legends (168\\* to 176\\*) and each of the six HEARTSTEEL cards (178\\* to 183\\*), plus Seraphine's 174a\\*. The images below are Riot's own or photos of real cards; the rest join as they are shown.
-
-[[embed:1]]
-
-The HEARTSTEEL Signatures are signed in character: Aphelios, Kayn and Yone each carry the band member's name as a signature across the art. Every HEARTSTEEL card is in **[the HEARTSTEEL overnumbered post](/blog/riftbound-heartsteel-overnumbered-cards)**, and the K/DA specials are in **[the K/DA cards post](/blog/riftbound-kda-cards)**.`,
-  },
   // K/DA SPECIALS (2026-10-15, owner: a post each on Radiance's K/DA and
   // HEARTSTEEL cards, "we previously did pretty well with the Crystal Rose
   // card"). The five K/DA printings are RAD SP1–SP5/005, all in
@@ -2477,7 +2168,7 @@ Those are the 14 October US prices behind the live cards above: Ahri's signed Or
 
 *Card names, numbers, domains and text are from Riot's official Radiance card gallery. Pull rate details are riftbound.gg's reporting, not a Riot figure.*
 
-**Update, 17 October:** the signed Seraphine Legend, 174\\*/167, is Radiance's chase card. What the asterisk means, what it cost on 16 October and every Radiance Signature are in **[Radiance chase card: the Seraphine Signature](/blog/riftbound-radiance-seraphine-signature)**.`,
+**Update, 17 October:** the signed Seraphine Legend, 174\\*/167, is Radiance's chase card. What the asterisk means, what it cost on 16 October and every Radiance Signature are in **[every Radiance Signature card](/blog/riftbound-radiance-signature-cards)**.`,
   },
   // K/DA COUTURE COLLECTION (2026-10-21, owner: "include something to do with
   // the K/DA bundle on the site for SEO and keeping the site updated"). Every
@@ -2650,7 +2341,7 @@ All four Legends are tournament-legal Riftbound cards, so a K/DA printing plays 
 The Couture Collection is the third place K/DA has turned up in Riftbound:
 
 * **The five K/DA specials** in Radiance, numbered SP1 to SP5 of 005, one for each member. They're in **[our K/DA cards post](/blog/riftbound-kda-cards)**.
-* **Seraphine's Signature**, **[174\\*/167](/card/seraphine-starry-eyed-songstress-rad-174s-167)**, Radiance's top chase card. The **[Seraphine Signature post](/blog/riftbound-radiance-seraphine-signature)** has the details.
+* **Seraphine's Signature**, **[174\\*/167](/card/seraphine-starry-eyed-songstress-rad-174s-167)**, Radiance's top chase card. The **[Radiance Signature list](/blog/riftbound-radiance-signature-cards)** has the details.
 * **The Couture Collection**, this bundle: new K/DA art for four Legends, sold only by drawing.
 
 ## Should you enter?
@@ -2942,7 +2633,7 @@ We do not predict prices, and we are not going to start with a chase print nobod
 
 Every other Radiance reveal is logged, newest first, on **[the Radiance spoiler tracker](/blog/riftbound-radiance-spoilers)**. All six of these cards are in our database now: [K'Sante](/card/k-sante-courageous-rad-178-167), [Aphelios](/card/aphelios-exalted-rad-179-167), [Ezreal](/card/ezreal-dashing-rad-180-167), [Yone](/card/yone-blademaster-rad-181-167), [Kayn](/card/kayn-unleashed-rad-182-167) and [Sett](/card/sett-kingpin-rad-183-167).
 
-**Update, 17 October:** each HEARTSTEEL card also has a signed Signature printing, 178\\* to 183\\*/167, with the band member's name in foil across the art. Photos of the first ones, and every other Radiance Signature, are in **[Radiance chase card: the Seraphine Signature](/blog/riftbound-radiance-seraphine-signature)**.`,
+**Update, 17 October:** each HEARTSTEEL card also has a signed Signature printing, 178\\* to 183\\*/167, with the band member's name in foil across the art. Photos of the first ones, and every other Radiance Signature, are in **[every Radiance Signature card](/blog/riftbound-radiance-signature-cards)**.`,
   },
   // K'SANTE'S RIFTBOUND DEBUT (2026-09-25). K'Sante had NO card anywhere in the
   // game — riftbound-heartsteel-cards built a whole section on that absence and
@@ -4225,7 +3916,7 @@ It depends on what you want from the set.
 Three pages stay current so this guide does not have to:
 
 - **[Radiance pre-order prices](/radiance-preorders)** — every tracked store's live price in your market until release day, after which Radiance products move to **[the sealed comparison](/sealed)**.
-- **[Radiance pre-order prices, two weeks later](/blog/riftbound-radiance-preorder-prices-two-weeks-later)** — how the prices in this guide had moved by 9 October, market by market.
+- **[The Radiance price guide](/blog/riftbound-radiance-price-guide)** — what every Radiance product and chase card cost after release.
 - **[The Radiance spoiler tracker](/blog/riftbound-radiance-spoilers)** — every card revealed so far, updated twice a day through Preview Season.
 - **[Radiance: what's confirmed](/blog/riftbound-radiance-what-we-know)** — the set's dates, products and Legends, with sources.
 
@@ -5145,7 +4836,7 @@ A card that is printed again in a newer set usually stays legal in games that ro
 
 ## Rotation and bans are not the same thing
 
-**A ban removes one named card** because it is causing a problem. Riftbound's **[November 2026 bans](/blog/riftbound-november-2026-bans-riven-baited-hook)** are the most recent, after the **[September](/blog/riftbound-september-2026-bans-meta-shift)** and **[July 2026](/blog/riftbound-july-2026-ban-list-update)** waves. Standard and 2v2 have separate lists, and both are on **[our ban list page](/guides/riftbound-banlist-explained)**.
+**A ban removes one named card** because it is causing a problem. Riftbound's **[November 2026 bans](/blog/riftbound-november-2026-bans-riven-baited-hook)** are the most recent, after the **[September](/blog/riftbound-september-2026-bans-meta-shift)** and July 2026 waves. Standard and 2v2 have separate lists, and both are on **[our ban list page](/guides/riftbound-banlist-explained)**.
 
 **A rotation removes whole sets** on a schedule, whether or not their cards were a problem.
 
@@ -5301,7 +4992,7 @@ A full Origins box, which stores also call a booster display, holds **24 packs**
 
 ## Should you buy one now?
 
-**To open and play:** US stores are close to the US$120 list price, so there is little to gain by waiting for a lower one. Compare the price with **[buying the singles you need](/guides/riftbound-singles-vs-sealed)** first.
+**To open and play:** US stores are close to the US$120 list price, so there is little to gain by waiting for a lower one. Compare the price with **[buying the singles you need](/guides/riftbound-booster-box-ev-worth-ripping-or-buying-singles)** first.
 
 **To keep sealed:** a pause in printing is not a promise. Riot has said it may print more if prices climb, which is exactly when a sealed box would be worth more. Origins is also due to **[leave Standard at the start of 2028](/guides/riftbound-format-legality-rotation)**.
 
@@ -5346,7 +5037,7 @@ For what is inside, see **[what's in the Origins set](/guides/whats-in-the-riftb
       "**\"Best\" here means most-wanted, measured.** The gallery on this page is the cards Riftbound players search for most on RiftCompare, ranked by real demand and priced live — no personal ratings, no hand-typed list.",
       "**Demand and price are different signals.** A common every deck wants can be searched for ten times as often as a chase Epic nobody plays; this page leads with demand and shows the price beside it.",
       "**The ranking moves on its own.** It is generated from the live database on every render, so a card that becomes wanted appears here without anyone editing the page — and one that stops being wanted drops out.",
-      "**Most-wanted is not most-expensive.** If you want the grails instead, that is a [different list](/guides/most-valuable-riftbound-cards) — and the two barely overlap.",
+      "**Most-wanted is not most-expensive.** If you want the grails instead, that is a [different list](/blog/most-expensive-riftbound-cards) — and the two barely overlap.",
     ],
     embeds: [
       {
@@ -5445,8 +5136,8 @@ This is the part worth being clear about, because the two lists barely overlap.
 Demand and price are set by different forces. A common that every deck wants can be searched for ten times as often as an Epic almost nobody plays, because the Epic's price comes from print scarcity and art rather than from anyone putting it in a deck. Neither number is wrong — they answer different questions.
 
 - If you want to know what people **want**, this page is the list.
-- If you want to know what is **worth money**, see [the most valuable Riftbound cards](/guides/most-valuable-riftbound-cards) and [the most expensive grails](/blog/most-expensive-riftbound-cards).
-- If you want the current **chase printings** specifically, [Vendetta's chase tiers](/blog/riftbound-vendetta-chase-cards-so-far) breaks those out by tier.
+- If you want to know what is **worth money**, see [the most expensive Riftbound cards](/blog/most-expensive-riftbound-cards).
+- If you want the current **chase printings** specifically, [Vendetta's chase tiers](/guides/riftbound-vendetta-overnumbers-explained) breaks those out by tier.
 
 ## Buying them without overpaying
 
@@ -5529,64 +5220,6 @@ If you like building decks, enjoy League, or want to get into a TCG on the groun
 ## Try before you spend
 
 You can get a feel for the cards completely free: play **[Riftle](/riftle)**, our daily card game, and read **[Riftbound for beginners](/guides/riftbound-for-beginners)**. When you're ready to buy, **[compare every store](/browse)** so you start out paying the least.`,
-  },
-  {
-    slug: "buying-singles-vs-opening-packs",
-    category: "blog",
-    title: "Buying Singles vs Opening Packs",
-    excerpt:
-      "Should you buy the exact Riftbound cards you want, or open packs and hope? The maths, the fun factor, and how to decide every time.",
-    author: "RiftCompare",
-    date: "2026-06-11",
-    readMins: 4,
-    tags: ["buying", "singles", "sealed", "value"],
-    faq: [
-      {
-        q: "What's the cheapest way to build a Riftbound deck?",
-        a: "Buy the singles you need instead of opening packs. If you want specific cards — to finish a deck, complete a playset, or grab a chase card — buying singles is almost always cheaper than opening packs to find them, and you pay for exactly what you want with zero variance.",
-      },
-      {
-        q: "How do I know if a Riftbound booster box is worth opening?",
-        a: "Run the [Box EV calculator](/tools/box-ev). It works out a box's expected value from live singles prices, so you can see whether opening is +EV before you buy.",
-      },
-      {
-        q: "Do you lose money opening a Riftbound booster box?",
-        a: "On average a box returns less than the sum of the singles inside, because you're paying for the experience. A booster box has a fixed expected value spread across many random cards, so if you only need a few particular cards you'll usually pay less buying those singles directly.",
-      },
-      {
-        q: "Why do people still open Riftbound packs if singles are cheaper?",
-        a: "Because opening packs is fun — the rip, the chase, the surprise. Packs and boxes also make sense if you want to draft, collect sealed product, or you genuinely enjoy the gamble.",
-      },
-      {
-        q: "Where can I compare Riftbound booster box prices?",
-        a: "Use the [sealed price comparison](/sealed) page. If you want the opening experience, want to draft, or want to collect sealed product, compare box prices first rather than buying from the first store you check.",
-      },
-      {
-        q: "How do I find the cheapest place to buy a Riftbound single card?",
-        a: "Look the card up in the [database](/browse) and buy the cheapest copy across stores. Comparing prices before you spend is the whole reason RiftCompare exists.",
-      },
-    ],
-    body: `It's the eternal TCG question: do you buy the **singles** you need, or open **packs** and chase them? Here's how to decide — every time.
-
-## The case for singles
-
-If you want **specific cards** — to finish a deck, complete a playset, or grab a chase card — buying singles is almost always cheaper than opening packs to find them. You pay for exactly what you want, with zero variance. Look any card up on the **[database](/browse)** and buy the cheapest copy across stores.
-
-## The case for packs
-
-Opening packs is **fun** — the rip, the chase, the surprise. Packs and boxes also make sense if you want to draft, collect sealed product, or you genuinely enjoy the gamble. Just go in knowing the expected value: on average a box returns less than the sum of the singles inside, because you're paying for the experience.
-
-## The maths in one line
-
-A booster box has a fixed *expected value* spread across many random cards. If you need a few particular cards, you'll usually pay **less** buying those singles directly than opening boxes hoping to hit them. Curious about a specific set? Our **[Box EV calculator](/tools/box-ev)** works out a box's expected value from live singles prices, so you can see whether opening is +EV before you buy.
-
-## A simple rule of thumb
-
-- **Building or upgrading a deck?** → Buy **[singles](/browse)**.
-- **Want the opening experience, to draft, or to collect sealed?** → Buy a box — and **[compare box prices first](/sealed)**.
-- **Not sure?** → Run the **[Box EV calculator](/tools/box-ev)** and let the numbers decide.
-
-Either way, the smart move is the same: compare prices before you spend. That's the whole reason RiftCompare exists.`,
   },
   {
     slug: "how-to-store-and-protect-riftbound-cards",
@@ -5745,7 +5378,7 @@ Because each printing is, to a collector, a different card. The **base print** i
 - **Collecting?** Decide which treatment you're chasing (alt-art, Signature, promo) and confirm the label before you buy.
 - **Selling?** Make sure you list the right printing — mixing them up is the most common pricing mistake.
 
-Want to see the chase cards in action? Read **[the most valuable Riftbound cards](/guides/most-valuable-riftbound-cards)**, then **[browse the database](/browse)** and sort by price.`,
+Want to see the chase cards in action? Read **[the most expensive Riftbound cards](/blog/most-expensive-riftbound-cards)**, then **[browse the database](/browse)** and sort by price.`,
   },
   {
     slug: "how-to-sell-riftbound-cards",
@@ -5936,7 +5569,7 @@ Real cards have rounded corners with a consistent radius and smooth, clean edges
 
 The checks above take a minute, so do them on any card worth more than a few dollars. The cards that are worth a counterfeiter's time are the ones at the top of the market, and that is a short list that changes with every set. The table below is built from our own price database each time this page loads: the most valuable Riftbound cards at US stores right now, with each one's cheapest live price. If a seller offers one of these well under the number in the table, treat it as a fake until the eight checks say otherwise.
 
-The Signature tier deserves its own gallery, because the printed artist signature is the single most-copied element in the game. Every star-numbered Signature of the newest set is below, with its live price at every store we track. For older sets, [the most valuable Riftbound cards](/guides/most-valuable-riftbound-cards) keeps the full ranking, and [the price movers](/movers) show which cards are rising this week, which is where the newest fakes tend to appear.
+The Signature tier deserves its own gallery, because the printed artist signature is the single most-copied element in the game. Every star-numbered Signature of the newest set is below, with its live price at every store we track. For older sets, [the most expensive Riftbound cards](/blog/most-expensive-riftbound-cards) keeps the full ranking, and [the price movers](/movers) show which cards are rising this week, which is where the newest fakes tend to appear.
 
 ## Where fakes come from, and where they do not
 
@@ -5967,7 +5600,7 @@ RiftCompare's price comparison covers raw cards. Graded listings appear beside t
 
 Every check in this guide is a comparison, and the comparison is only as good as the real card you hold it against. Keep one real Common and one real foil from a recent set at the front of your binder, and you can check a card at a store, a tournament or a meet-up in under a minute. For a card worth hundreds, add the price check and the slab check, and if the seller will not wait for either, let the card go.
 
-Still deciding what to buy? [The beginner mistakes that cost money](/blog/beginner-mistakes-buying-riftbound-cards) covers the other traps, and [buying singles vs opening packs](/blog/buying-singles-vs-opening-packs) explains why most of the chase cards in the table above are cheaper to buy outright than to chase.`,
+Still deciding what to buy? [The beginner mistakes that cost money](/blog/beginner-mistakes-buying-riftbound-cards) covers the other traps, and [buying singles vs opening packs](/guides/riftbound-booster-box-ev-worth-ripping-or-buying-singles) explains why most of the chase cards in the table above are cheaper to buy outright than to chase.`,
   },
   {
     slug: "beginner-mistakes-buying-riftbound-cards",
@@ -5987,7 +5620,7 @@ Still deciding what to buy? [The beginner mistakes that cost money](/blog/beginn
       },
       {
         q: "Is it cheaper to buy Riftbound singles or booster boxes?",
-        a: "Singles are almost always cheaper when you need specific cards to finish a deck, rather than chasing those cards in packs. Save sealed for when you want the opening experience or to collect — and if you do, [compare box prices](/sealed) first or read the full [singles vs sealed](/guides/riftbound-singles-vs-sealed) breakdown.",
+        a: "Singles are almost always cheaper when you need specific cards to finish a deck, rather than chasing those cards in packs. Save sealed for when you want the opening experience or to collect — and if you do, [compare box prices](/sealed) first or read the full [singles vs sealed](/guides/riftbound-booster-box-ev-worth-ripping-or-buying-singles) breakdown.",
       },
       {
         q: "Are alt-art Riftbound cards better than the normal version?",
@@ -6022,7 +5655,7 @@ Alt-art, Showcase, Signature, Overnumbered and promo versions of a card can cost
 
 ## 4. Ripping boxes hoping to pull what you need
 
-Opening booster boxes is fun, but if you need **specific** cards to finish a deck, buying those singles directly is almost always cheaper than chasing them in packs. Save sealed for when you want the opening experience or to collect — and even then, **[compare box prices](/sealed)** first. See our breakdown: **[singles vs sealed](/guides/riftbound-singles-vs-sealed)**.
+Opening booster boxes is fun, but if you need **specific** cards to finish a deck, buying those singles directly is almost always cheaper than chasing them in packs. Save sealed for when you want the opening experience or to collect — and even then, **[compare box prices](/sealed)** first. See our breakdown: **[singles vs sealed](/guides/riftbound-booster-box-ev-worth-ripping-or-buying-singles)**.
 
 ## 5. Overpaying during hype spikes
 
@@ -6243,66 +5876,6 @@ Ready to buy? **[Compare Riftbound booster box prices now](/sealed)**, or if you
     ],
   },
   {
-    slug: "most-valuable-riftbound-cards",
-    // Graded is deliberately first, and is the reason this strip earns its place:
-    // slabbed cards are the one category our own comparison structurally cannot
-    // cover — no tracked Shopify store lists PSA/BGS copies — so for a reader who
-    // has just finished reading about chase printings, eBay is not a duplicate of
-    // the card database, it's the only place the thing they now want exists.
-    shop: [
-      { label: "Graded Riftbound cards (PSA & BGS)", query: "Riftbound PSA graded" },
-      { label: "Signature & alt-art printings", query: "Riftbound signature alt art" },
-      { label: "Vendetta chase cards", query: "Riftbound Vendetta chase" },
-    ],
-    // Chase-card readers are shopping by sight; the tailored unit shows the set's
-    // actual chase cards with live listings rather than a generic search box.
-    ebayPicks: true,
-    category: "guide",
-    title: "Most Valuable Riftbound Cards",
-    excerpt:
-      "What makes a Riftbound card valuable — chase rares, alt-arts, Showcase, Signature and promo printings — and how to check any card's live price.",
-    author: "RiftCompare",
-    date: "2026-06-08",
-    readMins: 5,
-    tags: ["collecting", "guide", "chase cards", "value"],
-    body: `Every **Riftbound: League of Legends TCG** set has its chase cards — the ones collectors and players pay a premium for. This guide explains **what makes a Riftbound card valuable** and how to find the most expensive cards and check their live price.
-
-## See the most valuable cards right now
-
-The fastest way to spot the chase cards is to **[browse the card database](/browse)** and sort by price (high to low). That surfaces the current most-valuable Riftbound singles in your region, with live prices across every store we track.
-
-## What makes a Riftbound card valuable?
-
-- **Rarity** — Epic and **Showcase** cards are scarcer than Commons and Uncommons, so they command higher prices.
-- **Alt-art printings** — alternate-art versions (collector numbers like *120a*) of popular cards are prized by collectors.
-- **Signature cards** — artist-signed, overnumbered "Signature" printings are some of the rarest pulls in the game.
-- **Overnumbered / secret cards** — cards numbered beyond the set's base count are special chase pulls.
-- **Promos** — organized-play, prerelease and Nexus Night promo printings are limited and often sought-after.
-- **Playability** — a card that defines the current meta holds value because players need playsets of it; **[the most-wanted cards](/guides/best-riftbound-cards)** shows which ones the player base is chasing right now.
-
-On RiftCompare, each of these printings is labelled in the card's name (e.g. *(Alt Art)*, *(Signature)*, *(Promo)*) so you always know exactly which version you're looking at.
-
-## Buying and selling chase cards safely
-
-- **Compare across stores** — high-value cards have the widest price spread, so comparing saves the most here. Open any card to see **every store's price** sorted cheapest-first.
-- **Mind the condition** — Near Mint (NM) is the benchmark; played copies should cost noticeably less.
-- **Buy the English print** unless you specifically want another language — foreign copies are cheaper but aren't the same card.
-
-[[shop]]
-- **Check the exact printing** — make sure you're buying the alt-art / signature / promo you actually want, not the base card (or vice versa).
-
-Want to find your grail? **[Browse every Riftbound card](/browse)** and sort by price, or read our **[guide to where to buy Riftbound cards](/guides/where-to-buy-riftbound-cards)** for the best place to buy in your region.
-
-`,
-    faq: [
-      { q: "Which Riftbound cards are worth the most?", a: "The top of the market is dominated by chase printings — Showcase alt-arts, Overnumbered prints and signed cards — rather than by the strongest gameplay cards. RiftCompare's list is generated from live prices across every store it tracks and changes as the market moves." },
-      { q: "Are Riftbound cards worth anything?", a: "Most individual cards are worth very little; value is concentrated in a small number of scarce printings. That's normal for a trading card game, and it's why a whole-collection figure usually comes down to a handful of cards." },
-      { q: "What makes a Riftbound card valuable?", a: "Scarcity first, then desirability — how rarely the printing appears per box, how sought-after the champion or art is, and the card's condition. Playability matters for ordinary singles but much less for chase prints." },
-      { q: "Should I get my Riftbound cards graded?", a: "Grading mainly matters for high-value chase cards in excellent condition, since the grading fee is fixed regardless of what the card is worth. For ordinary singles it rarely makes financial sense." },
-      { q: "Do Riftbound cards go up in value over time?", a: "Some have and some haven't. Riftbound is a young game without a long price record, so treat confident claims about future value sceptically. RiftCompare reports live prices and price history rather than predictions." },
-    ],
-  },
-  {
     slug: "riftbound-psa-bgs-grading-guide",
     shop: [
       { label: "Graded Riftbound cards (PSA & BGS)", query: "Riftbound PSA graded" },
@@ -6345,7 +5918,7 @@ Want to find your grail? **[Browse every Riftbound card](/browse)** and sort by 
       },
     ],
     browseCta: {
-      href: "/guides/most-valuable-riftbound-cards",
+      href: "/blog/most-expensive-riftbound-cards",
       label: "See which cards are worth grading →",
       blurb: "The chase tiers — Signature, Showcase, Overnumbered — where grading fees are most likely to pay off.",
     },
@@ -6375,7 +5948,7 @@ You can check the first three yourself before submitting: hold the card up to a 
 
 ## Is it worth it for Riftbound specifically?
 
-Grading only makes financial sense once a card's raw value clears the submission fee by a comfortable margin — so it's a question of which Riftbound printings are worth enough to clear that bar. That's [the same chase tier as the rest of the value conversation](/guides/most-valuable-riftbound-cards): Signature printings, Showcase alt-arts and Overnumbered prints, not ordinary Commons or Uncommons. Riftbound is still a young game without a long graded-sales history the way an established TCG has, so treat any specific resale-premium claim for a graded Riftbound card skeptically — the graded aftermarket for this game is still forming. To see where it stands today, [our graded price guide](/graded) lists the cheapest live PSA 10, PSA 9, BGS and CGC listing for every card that has one, beside the cheapest raw copy.
+Grading only makes financial sense once a card's raw value clears the submission fee by a comfortable margin — so it's a question of which Riftbound printings are worth enough to clear that bar. That's [the same chase tier as the rest of the value conversation](/blog/most-expensive-riftbound-cards): Signature printings, Showcase alt-arts and Overnumbered prints, not ordinary Commons or Uncommons. Riftbound is still a young game without a long graded-sales history the way an established TCG has, so treat any specific resale-premium claim for a graded Riftbound card skeptically — the graded aftermarket for this game is still forming. To see where it stands today, [our graded price guide](/graded) lists the cheapest live PSA 10, PSA 9, BGS and CGC listing for every card that has one, beside the cheapest raw copy.
 
 ## Before you submit
 
@@ -6757,7 +6330,7 @@ Structural similarity, not a rules match — the analogy is meant to build intui
 | Lands produce mana in 5 colors | **Runes** tied to **Domains** power your plays | 7 Domains (Fury, Calm, Mind, Body, Chaos, Order, plus Colorless) rather than 5 colors; a deck commits to one or two, same discipline as a manabase |
 | A 60-card deck (100 for Commander) | A ~40-card main deck + 12 Runes + 3 Battlefields + up to 10 side deck | Different totals, same idea of a fixed, legal deck shape — **[the full anatomy](/guides/how-a-riftbound-deck-is-built)** |
 | Standard rotates; Eternal formats don't | First rotation planned for the start of 2028 | Every set so far is legal until then, and Riot says it will support other formats for sets that leave |
-| A banned/restricted list | A real banlist | **[The banlist explained](/guides/riftbound-banlist-explained)** and the **[July 2026 update](/blog/riftbound-july-2026-ban-list-update)** |
+| A banned/restricted list | A real banlist | **[The banlist explained](/guides/riftbound-banlist-explained)** |
 | Foils, alternate arts, Secret Lairs | **Showcase**, alternate art, **Signature** prints | Signature cards are hand-signed by the card's real artist |
 | TCGplayer market price | RiftCompare's live comparison | The exact habit you already have, applied to a different game |
 
@@ -6785,77 +6358,6 @@ No fabricated numbers here — prices move daily and any figure printed today wo
 **[Riftbound for Beginners](/guides/riftbound-for-beginners)** is the fastest path from curious to playing. **[The Cheapest Way to Start Riftbound](/guides/cheapest-way-to-start-riftbound)** compares every realistic entry point on cost, and **[Riftbound deck archetypes](/guides/riftbound-deck-archetypes-guide)** is the deckbuilding-strategy version of this guide once you're past the basics. When you're ready to shop, **[browse the full card database](/browse)** or **[compare sealed products](/sealed)** — every price is live.
 
 Not coming from Magic? The same guide exists for **[Pokémon collectors](/guides/pokemon-collector-to-riftbound)** and **[One Piece players](/guides/one-piece-tcg-to-riftbound)**, and **[Riftbound for beginners](/guides/riftbound-for-beginners)** is the from-scratch version.`,
-  },
-  {
-    slug: "riftbound-singles-vs-sealed",
-    // The whole article is one decision, and it resolves in the paragraph the
-    // marker follows — so the strip offers both branches rather than picking for
-    // the reader. Two links, one per answer; adding more would re-open a question
-    // the article just closed.
-    shop: [
-      { label: "Riftbound singles", query: "Riftbound TCG singles" },
-      { label: "Riftbound booster boxes", query: "Riftbound booster box" },
-    ],
-    category: "guide",
-    title: "Riftbound Singles vs Sealed: Which Is Cheaper?",
-    excerpt:
-      "Singles are usually cheaper for a specific deck; sealed wins if you want the opening experience. When each is better value, with live prices for both.",
-    author: "RiftCompare",
-    date: "2026-06-08",
-    readMins: 4,
-    tags: ["buying", "guide", "singles", "sealed", "value"],
-    faq: [
-      {
-        q: "Is it cheaper to buy Riftbound singles or a booster box?",
-        a: "If you only need a handful of specific cards, buying those singles directly usually works out cheaper than opening boxes and hoping they turn up. Check the current prices on the [card database](/browse) before you decide either way.",
-      },
-      {
-        q: "When is buying sealed Riftbound product worth it?",
-        a: "Sealed makes sense if you enjoy the opening experience or want to draft.",
-      },
-      {
-        q: "Where can I compare Riftbound booster box prices?",
-        a: "Compare booster box and pack prices on the [sealed products page](/sealed) — see also our [cheapest booster boxes guide](/guides/cheapest-riftbound-booster-boxes).",
-      },
-      {
-        q: "How do I check what a Riftbound card is worth right now?",
-        a: "Look up any card's current price across stores on the [card database](/browse). If you're pricing a full deck rather than one card, the [deck pricer](/deck) does the whole list in one go.",
-      },
-      {
-        q: "What's the best way to get a specific alt-art or Signature Riftbound card?",
-        a: "If you're chasing a particular alt-art, Signature or promo card, that's a case for buying the single rather than opening sealed and hoping. Check its current price across stores on the [card database](/browse).",
-      },
-    ],
-    body: `Should you buy **Riftbound** singles or sealed booster boxes? It depends on your goal. Here's a simple breakdown to help you spend wisely.
-
-## Buy singles when…
-
-- You want **specific cards** to build or finish a deck.
-- You're chasing a particular **alt-art, Signature or promo** card.
-- You want the **cheapest path** to a competitive deck — buying the exact cards you need almost always beats ripping boxes.
-
-Look up any card's live price across stores on the **[card database](/browse)**, and price a whole list at once with the **[deck pricer](/deck)**.
-
-## Buy sealed when…
-
-- You enjoy the **opening experience** or want to draft.
-- You're **collecting or investing** and want unopened product.
-- You're after the occasional **chase pull** and don't mind the variance.
-
-Compare booster box and pack prices on the **[sealed products page](/sealed)** — see our **[cheapest booster boxes guide](/guides/cheapest-riftbound-booster-boxes)**.
-
-## The value reality
-
-A booster box has a fixed expected value spread across many cards. If you only need a few specific cards, you'll usually pay **less by buying those singles directly** than by opening boxes and hoping. If you value the experience or want everything sealed, boxes win. There's no wrong answer — just buy whichever at the best price, which is exactly what RiftCompare is for.
-
-[[shop]]
-
-## Bottom line
-
-- **Building a deck?** → **[Buy singles](/browse).**
-- **Opening / collecting / investing?** → **[Buy sealed](/sealed).**
-
-Either way, **compare prices first** — see **[where to buy Riftbound cards](/guides/where-to-buy-riftbound-cards)**.`,
   },
   {
     slug: "budget-riftbound-decks",
@@ -7104,6 +6606,7 @@ It matters least for a single chase card or a short shopping list of two or thre
       "Booster box EV gets thrown around a lot. Here is the part most explanations skip: when the maths says stop ripping and start buying singles.",
     author: "RiftCompare",
     date: "2026-07-01",
+    updated: "2026-12-31",
     readMins: 5,
     tags: ["expected-value", "booster-box", "sealed-product", "buying-guide"],
     faq: [
@@ -7168,7 +6671,15 @@ The healthiest way to use box EV is as one input alongside your own goals, not a
 
 A workable routine: check current EV estimates with the [Box EV calculator](/tools/box-ev), compare that against real box prices on the [sealed page](/sealed), and if you're weighing whether to hold cards or sell into current demand, glance at broader price trends on the [RiftCompare Index](/market) before deciding. If EV clears box price by a comfortable margin and you're fine with variance, ripping is defensible. If it doesn't, or if you already know which cards you want, buying singles is usually the smarter money - even if it's the less exciting choice.
 
-For the short, non-mathematical version of the same decision, read **[buying singles vs opening packs](/blog/buying-singles-vs-opening-packs)**.`,
+## Rip or Buy, in One Table
+
+| Your situation | Buy singles | Buy sealed |
+| --- | --- | --- |
+| You need specific cards for a deck | Yes: you pay for those cards and nothing else | No: one box rarely holds them all |
+| You are starting from nothing | A precon deck, then singles | Only to draft or play sealed |
+| You want one chase card | Yes: the listed price is the whole cost | No: the odds are spread across every rare slot |
+| You want an evening opening packs | – | Yes: price it as entertainment |
+| You will keep it sealed | – | Yes: compare the case with the box first |`,
   },
   {
     slug: "how-to-find-riftbound-arbitrage-opportunities",
@@ -7452,156 +6963,6 @@ The part collectors underestimate isn't finding cards, it's keeping an accurate 
 Honestly, weigh this against your actual goal. If you want a complete set for the satisfaction of it, then yes, the last few commons matter as much as the chase rares even though they're worth very little individually. If your real goal is having a playable, presentable collection, the last handful of low-value commons are often not worth the shipping cost of a single-card order and are better picked up opportunistically in a bulk lot or a trade. Being honest about which goal you actually have will save you more money than any single buying tactic on this list.`,
   },
   {
-    slug: "riftbound-vendetta-unit-gear-decrees",
-    category: "blog",
-    title: "Vendetta's New Card Types: Unit-Gear & Decrees",
-    excerpt:
-      "Vendetta adds two new card concepts — Unit-Gear, both a unit and a piece of gear, and Decrees, a cycle of rivalry spells. Here's how they work.",
-    author: "RiftCompare",
-    date: "2026-07-07",
-    updated: "2026-07-07",
-    readMins: 4,
-    tags: ["vendetta", "card types", "gameplay", "unit-gear", "decrees"],
-    faq: [
-      {
-        q: "What is a Unit-Gear in Riftbound?",
-        a: "A Unit-Gear counts as both a unit and a piece of gear at the same time. It can be played and interacted with as either type, so anything that cares about units or gear can work with it.",
-      },
-      {
-        q: "What are Decrees in Riftbound Vendetta?",
-        a: "Decrees are a cycle of spells designed around Domain rivalries. Each Domain gets its own Decree, and each one is built to strike hardest against cards of its opposite colour.",
-      },
-      {
-        q: "When does Riftbound Vendetta come out?",
-        a: "Riftbound: Vendetta's release date is 31 July 2026.",
-      },
-      {
-        q: "Are Unit-Gear cards good for deckbuilding?",
-        a: "A card that fills two roles is a flexible deck slot, so you run fewer dead draws. The same card can be a body on the board or an equipment payoff depending on what the game needs — our [Vendetta deckbuilding guide](/guides/building-for-riftbound-vendetta) digs into what to build.",
-      },
-      {
-        q: "How do you use Decrees in a deck?",
-        a: "They work as targeted answers: if the field is full of a particular Domain, its rival's Decree is a sharp, on-colour way to punish it. Expect them to shape sideboard-style choices and Domain match-ups as the meta forms.",
-      },
-      {
-        q: "What new mechanics are in Riftbound Vendetta?",
-        a: "Alongside the new Unit-Gear and Decree card types, Vendetta brings [Flow](/guides/riftbound-flow-explained), [Burn](/guides/riftbound-burn-explained) and [Empower](/guides/riftbound-empower-explained).",
-      },
-    ],
-    body: `![Riftbound: Vendetta — out now](/vendetta-hero.png)
-
-Alongside its new mechanics, Riftbound: Vendetta (out **31 July 2026**) introduces two new card concepts: **Unit-Gear** and **Decrees**. Both are built around the set's rivalry theme, and both change how you think about deck slots.
-
-## Unit-Gear — a card that's both
-
-**A Unit-Gear counts as both a unit and a piece of gear.** That dual identity is the whole point: it can be played and interacted with as either type, so anything that cares about units *or* gear can work with it.
-
-Why it matters for deckbuilding: a card that fills two roles is a flexible slot. Unit-Gear cards let you run fewer dead draws — the same card can be a body on the board or an equipment payoff depending on what the game needs, which is exactly the flexibility that survives a shifting meta.
-
-## Decrees — spells built on rivalry
-
-**Decrees are a cycle of spells designed around Domain rivalries.** Each Domain gets its own Decree, and each one is built to strike hardest against cards of its **opposite colour** — the mechanical expression of Vendetta's whole "rivalries ignite" theme.
-
-In practice, Decrees are targeted answers: if the field is full of a particular Domain, its rival's Decree is a sharp, on-colour way to punish it. Expect them to shape sideboard-style choices and Domain match-ups as the meta forms.
-
-## The bigger picture
-
-Both card types feed Vendetta's rivalry identity — Domains pitted against their opposites, champions against their nemeses. Pair them with the set's new mechanics (**[Flow](/guides/riftbound-flow-explained)**, **[Burn](/guides/riftbound-burn-explained)** and **[Empower](/guides/riftbound-empower-explained)**) and there's a lot of new deckbuilding space to explore. Our **[Vendetta deckbuilding guide](/guides/building-for-riftbound-vendetta)** digs into what to build, and the **[Vendetta set page](/sets/vendetta)** tracks live prices on every card as it releases.`,
-  },
-  {
-    slug: "building-for-riftbound-vendetta",
-    category: "guide",
-    title: "Building for Riftbound Vendetta",
-    excerpt:
-      "How Vendetta's mechanics and domain pairings point toward new archetypes, plus the champions and chase cards to watch as singles start trading.",
-    author: "RiftCompare",
-    date: "2026-07-07",
-    updated: "2026-07-31",
-    readMins: 6,
-    tags: ["vendetta", "deckbuilding", "strategy", "synergies", "meta", "guide"],
-    faq: [
-      {
-        q: "When did Riftbound Vendetta come out?",
-        a: "Vendetta released worldwide on 31 July 2026, and all 166 cards in the set are out.",
-      },
-      {
-        q: "What are the domain pairings in Riftbound Vendetta?",
-        a: "Vendetta is built around rival domains forced together: Fury + Calm (red + green), Mind + Body (blue + orange), and Chaos + Order (purple + yellow). Each pairing marries two colours that usually pull in opposite directions, so the deckbuilding challenge is finding the cards that make that tension work.",
-      },
-      {
-        q: "What kind of decks are good in Riftbound Vendetta?",
-        a: "The through-line across the set's new mechanics is that Vendetta rewards patient, grindy decks that get stronger over a long game rather than pure aggression. Flow points at recursion and value shells, Burn is most reliable as fuel for your own engine, and Empower rewards cheap early units you grow into finishers.",
-      },
-      {
-        q: "Which champions are in Riftbound Vendetta?",
-        a: "Nine new Legends arrive, including Nasus, Renekton, Akali, Mel, Ambessa, Zed and Shen, many of them literal rivalries such as Nasus/Renekton and Shen/Zed. Champion Legends anchor a deck's identity, so the first strong archetypes will likely be built directly around these debuts.",
-      },
-      {
-        q: "Should I buy singles or sealed for a new Riftbound set?",
-        a: "For a brand-new set, singles are usually the cheaper route to a specific deck. Our [singles vs sealed](/guides/riftbound-singles-vs-sealed) guide covers the comparison in more detail.",
-      },
-      {
-        q: "How much does it cost to build a Riftbound Vendetta deck?",
-        a: "It depends on your list, and card prices move constantly, so there's no fixed figure. Drop your planned deck into the [deck pricer](/deck) to total every card at the cheapest live price across stores, in your currency.",
-      },
-    ],
-    shop: [
-      { label: "Jayce singles — the Empower champion", query: "Riftbound Jayce" },
-      { label: "Mel singles", query: "Riftbound Mel" },
-      { label: "Vendetta singles on eBay", query: "Riftbound Vendetta" },
-    ],
-    browseCta: {
-      href: "/sets/vendetta",
-      label: "Shop Vendetta cards now →",
-      blurb: "Every confirmed card, with live prices as early singles and stores list them.",
-    },
-    embed: {
-      title: "Three of Vendetta's new Legends",
-      note: "Ambessa, Jayce and Mel — straight from our live database. Tap a card for its page and live prices.",
-      slugs: ["ambessa-the-wolf-ven-084", "jayce-brilliant-inventor-ven-068", "mel-newly-awakened-ven-069"],
-    },
-    body: `![Riftbound: Vendetta — out now](/vendetta-hero.png)
-
-All 166 Riftbound: Vendetta cards are out — the set released worldwide on **31 July 2026**. There's still no solved metagame (that only comes from a real, settled tournament scene), but the confirmed mechanics, champions and domain pairings already point clearly toward the decks that will define the early set — and you can start acquiring the pieces today instead of waiting for launch day. Here's how to think about building for Vendetta right now.
-
-## Start with the new domain pairings
-
-![Vendetta's new domain pairings — Fury + Calm, Mind + Body, and Chaos + Order](/vendetta-domains.png)
-
-Vendetta is built around **rival domains forced together**:
-
-- **Fury + Calm** (red + green)
-- **Mind + Body** (blue + orange)
-- **Chaos + Order** (purple + yellow)
-
-Each pairing marries two colours that usually pull in opposite directions, so the deckbuilding challenge — and the fun — is finding the cards that make the tension work. If you're new to how a Riftbound deck comes together, start with **[how a Riftbound deck is built](/guides/how-a-riftbound-deck-is-built)**.
-
-## Let the mechanics suggest the archetypes
-
-The three new mechanics (each with its own guide: **[Flow](/guides/riftbound-flow-explained)**, **[Burn](/guides/riftbound-burn-explained)** and **[Empower](/guides/riftbound-empower-explained)**) each hint at a deck style:
-
-- **Flow → recursion / value decks.** Because Flow plays cards from your trash, decks that fill and re-use the trash get a second life out of every card. Prioritise cards that discard, cycle or sacrifice with upside.
-- **Burn → fuel or disruption.** Self-Burn stocks your trash fast for Flow payoffs; opponent-Burn is a genuine mill and disruption angle. Early on, Burn is most reliable as *fuel* for your own engine.
-- **Empower → scaling threats.** Empower rewards curving out and then paying to upgrade. Look for cheap Empower units you can deploy early and grow into finishers.
-
-Combine them and the through-line is clear: **Vendetta rewards patient, grindy decks that get stronger over a long game** rather than pure aggression.
-
-## Watch the champion rivalries
-
-Nine new Legends arrive, including **Nasus, Renekton, Akali, Mel, Ambessa, Zed and Shen** — many as literal rivalries (Nasus/Renekton, Shen/Zed). Champion Legends anchor a deck's identity, so the first strong archetypes will likely be built directly around these debuts. The **[Shen vs Zed Showdown Deck](/sealed)** is also the cheapest way to try two ready-made lists head-to-head.
-
-## What to look out for (and where to save)
-
-- **Chase cards will spike at launch.** Signed Overnumbered Legends and the 22 Rival Overnumber diptychs are the premium collectibles — expect launch-week prices to run hot, then settle. If you can wait, you'll usually pay less.
-- **Watch the movers.** As the meta forms, cards that enable a strong new deck climb fast. Keep the **[price movers](/movers)** open in the weeks after release.
-- **Price your list before you buy.** Drop your planned deck into the **[deck pricer](/deck)** to total every card at the cheapest live price across stores, in your currency.
-- **Sealed vs singles.** For a brand-new set, singles are usually the cheaper route to a specific deck — see **[singles vs sealed](/guides/riftbound-singles-vs-sealed)**.
-
-## We'll keep this updated
-
-The whole set is out and trading, so this is genuinely the moment to start assembling a shell. The first Vendetta events have now been played and we'll add concrete decklists as the field settles. For three ready-to-build archetype blueprints with the shell for each, see **[Best Riftbound Vendetta Decks](/guides/best-riftbound-vendetta-decks)**. For the full set overview and live card prices, see the **[Vendetta set page](/sets/vendetta)** as they land.`,
-  },
-  {
     slug: "best-riftbound-vendetta-decks",
     category: "guide",
     title: "Best Riftbound Vendetta Decks",
@@ -7821,7 +7182,7 @@ We'll update this guide with concrete lists as a real meta forms — and keep an
 
 ## Buy into a shell now, before the launch-week rush
 
-Early singles are already trading, which means you don't have to wait until 31 July to start — the **[Vendetta set page](/sets/vendetta)** has live prices on every confirmed card as they list. Once you've settled on a shell, drop it into the **[deck pricer](/deck)** to total every card at the cheapest live price across stores, in your currency — the fastest way to build a new-set deck without overpaying in the launch rush. For a brand-new set, **[singles are usually cheaper than sealed](/guides/riftbound-singles-vs-sealed)** for a specific deck.
+Early singles are already trading, which means you don't have to wait until 31 July to start — the **[Vendetta set page](/sets/vendetta)** has live prices on every confirmed card as they list. Once you've settled on a shell, drop it into the **[deck pricer](/deck)** to total every card at the cheapest live price across stores, in your currency — the fastest way to build a new-set deck without overpaying in the launch rush. For a brand-new set, **[singles are usually cheaper than sealed](/guides/riftbound-booster-box-ev-worth-ripping-or-buying-singles)** for a specific deck.
 
 For the full picture, read the **[Empower](/guides/riftbound-empower-explained)**, **[Flow](/guides/riftbound-flow-explained)** and **[Burn](/guides/riftbound-burn-explained)** guides, and track live prices on the **[Vendetta set page](/sets/vendetta)** as cards release.`,
   },
@@ -8038,88 +7399,6 @@ We'll update this guide the moment any further changes to either ban list are an
 *Ban reasoning summarized from Riot Games' official announcements (31 March 2026, 17 July 2026, 15 September 2026 and 13 November 2026) and community coverage of Riftbound's ban history.*`,
   },
   {
-    slug: "riftbound-july-2026-ban-list-update",
-    category: "blog",
-    title: "Riftbound's July 2026 Ban List Update",
-    excerpt:
-      "Riot's second Riftbound ban wave: Stealthy Pursuer, The Arena's Greatest and Aspirant's Climb — plus a new 2v2 ban list led by Master Yi.",
-    author: "RiftCompare",
-    date: "2026-07-17",
-    updated: "2026-07-31",
-    readMins: 4,
-    tags: ["banlist", "news", "competitive", "rules", "vendetta"],
-    faq: [
-      {
-        q: "Why was Stealthy Pursuer banned in Riftbound?",
-        a: "Riot banned it over a documented infinite combo rather than a vague power-level complaint: alongside Eye of the Herald and Renata Glasc, Industrialist it loops Units and generates infinite Recruits as early as turn 3. Riot's stated reasoning was that internal testing showed the combo stays consistent even though it is technically disruptable.",
-      },
-      {
-        q: "Why were The Arena's Greatest and Aspirant's Climb banned?",
-        a: "Both are Origins Battlefields, and Riot's framing was about structural health rather than raw power. Riot called them \"very popular, but not necessarily to the extent that we would feel the need to act,\" yet judged they had bent the shape of competitive play in an unhealthy direction.",
-      },
-      {
-        q: "When did the July 2026 Riftbound bans take effect?",
-        a: "The bans took effect on 24 July 2026, a week before Vendetta released on 31 July.",
-      },
-      {
-        q: "Is Master Yi banned in Riftbound?",
-        a: "Master Yi, Wuju Bladesman is banned in Constructed 2v2 only, as the one extra card on the new 2v2 list. He stays fully legal in 1v1 Standard.",
-      },
-      {
-        q: "Does Riftbound 2v2 have its own ban list now?",
-        a: "Yes. Riftbound had run one shared banlist since launch, but Constructed 2v2 now has its own list, which starts as the full Standard banlist plus one extra card.",
-      },
-      {
-        q: "Can I still play banned Riftbound cards?",
-        a: "Yes, outside sanctioned events — banned cards remain perfectly playable at casual tables and most local game store nights. For the always-current picture you can read our [full Riftbound banlist guide](/guides/riftbound-banlist-explained).",
-      },
-    ],
-    shop: [
-      { label: "Riftbound singles on eBay", query: "Riftbound TCG singles" },
-    ],
-    embed: {
-      title: "The 4 new bans",
-      note: "The cards added to Riftbound's banlist on 17 July 2026, with live prices across every store RiftCompare tracks.",
-      slugs: [
-        "stealthy-pursuer-ogn-177-298",
-        "the-arena-s-greatest-ogn-290-298",
-        "aspirant-s-climb-ogn-276-298",
-        "master-yi-wuju-bladesman-ogs-019-024",
-      ],
-    },
-    body: `Riot dropped a surprise mid-cycle ban announcement today, ahead of Vendetta's own 31 July release — three new Standard bans, and the first-ever ban list built specifically for **Constructed 2v2**. Here's exactly what changed and why.
-
-## The headline: an infinite combo got caught
-
-**Stealthy Pursuer** is the standout ban, and the reason is a real, documented combo — not a vague power-level complaint. Paired with **Eye of the Herald** and **Renata Glasc, Industrialist**, it enables an infinite Unit loop that generates infinite Recruits as early as turn 3. Riot flagged its intent to ban it back during Vendetta's own preview season, once the community had already found the interaction. Their reasoning: internal testing showed the combo stays consistent even though it's technically disruptable, making it "a harsh check on the metagame" — the kind of turn-three "do you have the answer?" moment that isn't fun for either player.
-
-## Two Battlefields go with it
-
-**The Arena's Greatest** and **Aspirant's Climb** — both Origins Battlefields — are banned too. Riot's own framing is more about structural health than raw power: both cards were "very popular, but not necessarily to the extent that we would feel the need to act," yet Riot judged they'd bent the shape of competitive play in an unhealthy direction.
-
-## A first: the Constructed 2v2 ban list
-
-This is the more structurally significant change. Riftbound has run one shared banlist since launch; as of today, **2v2 Constructed gets its own list** — starting as the full Standard banlist plus one extra card:
-
-- **Master Yi, Wuju Bladesman** (Legend) — banned in 2v2 only. Still fully legal in 1v1 Standard.
-
-Riot says any future ban that's meant to apply to both formats will say so explicitly, so don't assume a Standard-only announcement automatically carries over to 2v2 (or vice versa) going forward.
-
-## When it takes effect
-
-All of the above took **effect on 24 July 2026**, a week before Vendetta released on 31 July.
-
-[[embed:0]]
-
-## What this means if you own these cards
-
-Same as any ban: these cards stay perfectly playable outside sanctioned events (casual tables, most local game store nights), and whether the price moves depends on how much of each card's demand was competitive versus casual/collector. Check the live price and history on each card page above rather than guessing, and the weekly **[price movers](/movers)** for any card that moved. Selling one instead? The **[selling fee calculator](/tools/selling-fees)** shows what you keep after TCGplayer's or eBay's fees.
-
-For the complete, always-current picture — including March's original 7 bans — see our **[full Riftbound banlist guide](/guides/riftbound-banlist-explained)**, which we update the moment anything changes.
-
-*Ban reasoning and effective dates are Riot Games' own words from their 17 July 2026 announcement.*`,
-  },
-  {
     slug: "riftbound-november-2026-bans-riven-baited-hook",
     category: "blog",
     title: "Riftbound Bans Nov 2026: Riven, Baited Hook +8",
@@ -8304,7 +7583,7 @@ For how bans sit next to set rotation, which Riot plans to start in 2028, see **
 | 15 September 2026 | 18 September 2026 | 2: Ekko, Recurrent and Stacked Deck |
 | 13 November 2026 | 23 November 2026 | 10: this wave |
 
-The earlier waves are covered in **[July's ban update](/blog/riftbound-july-2026-ban-list-update)** and **[September's ban reaction](/blog/riftbound-september-2026-bans-meta-shift)**, and the weekly **[price movers](/movers)** show which cards are rising and falling as lists get rebuilt.
+The earlier waves are covered in **[the banlist guide](/guides/riftbound-banlist-explained)** and **[September's ban reaction](/blog/riftbound-september-2026-bans-meta-shift)**, and the weekly **[price movers](/movers)** show which cards are rising and falling as lists get rebuilt.
 
 *Ban facts (cards, effective date, tournament figures and Riot's stated reasoning) are from [Riot Games' 13 November 2026 announcement](https://playriftbound.com/en-us/news/announcements/radiance-ban-list-updates-effective-november-23-2026/), summarised in our own words with short quotations. Prices are RiftCompare's own daily record of the cheapest in-stock listing for each card on 13 November 2026.*`,
   },
@@ -8360,7 +7639,7 @@ The earlier waves are covered in **[July's ban update](/blog/riftbound-july-2026
 
 ## Why these two, according to Riot
 
-Briefly, since the guide has the full breakdown: **Ekko, Recurrent** (Mind) enabled an infinite-turn combo with Lux that Riot says only emerged once Unleashed released, and got banned for being a low-interaction, "solitaire-esque" play pattern despite a low tournament play rate. **Stacked Deck** (Chaos) is the consistency piece that Riot says became a compounding problem once Kennen, Heart of the Tempest — [Vendetta's most-played legend at the Barcelona Regional Qualifier](/blog/riftbound-meta-shift-radiance-singapore) — released; paired with Lightning Rush, it let Kennen dig for Nocturne and fill the trash for Rhasa the Sunderer more efficiently than Riot wanted. Riot's own framing is a targeted hit meant to slow Kennen down, not remove it.
+Briefly, since the guide has the full breakdown: **Ekko, Recurrent** (Mind) enabled an infinite-turn combo with Lux that Riot says only emerged once Unleashed released, and got banned for being a low-interaction, "solitaire-esque" play pattern despite a low tournament play rate. **Stacked Deck** (Chaos) is the consistency piece that Riot says became a compounding problem once Kennen, Heart of the Tempest — [Vendetta's most-played legend at the Barcelona Regional Qualifier](/guides/riftbound-deck-archetypes-guide) — released; paired with Lightning Rush, it let Kennen dig for Nocturne and fill the trash for Rhasa the Sunderer more efficiently than Riot wanted. Riot's own framing is a targeted hit meant to slow Kennen down, not remove it.
 
 Riot's announcement also restated the three questions it says decide every ban — is the card overrepresented in an unhealthy way, do the problems get better or worse over time, and does it promote unhealthy play patterns — and added a line rarely seen in a ban announcement: an explicit acknowledgment of the community itself. *"We've been carefully monitoring the win rates of decks in our major tournaments as well as general community sentiment around the current metagame. For everyone that's talked to us and shared opinions, we hear you, and genuinely appreciate your passion."* On the specific goal, Riot was direct about what it isn't trying to do: *"We want to avoid having a definitive best deck in the format. Kennen's play rate and win rate warrant a targeted ban that doesn't obliterate the deck and strategy, but brings it more in line with other top decks."* That's a narrower goal than "fix the meta," and it's the exact goal the thread below spends most of its energy arguing about.
 
@@ -8388,7 +7667,7 @@ The more concrete problem was for decks built specifically around Stacked Deck r
 
 ## Where players think the meta goes next
 
-We're going to be direct about what this section is and isn't. **[We don't publish price or meta predictions dressed up as analysis](/blog/riftbound-meta-shift-radiance-singapore)** — Kennen was Barcelona's most-played legend and still lost the final, which is exactly the kind of thing that makes single-card meta calls unreliable. What follows is the community's own theorizing, reported because it's genuinely what's being discussed today, not because we're endorsing any of it.
+We're going to be direct about what this section is and isn't. **[We don't publish price or meta predictions dressed up as analysis](/guides/riftbound-deck-archetypes-guide)** — Kennen was Barcelona's most-played legend and still lost the final, which is exactly the kind of thing that makes single-card meta calls unreliable. What follows is the community's own theorizing, reported because it's genuinely what's being discussed today, not because we're endorsing any of it.
 
 The dominant theory is simple domain rotation: Chaos ("purple," in the thread's own shorthand) just lost a cheap consistency piece, so whatever gains the most ground from a slower Chaos is next. u/Hijacks: *"Every purple deck just cried out loud, but now all the moaning will be about how strong green will become, imo."* u/MetalNo1322 named names: "so you're telling me LA is gonna be green fest with Yi, Irelia and Akali now" — Master Yi's competitive printings run Calm ("green" in the same shorthand), and Irelia's own benchmark build splits Calm/Chaos, so a slower Chaos plausibly helps at least the Calm half of that pairing.
 
@@ -8713,7 +7992,7 @@ Four things, and only one of them is the price tag.
 
 **There is no retail channel at all.** Every other Riftbound product we track has a shop price, which anchors resale: you can always see what a booster box costs at retail and judge a listing against it. This collection has no retail price — the only public number is the US$360 Riot charged drawing winners, and that stopped being obtainable the moment registration closed. Price discovery happens entirely on the secondary market, starting from nothing. We will report what that produces on the card pages below rather than guess at it here. Riot has since run the same playbook a second time with the [Secret Garden Bundle](/blog/riftbound-secret-garden-bundle) — a cheaper, art-driven box handed out at conventions rather than through a drawing, and another product no shop can order.
 
-**The category itself is walled off.** In the same month, Riot said it has [no plans to put serialisation into booster packs](/blog/riftbound-august-2026-state-of-the-game-takeaways). Serialised Riftbound cards are therefore not a thing that will exist in the ordinary product line — they are a thing that exists in dedicated collector releases, of which this is the first.
+**The category itself is walled off.** In the same month, Riot said it has [no plans to put serialisation into booster packs](/blog/riftbound-2027-set-roadmap). Serialised Riftbound cards are therefore not a thing that will exist in the ordinary product line — they are a thing that exists in dedicated collector releases, of which this is the first.
 
 And one thing that does **not** make them valuable: playability. These are the same five champions you can already buy as ordinary singles for cents apiece — and Seraphine isn't tournament-legal until Radiance releases in October. Nobody is paying US$360 for a 3-cost 6-might Galio. They are paying for the object.
 
@@ -8739,106 +8018,11 @@ What is trackable *today* is the ordinary retail printing of each champion T1 pi
 
 Each box holds exactly one serialised card in a 1-2025 range, and five champions share that range — 5 x 2,025 is 10,125, the published print run for each language. So any one champion (Faker's Galio, say) exists in roughly **2,025 serialised English copies**, not 10,125, with about 6,075 worldwide across the three languages. Add a capped run with no reprint planned, a signature stamped in gold, and no retail channel to anchor a price against, and you have the four things that actually drive a collectible's scarcity — the full breakdown is above. What you do **not** get is playability you could not buy for cents.
 
-For the wider context on where serialised and premium prints sit in this game, see [the variant and finish glossary](/guides/riftbound-variant-glossary) — and note that Riot has said it has [no plans to serialise cards in booster packs](/blog/riftbound-august-2026-state-of-the-game-takeaways), which makes this collection a deliberate one-off rather than a preview.
+For the wider context on where serialised and premium prints sit in this game, see [the variant and finish glossary](/guides/riftbound-variant-glossary) — and note that Riot has said it has [no plans to serialise cards in booster packs](/blog/riftbound-2027-set-roadmap), which makes this collection a deliberate one-off rather than a preview.
 
 ---
 
 *Sources: Riot Games' [T1 2025 Worlds Champion Collection announcement](https://playriftbound.com/en-us/news/announcements/the-riftbound-x-t1-2025-worlds-champion-collection/) (contents, print run, prices) and the [August Merch Store Updates](https://playriftbound.com/en-us/news/announcements/august-merch-store-updates/) post of 6 August 2026 (drawing window). Product details are Riot's; the card data, analysis and market commentary are ours.*`,
-  },
-  {
-    slug: "jayce-mel-riftbound-empower-explained",
-    category: "guide",
-    title: "Jayce & Mel: Vendetta's New Champion Printings",
-    excerpt:
-      "Every confirmed Jayce and Mel printing in Riftbound, including two brand-new Vendetta cards — real stats, domains and rarities, not speculation.",
-    author: "RiftCompare",
-    date: "2026-07-16",
-    updated: "2026-07-31",
-    readMins: 5,
-    tags: ["vendetta", "jayce", "mel", "empower", "guide"],
-    faq: [
-      {
-        q: "How many Jayce cards are there in Riftbound?",
-        a: "Jayce has confirmed printings across two sets: the original Jayce, Man of Progress from Spiritforged (which also has a Promo variant), a Vendetta reprint of that same card, and two brand-new Vendetta printings in Brilliant Inventor and Hammer in Hand.",
-      },
-      {
-        q: "Is Jayce a Legend card in Riftbound?",
-        a: "No. Every confirmed Jayce printing, old and new, is card type Unit (a Champion) rather than Legend, so nothing bearing his name is a Legend today.",
-      },
-      {
-        q: "Does Jayce have the Empower keyword?",
-        a: "That is not confirmed yet. He comes up alongside the mechanic because of where his new printings sit, but we do not yet know which of them (if any) actually carries the keyword — the [full Empower guide](/guides/riftbound-empower-explained) covers how it works.",
-      },
-      {
-        q: "Why is Jayce in both the Mind and Body domains?",
-        a: "His two brand-new Vendetta printings split neatly across Empower's two home domains — Mind for Brilliant Inventor and Body for Hammer in Hand. That is a real, confirmed reason he keeps coming up in the same breath as the mechanic.",
-      },
-      {
-        q: "Is there a Mel card in Riftbound?",
-        a: "Yes. Mel, Newly Awakened (Vendetta, VEN 069/166) is her first confirmed printing — Epic, Mind domain, 4 energy for 4 might, and there is an alternate-art variant of it too.",
-      },
-      {
-        q: "Do the new Jayce and Mel cards have prices yet?",
-        a: "They do — Vendetta released on 31 July 2026, so these printings now carry live prices. Tap any card in the gallery above for its full store-by-store comparison, or see [every Vendetta card with live prices](/sets/vendetta).",
-      },
-    ],
-    shop: [
-      { label: "Jayce singles", query: "Riftbound Jayce" },
-      { label: "Vendetta booster boxes", query: "Riftbound Vendetta booster box" },
-    ],
-    // Positioned inline via [[embed:0]] (plural `embeds` array), right under the
-    // paragraph confirming the printings — explicit slugs (curated, verified list),
-    // so this can never silently include a wrong card. A slug that stops resolving
-    // is simply omitted (see resolveEmbed), never a broken tile.
-    embeds: [
-      {
-        title: "Every confirmed Jayce and Mel printing",
-        note: "Live prices across every store we track — tap a card for its full comparison.",
-        slugs: [
-          "jayce-man-of-progress-sfd-084-221",
-          "jayce-man-of-progress-sfd-084-221-promo",
-          "jayce-man-of-progress-ven-175",
-          "jayce-brilliant-inventor-ven-068",
-          "jayce-brilliant-inventor-ven-068a",
-          "jayce-hammer-in-hand-ven-088",
-          "jayce-hammer-in-hand-ven-088a",
-          "mel-newly-awakened-ven-069",
-          "mel-newly-awakened-ven-069a",
-        ],
-      },
-    ],
-    body: `Jayce and Mel are two of the most-searched Riftbound names right now, tied to **[Vendetta's Empower mechanic](/guides/riftbound-empower-explained)**. Here's exactly what's confirmed today across both champions — real card data pulled straight from our database, not speculation.
-
-## Jayce: five printings and counting
-
-Jayce now has confirmed printings across two sets:
-
-- **Jayce, Man of Progress** (Spiritforged, SFD 084/221) — the original printing. Rare, **Mind** domain, 4 energy for 4 might. Also has a **Promo** variant of the same card.
-- **Jayce, Man of Progress** (Vendetta, VEN 175/166) — a Vendetta reprint of the same card, same stats.
-- **Jayce, Brilliant Inventor** (Vendetta, VEN 068/166) — a brand-new printing. **Epic**, **Mind** domain, 6 energy for 6 might.
-- **Jayce, Hammer in Hand** (Vendetta, VEN 088/166) — a second brand-new printing, this time **Rare**, **Body** domain, 4 energy for 5 might.
-
-[[embed:0]]
-
-## Is either of these a Jayce Legend card?
-
-Worth clearing up the confusion behind that search: in Riftbound, a **Legend** is the single card you build your whole deck around, chosen before the game starts — a distinct card type from a **Champion**, a powerful unit you play *during* the game. Every confirmed Jayce printing above — old and new — is card type **Unit** (a Champion), not Legend. Legend cards are also typically titled by an epithet rather than the champion's own name (Jinx's Legend, for instance, is printed as "Loose Cannon"), so we can't rule out a Jayce-aligned Legend under an unrelated title with total certainty — but nothing bearing his name is a Legend today.
-
-## Why Jayce spans two domains
-
-Jayce's two brand-new Vendetta printings split neatly across Empower's two home domains — Mind (Brilliant Inventor) and Body (Hammer in Hand) — see the **[full Empower guide](/guides/riftbound-empower-explained)** for why that pairing matters. That's a real, confirmed reason he keeps coming up in the same breath as the mechanic, even before we know which (if any) of his printings actually carries the Empower keyword.
-
-## Mel, Newly Awakened — now confirmed
-
-Mel's first confirmed printing is real: **Mel, Newly Awakened** (Vendetta, VEN 069/166) — **Epic**, **Mind** domain, 4 energy for 4 might, with an alternate-art variant too. She sits one collector number after Jayce's Brilliant Inventor printing (068/069), both Mind, both Epic — a strong sign the two are meant to be played together.
-
-## When will these have prices?
-
-Vendetta released on **31 July 2026**, so these printings now carry live prices — tap any card above for its full store-by-store comparison. The gallery above will show real prices the moment they do, the same as every card on RiftCompare.
-
-## Keep track of both
-
-Bookmark this page — it updates as new Jayce or Mel printings land in the database, with live prices across every store we track. For the rest of Vendetta's new mechanics, see **[Flow explained](/guides/riftbound-flow-explained)** and **[Burn explained](/guides/riftbound-burn-explained)**, and see **[every Vendetta card with live prices](/sets/vendetta)**.`,
   },
   {
     slug: "riftbound-empower-explained",
@@ -8957,7 +8141,7 @@ A few deckbuilding rules of thumb:
 - **Protect the payoff.** Your Empowered threat is the game — hold up an answer or bait removal before you commit the upgrade.
 - **Don't over-Empower.** Sinking every turn into one unit can be greedy; sometimes a second body wins faster.
 
-For a full archetype breakdown, see the **[best Vendetta decks guide](/guides/best-riftbound-vendetta-decks)** and the **[Vendetta deckbuilding guide](/guides/building-for-riftbound-vendetta)**.
+For a full archetype breakdown, see the **[best Vendetta decks guide](/guides/best-riftbound-vendetta-decks)**.
 ## Get ready for Empower cards
 
 Empower cards are live with real prices on the **[Vendetta set page](/sets/vendetta)** — and RiftCompare compares every store we track, cheapest first, so you can build your Empower deck for the least. Want to see the whole set at a glance? Browse the **[Vendetta card gallery](/sets/vendetta/gallery)** — all 166 cards on one page with images and prices.`,
@@ -9491,7 +8675,7 @@ Nine new champion **Legends** each get their own signed Overnumbered variant —
 - **[Renekton, Butcher of the Sands](/card/renekton-butcher-of-the-sands-ven-190s-166)**
 - **[Zed, Master of Shadows](/card/zed-master-of-shadows-ven-191s-166)**
 - **[Nasus, Curator of the Sands](/card/nasus-curator-of-the-sands-ven-192s-166)**
-- **[Shen, Eye of Twilight](/card/shen-eye-of-twilight-ven-193s-166)**
+- **[Shen, Eye of Twilight](/card/shen-eye-of-twilight-ven-193s-166)** ([why his Signature is underrated](/blog/shen-eye-of-twilight-signature-underrated-vendetta))
 - **[Jayce, Defender of Tomorrow](/card/jayce-defender-of-tomorrow-ven-194s-166)**
 - **[Mel, Soul's Reflection](/card/mel-soul-s-reflection-ven-195s-166)**
 - **[Ambessa, Matriarch of War](/card/ambessa-matriarch-of-war-ven-196s-166)**
@@ -9514,163 +8698,6 @@ Vendetta's rivalries theme gets its own chase cycle: **22 Rival Overnumbers** �
 Premium chase cards spike hardest in the launch rush and vary a lot store to store. RiftCompare compares every Overnumber's live price at the stores we track in six markets, cheapest first by item price, with the delivered total shown where the store publishes its postage, on the **[Vendetta set page](/sets/vendetta)**. Watch the **[price movers](/movers)** too; the chase cards climb fastest at launch.
 
 For the full picture of the set, read the **[complete card gallery](/sets/vendetta)**. Vendetta released on 31 July 2026 — browse **[every card with live prices](/sets/vendetta)**.`,
-  },
-  {
-    slug: "riftbound-vendetta-chase-cards-so-far",
-    ebayPicks: { setCode: "VEN", heading: "These chase cards on eBay right now" },
-    category: "blog",
-    title: "Riftbound Vendetta Chase Cards — Every Tier",
-    excerpt:
-      "Vendetta is out. Every chase-card tier — signed Legends, Rival Overnumbers, Showcases, alt-arts and Epic sleepers — with a live gallery and real prices.",
-    author: "RiftCompare",
-    date: "2026-07-10",
-    updated: CORRECTED,
-    readMins: 6,
-    tags: ["vendetta", "chase cards", "overnumber", "collecting", "prices"],
-    faq: [
-      {
-        q: "What is a Signature card in Riftbound Vendetta?",
-        a: "A Signature is the top chase tier: the printing carries the artist's stamped signature on the art, and these are the rarest, most contested pulls in a Riftbound set. Vendetta's Signature Legends cover the set's marquee champions, and you can see the ones we've imported with live prices on the [Vendetta set page](/sets/vendetta).",
-      },
-      {
-        q: "What does Overnumbered mean in Riftbound?",
-        a: "An Overnumbered card carries a collector number beyond the set's total. Vendetta is a 166-card set, so anything numbered 167/166 or higher is printed at a much lower rate than the set proper — there is [a full explainer here](/guides/riftbound-vendetta-overnumbers-explained).",
-      },
-      {
-        q: "Which Riftbound Vendetta cards are the most expensive?",
-        a: "The Signature Legends of the set's marquee champions are consistently the most expensive singles in Vendetta by a wide margin. Rather than rely on a ranking that ages, check the current prices on the [Vendetta set page](/sets/vendetta) or the market-wide [most valuable Riftbound cards](/guides/most-valuable-riftbound-cards) list.",
-      },
-      {
-        q: "Are Riftbound Vendetta promo cards worth anything?",
-        a: "Promos are the wildcard tier — print runs are small, distribution is event-bound, and the best ones routinely outprice regular chase cards, with Origins' organised-play promos as the precedent. Check the current price of the exact printing before buying.",
-      },
-      {
-        q: "How can you tell if a Riftbound card is an alternate art?",
-        a: "Alt-art printings are marked with a letter after the collector number, such as 021a or 138a. They cover the set's champions and key spells, and each one we've imported has its own page with live prices.",
-      },
-      {
-        q: "How do I avoid overpaying for Vendetta chase cards?",
-        a: "Compare before you buy, because the same chase card is often priced very differently between stores once postage is counted. Every card page lists stores cheapest first by item price, with the delivered total shown where the store publishes its postage, and you can save a card to [price watch](/browse) to be told when it moves.",
-      },
-    ],
-    shop: [
-      { label: "Vendetta chase cards on eBay", query: "Riftbound Vendetta Overnumbered" },
-      { label: "Vendetta signature cards", query: "Riftbound Vendetta signature" },
-      { label: "Vendetta booster boxes", query: "Riftbound Vendetta booster box" },
-    ],
-    // Self-populating tier galleries: each [[embed:N]] marker in the body renders
-    // the matching gallery of real, imported VEN printings — no card is ever named
-    // or shown before it's really in the database.
-    embeds: [
-      {
-        title: "Signature Legends",
-        note: "Every '*'-numbered Signature printing in our database — tap any card for its page and live prices across every store we track.",
-        chaseSet: "VEN",
-        chaseTier: "signature",
-        take: 24,
-      },
-      {
-        title: "Overnumbered & special chases",
-        note: "Every card numbered beyond the set total (or SP-numbered) that we've imported — tap a card for its live price comparison.",
-        chaseSet: "VEN",
-        chaseTier: "overnumbered",
-        take: 24,
-      },
-      {
-        title: "Vendetta promo cards",
-        note: "Promo printings (prerelease, Nexus Night, organized play). This gallery grows as each promo is confirmed and imported.",
-        chaseSet: "VEN",
-        chaseTier: "promo",
-        take: 24,
-      },
-      {
-        title: "Alternate-art chases",
-        note: "Every alt-art printing in our database, with live prices.",
-        chaseSet: "VEN",
-        chaseTier: "altart",
-        take: 24,
-      },
-      {
-        title: "Epic-rarity picks",
-        note: "The in-set Epics — historically one or two of these become the sleeper chases of a set.",
-        chaseSet: "VEN",
-        chaseTier: "epic",
-        take: 24,
-      },
-    ],
-    body: `![Riftbound: Vendetta — out now](/vendetta-hero.png)
-
-**Riftbound: Vendetta is out.** Singles are trading, stores are listing, and the set's **chase cards** — the premium pulls that drive box prices — now have real prices instead of predictions.
-
-This post breaks the chase down **tier by tier**, from the rarest pull down. Every tier has a live gallery of the real printings we've imported: tap any card to open its page and see its price compared across every store we track, in your own market's currency.
-
-> **Prices move fastest in the weeks right after a launch.** Before paying the first number you see, check the card's full comparison — and read **[why Riftbound prices change](/guides/why-riftbound-card-prices-change)** for what actually drives those moves.
-
-## Tier 1: Signature Legends
-
-The top of the pyramid. A **Signature** card carries a **"\\*" in its collector number** (like Spiritforged's 223\\*/221) and the **artist's stamped signature** on the art — the rarest, most contested pulls in any Riftbound set, and the cards that headline box openings.
-
-Vendetta's Signature Legends cover the set's marquee champions, including **Akali, Zed, Shen, Mel, Jayce, Kennen and Renekton**. These are consistently the most expensive singles in the set by a wide margin.
-
-[[embed:0]]
-
-## Tier 2: Overnumbered chases
-
-An **Overnumbered** card carries a collector number *beyond* the set's total — Vendetta is a 166-card set, so anything numbered **167/166 or higher** is printed at a much lower rate than the set proper. (New to Overnumbers? Read **[our full explainer](/guides/riftbound-vendetta-overnumbers-explained)**.)
-
-The set includes champion Overnumbers for **Vi, Jinx, Jayce, Viktor, Rengar, Kha'Zix, Gangplank and Illaoi**, a run of Overnumbered spell and gear reprints with premium treatments, and **SP-numbered specials** like **Ahri, Inquisitive** that sit outside the main numbering entirely — plus the Overnumbered treatments for **Swain, Irelia, Ambessa, Mel, Kennen, Akali and Nasus**.
-
-One demand note that still holds: **rival pairs with connecting artwork** get priced as a *pair* — the scarcer half sets the cost of completing the display piece.
-
-[[embed:1]]
-
-## Tier 3: Promo cards
-
-**Promos** — prerelease stamps, Nexus Night packs and organized-play printings — are the wildcard tier: print runs are small, distribution is event-bound, and the best ones routinely outprice regular chase cards (Origins' OP promos are the precedent). The gallery below holds every Vendetta promo we've confirmed and imported, and grows as more are distributed through events.
-
-[[embed:2]]
-
-## Tier 4: Alternate-art chases
-
-The broadest premium pool: **alt-art printings** of the set's champions and key spells, marked with a letter after the collector number (021a, 138a, …). Both faces of the Showdown Deck rivalry get one — **Zed, From the Shadows** and **Shen, Leader of the Kinkou Order** — alongside **Akali, Renekton, Nasus, Jayce, Mel, Kennen and Ambessa**.
-
-Alt-arts are where art taste drives price more than playability: historically the champions with the biggest fanbases (and the cleanest full-art treatments) hold value even when the base card sees no play.
-
-[[embed:3]]
-
-## Tier 5: The Epic-rarity sleepers
-
-The tier collectors overlook — and shouldn't. In **Origins** the pattern was set by **Kai'Sa**: an Epic that was both *strong in play* and *genuinely beautiful*, and it out-priced plenty of flashier pulls. The way to spot the Vendetta equivalent: an Epic champion that headlines a real deck **and** looks good enough that players want the exact copy they play with.
-
-The champion Epics include **Akali, Deadly Weapon** and **Zed, From the Shadows** (the aggro headliners), **Shen, Leader of the Kinkou Order** (the Showdown Deck's other face), **Nasus, Ascended**, **Jayce, Brilliant Inventor**, **Mel, Newly Awakened** and **Ambessa, Respected and Feared**. If one of these defines the early meta, its base Epic print is the value pick against its alt-art.
-
-[[embed:4]]
-
-## Which chases are actually most expensive
-
-Now that the set is out, you don't need anyone's prediction — you can just look:
-
-- **[Vendetta set page](/sets/vendetta)** — every card in the set with live prices, sortable by value.
-- **[Most valuable Riftbound cards](/guides/most-valuable-riftbound-cards)** — the top of the whole market, generated from live prices.
-- **[Price movers](/movers)** — which chases are climbing or cooling right now.
-
-What demand structure tells you, and what the data can confirm as it accumulates:
-
-1. **Marquee-champion Signatures and Overnumbers** — Jinx, Vi and Akali have the broadest collector bases from League and Arcane.
-2. **Completed Rival pairs** — connecting art means the market prices the *pair*, and the scarcer half sets the cost of completion.
-3. **Showdown-deck rivals (Zed/Shen)** — the faces of the set's headline product tend to see outsized demand in every tier they appear in.
-4. **The Kai'Sa-pattern Epic** — whichever Epic champion ends up both meta-defining and pretty.
-
-## How to buy chase cards without overpaying
-
-- **Compare before you buy.** The same chase card is often priced very differently between stores once postage is counted. Every card page lists stores cheapest first by item price, with the **delivered total** shown where the store publishes its postage.
-- **Expect launch-window volatility.** The first weeks after release see the widest, fastest-moving prices a set will ever have — lots of product is being opened at once while the meta is still unsettled.
-- **Check stock depth, not just price.** A low headline price at one shop with no stock elsewhere is a thinner market than it looks.
-- **Watch instead of guessing.** Save a card to **[price watch](/browse)** and get told when it moves rather than refreshing manually.
-
-See the full **[Vendetta card gallery](/sets/vendetta)**, browse **[every card with live prices](/sets/vendetta)**.
-
-Two Vendetta cards have their own pieces: **[why Shen, Eye of Twilight's Signature is underrated](/blog/shen-eye-of-twilight-signature-underrated-vendetta)** and **[Astral Heron's climb from a US$4 Epic to a US$34 one](/blog/astral-heron-riftbound-price-rising-how-to-play)**.`,
   },
   {
     slug: "buy-riftbound-cards-europe",
@@ -9769,7 +8796,7 @@ Run a European store selling Riftbound? **[Get listed free](/stores/suggest)** �
 
 Shopping from **[Australia](/blog/buy-riftbound-cards-australia)**, **[the US](/blog/buy-riftbound-cards-us)**, **[the UK](/blog/buy-riftbound-cards-uk)**, **[Singapore](/blog/riftbound-price-comparison-singapore)** or **[Canada](/blog/buy-riftbound-cards-canada)**? We have a dedicated breakdown for those markets too — or see the **[full multi-market guide](/guides/where-to-buy-riftbound-cards)**.
 
-How the EU market was added, and what changed for European buyers when it was, is in **[RiftCompare is now live in the EU](/blog/riftcompare-launches-in-the-eu)**.`,
+Every tracked EU store's live prices are on **[the EU page](/eu)**.`,
   },
   {
     slug: "riftbound-price-comparison-singapore",
@@ -9835,7 +8862,7 @@ The site auto-detects Singapore visitors, so prices load in SGD from your first 
 
 ## Vendetta: the first set since Riftbound reached SEA
 
-**[Riftbound: Vendetta](/sets/vendetta)** released on **31 July 2026** — the first major set launch since Riftbound reached Southeast Asia. Every card is browsable, the [chase cards are mapped tier by tier](/blog/riftbound-vendetta-chase-cards-so-far), and Vendetta singles are compared across every store above.
+**[Riftbound: Vendetta](/sets/vendetta)** released on **31 July 2026** — the first major set launch since Riftbound reached Southeast Asia. Every card is browsable, the [chase cards are mapped tier by tier](/guides/riftbound-vendetta-overnumbers-explained), and Vendetta singles are compared across every store above.
 
 If you run a Singapore card store and want your Riftbound listings compared (free listing, more customers), **[suggest your store](/stores/suggest)** — we're actively expanding local coverage as the SEA scene grows.
 
@@ -9901,7 +8928,7 @@ Happy hunting — and pay less for the cards you want. Start at the **[card data
 
 ## Vendetta is out
 
-**[Riftbound: Vendetta](/sets/vendetta)** released on 31 July 2026. Every card in it is browsable, the [chase cards are mapped tier by tier](/blog/riftbound-vendetta-chase-cards-so-far), and its prices are compared across every store above. New-set prices move fastest in the first weeks, so set a [price watch](/browse) and we'll tell you when a card's price moves.
+**[Riftbound: Vendetta](/sets/vendetta)** released on 31 July 2026. Every card in it is browsable, the [chase cards are mapped tier by tier](/guides/riftbound-vendetta-overnumbers-explained), and its prices are compared across every store above. New-set prices move fastest in the first weeks, so set a [price watch](/browse) and we'll tell you when a card's price moves.
 
 Run an Aussie store selling Riftbound? **[Get listed free](/stores/suggest)** — more visibility, more customers. Everyone else: start at the **[card database](/browse)** and pay less for your next pickup.
 
@@ -9969,7 +8996,7 @@ This page is the US close-up. For where to buy Riftbound cards in every market, 
 
 ## New sets: don't pay the week-one tax
 
-**[Riftbound: Vendetta](/sets/vendetta)** released on 31 July 2026. Chase-card prices move fastest in the weeks after a release — the [chase-card tier breakdown](/blog/riftbound-vendetta-chase-cards-so-far) shows what to hunt, and every card's price is compared here across all of the above.
+**[Riftbound: Vendetta](/sets/vendetta)** released on 31 July 2026. Chase-card prices move fastest in the weeks after a release — the [chase-card tier breakdown](/guides/riftbound-vendetta-overnumbers-explained) shows what to hunt, and every card's price is compared here across all of the above.
 
 Run a US store selling Riftbound? **[Get listed free](/stores/suggest)**. Everyone else: start at the **[card database](/browse)** and stop paying the first price you see.
 
@@ -10035,7 +9062,7 @@ Shopping from **[Australia](/blog/buy-riftbound-cards-australia)** or **[the UK]
 
 ## Vendetta is out
 
-**[Riftbound: Vendetta](/sets/vendetta)** released on 31 July 2026, and UK stores list its singles alongside every earlier set's. Every card is browsable, the [chase cards are mapped tier by tier](/blog/riftbound-vendetta-chase-cards-so-far), and Vendetta prices are compared across every store above.
+**[Riftbound: Vendetta](/sets/vendetta)** released on 31 July 2026, and UK stores list its singles alongside every earlier set's. Every card is browsable, the [chase cards are mapped tier by tier](/guides/riftbound-vendetta-overnumbers-explained), and Vendetta prices are compared across every store above.
 
 Run a UK store selling Riftbound? **[Get listed free](/stores/suggest)** — free listing, more customers. Everyone else: start at the **[card database](/browse)** and keep more of your budget for the cards themselves.
 
@@ -10101,89 +9128,11 @@ Shopping from **[Australia](/blog/buy-riftbound-cards-australia)** or **[the US]
 
 ## Vendetta is out
 
-[Riftbound: Vendetta](/sets/vendetta) released on 31 July 2026. Every card in it is browsable, the [chase cards are mapped tier by tier](/blog/riftbound-vendetta-chase-cards-so-far), and its prices are compared across every Canadian store above. New-set prices move fastest in the first weeks, so set a price watch and we'll tell you when a card's price moves.
+[Riftbound: Vendetta](/sets/vendetta) released on 31 July 2026. Every card in it is browsable, the [chase cards are mapped tier by tier](/guides/riftbound-vendetta-overnumbers-explained), and its prices are compared across every Canadian store above. New-set prices move fastest in the first weeks, so set a price watch and we'll tell you when a card's price moves.
 
 Run a Canadian store selling Riftbound? [Get listed free](/stores/suggest) — more visibility, more customers. Everyone else: start at the [card database](/browse) and pay less for your next pickup.
 
 Shopping from [Australia](/blog/buy-riftbound-cards-australia), [the US](/blog/buy-riftbound-cards-us), [the UK](/blog/buy-riftbound-cards-uk) or [Singapore](/blog/riftbound-price-comparison-singapore)? We've got a dedicated breakdown for those markets too — or see the [full multi-market guide](/guides/where-to-buy-riftbound-cards).`,
-  },
-  {
-    slug: "riftcompare-launches-in-the-eu",
-    marketData: "EU",
-    category: "blog",
-    title: "RiftCompare Is Now Live in the EU",
-    excerpt:
-      "RiftCompare's sixth market is here: the eurozone, priced natively in EUR from eleven real EU stores — not a UK conversion. What changed and why.",
-    author: "RiftCompare",
-    date: "2026-08-24",
-    updated: CORRECTED,
-    readMins: 6,
-    tags: ["europe", "announcement", "news", "eur", "price comparison"],
-    hero: {
-      src: "/blog/riftcompare-launches-in-the-eu.png",
-      alt: "RiftCompare is now live in the EU — the sixth priced market, eleven real eurozone stores, priced natively in EUR",
-    },
-    summary: [
-      "**RiftCompare now prices the eurozone as its own market** — EUR, sourced from eleven real EU stores, not a converted UK price.",
-      "**Before this, an EU visitor saw a UK price with a currency label swapped** — same GBP stores, same GBP-shaped postage, just relabelled in EUR. That's gone.",
-      "**The eurozone is priced as ONE market, not per country**, because it shares both a currency and a customs union — a genuinely buyable price across borders in a way a single-country market couldn't be.",
-      "It exists because **a Spanish store asked us to cover their market** — see [where to buy in the EU](/blog/buy-riftbound-cards-europe) for the full store list and how to use it.",
-    ],
-    shop: [
-      { label: "Riftbound singles on eBay", query: "Riftbound singles" },
-      { label: "Vendetta booster boxes", query: "Riftbound Vendetta booster box" },
-    ],
-    body: `**RiftCompare now has a real EU market.** Switch the country selector to **Europe (EU)** and every price is EUR, sourced from real eurozone stores — not a UK price with a currency symbol swapped, which is what an EU visitor saw here until now.
-
-## What actually changed
-
-Before today, an EU shopper landed on RiftCompare and got routed to the **UK market**: real UK stores, real GBP stock — just displayed to you in EUR at a rough conversion rate, because it was the closest currency and postage match RiftCompare had. That number was honest about being a conversion, but it was still, structurally, someone else's market wearing your currency.
-
-As of this market, that's gone for eurozone visitors. **Europe (EU) is now its own priced market**, the sixth alongside Australia, the US, the UK, Singapore and Canada — with its own real store inventory, its own EUR prices, and no conversion step in between.
-
-| | Before | Now |
-| --- | --- | --- |
-| Currency shown | EUR (display only) | EUR (native) |
-| Stores priced | UK stores (GBP inventory) | 11 real eurozone stores |
-| What "cheapest" meant | Cheapest in the UK, relabelled | Cheapest actually in the eurozone |
-| Cross-border buying | N/A — it was one country's stock | Real — same currency, same customs union |
-
-## Why the whole eurozone is one market, not one per country
-
-This is the part worth understanding, because it's not how any of RiftCompare's other markets work. Every other market on the site is one country. The EU is roughly twenty.
-
-We tried the single-country version first: **Germany, added and removed on the same day** in August. Not because German stores don't exist — because one country's worth of them wasn't enough to build a real price comparison out of. A market with three or four stores in it isn't a comparison, it's a coincidence.
-
-The eurozone fixes that structurally, not by trying harder to find German stores, but by asking a different question. Eurozone countries share a **currency** and a **customs union**. A store in Rotterdam selling at €4.20 is €4.20 to a buyer in Madrid — no conversion, no import duty, no customs form. That means "the cheapest EUR listing anywhere in the eurozone" is a genuinely buyable number, in a way "the cheapest listing in one specific country" mostly wasn't. Pool the stores across the whole currency union and you get a market deep enough to actually compare — eleven real stores, across six countries, rather than three in one.
-
-## The honest version of "eleven stores"
-
-We didn't stop at eleven because eleven was easy. We swept **421 eurozone shop domains** — Spanish, German, Italian, Dutch, French and English searches — for anything selling Riftbound. Most of what we found sells **sealed product only**: booster boxes, displays, champion decks, no singles through their own site at all. Eleven is what's left once you filter for stores that actually run a real singles inventory on their own storefront, confirmed on a live probe.
-
-That number will grow — we're actively working through stores running on platforms (WooCommerce, PrestaShop) our importer doesn't read yet, which is most of what's left. It won't come from lowering the bar.
-
-## Why this shipped now
-
-A Spanish card store wrote to us directly, asking to be listed and pointing out that the Spanish Riftbound scene was growing fast. They were right, and pulling that thread — "how many EU stores actually sell singles" — is what turned into this market. If you run a European store and want to be part of the comparison, **[the listing form is free](/stores/suggest)**.
-
-## What this doesn't cover yet — and won't pretend to
-
-The biggest source of real Riftbound singles trading in Europe isn't any of the eleven stores above — it's **Cardmarket** and **CardTrader**, the two pan-European marketplaces most European collectors already use. RiftCompare doesn't price those yet. Cardmarket's terms require their written permission before their price data can be shown elsewhere, and we're not going to quietly work around that — so it's off until that permission is in place, not hidden behind a flag hoping nobody notices. When it lands, we'll say so here.
-
-**Update, 4 September 2026:** Cardmarket gave its written permission, and its price-guide figure now appears as a labelled reference for UK and EU visitors, below the store comparison. CardTrader's EU listings are compared alongside the stores too.
-
-## Try it
-
-Set the country selector to **🇪🇺 Europe (EU)**, or if you're browsing from inside the eurozone it should already have picked it up automatically. **[See the full store-by-store EU buying guide](/blog/buy-riftbound-cards-europe)** for exactly which eleven stores, what they carry, and the one honest caveat about cross-border shipping. Or just **[search any card](/browse)** and see the EUR price for yourself.
-
-Buying from outside the eurozone? RiftCompare also covers **[Australia](/blog/buy-riftbound-cards-australia)**, **[the US](/blog/buy-riftbound-cards-us)**, **[the UK](/blog/buy-riftbound-cards-uk)**, **[Singapore](/blog/riftbound-price-comparison-singapore)** and **[Canada](/blog/buy-riftbound-cards-canada)** — or see the **[full multi-market guide](/guides/where-to-buy-riftbound-cards)**.`,
-    faq: [
-      { q: "Does RiftCompare support the EU?", a: "Yes — the eurozone is RiftCompare's sixth priced market, added alongside Australia, the US, the UK, Singapore and Canada. Prices are in EUR, from the eurozone stores we track (eleven at launch, across Austria, Spain, Portugal, the Netherlands, Germany and Italy) and CardTrader's EU listings." },
-      { q: "Is the EU price just a currency conversion?", a: "No, not anymore. Before this market existed, EU visitors saw UK store prices (GBP) converted and displayed in EUR. The EU is now its own market with its own real store inventory priced natively in EUR — no conversion step." },
-      { q: "Why is the EU one market instead of one per country?", a: "The eurozone shares a currency and a customs union, so a price in one member state is a real, buyable number to a shopper in another — no conversion, no import duty. That let us pool stores across the whole eurozone into one comparison deep enough to be useful, rather than splitting them into single-country markets too thin to compare." },
-      { q: "Does RiftCompare show Cardmarket prices?", a: "Yes, since 4 September 2026. Cardmarket's price-guide figure appears as a labelled reference for UK and EU visitors, below the store comparison rather than in it, from Cardmarket's public price-guide files with their written permission." },
-      { q: "How many EU stores does RiftCompare track?", a: "Eleven at launch, across six countries — three in Germany, three in Italy, two in Spain, and one each in Austria, Portugal and the Netherlands — picked after sweeping 421 eurozone shop domains for stores that carry a real singles inventory, not just sealed product. The list has grown since; the [EU buying guide](/blog/buy-riftbound-cards-europe) has the current one." },
-    ],
   },
   {
     slug: "best-riftbound-price-comparison-sites",
@@ -10462,78 +9411,6 @@ If you're gearing up for Legacy's Pre-Rift week, **[the Legacy card list](/sets/
 **Where do these rules come from?** Riot's own [Pre-Rift guide](https://riftbound.gg/vendetta-pre-rift/) and [Rules Hub](https://playriftbound.com/en-us/rules-hub/) — check there for the full, current wording before an event, since organized-play rules can be updated between sets.`,
   },
   {
-    slug: "riftbound-2026-regional-qualifier-los-angeles",
-    category: "blog",
-    title: "Riftbound Regional Qualifier: Los Angeles",
-    excerpt:
-      "The final Riftbound Regional Qualifier of 2026 lands at the LA Convention Center, Sept 25–27 — venue, tickets, requirements and exclusive promos.",
-    author: "RiftCompare",
-    date: "2026-07-26",
-    updated: "2026-07-26",
-    readMins: 3,
-    tags: ["news", "esports", "tournament", "regional qualifier", "los angeles"],
-    faq: [
-      {
-        q: "When and where is the Riftbound Regional Qualifier in Los Angeles?",
-        a: "It runs from Friday 25 to Sunday 27 September 2026 at the Los Angeles Convention Center, with each day running 12pm–6pm.",
-      },
-      {
-        q: "Do I need a Riot Account to play in a Riftbound Regional Qualifier?",
-        a: "Yes. A valid Riot Account is required to take part in Riftbound Organized Play, so it is worth setting one up before the event rather than on the day.",
-      },
-      {
-        q: "How do I buy tickets for the LA Regional Qualifier?",
-        a: "Tickets are sold through Eventbrite, where you choose between Competitor and Pro Competitor badge tiers. The tiers differ in tournament access and perks, so read the listing before picking one.",
-      },
-      {
-        q: "What promos come with a Pro Competitor badge?",
-        a: "Pro Competitor badges are reported to include an exclusive Crystal Rose Sona, Harmonious playmat plus a Jayce, Brilliant Inventor promo stamped with a Vendetta Gold treatment. Organized-play promos can be adjusted close to the event, so confirm the current perks on the Eventbrite listing before you buy.",
-      },
-      {
-        q: "Is Los Angeles the last Riftbound Regional Qualifier of 2026?",
-        a: "Based on current event listings, yes — Los Angeles is the final stop of the year's Regional Qualifier circuit.",
-      },
-      {
-        q: "Is it worth going to a Regional Qualifier if I'm not competing?",
-        a: "Plenty of attendees go simply to buy and trade, since a lot of early Vendetta singles and promos change hands in person at these weekends, well before some of that supply reaches online stores. If you are chasing something specific, our guide to [Crystal Rose cards](/guides/riftbound-vendetta-crystal-rose-cards) is a good place to start.",
-      },
-    ],
-    browseCta: {
-      href: "/sets/vendetta",
-      label: "See every Vendetta card's price →",
-      blurb: "Track Vendetta prices now — regional-exclusive promos usually surface online in the weeks after an event.",
-    },
-    body: `Riftbound's competitive scene has its next big stop: the **Riftbound Regional Qualifier: Los Angeles**, running **September 25–27, 2026** at the **Los Angeles Convention Center**. It's the final Regional Qualifier of the year, run by UVS Games, and tickets are on sale now via Eventbrite.
-
-*Update, October 2026:* Rengar, Pridestalker won Los Angeles. The Top 64 earned invitations to the two Regional Championships in Stuttgart and Las Vegas, covered in **[our Regional Championships guide](/guides/riftbound-regional-championships-2026)**.
-
-## The details
-
-- **Dates:** Friday 25 – Sunday 27 September 2026, 12pm–6pm each day
-- **Venue:** Los Angeles Convention Center, Los Angeles, CA
-- **Organizer:** UVS Games
-- **Tickets:** via [Eventbrite](https://www.eventbrite.com/e/riftbound-regional-qualifier-los-angeles-tickets-1992778924407) — Competitor and Pro Competitor badge tiers are available, each with different tournament access and perks
-- **Requirement:** a valid Riot Account is required to participate in Riftbound Organized Play
-
-## What Premium badge holders get
-
-Regional Qualifier weekends usually come with exclusive, event-only promos, and LA is no exception — Pro Competitor badges reportedly include an exclusive **Crystal Rose Sona, Harmonious playmat**, plus a **Jayce, Brilliant Inventor** promo stamped with a Vendetta Gold treatment. If chase promos like this are your thing, badge tier matters — check the Eventbrite listing for the exact current perks before you buy, since organized-play promos can be adjusted close to the event.
-
-## Should you go if you're not competing?
-
-Regional Qualifiers are also where a lot of early Vendetta singles and promos change hands in person, well before some of that supply reaches online stores. If you're chasing a specific **[Crystal Rose card](/guides/riftbound-vendetta-crystal-rose-cards)** or an event-exclusive promo, keep an eye on our Vendetta prices in the weeks after — that's usually when regional-exclusive prints start showing up for sale online and we start tracking them.
-
-## Common questions
-
-**Do I need a Riot Account to compete?** Yes — a valid Riot Account is required for all Riftbound Organized Play, including Regional Qualifiers.
-
-**Is this the last Regional Qualifier of 2026?** Based on current event listings, yes — Los Angeles is the final stop of the year's Regional Qualifier circuit.
-
-**Where do I buy tickets?** Through [Eventbrite](https://www.eventbrite.com/e/riftbound-regional-qualifier-los-angeles-tickets-1992778924407) — badge tiers determine what tournament access and event perks you get.
-
-*Event details are from UVS Games' and the venue's own listings — always confirm current dates, badge tiers and requirements on [Eventbrite](https://www.eventbrite.com/e/riftbound-regional-qualifier-los-angeles-tickets-1992778924407) before you book travel.*`,
-  },
-  {
     slug: "riftbound-vendetta-crystal-rose-cards",
     category: "guide",
     title: "Riftbound Crystal Rose: All 6 Cards & Prices",
@@ -10711,7 +9588,7 @@ Chase cards — Showcase alt-arts, Overnumbered prints, signed cards — are pri
 - Are far more sensitive to condition and to grading.
 - Can move on things that have nothing to do with gameplay — a popular champion, a striking piece of art, a crossover.
 
-Riftbound's own chase tiers are explained in **[Overnumbers explained](/guides/riftbound-vendetta-overnumbers-explained)** and **[understanding card rarity](/guides/understanding-riftbound-card-rarity)**. The **[most valuable Riftbound cards](/guides/most-valuable-riftbound-cards)** page tracks where the top of that market currently sits.
+Riftbound's own chase tiers are explained in **[Overnumbers explained](/guides/riftbound-vendetta-overnumbers-explained)** and **[understanding card rarity](/guides/understanding-riftbound-card-rarity)**. The **[most valuable Riftbound cards](/blog/most-expensive-riftbound-cards)** page tracks where the top of that market currently sits.
 
 ## Why the same card costs a different amount in different countries
 
@@ -10866,7 +9743,7 @@ Riftbound's availability and pricing genuinely differ by country. Each of these 
 
 Once you've played a few games, **[Riftbound for beginners](/guides/riftbound-for-beginners)** covers the rules side, and **[how a Riftbound deck is built](/guides/how-a-riftbound-deck-is-built)** explains deck construction so you can upgrade what you started with rather than replacing it.
 
-If you take the singles route, **[Best Basket](/guides/best-basket-cheapest-riftbound-deck)** works out the cheapest split of stores for a whole decklist, postage included, rather than pricing card by card — and **[singles vs packs](/blog/buying-singles-vs-opening-packs)** is the short answer on why a booster box is rarely the cheapest way to a deck.
+If you take the singles route, **[Best Basket](/guides/best-basket-cheapest-riftbound-deck)** works out the cheapest split of stores for a whole decklist, postage included, rather than pricing card by card — and **[singles vs packs](/guides/riftbound-booster-box-ev-worth-ripping-or-buying-singles)** is the short answer on why a booster box is rarely the cheapest way to a deck.
 `,
     faq: [
       { q: "What is the cheapest way to start playing Riftbound?", a: "A ready-to-play deck product is the cheapest single purchase that gets you playing, and a two-player product like a Showdown Deck covers both sides of a game in one buy. If you already know which deck you want to play, buying singles for that specific list is usually cheaper than opening packs to find the same cards." },
@@ -10901,20 +9778,19 @@ If you take the singles route, **[Best Basket](/guides/best-basket-cheapest-rift
 
 Vendetta introduced three mechanics, and they generate the bulk of current rules searches:
 
-- **[Empower explained](/guides/riftbound-empower-explained)** — upgrading a card that's already in play by paying an extra cost later. Also see the worked example in **[Jayce & Mel: Empower in practice](/guides/jayce-mel-riftbound-empower-explained)**.
+- **[Empower explained](/guides/riftbound-empower-explained)** — upgrading a card that's already in play by paying an extra cost later.
 - **[Flow explained](/guides/riftbound-flow-explained)** — playing cards straight from your trash, turning discarded cards into a second pool of plays.
 - **[Burn explained](/guides/riftbound-burn-explained)** — sending cards to the trash, either your own to fuel Flow-style payoffs, or an opponent's as a deck attack.
 
 ## New card concepts
 
-- **[Unit-Gear and Decrees](/blog/riftbound-vendetta-unit-gear-decrees)** — two card concepts Vendetta introduced.
 - **[Overnumbers explained](/guides/riftbound-vendetta-overnumbers-explained)** — what a collector number beyond the set total means, and how signed and Overnumbered prints differ.
 - **[Understanding card rarity](/guides/understanding-riftbound-card-rarity)** — the rarity tiers, and where Showcase and alt-art printings sit.
 
 ## Deckbuilding rules
 
 - **[How a Riftbound deck is built](/guides/how-a-riftbound-deck-is-built)** — deck construction, Legends, and how the pieces fit together.
-- **[Building for Vendetta](/guides/building-for-riftbound-vendetta)** — deckbuilding with the new set's cards and domain pairings.
+- **[Best Vendetta decks](/guides/best-riftbound-vendetta-decks)** — deckbuilding with the new set's cards and domain pairings.
 
 ## What's currently legal
 
@@ -11112,7 +9988,7 @@ Legacy is the set to actually plan around, for three separate reasons.
 
 That last one has real consequences for pull rates and therefore for prices, and it gets [a full write-up here](/blog/riftbound-legacy-pack-changes-and-card-templating).
 
-A boxed product with four new decks built around Legacy champions follows in February 2027. On past form, precon decks are the cheapest legitimate route to a specific champion's core cards, and worth pricing against [buying those singles individually](/guides/riftbound-singles-vs-sealed).
+A boxed product with four new decks built around Legacy champions follows in February 2027. On past form, precon decks are the cheapest legitimate route to a specific champion's core cards, and worth pricing against [buying those singles individually](/guides/riftbound-booster-box-ev-worth-ripping-or-buying-singles).
 
 ## The Reckoning (Set 7) — 30 April 2027
 
@@ -11281,101 +10157,6 @@ Everything else known about Legacy — the 239-card count, the 12 Legends, the r
   // a photo from a local 2v2 event would ground the section. Save to
   // public/blog/riftbound-2v2-event.png and add:
   //   ![Four players mid-game at a Riftbound 2v2 table at a local game store](/blog/riftbound-2v2-event.png)
-  {
-    slug: "riftbound-august-2026-state-of-the-game-takeaways",
-    category: "blog",
-    title: "Riftbound's August 2026 State of the Game",
-    excerpt:
-      "Riot's August State of the Game covered ban philosophy, 2v2, collector products and language rollout — the takeaways that change what to buy and track.",
-    author: "RiftCompare",
-    date: "2026-08-04",
-    updated: CORRECTED,
-    readMins: 7,
-    tags: ["news", "competitive", "banlist", "collecting", "meta"],
-    hero: {
-      src: "/blog/riftbound-august-2026-state-of-the-game-takeaways.png",
-      alt: "Riftbound August 2026 State of the Game takeaways — bans, 2v2, collector products and languages",
-    },
-    summary: [
-      "**Bans stay rare by design.** The stated philosophy is minimal intervention, and minimal often means none — the team would rather let a format evolve than act early.",
-      "**2v2 is a real roadmap item** with a target of being fun, fair and balanced by 2028, plus its own constructed ban list. Set 6's champion decks are meant to work in 2v2 out of the box.",
-      "**Collector products yes, serialised boosters no.** Riot wants dedicated collector releases, but says it has no plans to put serialisation into booster packs.",
-      "**New languages are paused** in the short term while the most recent additions bed in.",
-      "The buying takeaway: a rare-bans policy makes competitive staples hold value longer than in games that ban aggressively.",
-    ],
-    faq: [
-      {
-        q: "Does Riftbound ban cards often?",
-        a: "No, and that appears to be deliberate. The team's stated approach is minimal intervention — acting only to correct what it considers an emergency, and frequently choosing not to act on the view that the format will sort itself out.",
-      },
-      {
-        q: "Is Riftbound getting official 2v2 support?",
-        a: "Yes. The team has said it wants 2v2 to be fun, fair and balanced by 2028, has created a constructed 2v2 ban list, and has designed Set 6's champion decks to work well in 2v2 straight out of the box.",
-      },
-      {
-        q: "Will Riftbound booster packs contain serial-numbered cards?",
-        a: "Riot has said it has no plans to put serialisation on cards in booster packs. It does intend to make dedicated collector-focused products separately.",
-      },
-      {
-        q: "Is Riftbound adding more languages?",
-        a: "Not in the short term. The team has said each new language adds logistical complexity and it is pausing further additions while establishing the languages most recently added.",
-      },
-    ],
-    browseCta: {
-      href: "/guides/riftbound-banlist-explained",
-      label: "See the current ban list →",
-      blurb: "Every currently banned Riftbound card, why it went, and what it means for deckbuilding.",
-    },
-    body: `Alongside the 2027 product rundown, Riot published an August State of the Game on 4 August 2026 — largely a developer Q&A. Most of it is philosophy rather than announcement, which makes it easy to skim past and, for anyone spending money on this game, more useful than the product news.
-
-Here are the five things worth extracting.
-
-## 1. Bans stay rare, on purpose
-
-The stated approach is minimal intervention: act only to correct what the team considers an emergency, and accept that "minimal" will frequently mean doing nothing at all, on the view that a format will keep evolving on its own.
-
-That is a real position, and it is not the industry norm. Plenty of card games ban aggressively to keep a format churning. Riftbound is saying it would rather be slow.
-
-**Why this matters for your wallet:** in a game that bans aggressively, competitive staples carry permanent policy risk — a card can lose most of its value overnight. A stated preference for rare intervention means Riftbound staples should hold value more reliably than in games with a heavier hand. It does not mean bans stop; [July's ban list update](/blog/riftbound-july-2026-ban-list-update) was real and did move prices. It means they should stay uncommon enough that "will this get banned" is not the first question you ask about a $60 card.
-
-## 2. 2v2 is a roadmap item now, not a side mode
-
-The team has put a date on it: the goal is for 2v2 to be fun, fair and balanced **by 2028**. Two concrete steps are already visible — a constructed 2v2 ban list exists, and Set 6's champion decks are designed to work well in 2v2 without modification.
-
-A separate ban list is the tell. You do not maintain a second banned-cards list for a format you consider a curiosity; you maintain it for a format you intend to support competitively.
-
-**Why this matters:** formats create demand. If 2v2 becomes a supported competitive format, cards that are mediocre in 1v1 and strong in 2v2 get a second demand curve — and those cards are, right now, cheap. That is a slow, speculative thesis rather than a trade, but it is the kind of thing worth noticing eighteen months early rather than eighteen months late. [The movers dashboard](/movers) is where it would first become visible.
-
-## 3. Collector products yes, serialised boosters no
-
-Two statements that sit together. Riot describes Riftbound as a game first — meant to be accessible to players — while also wanting to make special collector products, for both Riftbound and League more broadly. And it says it has **no plans to put serialisation on cards in booster packs**.
-
-This is a clearer product philosophy than most publishers state out loud. Serial-numbered chase cards in boosters are the standard lever for driving sealed sales to collectors, and it is being explicitly declined; collector demand is instead meant to be served by dedicated products.
-
-**Why this matters:** it changes what sealed product is *for*. If boosters are not the vehicle for the rarest collectibles, then buying boxes is a proposition about playables and ordinary chase prints — which is a proposition you can actually evaluate with [a box EV calculation](/tools/box-ev) rather than a lottery ticket you cannot price. It also suggests the top of the market stays where it is today: premium treatments of popular champions, which is exactly what [the most expensive cards list](/blog/most-expensive-riftbound-cards) currently shows.
-
-## 4. New languages are on pause
-
-Each additional language adds real logistical complexity — printing, distribution, rules translation, organised play support — and the team is holding off on new ones in the short term while the most recent additions establish themselves.
-
-**Why this matters:** language availability drives which regional markets get proper distribution, and regional distribution drives price. If you buy across borders, the practical read is that the current market map is stable for a while — the markets we track were not about to be joined by a wave of new ones (the EU, added later in August, has been the only addition since), and cross-border buying will keep being a question of [shipping and currency conversion](/blog/currency-conversion-fees) rather than of new regional supply.
-
-## 5. What we'd actually do with any of this
-
-Not much this week, which is the honest answer to most announcement posts.
-
-The two things that are genuinely actionable:
-
-**Stop treating competitive staples as ban-risk assets.** If you have been avoiding expensive meta cards because of policy risk, that risk is being explicitly managed downward. It is not zero.
-
-**Note which cards are quietly good in 2v2.** Nothing to buy yet. But 2028 targets get built toward in 2027, and the cards that benefit are currently priced as if the format does not exist.
-
-Everything else — the collector product philosophy, the language pause — is context for reading future announcements rather than a reason to move money now. Which is fine. Most State of the Game posts are.
-
----
-
-*Source: Riot Games' [August 2026 State of the Game](https://playriftbound.com/en-us/news/announcements/august-2026-state-of-the-game/), published 4 August 2026, and the accompanying [Products and Sets into 2027](https://playriftbound.com/en-us/news/announcements/products-and-sets-into-2027/). The developer positions summarised above are Riot's; the interpretation and price commentary are ours. Where we have paraphrased a stated position, read the original for the full wording.*`,
-  },
   // ───────────────────────────────────────────────────────────────────────────
   // August 2026 trending batch — ALL DRAFTS. Every one carries [TODO] markers
   // where a fact needs verifying against Riot's own announcement; none of them
@@ -11458,7 +10239,7 @@ For the set itself, the **[Vendetta set page](/sets/vendetta)** already carries 
 
 **[TODO: confirm the actual reason — is it a chase card, a combo piece, a price spike, or a rules controversy? The framing of this whole post depends on the answer.]**
 
-If it turns out to be a chase-tier printing, it belongs alongside the ones we already track in **[Vendetta's chase cards](/blog/riftbound-vendetta-chase-cards-so-far)**.
+If it turns out to be a chase-tier printing, it belongs alongside the ones we already track in **[Vendetta's chase cards](/guides/riftbound-vendetta-overnumbers-explained)**.
 
 ## How it fits with Unleashed
 
@@ -11589,7 +10370,7 @@ Every Legend that is out has its own page with live prices: [browse the Legends]
 
 ## Which set should you start with?
 
-Buy for the Legend you want to play, not for the set number. Find your champion in the table above, then compare the price of building that deck from singles with the price of a box: [Riftbound singles vs sealed](/guides/riftbound-singles-vs-sealed) shows when each one wins. Every set has a page here with live prices from every store we track in your market: [browse all the sets](/sets).
+Buy for the Legend you want to play, not for the set number. Find your champion in the table above, then compare the price of building that deck from singles with the price of a box: [Riftbound singles vs sealed](/guides/riftbound-booster-box-ev-worth-ripping-or-buying-singles) shows when each one wins. Every set has a page here with live prices from every store we track in your market: [browse all the sets](/sets).
 
 *Release dates are the English ones. Card counts are the numbers printed on the cards; Showcase counts are Riot's, or ours where Riot gives none. Last checked 22 December 2026.*`,
   },
@@ -12910,7 +11691,7 @@ Whatever the price on a card page says, it isn't what you'll net if you sell, an
 | **TCGplayer** | Tiered commission + payment processing | Nets most sellers roughly 80–85% of sale price before shipping |
 | **Direct/local sale** | 0% commission | No buyer protection either side |
 
-None of that includes shipping, packaging, or — if you're selling across a border — currency conversion, which typically costs a further few percent depending on how you're paid. [TCGplayer fees, explained in full](/blog/tcgplayer-fees) and [currency conversion costs](/blog/currency-conversion-fees) both break these down further if you're weighing where to sell.
+None of that includes shipping, packaging, or — if you're selling across a border — currency conversion, which typically costs a further few percent depending on how you're paid. [TCGplayer fees, explained in full](/blog/tcgplayer-fees) and [currency conversion costs](/blog/are-riftbound-cards-cheaper-in-another-country) both break these down further if you're weighing where to sell.
 
 ## Grading: a separate market, not a multiplier
 
@@ -12920,9 +11701,9 @@ Third-party grading (PSA and similar) does exist for Riftbound's highest-value c
 
 ## A risk that doesn't exist for a closed collectible
 
-Riftbound is an actively developed, competitively played game, which cuts both ways. The upside: it's built on League of Legends, one of the most-played games in the world, with a real organised competitive scene — [UVS Games ran the most recent Regional Qualifier in Los Angeles](/blog/riftbound-2026-regional-qualifier-los-angeles) in September, requiring a linked Riot Account to enter. That's genuine, ongoing investment in the game as a product, not just as a card set.
+Riftbound is an actively developed, competitively played game, which cuts both ways. The upside: it's built on League of Legends, one of the most-played games in the world, with a real organised competitive scene — [UVS Games ran the most recent Regional Qualifier in Los Angeles](/guides/riftbound-regional-championships-2026) in September, requiring a linked Riot Account to enter. That's genuine, ongoing investment in the game as a product, not just as a card set.
 
-The downside: Riot can change the rules under you, and already has. On **24 July 2026**, a week before Vendetta released, [Riot banned three cards from Standard play](/blog/riftbound-july-2026-ban-list-update) — Stealthy Pursuer (over a documented infinite combo), The Arena's Greatest and Aspirant's Climb — and introduced a separate ban list for Constructed 2v2 starting with Master Yi, Wuju Bladesman. A banned card doesn't vanish from existence, but it loses whatever demand came from being tournament-legal. That's a live-game risk that a closed, no-longer-printed vintage collectible simply doesn't carry, and it's worth weighing against any scarcity premium a card currently holds.
+The downside: Riot can change the rules under you, and already has. On **24 July 2026**, a week before Vendetta released, [Riot banned three cards from Standard play](/guides/riftbound-banlist-explained) — Stealthy Pursuer (over a documented infinite combo), The Arena's Greatest and Aspirant's Climb — and introduced a separate ban list for Constructed 2v2 starting with Master Yi, Wuju Bladesman. A banned card doesn't vanish from existence, but it loses whatever demand came from being tournament-legal. That's a live-game risk that a closed, no-longer-printed vintage collectible simply doesn't carry, and it's worth weighing against any scarcity premium a card currently holds.
 
 ## What we'd actually suggest
 
@@ -13170,135 +11951,6 @@ Being straightforward here, since the point of this post is accuracy over hype: 
 
 If neither of those describes how you use the site, the free tier — which still includes full price comparison, an unlimited watchlist and portfolio tracker — is genuinely not a downgrade. That's a deliberate design choice, not a limitation we're hoping you won't notice.
 `,
-  },
-  {
-    slug: "riftbound-meta-shift-radiance-singapore",
-    category: "blog",
-    title: "Riftbound Meta Shift: Singapore & Radiance",
-    excerpt:
-      "Kennen was the most-played legend at Barcelona's record 2,224-player field — and still lost the final. What Singapore and Radiance change next.",
-    author: "RiftCompare",
-    date: "2026-09-05",
-    // 12 Sep 2026: Radiance facts corrected — Ekko's revealed card is his LEGEND
-    // (Boy Who Shattered Time, Fury/Mind), not the Ingenious unit, and Preview
-    // Season now opens 25 Sep. Tournament content is as-written on 5 Sep, with
-    // one exception made later the same day: the tier labels, field shares and
-    // win rates quoted from our own "tracked tier list" came out. That list was
-    // prisma/meta-decks.json, hand-copied and last reconciled on 4 Aug, and it
-    // was removed with the meta decks (DECISIONS.md, "Meta decks: removed").
-    // What stays is what Barcelona itself established.
-    updated: "2026-09-12",
-    readMins: 12,
-    tags: ["meta", "tournament", "regionals", "radiance", "predictions", "singapore"],
-    // Kennen is the post's throughline — the most-played legend at Barcelona and
-    // the deck the whole Day 2 field prepared to beat — so the card is the thumbnail,
-    // the same treatment the Radiance post gives Seraphine. Local file rather
-    // than the CDN so next/image has a build-time manifest entry for it.
-    hero: {
-      src: "/signature-cards/kennen-heart-of-the-tempest-ven197.jpg",
-      alt: "Kennen, Heart of the Tempest — the most-played legend at the Barcelona Regional Qualifier, and the deck the whole Day 2 field prepared to beat; it still lost the final to Ornn",
-    },
-    summary: [
-      "**Kennen was the most-played legend at the Regional Qualifier: Barcelona** (21–23 Aug, a record 2,224 players) at 12.7% of the field — and still lost the final to Ornn, a legend nobody was building around going in.",
-      "**Losing the final doesn't make Kennen a bad deck**: it was the most-played legend in the room and put three copies into the Top 8, which is exactly why every serious Day 2 competitor spent Swiss preparing to beat it specifically — and one of them did.",
-      "**The Regional Qualifier: Singapore is running right now** (4–6 Sept) — Southeast Asia's biggest organised Riftbound event so far. Day 1's results aren't final as of writing, and this article doesn't invent ones that don't exist yet.",
-      "**Radiance released 23 October 2026** with nine new champion Legends — Seraphine, Evelynn, Ekko, Ziggs, Jarvan IV, Orianna, Mordekaiser, K'Sante and Riven — and real, sourced marketing signals (a shared Showdown Deck, booster box art) already show which two get top billing.",
-      "Want to price any of these lists yourself? **[Paste one into the deck builder](/deck)** — every card priced live in your own market, cheapest store first.",
-    ],
-    faq: [
-      {
-        q: "Did Ornn actually beat Kennen at a Riftbound Regional Qualifier?",
-        a: "Yes — at the Regional Qualifier: Barcelona (21–23 August 2026), the largest Regional Qualifier the game has run at over 2,200 players. Kennen was the most-played legend in the room, at 12.7% of the field, and still put three copies into the Top 8. Ornn — a legend that wasn't a Day 1 favourite — won the final anyway.",
-      },
-      {
-        q: "Is Kennen still a good deck after losing to Ornn at Barcelona?",
-        a: "Yes. It was the most-played legend in the biggest field the game has drawn and still put three copies into the Top 8 — one lost final doesn't erase that. What the loss shows is that the deck has a real, beatable weak point once a field has had a full Swiss to prepare specifically for it, which is a different claim than \"Kennen is bad.\"",
-      },
-      {
-        q: "What is the Regional Qualifier: Singapore, and has it finished?",
-        a: "A two-day, US$25,000 Riftbound tournament at Singapore EXPO, 4–6 September 2026 — the penultimate Regional Qualifier of the 2026 season, and the biggest organised Riftbound event Southeast Asia has hosted. As of this article, Day 1 Swiss rounds are still underway, so no final result exists yet to report.",
-      },
-      {
-        q: "Which Riftbound Radiance champions has Riot confirmed?",
-        a: "Nine Legend slots, all filled: Seraphine, Evelynn, Ekko, Ziggs, Jarvan IV, Orianna, Mordekaiser, K'Sante and Riven. Orianna was confirmed at a PAX West livestream, and the last three during Preview Season (25 September to 9 October), ahead of Radiance's 23 October 2026 release.",
-      },
-      {
-        q: "Which Radiance champions is Riot actually promoting hardest?",
-        a: "Going by where the marketing has already landed rather than a guess: Seraphine and Evelynn headline the set's two-player Showdown Deck, and Jarvan IV and Ziggs are the champions on the booster box art — the two highest-visibility spots any Riftbound set has. That's a statement about promotional placement, not a prediction of which deck will actually be best.",
-      },
-    ],
-    embeds: [
-      {
-        title: "The cards players are searching for most right now",
-        note: "Pulled live from our database and ordered by real search demand on RiftCompare — the cards the player base is actually looking for this week, not a hand-picked guess.",
-        popular: true,
-        take: 12,
-      },
-    ],
-    browseCta: {
-      href: "/deck",
-      label: "Price a decklist in your own market →",
-      blurb: "Paste any published tournament list into the deck builder and every card is priced live, cheapest store first — including Singapore's, as the lists are published.",
-    },
-    body: `Riftbound's competitive calendar has never been this compressed. As of today, the **Regional Qualifier: Singapore** is in its first Swiss rounds at Singapore EXPO — the direct follow-up to the biggest field the format has ever drawn, and the result that came out of it. In three weeks, the **Regional Qualifier: Los Angeles** closes out the 2026 season. A week after that, Radiance's Preview Season starts spoiling Riot's fifth set. Seven weeks from today, Radiance actually ships. Four events, seven weeks, and each one moves the format in a different way. Here's what's confirmed, what already changed, and what we can honestly say about where this is headed — without inventing results that haven't happened yet.
-
-## The result that reset expectations
-
-The **Regional Qualifier: Barcelona** (21–23 August 2026) was the largest Regional Qualifier Riftbound has run — over 2,200 players, more than any Vendetta-season event before it. Going into the cut, **Kennen, Heart of the Tempest** was the format's clear presumptive best deck: the single most-played legend in the building, at 12.7% of the entire field, and it put three copies into the Top 8.
-
-It didn't win. **Ornn** — a legend nobody was building around going in — beat it in the final. That's worth being precise about, because it's easy to overstate. Ornn's win doesn't mean Kennen is bad; a deck can genuinely be the format's best and still drop one best-of series, and Kennen's own Barcelona numbers say it was still the deck to beat. What it does prove is that the format has a real, beatable weak point once you reach single elimination against a room that has spent an entire Swiss preparing for one specific deck — and Ornn found it. Reports on the winning list describe a Gear-heavy shell — Guardian Angel, Sterak's Gage, equipment built to survive to the late game rather than race — which tracks with what [our own archetype breakdown](/guides/riftbound-deck-archetypes-guide) already says about the Gear tag: a Midrange deck built to out-value board stats rather than match them turn for turn. Beating an aggressive, disruption-heavy deck by simply refusing to die to it isn't a new idea in Riftbound. It's just not one Barcelona's field had built an answer for yet.
-
-## Where the meta actually sits
-
-Barcelona is one 2,200-player snapshot, but it is the biggest one the format has, and the shape of its field is the clearest picture of the Vendetta-season meta there is. Read by archetype rather than by legend — [our archetype guide](/guides/riftbound-deck-archetypes-guide) has the taxonomy — the decks that defined the season look like this:
-
-- **Irelia, Blade Dancer** — Calm/Chaos Tempo built around Irelia snowballing the board, now splashing Akali's Vendetta package for a faster clock. The format's benchmark deck for most of the season: the list everything else was tuned against.
-- **Kennen, Heart of the Tempest** — Order/Chaos Aggro/Disruption, the most-played legend in Barcelona's field at 12.7%, three copies in the Top 8, and the most expensive list in the meta to assemble.
-- **Master Yi, Wuju Bladesman** — the cheapest genuinely competitive shell of the season, flooding cheap Body/Calm units and closing with combat tricks.
-- **Diana, Scorn of the Moon** — Chaos/Mind spell tempo, and the deck that won the very first real Vendetta event.
-- Below that, the long tail: **Viktor** and **Ezreal** shells that turn up in smaller numbers and punch above their weight when they do. That is the same shape as Ornn's run at Barcelona: an undersized deck is precisely the kind of thing a Swiss field hasn't practised against.
-
-Read Kennen's Barcelona numbers together and the final makes complete sense. The most-played deck in the room is the one every serious Day 2 competitor spent Swiss learning how to beat specifically — and one of them did, in the round that actually mattered.
-
-[[embed:0]]
-
-## What Singapore is actually deciding, right now
-
-The **Regional Qualifier: Singapore** runs 4–6 September at Singapore EXPO — the [penultimate Regional Qualifier of the 2026 season](/blog/riftbound-2026-regional-qualifier-los-angeles), with Los Angeles closing it out three weeks later. It's also, by a clear margin, the biggest organised Riftbound event Southeast Asia has hosted: a US$25,000 prize pool, Top 64 finishers earning Regional Championship invitations without needing to travel internationally to earn them, and full broadcast coverage from 10am SGT on both days.
-
-As of writing, Day 1's eight Swiss rounds are still underway — the field that advances to Day 2 needs 18+ match points, then five more Swiss rounds cut to a single-elimination Top 8. The honest answer to "what happened in Singapore" is: nothing final yet, and we're not going to fill that gap with a guess. What we can say is what the event is actually testing. A second Kennen title says Barcelona was a one-off. A second surprise winner — Ornn again, or something else entirely — says the format's ceiling deck now has a target on it everywhere, not just in one city, on one weekend.
-
-There's a second story here that has nothing to do with which legend wins. Every Regional Qualifier before this one has meant travel for Southeast Asian players chasing a Regional Championship invitation — flying to whichever city Riot's calendar landed on, the same barrier plenty of regional TCG scenes deal with. A US$25,000 event at Singapore EXPO, with Top 64 finishers earning those invitations on home ground, is a genuinely different proposition: it's the reason organisers are already calling this the biggest organised Riftbound event Southeast Asia has hosted, independent of who actually wins it. Singapore and Los Angeles — the season's last two stops — both carry the same competitor reward: an exclusive **Jayce, Brilliant Inventor** promo print for top finishers, on top of the invitation itself. So the collecting angle and the competitive one are, for once, the same story: whoever takes Singapore's Top 8 walks away with both a Regional Championship invite and a card that won't exist outside this circuit.
-
-The mechanics actually deciding those games are Vendetta's own: **[Flow](/guides/riftbound-flow-explained)**, **[Burn](/guides/riftbound-burn-explained)** and **[Empower](/guides/riftbound-empower-explained)** — the toolkit every Singapore decklist is built from, same as Barcelona's before it.
-
-## The bigger shift: Radiance, in seven weeks
-
-Tournament results move the meta round to round. A new set moves it once and doesn't move back. **[Radiance](/blog/riftbound-radiance-what-we-know)** — Riot's fifth Riftbound set — releases **23 October 2026**: 180 confirmed cards, 66 of them Showcase treatments (a ~37% Showcase share, the highest of any set so far). Preview Season opens **25 September, at the Regional Qualifier: Los Angeles itself**, and runs through **9 October**, with Pre-Rift events **16–22 October** immediately before street date. That means the first official reveals land in the same room as the last qualifier of the season — the same weekend the game's most invested players go from "which Vendetta deck do I bring" to "which Radiance deck do I build."
-
-Nine Legend slots: **Seraphine, Evelynn, Ekko, Jarvan IV, Ziggs, Orianna, Mordekaiser, K'Sante** and **Riven** (the last three revealed during Preview Season). The one gameplay detail actually confirmed today is Ekko's Legend, *Ekko, Boy Who Shattered Time*: a **Fury/Mind** Legend whose ability is built on Empower — disempower Ekko to discount your next unit by 2 energy and 1 power, and that unit dies at end of turn. (*Ekko, Ingenious* is his Champion Unit; only its art has been shown.) That's a real design signal in its own right — Radiance is extending Empower rather than retiring it the moment a new set lands, which is one more reason Singapore's Empower-heavy decklists are worth watching now rather than treating as a lame-duck mechanic on its way out.
-
-Radiance isn't the only structural shift on the calendar, either — just the next one. [Legacy](/guides/riftbound-sets-in-order), Riot's Set 6, ships 29 January 2027 as the largest set announced so far and the first designed specifically for draft, changing pack composition itself: a common slot becomes a Legend-or-Battlefield slot. That's a bigger structural change than any single champion reveal, and it's one more reason "the meta" is worth thinking of as something that keeps moving on a schedule, not settling once and staying settled.
-
-## Which champions is Riot actually pushing?
-
-Riot hasn't published a marketing plan, and we're not going to pretend it has. But a set tips its hand in the same few places every time, and Radiance already has:
-
-1. **Seraphine and Evelynn** headline the two-player Showdown Deck — the single highest-visibility product every Riftbound set ships alongside its boosters, built to be bought and played the same day.
-2. **Jarvan IV and Ziggs** are the champions on the booster box art — the image on every physical pack sold at retail, seen by every buyer whether or not they follow the competitive scene at all.
-3. **Ekko** got the first single-card mechanical reveal, ahead of the other four confirmed champions and all four still-unrevealed ones.
-
-Put together, those five aren't a guess at who'll be good — they're simply where Radiance's marketing real estate has already gone, read off where their cards are placed rather than anything Riot has said outright. Whether any of them ends up being Radiance's best deck is a separate question, and it's the one thing actually worth refusing to predict: Kennen was the format's best deck by win rate at Barcelona and still lost the final. A champion getting the box art is a promotional fact, not a tier list.
-
-## What this actually means for buyers and deckbuilders
-
-We deliberately don't predict what individual cards will do — see [why Riftbound prices actually change](/guides/why-riftbound-card-prices-change) for the real mechanics behind that, instead of a guess dressed up as one. What's actually actionable right now:
-
-- **If you're building for the rest of the Vendetta season**, Kennen is still the deck to beat — one lost final is a data point, not a pattern — and [the deck builder](/deck) prices any published list live, cheapest store first, in your own currency; a Viktor or Master Yi shell comes in at a fraction of Kennen's cost to assemble.
-- **If you're buying into Radiance**, the nine new champions are the safest read on where new demand lands first — [compare Radiance card prices](/sets/radiance) rather than guessing at singles prices for cards that haven't even been revealed yet.
-- **If you just want to know what's shipping and when**, without a hard-coded countdown that goes stale the day it's wrong, [the release calendar](/release-dates) rolls itself forward automatically as each date passes — Radiance, Legacy and everything Riot has announced beyond it.
-
-We'll be watching Singapore's Top 8 the moment it's final — and reading it the same way we read Barcelona: from the actual decklists, not a guess at what they'll say.`,
   },
   {
     slug: "why-riftbound-could-become-a-top-two-tcg",
@@ -14141,7 +12793,7 @@ The last point is the one that saves the most money, and it is a sorting problem
 
 **Most of a Riftbound collection is not worth protecting individually.** Commons and uncommons are worth pennies and belong in a bulk storage box. The value sits in a small number of cards — Showcase treatments, signature prints, chase rarities — and those are the ones that justify a one-touch, a top-loader, or a slot in a binder page rather than a box.
 
-To find which of yours are which, **[the most valuable Riftbound cards](/guides/most-valuable-riftbound-cards)** shows where the top of the market sits, and **[the deck builder](/deck)** will price a pasted list of cards at once so you can sort by what they are actually worth rather than by what feels rare. For anything you are considering grading, **[condition](/guides/riftbound-card-condition-guide)** matters more than protection after the fact — a card that is already lightly played will not grade well no matter how well you store it from today.
+To find which of yours are which, **[the most expensive Riftbound cards](/blog/most-expensive-riftbound-cards)** shows where the top of the market sits, and **[the deck builder](/deck)** will price a pasted list of cards at once so you can sort by what they are actually worth rather than by what feels rare. For anything you are considering grading, **[condition](/guides/riftbound-card-condition-guide)** matters more than protection after the fact — a card that is already lightly played will not grade well no matter how well you store it from today.
 
 [[shop]]
 
@@ -14167,7 +12819,7 @@ Then store the rest properly and stop thinking about it: **[how to store and pro
       "Sometimes, but shipping and import tax undo most of it. How to work out whether importing Riftbound singles or sealed actually saves you money.",
     author: "RiftCompare",
     date: "2026-09-12",
-    updated: CORRECTED,
+    updated: "2026-12-31",
     readMins: 10,
     tags: ["prices", "import", "regions", "buying", "market analysis"],
     hero: {
@@ -14241,6 +12893,14 @@ The shelf price is the number you can see. Three more decide whether the trade w
 **Import tax and the handling fee.** Every market has a **de minimis threshold** — a declared value below which small parcels come through untaxed — and those thresholds differ enormously between the six markets we track. Above the threshold you pay your local sales tax or VAT on the declared value, and, in most cases, **a fixed handling fee the courier charges for collecting it on the government's behalf**. That fixed fee is the killer. It does not shrink with the parcel, so it hits a small import hardest in percentage terms.
 
 **The conversion spread.** Paying in another currency means your bank or card converts it, and almost every provider takes a margin on that conversion, sometimes plus a foreign-transaction fee. It is a genuine cost that appears nowhere on the listing and is easy to forget entirely.
+
+| Conversion cost | What it is | On your statement? |
+| --- | --- | --- |
+| Foreign transaction fee | A percentage your bank adds to a charge in another currency, commonly around 3% | Yes, as its own line |
+| Exchange-rate markup | The gap between the mid-market rate and the rate your card uses | No, it is inside the rate |
+| Dynamic currency conversion | The shop offering to charge you in your home currency | Only as a worse total: decline it |
+
+Stacked, these add roughly 3–7% to the listed price before postage.
 
 Put together, a rough rule that holds up well: **on a single card under roughly a hundred units of your own currency, importing almost never wins.** The fixed costs are simply too large a share.
 
@@ -14428,7 +13088,7 @@ So split the collection in two:
 - **The head.** Chase rarities, Showcase treatments, signature and over-numbered prints, and the handful of format staples that competitive decks actually run. Price these carefully, individually, in the right printing.
 - **The tail.** Everything else. Price it as bulk, by the hundred, and move on.
 
-To find your head quickly, **[the most valuable Riftbound cards](/guides/most-valuable-riftbound-cards)** shows where the top of the market currently sits, and **[understanding card rarity](/guides/understanding-riftbound-card-rarity)** explains which treatments sit above which — the distinction between a Showcase print and a signature print is worth knowing before you price either.
+To find your head quickly, **[the most expensive Riftbound cards](/blog/most-expensive-riftbound-cards)** shows where the top of the market currently sits, and **[understanding card rarity](/guides/understanding-riftbound-card-rarity)** explains which treatments sit above which — the distinction between a Showcase print and a signature print is worth knowing before you price either.
 
 ## Step 3: condition, the multiplier everyone skips
 

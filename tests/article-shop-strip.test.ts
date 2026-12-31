@@ -140,8 +140,7 @@ test("the highest-intent guides all carry a buy path", () => {
     "budget-riftbound-decks",
     "where-to-buy-riftbound-cards",
     "cheapest-riftbound-booster-boxes",
-    "most-valuable-riftbound-cards",
-    "riftbound-singles-vs-sealed",
+    "most-expensive-riftbound-cards",
     "riftbound-booster-box-ev-worth-ripping-or-buying-singles",
   ];
   const bySlug = new Map(ALL.map((a) => [a.slug, a]));
