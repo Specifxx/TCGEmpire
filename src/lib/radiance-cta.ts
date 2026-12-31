@@ -15,7 +15,8 @@ import { getPreorderGroups, getSealedGroups } from "./sealed-import";
 import { COUNTRY_LIST, type Country } from "./country";
 import { isPreorderSetCode } from "./constants";
 import { affiliateUrl, isPaidLink } from "./affiliate";
-import { headlineOffer, openStoreCount } from "./sealed-offers";
+import { headlineOffer, isMarketplaceRow, offerStock, openStoreCount } from "./sealed-offers";
+import { orderPreorderRows } from "./preorder-rows";
 
 export type RadianceBoxPrices = Partial<Record<Country, number>>;
 
@@ -77,6 +78,46 @@ export async function getSetBoxOffers(setCode: string, page: string): Promise<Se
         href,
         paid: isPaidLink(href),
         stores: openStoreCount(box.listings),
+      };
+    }),
+  );
+  return out;
+}
+
+/** One buyable row of a set's booster box: the store, its price and its tagged link. */
+export interface SetBoxRow {
+  retailer: string;
+  retailerName: string;
+  priceCents: number;
+  href: string;
+  paid: boolean;
+}
+export type SetBoxRows = Partial<Record<Country, { rows: SetBoxRow[]; offers: number }>>;
+
+/** How many stores a compact block draws under eBay and TCGplayer. */
+export const COMPACT_STORES = 3;
+
+/**
+ * The first rows of the pre-order table's booster box, per market, for a block inside an article (2026-12-31): open eBay, open
+ * TCGplayer, then the cheapest open stores, in the table's own order. `offers` counts every open one, for the link to the rest.
+ * Same self-caching loaders, never wrapped.
+ */
+export async function getSetBoxRows(setCode: string, page: string): Promise<SetBoxRows> {
+  const out: SetBoxRows = {};
+  const preorder = isPreorderSetCode(setCode);
+  await Promise.all(
+    COUNTRY_LIST.map(async ({ code }) => {
+      const groups = await (preorder ? getPreorderGroups(code) : getSealedGroups(code)).catch(() => []);
+      const box = groups.find((g) => g.setCode === setCode && g.productType === "Booster Box");
+      const open = box ? orderPreorderRows(box.listings).filter((l) => offerStock(l) === "open") : [];
+      if (!open.length) return;
+      const rows = [...open.filter(isMarketplaceRow), ...open.filter((l) => !isMarketplaceRow(l)).slice(0, COMPACT_STORES)];
+      out[code] = {
+        offers: open.length,
+        rows: rows.map((l) => {
+          const href = affiliateUrl(l.url, l.retailer, page);
+          return { retailer: l.retailer, retailerName: l.retailerName, priceCents: l.priceCents, href, paid: isPaidLink(href) };
+        }),
       };
     }),
   );
