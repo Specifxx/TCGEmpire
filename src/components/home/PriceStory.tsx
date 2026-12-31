@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type CSSProperties } from "react";
+import { type CSSProperties } from "react";
 import type { Story } from "@/lib/price-story";
 import { StoryLink, storyEvent, useStoryKey } from "./story-site";
 import { useMovingStage } from "./use-moving-stage";
@@ -28,18 +28,10 @@ export function PriceStory({ stories, only, first, site, hint }: { stories: Part
   const mine = useStoryKey(only);
   const key = stories[mine] ? mine : first;
   const s = stories[key];
-  const { at, go, pin, stage } = useMovingStage(s ? STEPS : 0, key);
-  const [seen, setSeen] = useState(false);
-  useEffect(() => {
-    const el = stage.current;
-    if (!el) return;
-    const io = new IntersectionObserver(([e]) => e.isIntersecting && (setSeen(true), io.disconnect()), { threshold: 0.45 });
-    io.observe(el);
-    return () => io.disconnect();
-  }, [stage]);
+  const { at, go, pin, stage, seen } = useMovingStage(s ? STEPS : 0, key);
   if (!s) return null;
   const words = steps(s, site, hint);
-  const type = { "--ps-type": `${s.query.length * 70}ms`, "--ps-keys": `steps(${s.query.length})` } as CSSProperties;
+  const type = { "--ps-type": `${s.query.length * 55}ms`, "--ps-keys": `steps(${s.query.length})` } as CSSProperties;
   return (
     <section className="ps" aria-labelledby="ps-h" data-price-story="">
       <div ref={pin} className="ps-pin" style={{ "--n": STEPS } as CSSProperties}>
@@ -76,8 +68,8 @@ export function PriceStory({ stories, only, first, site, hint }: { stories: Part
           </div>
           <div className="ps-scene" aria-hidden="true">
             <i className="ps-light" />
-            <div className="ps-screen">
-              <div className="ps-bar" style={type}>
+            <div className="ps-screen" style={type}>
+              <div className="ps-bar">
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
                   <circle cx="11" cy="11" r="7" />
                   <path d="m20 20-3.8-3.8" />
