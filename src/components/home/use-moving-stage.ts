@@ -29,7 +29,7 @@ export function useMovingStage(count: number, key: string) {
   /** While the page travels to a chosen board, the scroll does not choose. */
   const going = useRef(0);
   /** Starts the clock of the part just shown. */
-  const begin = useRef<() => void>();
+  const begin = useRef<(() => void) | undefined>(undefined);
   const [seen, setSeen] = useState(false);
 
   const set = useCallback((i: number) => {
