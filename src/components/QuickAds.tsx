@@ -10,6 +10,7 @@ import type { Country } from "@/lib/country";
 import { ebayLabel } from "@/lib/affiliate";
 import type { TcgPick } from "./TcgplayerPicksLive";
 import { inlinePicksUrl } from "@/lib/inline-picks-url";
+import { CaseTag } from "./CaseTag";
 import { OutboundLink } from "./OutboundLink";
 import { PlacementSeen } from "./PlacementSeen";
 import { Skeleton } from "./ui/Skeleton";
@@ -104,11 +105,12 @@ export function QuickEbayListings({
                 surface="ebay_carousel"
                 className="flex h-full flex-col rounded-lg border border-ink-700 bg-ink-900 p-2 transition-colors hover:border-[#0064d2]/60 hover:bg-ink-800"
               >
-                <span className="block aspect-[5/4] w-full overflow-hidden rounded bg-white">
+                <span className="relative block aspect-[5/4] w-full overflow-hidden rounded bg-white">
                   {t.imageUrl && (
                     // eslint-disable-next-line @next/next/no-img-element -- eBay's photo hosts are not a fixed list
                     <img src={t.imageUrl} alt="" aria-hidden="true" loading="lazy" decoding="async" className="h-full w-full object-contain" />
                   )}
+                  <CaseTag name={t.title} />
                 </span>
                 <span className="mt-1.5 line-clamp-2 min-h-8 text-xs leading-4 text-slate-300">{t.title}</span>
                 <span className="num mt-1 text-sm font-extrabold text-white">{formatMoney(t.priceCents, t.currency)}</span>
@@ -165,9 +167,10 @@ export function QuickTcgListings({
               surface="tcg_quickview"
               className="flex h-full min-h-[3.75rem] items-center gap-2.5 rounded-lg border border-ink-700 bg-ink-900 p-1.5 pr-2.5 transition-colors hover:border-[#1f6fe5]/60 hover:bg-ink-800"
             >
-              <span className="block h-12 w-12 shrink-0 overflow-hidden rounded bg-white">
+              <span className="relative block h-12 w-12 shrink-0 overflow-hidden rounded bg-white">
                 {/* eslint-disable-next-line @next/next/no-img-element -- TCGplayer's own photo, hotlinked */}
                 {t.imageUrl && <img src={t.imageUrl} alt="" aria-hidden="true" loading="lazy" decoding="async" className="h-full w-full object-contain" />}
+                <CaseTag name={t.name} />
               </span>
               <span className="min-w-0 flex-1">
                 <span className="line-clamp-2 text-xs leading-tight text-slate-300">{t.name}</span>

@@ -10,7 +10,7 @@ export const MOVING_ROWS = 4;
 /** A board with fewer real products than this is not drawn. */
 export const MOVING_MIN = 2;
 
-export type MovingId = "movers" | "vanishing-stock" | "price-gaps" | "savings" | "price-drops" | "rising";
+export type MovingId = "cases" | "movers" | "vanishing-stock" | "price-gaps" | "savings" | "price-drops" | "rising";
 export interface MovingRow {
   key: string;
   title: string;
@@ -20,7 +20,7 @@ export interface MovingRow {
   price: string;
   /** What moved, in two or three words: "+34%", "9 → 4 stores", "44% under typical". */
   badge: string;
-  tone: "up" | "down" | "warn";
+  tone: "up" | "down" | "warn" | "plain";
   /** A card's own tile, for the quick view on a plain click. */
   card?: CardTileData;
 }
@@ -76,8 +76,17 @@ const DEALS: { of: "savingsVsMarket" | "priceDrops" | "risingCards"; meta: Meta;
   },
 ];
 
-export function movingBoards(gold: GoldFile | null, deals: TopDeals | undefined, currency: string): MovingBoard[] {
+/** Sealed cases to buy (owner, 2026-12-31: "a big push for big ticket items worth $600+ like cases"), the big ones first (lib/case-shelf.ts). */
+export interface CaseRow { slug: string; name: string; img: string | null; cents: number; stores: number }
+/** Fewer cases than this make no board. */
+const CASES_MIN = 3;
+const CASES: Meta = { id: "cases", label: "Cases", line: "Sealed cases, and how many stores have them", plan: null, free: Infinity, all: { href: "/sealed?type=Booster+Case", text: "All booster cases" } };
+
+export function movingBoards(gold: GoldFile | null, deals: TopDeals | undefined, currency: string, cases: readonly CaseRow[] = []): MovingBoard[] {
   const out: MovingBoard[] = [];
+  if (cases.length >= CASES_MIN) {
+    out.push({ ...CASES, rows: cases.slice(0, MOVING_ROWS).map((c) => ({ key: c.slug, title: c.name, sub: "Booster Case", href: `/sealed/${c.slug}`, img: c.img, price: money(c.cents, currency), badge: `${c.stores} ${c.stores === 1 ? "store" : "stores"}`, tone: "plain" as const })) });
+  }
   for (const g of gold ? GOLD : []) {
     const rows = previewOf(g.tool, gold!)
       .rows.filter((r) => r.href)

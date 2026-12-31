@@ -291,10 +291,8 @@ export const EXPERIMENTS: readonly Experiment[] = [
   { id: "bx-rc", area: "revenue", what: "boxes and cases programme on Rift (on vs hold)", sites: ["rc"], event: "bx", kit: false, arms: ["hold", "on"], seen: "seen", goals: ["sealed", "paid", "buy", "case"], guard: "buy", from: "2026-12-22", to: "2027-01-15", variantShare: 0.8, sequential: true },
   { id: "bx-dex", area: "revenue", what: "boxes and cases programme on Dex (on vs hold)", sites: ["dex"], event: "bx", kit: false, arms: ["hold", "on"], seen: "seen", goals: ["sealed", "paid", "buy", "case"], guard: "buy", from: "2026-12-22", to: "2027-01-15", variantShare: 0.8, sequential: true },
   { id: "bx-mtg", area: "revenue", what: "boxes and cases programme on MTG (on vs hold)", sites: ["mtg"], event: "bx", kit: false, arms: ["hold", "on"], seen: "seen", goals: ["sealed", "paid", "buy", "case"], guard: "buy", from: "2026-12-22", to: "2027-01-15", variantShare: 0.8, sequential: true },
-  // cm1, the case step-up (Dex/MTG lib/xp.ts cm1, components/CaseLine.tsx): on a booster box's price list and quick view, one line under
-  // the paid rows, "Case of 6: $X at TCGplayer (≈ $Y a box)" with its buy button (line) vs today (off, the 17 Dec case link stays).
-  // Starts 2 Jan, after f1 and k1 end on 31 Dec. Paid clicks decide, buy guards, case clicks are the second metric.
-  { id: "cm1", area: "revenue", what: 'box price lists + quick views: "Case of N: $X at TCGplayer (≈ $Y a box)" line under the paid rows (line) vs today (off)', sites: ["dex", "mtg"], event: "xp", kit: true, arms: ["off", "line"], seen: "seen", goals: ["paid", "buy", "tcg"], guard: "buy", from: "2027-01-02", to: "2027-01-15", sequential: true },
+  // cm1 (half of visitors on Dex and MTG, from 2 Jan) never started: on 31 Dec 2026 the owner asked for cases first, so the sealed case
+  // is offered above every box's price rows for everyone (components/CaseBuy.tsx). Read it by buy_click placement "case-buy".
   // pb1, the deals bubble against the pop-up on PHONES (owner, 2026-12-19: "a little bubble in the bottom left ... TCG player deals ...
   // the three dots and then dismiss ... it's either the pop-up ads or that ... do it on our flagship websites"; lib/deals-bubble.ts,
   // the same file on all four sites). A phone the takeover's holdout did not take is dealt "popup" (the toned-down k3 takeover, the

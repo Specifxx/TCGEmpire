@@ -1,5 +1,6 @@
 "use client";
 
+import { CaseTag } from "./CaseTag";
 import { useEffect, useState } from "react";
 import { applyAdLook } from "@/lib/ad-look";
 import { OutboundLink } from "./OutboundLink";
@@ -295,6 +296,7 @@ function PhoneTopStrip({ tiles, pageType, className, country }: { tiles: StripTi
               <span className="relative block h-[66px] w-full overflow-hidden rounded-md bg-white/5">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={t.image!} alt="" aria-hidden="true" width={84} height={66} loading={i < 3 ? "eager" : "lazy"} decoding="async" className="absolute inset-0 h-full w-full object-contain" />
+                <CaseTag name={t.name} />
               </span>
               <span className="mt-1 block h-[14px] truncate text-[10px] font-semibold leading-[14px] text-slate-200 group-hover:text-white">{t.name}</span>
               <span className="num block h-4 truncate text-xs font-bold leading-4 text-white">{t.price}</span>

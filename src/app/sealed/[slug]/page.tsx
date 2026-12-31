@@ -25,7 +25,7 @@ import { sealedAnswer, sealedFaq } from "@/lib/sealed-answer";
 import { SITE_URL } from "@/lib/site";
 import { caseKeyFor } from "@/lib/case-link";
 import { sealedSlug } from "@/lib/sealed-slug";
-import { CaseLine } from "@/components/CaseLine";
+import { caseBuyFor, type CaseBuyData } from "@/lib/case-buy";
 import { RememberSealed } from "@/components/ReturnCard";
 
 // A sealed product's own page (2026-11-03, owner: Amazon "up there with eBay and TCGplayer" on RiftCompare too, which
@@ -90,12 +90,8 @@ export default async function SealedProductPage({ params }: { params: { slug: st
   const caseKey = caseKeyFor(g);
   const caseSlug = caseKey ? sealedSlug(caseKey) : null;
   const caseByMarket = caseSlug ? await getSealedProductBySlug(caseSlug) : {};
-  const caseGroup = Object.values(caseByMarket).find((x) => x && (x.lowestPriceCents ?? 0) > 0) ?? null;
-  // The case line (components/CaseLine.tsx, W2): the US case's and box's TCGplayer rows, US$ (TCGplayer sells in US$ only).
-  const tcgRow = (gr: { listings: { retailer: string; priceCents: number; url: string; inStock: boolean }[] } | null | undefined) =>
-    gr?.listings.find((l) => l.retailer === "tcgplayer" && l.priceCents > 0 && !!l.url) ?? null;
-  const caseTcg = g.productType === "Booster Box" ? tcgRow(caseByMarket.US) : null;
-  const boxTcg = caseTcg ? tcgRow(byMarket.US) : null;
+  // "Get the sealed case" above the price rows (components/CaseBuy.tsx; owner, 2026-12-31), for each market a visitor may pick.
+  const kase = Object.fromEntries((Object.keys(COUNTRIES) as Country[]).map((c) => [c, caseBuyFor(caseByMarket, c)]).filter(([, k]) => k)) as Partial<Record<Country, CaseBuyData>>;
   // "Is this box worth it?" (components/BoxEvCard.tsx): Booster Box and Booster Case pages of a released set whose
   // cards are priced well enough; the summary is one small cached entry (lib/box-ev-summary.ts), read at the top level.
   const isBox = g.productType === "Booster Box" || g.productType === "Booster Case";
@@ -147,7 +143,7 @@ export default async function SealedProductPage({ params }: { params: { slug: st
           { name: g.name, href: `/sealed/${params.slug}` },
         ]}
       />
-      <SealedProductView byMarket={byMarket} bf={bfStripByMarket(byMarket, g.setCode)} slug={params.slug}>
+      <SealedProductView byMarket={byMarket} bf={bfStripByMarket(byMarket, g.setCode)} slug={params.slug} kase={kase}>
       <header className="relative">
         <div className="flex min-h-11 flex-wrap items-center gap-1.5 pr-28 sm:min-h-0 sm:pr-0">
           <span className="chip bg-brand-500/15 font-semibold text-brand-300">{g.productType}</span>
@@ -194,9 +190,6 @@ export default async function SealedProductPage({ params }: { params: { slug: st
             </table>
           </details>
         )}
-      {caseTcg && caseByMarket.US && (
-        <CaseLine input={{ box: { priceCents: boxTcg?.priceCents ?? null }, kase: { name: caseByMarket.US.name, url: caseTcg.url, priceCents: caseTcg.priceCents, inStock: caseTcg.inStock } }} />
-      )}
       {/* Amazon card-care picks (2026-12-14, lib/amazon-accessories.ts): under the price list, US/UK/CA, from 16 Dec, never a pre-order. */}
       {!preorder && <AmazonAccessories pageType="sealed" kind="sealed" className="mt-6" />}
 
@@ -216,16 +209,6 @@ export default async function SealedProductPage({ params }: { params: { slug: st
         name={g.name}
         className="mt-6"
       />
-      {caseGroup && caseSlug && (
-        <Link href={`/sealed/${caseSlug}`} prefetch={false} data-case-link=""
-          className="mt-6 flex min-h-12 flex-wrap items-center justify-between gap-2 rounded-xl border border-ink-700 px-4 py-3 text-sm hover:border-brand-500 hover:bg-ink-800">
-          <span className="min-w-0 flex-1 basis-48">
-            <span className="block text-xs text-slate-400">Buying several? Compare the sealed case</span>
-            <span className="font-semibold text-white underline underline-offset-2">{caseGroup.name}</span>
-          </span>
-          <span className="text-slate-200">Compare case prices →</span>
-        </Link>
-      )}
       {/* The page's one ad block, after the prices and what the box holds, before the questions (owner, 2026-12-27: "smarter ad
           placements"), this set first. It sat at the very end of the page until then. Never above a price. */}
       <InlineAds setCode={g.setCode ?? ""} pageType="sealed_page" className="mt-6" />

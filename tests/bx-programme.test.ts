@@ -28,9 +28,8 @@ test("bx: reader lines decide on sealed paid clickers, guard buy, sequential, en
     assert.equal(x.sequential, true);
     assert.equal(x.to, "2027-01-15");
   }
-  const cm1 = EXPERIMENTS.find((e) => e.id === "cm1")!;
-  assert.equal(cm1.from, "2027-01-02", "after f1 and k1 end");
-  assert.equal(cm1.kit, true);
+  // cm1, the half-of-visitors case line, was replaced for everyone on 31 Dec 2026 (components/CaseBuy.tsx) before it started.
+  assert.equal(EXPERIMENTS.some((e) => e.id === "cm1"), false);
 });
 
 test("buy_click carries sealed_tier and placement first (kept under Vercel's 16-property cap)", () => {

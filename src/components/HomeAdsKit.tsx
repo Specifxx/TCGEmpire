@@ -1,5 +1,6 @@
 "use client";
 
+import { isCaseName } from "@/lib/case-first";
 import { useEffect, useState, type ReactNode } from "react";
 import { BROWSE_MAX } from "@/lib/home-ads";
 
@@ -80,6 +81,7 @@ function BrowseCard({ shop, side, A }: { shop: "tcg" | "ebay"; side: AdSide; A: 
             <A shop={shop} href={t.href} placement={t.placement} className="ha-tile" label={`${t.name}${t.price ? `, ${t.price}` : ""}, on ${on}`}>
               <span className="ha-plate">
                 <Photo t={t} size={150} />
+                {isCaseName(t.name) && <span className="ha-tag">Case</span>}
               </span>
               <span className="ha-name">{t.name}</span>
               <span className="ha-price">{t.price ?? "See listings"}</span>
@@ -110,6 +112,7 @@ function Case({ shop, t, A }: { shop: "tcg" | "ebay"; t: AdTile; A: AdLink }) {
       <A shop={shop} href={t.href} placement={t.placement} className="ha-glass" label={`Ad: ${t.name}${t.price ? `, ${t.price}` : ""}, on ${on}`}>
         <span className="ha-lit">
           <Photo t={t} size={220} />
+          {isCaseName(t.name) && <span className="ha-tag">Case</span>}
         </span>
         <span className="ha-plinth">
           <span className="ha-name">{t.name}</span>

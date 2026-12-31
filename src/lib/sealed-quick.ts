@@ -2,6 +2,7 @@
 // products on TCGplayer, eBay's listings of other sealed products in the visitor's market, and the price history. Pure, client-safe;
 // app/api/sealed-quick/[slug] feeds it the sealed loader's cached groups. Nothing here enters a ranking, a best price or an alert.
 import type { TcgPick } from "@/components/TcgplayerPicksLive";
+import type { CaseBuyData } from "./case-buy";
 import type { DemandFile } from "./home-rank";
 import { offerStock } from "./sealed-offers";
 import { sealedTcgPicks } from "./sealed-tcg-picks";
@@ -23,9 +24,11 @@ export interface SealedQuick {
   history: { t: number; v: number }[];
   /** When the shops' own series past that week starts (members read it from ./history), or null. */
   olderFrom: number | null;
+  /** The same set's sealed case (lib/case-buy.ts), on a box or bundle. */
+  kase: CaseBuyData | null;
 }
 
-export const EMPTY_SEALED_QUICK: SealedQuick = { tcg: null, more: [], ebay: [], history: [], olderFrom: null };
+export const EMPTY_SEALED_QUICK: SealedQuick = { tcg: null, more: [], ebay: [], history: [], olderFrom: null, kase: null };
 
 type Listing = { retailer: string; priceCents: number; url: string; inStock: boolean; lastSeen: string };
 type Group = Omit<TakeoverSealedGroup, "listings"> & { listings: Listing[] };
@@ -50,6 +53,7 @@ export function buildSealedQuick(opts: {
   demand: DemandFile | null | undefined;
   history: SealedQuick["history"];
   olderFrom?: number | null;
+  kase?: CaseBuyData | null;
   now?: number;
 }): SealedQuick {
   const now = opts.now ?? Date.now();
@@ -70,5 +74,6 @@ export function buildSealedQuick(opts: {
     ebay,
     history: opts.history,
     olderFrom: opts.olderFrom ?? null,
+    kase: opts.kase ?? null,
   };
 }

@@ -7,6 +7,7 @@
 import { usePathname } from "next/navigation";
 import { affiliateUrl, ebaySearchUrl } from "@/lib/affiliate";
 import { trackEvent } from "@/lib/analytics";
+import { casesFirst } from "@/lib/case-first";
 import { currencyOf, type Country } from "@/lib/country";
 import { formatMoney } from "@/lib/format";
 import { adPriceUsd } from "@/lib/fx";
@@ -44,12 +45,10 @@ function Suggested() {
       claim={claim}
       load={async () => {
         const d = await loadSealedPicks(country);
-        // Boxes and bundles first, cases after them: whoever looks at a US$100 box is not shown a US$650 case first.
-        const isCase = (p: { key: string }) => /-case$/.test(p.key);
+        // Cases first, a box between each (owner, 2026-12-31; lib/case-first.ts), the sets this visitor opened leading both.
         const order = (rows: SealedTile[]) => {
-          const pool = withoutThisPage(rows.filter((p) => p.imageUrl).map((p) => ({ ...p, slug: p.key, set: p.key.split("-")[0] })), path);
-          const boxes = suggestOrder(pool.filter((p) => !isCase(p)), s.seen);
-          return { personal: boxes.personal, items: [...boxes.items, ...suggestOrder(pool.filter(isCase), s.seen).items] };
+          const o = suggestOrder(withoutThisPage(rows.filter((p) => p.imageUrl).map((p) => ({ ...p, slug: p.key, set: p.key.split("-")[0] })), path), s.seen);
+          return { personal: o.personal, items: casesFirst(o.items, (p) => p.name, (p) => p.priceCents) };
         };
         const tcg = order(d.tcg.filter((p) => p.url && p.priceCents));
         // eBay's own listings before the bare searches.
