@@ -108,7 +108,7 @@ export default async function SealedProductPage({ params }: { params: { slug: st
   // The answer line, the plain table and the Product JSON-LD (lib/sealed-answer.ts): store rows only, never eBay or Amazon.
   const answer = sealedAnswer(byMarket, { preorder });
   const answerPlace = answer ? COUNTRIES[answer.market].place : "";
-  const faq = sealedFaq(g.name, answer, { preorder });
+  const faq = sealedFaq(g.name, answer, { preorder, msrpCents: answer ? byMarket[answer.market]?.msrpCents : null });
   const productLd = answer?.aggregate
     ? {
         "@context": "https://schema.org",

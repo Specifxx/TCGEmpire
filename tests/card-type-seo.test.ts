@@ -158,7 +158,8 @@ test("a Signature Legend's title names the Signature, not the Legend", () => {
   });
   assert.match(t, /Signature/);
   assert.doesNotMatch(t, /Legend/);
-  assert.ok(titleFits(t));
+  assert.equal(t, "Kennen Signature Price — Riftbound VEN 197*/166");
+  assert.ok(t.length <= TITLE_MAX, "the page renders no suffix since 2026-10-23");
 });
 
 test("the previous pass's overnumbered result is unchanged", () => {
@@ -279,7 +280,15 @@ test("the abbreviated credential is preferred over dropping it entirely", () => 
     credentials: ["Alt Art"],
     kind: "alternate-art",
   });
-  assert.equal(t, "Master Yi Alt Art — Riftbound UNL 113a/219");
+  // "Price" joined on 2027-01-01: it fits 60 once the page's old suffix is not counted.
+  assert.equal(t, "Master Yi Alt Art Price — Riftbound UNL 113a/219");
+});
+
+test("a Signature whose name is long keeps the word Price, and only when there is a price", () => {
+  const ev = { name: "Evelynn, Agony's Embrace", displayName: "Evelynn, Agony's Embrace (Showcase, Signature)", setName: "Radiance", identCode: "RAD 184*/167", type: "Legend" as const, credentials: ["Showcase", "Signature"], kind: "signature" as const };
+  assert.equal(title(ev), "Evelynn Signature Price — Riftbound RAD 184*/167");
+  assert.doesNotMatch(title(ev, false), /Price/);
+  assert.ok(title(ev).length <= TITLE_MAX);
 });
 
 // ── 5. The invariants that hold for every combination ──────────────────────

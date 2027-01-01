@@ -29,3 +29,10 @@ test("one offer: no range question", () => {
   const faq = sealedFaq("Origins Booster Box", { ...answer, aggregate: { lowCents: 9900, highCents: 9900, count: 1 } }, { preorder: false });
   assert.equal(faq.length, 2);
 });
+
+test("the MSRP question: only with a published list price for this product in this market", () => {
+  assert.equal(sealedFaq("Origins Booster Box", answer, { preorder: false, msrpCents: null }).some((f) => /MSRP/.test(f.q)), false);
+  const f = sealedFaq("Origins Booster Box", answer, { preorder: false, msrpCents: 12000 }).find((x) => /MSRP/.test(x.q))!;
+  assert.equal(f.q, "What is the MSRP of the Origins Booster Box?");
+  assert.equal(f.a, "US$120.00 is the published list price in the United States. Stores we track ask from US$99.00 today. Stores set their own prices.");
+});
