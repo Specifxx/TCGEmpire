@@ -1,5 +1,6 @@
 "use client";
 
+import { useLooked } from "@/components/LastLookedBar";
 import { CartAddButton } from "@/components/cart/CartAddButton";
 import { StoreVote } from "./StoreVote";
 import { CaseBuy, CaseBuyWait } from "./CaseBuy";
@@ -157,6 +158,9 @@ function SealedQuickViewModal({ group, currency, onClose }: { group: SealedGroup
     ...(ownEbay ? [{ key: slug, title: group.name, imageUrl: group.imageUrl, priceCents: ownEbay.priceCents, currency, shippingCents: null, href: affiliateUrl(ownEbay.url, ownEbay.retailer, page) }] : []),
     ...(extra?.ebay ?? []).map((l) => ({ key: l.slug, title: l.name, imageUrl: l.imageUrl, priceCents: l.priceCents, currency: COUNTRIES[country].currency, shippingCents: null, href: affiliateUrl(l.url, "ebay", page) })),
   ];
+  useLooked(
+    extra && { key: slug, name: group.name, image: group.imageUrl, page, kind: "sealed", country, ebay: ownEbay, ebayQuery: riftboundEbayQuery(group.name), tcg: extra.tcg },
+  );
   const tcgTiles: QuickTcgTile[] = extra
     ? [
         ...(extra.tcg ? [{ key: slug, name: group.name, imageUrl: group.imageUrl, priceCents: extra.tcg.priceCents, href: affiliateUrl(extra.tcg.url, "tcg_quickview", page), sealed: true }] : []),

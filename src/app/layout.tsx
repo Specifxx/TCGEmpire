@@ -13,7 +13,7 @@ import { Navbar } from "@/components/Navbar";
 import { PhoneDockAds } from "@/components/PhoneDockAds";
 import { GutterAds } from "@/components/GutterAds";
 import { SiteTakeover } from "@/components/SiteTakeover";
-import { SuggestedForYou } from "@/components/SuggestedForYou";
+import { LastLookedBar } from "@/components/LastLookedBar";
 import { BottomNav } from "@/components/BottomNav";
 import { THEME_BOOT_SCRIPT } from "@/lib/theme-shared";
 import { CHRISTMAS_FESTIVE_LAYER, SEASON_BOOT_SCRIPT } from "@/lib/season";
@@ -486,8 +486,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 </div>
                 {/* The takeover pop-up (owner, 2026-12-16): browser only, never Premium (SiteTakeover.tsx, lib/takeover-kit.ts). */}
                 <SiteTakeover />
-                {/* "Suggested for you" (owner, 2026-12-27): browser only, never on the landing page, never Premium (lib/suggest-panel.ts). */}
-                <SuggestedForYou />
+                {/* The product just opened, with its eBay and TCGplayer price (owner, 2027-01-01): browser only, never Premium (lib/last-looked.ts). */}
+                <LastLookedBar />
                 <PriceAlertModal providers={enabledProviders()} />
                 {/* No uninvited Premium or sign-up prompt anywhere (owner, 2026-11-03:
                     "get rid of all the sliders regarding the premium and the

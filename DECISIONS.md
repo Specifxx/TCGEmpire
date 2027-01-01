@@ -31449,3 +31449,19 @@ The forecast opened at today's quarter and today's year, so at midnight Sydney o
 
 - `forecastQuarters` now opens its months, quarters and years at the first earning and ends four quarters ahead, as before. The curve widens as months are added.
 - The arithmetic is unchanged: the starting point is still the last 28 complete days, across the new year, times the stated scenarios. `tests/earnings.test.ts`.
+
+## 2027-01-01 — The product you last looked at, in place of "Suggested for you" (owner)
+
+Owner, on the "Suggested for you" panel's read: "Find a better way to show these ads then that you think will actually get clicks". The panel
+opened itself about 1,349 times on DexCompare, MTG Compare and RiftCompare from 29 to 31 December and got 8 clicks, while half of all paid
+clicks on Dex and MTG came from listings of the very product a visitor had open. So the panel is gone from these three sites, and one slim bar
+at the foot of the screen shows the product they just opened (quick view closed, or product page left) with its own eBay and TCGplayer price.
+
+- Rules: `lib/last-looked.ts`; bar: `components/LastLooked.tsx` (both the same file on the three sites); each site's product:
+  `components/LastLookedBar.tsx`. Nothing opened, nothing shown. It goes once they click through to any shop, after three hours, or for the
+  visit after two presses of ✕.
+- Never on a product page, over a dialog or another prompt, while typing, on one of the page's own buy buttons, or for Premium. No timer, no
+  lock, no Amazon, no server HTML.
+- An eBay price is a held listing's own; without one the button is a search and says so. No price from either shop, no bar.
+- It is a judgement, not a tested result. Event `looked` {k: shown|click|open|close, v: "<site>:l1-<shop or bar>:<phone|desk>"}; buy clicks
+  carry surface `last_looked`, sub-ids `looked_<market>` (eBay) and `tcg_looked`. Read about a week after release; if it earns no more than the panel did, take it off.

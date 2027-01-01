@@ -2,7 +2,7 @@ import type { SealedTile } from "./takeover-sealed";
 
 export type SealedPicks = { tcg: SealedTile[]; ebay: SealedTile[] };
 
-// One request per market per page view, shared by the home page's ads (HomeAds.tsx) and "Suggested for you" (SuggestedForYou.tsx).
+// One request per market per page view, for the home page's ads (HomeAds.tsx).
 const held = new Map<string, Promise<SealedPicks>>();
 
 /** The sealed boxes TCGplayer sells and the listings the import holds on the visitor's own eBay (/api/takeover-picks, CDN-held). Browser only. */

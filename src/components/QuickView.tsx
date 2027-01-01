@@ -1,5 +1,6 @@
 "use client";
 
+import { useLooked } from "@/components/LastLookedBar";
 import { StoreVote } from "./StoreVote";
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { trackEvent } from "@/lib/analytics";
@@ -630,6 +631,21 @@ function QuickViewModal({
     const pick = (retailer: string) => us.filter((p) => p.retailer === retailer).sort((a, b) => Number(a.isFoil) - Number(b.isFoil) || a.priceCents - b.priceCents)[0];
     return pick("tcgplayer") ?? pick(TCGPLAYER_MARKET_RETAILER) ?? null;
   })();
+  useLooked(
+    prices === null
+      ? null
+      : {
+          key: card.slug ?? card.id,
+          name: cardDisplayName(card.name, card),
+          image: cardImageSrc(card),
+          page: href,
+          kind: "single",
+          country,
+          ebay: ebayTiles[0] ? { url: ebayTiles[0].href, priceCents: ebayTiles[0].priceCents } : null,
+          ebayQuery: riftboundEbayQuery(ebayCardQuery),
+          tcg: ownTcg ? { url: ownTcg.url, priceCents: ownTcg.retailer === "tcgplayer" && !ownTcg.isFoil ? ownTcg.priceCents : null } : null,
+        },
+  );
   const tcgTiles: QuickTcgTile[] = [
     ...(ownTcg
       ? [{ key: card.slug ?? card.id, name: `${cardDisplayName(card.name, card)}${ownTcg.isFoil ? " (foil)" : ""}`, imageUrl: cardImageSrc(card), priceCents: ownTcg.priceCents, href: affiliateUrl(ownTcg.url, "tcg_quickview", href), market: ownTcg.retailer !== "tcgplayer" }]

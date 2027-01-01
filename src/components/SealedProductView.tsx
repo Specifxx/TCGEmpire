@@ -1,5 +1,6 @@
 "use client";
 
+import { useLooked } from "@/components/LastLookedBar";
 import type { SealedGroup } from "@/lib/sealed-import";
 import { COUNTRIES, DEFAULT_COUNTRY, type Country } from "@/lib/country";
 import { formatDayUtc, formatMoney } from "@/lib/format";
@@ -72,6 +73,11 @@ export function SealedProductView({
     };
   }, [slug, country]);
   const own = byMarket[country] ?? null;
+  const ownEbay = own ? rankOffers(own.listings).find((l) => l.retailer.startsWith("ebay") && offerStock(l) === "open") ?? null : null;
+  const looked = own ?? byMarket[DEFAULT_COUNTRY] ?? null;
+  useLooked(
+    extra && looked && { key: slug, name: looked.name, image: looked.imageUrl, page: sealedPath(looked.groupKey), kind: "sealed", country, ebay: ownEbay, ebayQuery: riftboundEbayQuery(looked.name), tcg: extra.tcg ?? sealedTcgUsd(byMarket.US) },
+  );
   const shownMarket: Country | null = own ? country : byMarket[DEFAULT_COUNTRY] ? DEFAULT_COUNTRY : ((Object.keys(byMarket)[0] as Country | undefined) ?? null);
   const group = shownMarket ? byMarket[shownMarket]! : null;
   if (!group || !shownMarket) return null;
@@ -84,7 +90,6 @@ export function SealedProductView({
   const checkedDay = Number.isNaN(checkedMs) ? null : formatDayUtc(checkedMs, true);
 
   const page = sealedPath(group.groupKey);
-  const ownEbay = own ? rankOffers(own.listings).find((l) => l.retailer.startsWith("ebay") && offerStock(l) === "open") ?? null : null;
   const ebayTiles: QuickEbayTile[] = [
     ...(ownEbay ? [{ key: slug, title: group.name, imageUrl: group.imageUrl, priceCents: ownEbay.priceCents, currency, shippingCents: null, href: affiliateUrl(ownEbay.url, ownEbay.retailer, page) }] : []),
     ...(extra?.ebay ?? []).map((l) => ({ key: l.slug, title: l.name, imageUrl: l.imageUrl, priceCents: l.priceCents, currency: COUNTRIES[country].currency, shippingCents: null, href: affiliateUrl(l.url, "ebay", page) })),

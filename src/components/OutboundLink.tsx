@@ -214,6 +214,7 @@ export function OutboundLink({
     | "home_hero_ad" // the home hero's display cases, a slim strip on phones (components/HomeAds.tsx, owner 2026-12-28)
     | "home_browse_ads" // "Browse on TCGplayer" and "Live on eBay" right under the hero (same file)
     | "gutter_ads"
+    | "last_looked" // the "last looked at" bar (components/LastLooked.tsx, owner 2027-01-01)
     | "ad_dock"
     | "ebay_carousel"
     | "ebay_graded"
@@ -268,6 +269,8 @@ export function OutboundLink({
   function onClick(e: React.MouseEvent<HTMLAnchorElement>) {
     // Before the event, so a consumer reading the flag cannot race the beacon.
     markBuyClick();
+    // The "last looked at" bar drops the product once they go to a shop (components/LastLookedBar.tsx).
+    window.dispatchEvent(new Event("buyclick"));
     // Straight-to-checkout test (lib/checkout-link.ts): did this click open the
     // store's checkout with the item in it, or its product page?
     const checkout = isCheckoutLink(href);
