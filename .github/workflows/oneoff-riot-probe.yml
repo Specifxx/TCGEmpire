@@ -1,0 +1,30 @@
+name: One-off Riot news probe
+on:
+  push:
+    branches: [claude/project-thread-ssvkjh]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - run: |
+          cat > p.mjs <<'J'
+          import { mkdirSync, writeFileSync } from "node:fs";
+          mkdirSync("out", { recursive: true });
+          const urls = { news: "https://playriftbound.com/en-us/news/", robots: "https://playriftbound.com/robots.txt",
+            ban: "https://playriftbound.com/en-us/news/announcements/radiance-ban-list-updates-effective-november-23-2026",
+            preview: "https://playriftbound.com/en-us/news/announcements/legacy-preview-season",
+            rules: "https://playriftbound.com/en-us/news/rules-and-releases/", gallery: "https://playriftbound.com/en-us/card-gallery/" };
+          for (const [k, u] of Object.entries(urls)) {
+            const r = await fetch(u, { headers: { "user-agent": "RiftCompareBot/1.0 (+https://riftcompare.com/about)" } });
+            const t = await r.text();
+            console.log(k, r.status, r.url, t.length, /__NEXT_DATA__/.test(t));
+            writeFileSync(`out/${k}.html`, t);
+            await new Promise((s) => setTimeout(s, 1500));
+          }
+          J
+          node p.mjs
+      - uses: actions/upload-artifact@v4
+        with: { name: probe, path: out, retention-days: 1 }
