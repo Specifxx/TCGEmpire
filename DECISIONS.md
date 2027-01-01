@@ -31644,3 +31644,11 @@ March 2027 please?" He set the month; the figures and the day are ours, and the 
   visitors only see a product page, so one quiet line sits under its price rows (`PremiumLine at="item"`). Never above a price, no pop-up, gone
   for a member.
 - Read two weeks after it goes live: presses, visits to /premium, checkouts. No presses on the line, and it goes. `tests/premium-item-line.test.ts`.
+
+## 2027-01-01: FabCompare and SWUCompare get their own demand file
+
+- `/api/demand/fab` and `/api/demand/swu` answered 404: the two sites of 18 December were never added to `DEMAND_ROUTES`. Both ranked their home
+  page, lists and ads by TCG Prices' few shoppers of those games (FabCompare by two pages), not by their own visitors.
+- Both are in the list now. Each site pulls its file in its daily price job (`scripts/pull-demand.sh` there) and keeps the borrowed one until it
+  has 20 product page views of its own in 28 days.
+- A new site needs a line here on its first day. `tests/item-demand.test.ts`.
