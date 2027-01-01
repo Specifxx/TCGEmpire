@@ -46,3 +46,12 @@ test("on-site sign-in (2026-11-21): only a listed provider via the sister's own 
   assert.match(cb, /identify\(provider, code, webRedirectUri\(provider\)\)/, "the token exchange sends the redirect URI the sign-in started with");
   assert.match(cb, /onSiteOAuth\(provider, sister\.key\) && cookies\(\)\.get\(sisterOAuthViaCookie\(provider\)\)\?\.value === "1"/);
 });
+
+test("the emailed link carries the page the visitor was going to, sanitized (1 Jan 2027: it used to drop a trial pressed signed out)", async () => {
+  const src = read("src/app/api/sister-premium/sign-in/route.ts");
+  assert.match(src, /sisterReturnUrl\(site, email, typeof body\.next === "string"/);
+  assert.match(read("src/lib/sister-oauth.ts"), /return n \? `\$\{url\}&n=\$\{encodeURIComponent\(n\)\}` : url;/);
+  const { sanitizeNextPath } = await import("../src/lib/next-param");
+  assert.equal(sanitizeNextPath("/premium?plan=silver&billing=monthly&go=1"), "/premium?plan=silver&billing=monthly&go=1");
+  assert.equal(sanitizeNextPath("//evil.example"), null);
+});

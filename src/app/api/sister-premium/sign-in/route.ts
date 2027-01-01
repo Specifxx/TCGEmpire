@@ -5,10 +5,10 @@ import { escapeHtml } from "@/lib/email";
 import { button, fromFor, shell } from "@/lib/sister-alerts/email";
 import { sisterSite } from "@/lib/sister-alerts/sites";
 import { sendSisterMail } from "@/lib/sister-alerts/send";
+import { sisterReturnUrl } from "@/lib/sister-oauth";
 import {
   EMAIL_LINK_MINUTES,
   EMAIL_SHAPE,
-  emailLinkUrl,
   googleClientIdFor,
   maskEmail,
   memberFor,
@@ -16,7 +16,6 @@ import {
   premiumCors,
   premiumSiteForOrigin,
   premiumStatusFor,
-  signEmailLinkCode,
   signPremiumSession,
   verifyEmailLinkCode,
   verifyGoogleCredential,
@@ -29,7 +28,7 @@ export const dynamic = "force-dynamic";
 // Sign in ON the sister site (lib/sister-premium.ts, "Signing in ON the sister site"). Three calls, all from the sister's own browser
 // origin (exact-origin CORS), rate limited:
 //   { method: "google", credential }  → Google's ID token for the site's client → a premium-session token
-//   { method: "email", email }        → mails a 20-minute sign-in link from the site's own sender → { sent: true }
+//   { method: "email", email, next? } → mails a 20-minute sign-in link (back to `next`) from the site's own sender → { sent: true }
 //   { method: "link", code }          → the code from that link → a premium-session token
 export function OPTIONS(req: Request) {
   const origin = req.headers.get("origin");
@@ -55,7 +54,7 @@ export async function POST(req: Request) {
   if (!rateLimit(`sister-premium-sign-in:${ip}`, 12, 10 * 60_000).ok) {
     return NextResponse.json({ error: "Too many tries. Wait a few minutes." }, { status: 429, headers });
   }
-  const body = (await req.json().catch(() => null)) as { method?: unknown; credential?: unknown; email?: unknown; code?: unknown; src?: unknown } | null;
+  const body = (await req.json().catch(() => null)) as { method?: unknown; credential?: unknown; email?: unknown; code?: unknown; src?: unknown; next?: unknown } | null;
 
   try {
     if (body?.method === "google") {
@@ -75,7 +74,8 @@ export async function POST(req: Request) {
       }
       const mailSite = sisterSite(site.key) ?? signInMailBrand(site);
       if (!mailSite) return NextResponse.json({ error: "Email sign-in isn't available here." }, { status: 503, headers });
-      const url = emailLinkUrl(site, await signEmailLinkCode(site, email));
+      // The page they were going to (a trial they pressed signed out) rides in the link, as it does after Google or Discord.
+      const url = await sisterReturnUrl(site, email, typeof body.next === "string" && body.next.length <= 300 ? body.next : undefined);
       const subject = `Your ${site.name} sign-in link`;
       const inner = `
     <tr><td style="padding:8px 28px 6px;font-size:14px;line-height:1.6;color:#374151">Tap the button to sign in to ${escapeHtml(site.name)}. The link works for ${EMAIL_LINK_MINUTES} minutes.</td></tr>
