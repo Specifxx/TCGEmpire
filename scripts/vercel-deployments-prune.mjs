@@ -24,7 +24,9 @@ for (const name of projects) {
   }
   const now = Date.now();
   const prod = all.filter((d) => d.target === "production").sort((a, b) => b.created - a.created);
+  const proj = await api(`/v9/projects/${name}`);
   const keepIds = new Set(prod.slice(0, KEEP).map((d) => d.uid));
+  if (proj.targets?.production?.id) keepIds.add(proj.targets.production.id);
   const old = all.filter((d) => !keepIds.has(d.uid) && now - d.created > MIN_AGE_DAYS * 864e5);
   console.log(`${name}: ${all.length} deployments, ${prod.length} production, ${old.length} older than ${MIN_AGE_DAYS} days beyond the newest ${KEEP} production`);
   if (all.length) console.log(`  oldest ${new Date(Math.min(...all.map((d) => d.created))).toISOString().slice(0, 10)}`);
@@ -33,8 +35,6 @@ for (const name of projects) {
   for (const d of old) {
     if (n >= MAX_DELETE) break;
     try {
-      const full = await api(`/v13/deployments/${d.uid}`);
-      if ((full.alias ?? []).length || (full.aliasAssigned && d.target === "production" && d.state === "READY" && keepIds.has(d.uid))) { skipped++; continue; }
       await api(`/v13/deployments/${d.uid}`, { method: "DELETE" });
       n++;
     } catch (e) { console.log(`  skip ${d.uid}: ${e.message}`); skipped++; if (skipped > 25) break; }
