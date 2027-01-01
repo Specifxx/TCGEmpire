@@ -14,7 +14,7 @@ on:
         required: false
   push:
     branches: ["claude/**"]
-    paths: [".github/workflows/aeo-audit.yml", "scripts/aeo-audit.ts", "scripts/page-text.ts", "scripts/aeo-firewall.mjs"]
+    paths: [".github/workflows/aeo-audit.yml", "scripts/aeo-audit.ts", "scripts/gsc-ai-answers.ts", "scripts/page-text.ts", "scripts/aeo-firewall.mjs"]
 
 permissions:
   contents: write
@@ -37,6 +37,13 @@ jobs:
         env:
           SITES: ${{ inputs.sites }}
         run: npx --yes tsx@4 scripts/aeo-audit.ts
+      # What Google's AI Overviews and AI Mode showed and sent us (Search Console, read-only). Never stops the audit.
+      - name: Google's AI answers
+        if: always()
+        continue-on-error: true
+        env:
+          GSC_SA_KEY: ${{ secrets.GSC_SA_KEY }}
+        run: npx --yes tsx@4 scripts/gsc-ai-answers.ts aeo-report/summary.md
       - name: Summary
         if: always()
         run: cat aeo-report/summary.md >> "$GITHUB_STEP_SUMMARY" || true

@@ -48,9 +48,10 @@ test("a new account returned to its page gets one quiet 'account ready' toast po
   // A completed pending watch is more specific, so its toast takes over and drops
   // the action (one path since 2026-10-16, when a single card and the chase-card
   // list became one loop; a list's toast then offers "See them →").
-  assert.equal((w.match(/setToastAction\(null\);/g) ?? []).length, 1);
+  // The one-tap watch (2027-01-01) is the second place: its own toast replaces the offer.
+  assert.equal((w.match(/setToastAction\(null\);/g) ?? []).length, 2);
   assert.match(w, /setToastAction\(\{ href: "\/watching", label: "See them →" \}\);/);
-  assert.match(w, /action=\{\s*toastAction \?/);
+  assert.match(w, /action=\{\s*offer \? \([\s\S]{0,260}\) : toastAction \?/);
 });
 
 test("the header's Premium callout is gone for good (owner, 2026-11-03)", () => {

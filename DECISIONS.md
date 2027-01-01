@@ -31615,3 +31615,96 @@ Console: 712 card pages shown, 239 of them at places 4 to 10, the best for a pri
 - `sealedFaq()`: one more question, the published list price (`lib/msrp.ts`), only for a product and market that has one.
 - No page was added and no hidden page was opened. Most other sites are out of Google as whole sites, so more card pages there would add to the pattern
   that took them out. Read again about 1 February.
+
+## 2027-01-01: Riot's ban posts and official Legacy reveals publish themselves (owner)
+
+Bill took the offer of "fast news pages for ban lists and card reveals" with "do it all automated with little to no effort from me". Every step is in
+`docs/fast-news.md`.
+
+- `fast-news-watch.yml` reads Riot's news list and card gallery every ten minutes while Riot posts (14:00 to 02:00 UTC), half-hourly otherwise, and commits what is new to `src/lib/fast-news/data/`. Pages read those
+  files from `main` (as the reveal log since 2026-12-22), so a ban is in the ban table, the ban guide and its own post about 20 minutes after Riot posts
+  it, with no release and no merge. The database gallery import (`set-reveals.yml`) stays: it makes the card pages, a day later.
+- **A run stays; it does not trust the cron.** The three-hourly ops monitor really started six to nine hours apart from 28 December to 1 January, so
+  a job that read once per start would have been half a day late. Minutes are free on a public repository; it holds one runner all day.
+- **Code, not a model.** The parser copies names, dates and Riot's own short reasons, and refuses a post it does not fully understand; it reads all four
+  posts of 2026 into exactly the 23 bans we had written by hand. An unban or a restricted list is always a person's to write.
+- **One page per announcement, none per card.** Google takes out sites with many thin pages, so an official reveal joins the gallery and the spoilers post
+  and never gets a page of its own here.
+- The ops check "Fast news from Riot" reads Riot's pages itself and compares, so it notices a stopped job, a refused post and a changed page alike. The
+  job never goes red for news it cannot read, because GitHub would email the owner.
+
+## 2027-01-01: Legacy's stock alert stands where Legacy's readers land (owner: "yep lets do all of these then")
+
+The offer he answered: a bigger "alert me" sign-up before the 29 January launches, so visitors come back.
+
+- "Tell me when Legacy is in stock under MSRP" stood on /legacy-preorders and the set hub only: no sign-up from 18 December to 1 January,
+  while most Legacy readers land on the Legends guide, the card gallery, the pack opener and the spoiler posts.
+- It is now also one slim row (`LegacyAlertRow`) on those pages and on the home page under "See what's moving". Never above the prices, never
+  floating, never a pop-up. In a Legacy post it takes the place of the weekly email's form near the top; that form is still at the end.
+- Same alert, same promise: one email after release, once a store has it at or under MSRP. The rows go on release day; the two first pages keep theirs.
+- `source` on `msrp_alert_submit` and on the saved row says which spot earned it (`home`, `gallery`, `pack_sim`, `article_top`). Read 15 and
+  29 January; a spot with none goes. `tests/launch-fortnight.test.ts`.
+
+## 2027-01-01: Silver's next price rise is 1 March 2027, and product pages say what Premium does (owner)
+
+Owner: "lets get more people to pay for premium. Also the prices should have increased by now. Can we schedule the next price increase for
+March 2027 please?" He set the month; the figures and the day are ours, and the 1 January rise (to US$5.99 / 49.99) did happen on time.
+
+- From 1 March 2027, 00:00 Sydney, a NEW Silver member pays US$6.99 a month or US$59.99 a year, and a Month Pass is US$7.99 (it must cost more
+  than a month of the plan). Gold, Diamond and the other passes stay. Nobody already paying is re-priced.
+- It happens by the clock, with no release that day: `lib/plans.ts` (the same file on every site), `lib/premium.ts` (the Stripe Prices, by the clock).
+- The note about it shows from 1 to 28 February only. Two months of "going up soon" is noise, and January already has the New Year offer.
+- Why so few paid: the plan page sells, but hardly anyone saw it (RiftCompare 42, MTG Compare 33, DexCompare 28 visitors in two weeks). Most
+  visitors only see a product page, so one quiet line sits under its price rows (`PremiumLine at="item"`). Never above a price, no pop-up, gone
+  for a member.
+- Read two weeks after it goes live: presses, visits to /premium, checkouts. No presses on the line, and it goes. `tests/premium-item-line.test.ts`.
+
+## 2027-01-01: The March rise is 30%, and it is said now with what waiting costs (owner)
+
+Owner: "we should make this price rise quite significant as well. We should make it like a 30% price rise. ... it's called cost of delay. So people are
+more incentivized to pay for something now if there is a cost for the delay", and "maybe we should say like, we'll be increasing the price every 3 months,
+every quarter". This replaces the figures and the February start in the entry above.
+
+- From 1 March 2027, 00:00 Sydney, a NEW Silver member pays US$7.79 a month or US$64.99 a year (30% more on both), and a Month Pass is US$8.99 (it must
+  cost more than a month of the plan). Gold, Diamond and the other passes stay. Nobody already paying is re-priced.
+- The note on the plan page shows from now until that day: today's price, the March price and day, and what waiting costs over a year (US$21.60 on the
+  monthly plan). One quiet line, no countdown, no pop-up. Its figures are worked out from the prices (`RISE_HEADLINE`, `RISE_LINE`).
+- It says the price for new members goes up every three months. That must stay true: the next rises are due 1 June, 1 September and 1 December 2027, and each
+  is set before the one ahead of it happens. If a rise is ever skipped, take the sentence out the same day.
+- Stripe: `premium_monthly_779_2027_03` / `premium_annual_6499_2027_03`. The US$6.99 / 59.99 Prices made earlier the same day were never sold. The dashboard, watchlist and
+  collection pages carry the same line for a free account.
+
+## 2027-01-01: FabCompare and SWUCompare get their own demand file
+
+- `/api/demand/fab` and `/api/demand/swu` answered 404: the two sites of 18 December were never added to `DEMAND_ROUTES`. Both ranked their home
+  page, lists and ads by TCG Prices' few shoppers of those games (FabCompare by two pages), not by their own visitors.
+- Both are in the list now. Each site pulls its file in its daily price job (`scripts/pull-demand.sh` there) and keeps the borrowed one until it
+  has 20 product page views of its own in 28 days.
+- A new site needs a line here on its first day. `tests/item-demand.test.ts`.
+
+## 2027-01-01: Google's AI answers are counted weekly, and two small openings
+
+Owner, 1 Jan: "im sure there are better SEO and AEO things we should be doing that we are not using".
+- Search Console's API gives AI Overviews and AI Mode apart from ordinary search since 9 December (`scope: "generativeAi"`): clicks,
+  showings and pages, never the searches. `scripts/gsc-ai-answers.ts` adds all sites to the weekly AEO report. First read, 2 to 29 Dec:
+  MTG shown 7,745, 204 clicks; Rift 6,923 and 157; Dex 1,210 and 22.
+- The audit now marks a page that spells "noindex" in its `<head>` for another crawler. Brave, one of the indexes Claude answers from, drops such a page
+  whoever the word is addressed to. Eleven sister sites now write `none` for Google instead. This site's quiet card pages keep the old tag:
+  Google is the one that pays here, and they are second copies of a card.
+- Articles end with a plain link to add RiftCompare to Google's favorites (`GoogleFavorite`), which Google shows more often in Top Stories,
+  Discover, AI Overviews and AI Mode. Clicks are `share {medium: "google_favorite"}`. Under 20 clicks by 1 March 2027: take it out.
+
+## 2027-01-01: Members: one tap after sign-up, member buy clicks, and a question for the regulars
+
+Bill: "we need a better strategy for our users now that we have 1300 accounts", then "Go with all of this". Of 1,302 accounts 58% were active on
+one day only and 21% have anything saved; those with something saved came back more than twice as often (a link, not proof).
+
+- **One tap after sign-up.** The welcome toast offers the card they were just looking at ("Watch this price"), and the checklist's watch and "I own"
+  steps lead with their last three cards instead of an empty search box. Nothing recent: the most searched cards, as before. No new pop-up.
+- **Member buy clicks.** `/api/click?m=1` adds one to a daily `member` count when the page already knew the visitor was signed in
+  (`knownSignedIn`): a subset like `checkout`, never added to the networks, never whose, and no session is read for it. On /admin/growth.
+  Dex and MTG send `buy_member {k, placement}` to Vercel instead: they have no counter here.
+- **The regulars.** After today's check-in, someone with a five-day streak or 50 points sees "What should we build next?" in the day bar, until they
+  open it. Their answers carry the page `/feedback/regular`.
+- **Not doing:** emails to quiet accounts, rewards for affiliate clicks.
+- Read at the end of February: half of new accounts save something (21% now), 250 active in a week (162 now). `tests/member-plan.test.ts`.

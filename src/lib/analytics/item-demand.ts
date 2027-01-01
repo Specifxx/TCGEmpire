@@ -42,6 +42,8 @@ export const DEMAND_ROUTES: Record<string, string[]> = {
   gundam: ["/card/[slug]", "/kit/[slug]"],
   lorcana: ["/card/[slug]"],
   cyberpunk: ["/card/[slug]"],
+  fab: ["/card/[slug]"],
+  swu: ["/card/[slug]"],
   bandai: ["/card/[slug]"],
   figure: ["/figure/[slug]"],
   ky: ["/product/[slug]"],

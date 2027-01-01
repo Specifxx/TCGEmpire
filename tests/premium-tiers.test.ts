@@ -11,6 +11,7 @@ import {
   effectiveTier,
   grantPremiumDays,
 } from "../src/lib/premium";
+import { silverRisen } from "../src/lib/plans";
 import { TIER_COMPARISON } from "../src/components/TierComparisonTable";
 import { PLUS_ON_SALE, PLUS_PRICE_AMOUNT, PLUS_ANNUAL_AMOUNT, PREMIUM_PRICE_AMOUNT, PREMIUM_ANNUAL_AMOUNT, annualSavingPct, premiumFromLine, premiumEffectiveMonthly, premiumMoneyNum } from "../src/lib/site";
 import { FREE_TARGET_ALERT_LIMIT, PLUS_TARGET_ALERT_LIMIT, targetAlertLimit } from "../src/lib/alert-limits";
@@ -344,12 +345,13 @@ test("a plan switch quotes the price the route will charge, in the subscriber's 
   // The upgrade/downgrade routes keep the subscription's interval
   // (priceIdFor(target, interval)), so an annual member moving tiers is billed
   // the target tier's YEARLY price.
-  // (2026-09-26 prices.)
-  assert.equal(planSwitchPriceLabel("premium", "year"), "$49.99/yr");
+  // ($7.79 / $64.99 from 1 March 2027.)
+  const [mo, yr] = silverRisen() ? ["$7.79/month", "$64.99/yr"] : ["$5.99/month", "$49.99/yr"];
+  assert.equal(planSwitchPriceLabel("premium", "year"), yr);
   assert.equal(planSwitchPriceLabel("plus", "year"), "$23.99/yr");
-  assert.equal(planSwitchPriceLabel("premium", "month"), "$5.99/month");
-  assert.equal(planSwitchPriceLabel("premium", null), "$5.99/month", "unknown interval: the monthly price, the checkout default");
-  assert.equal(planSwitchPriceLabel("premium", "year", false), "$5.99/month", "no annual price for the target: priceIdFor falls back to monthly, and so does the quote");
+  assert.equal(planSwitchPriceLabel("premium", "month"), mo);
+  assert.equal(planSwitchPriceLabel("premium", null), mo, "unknown interval: the monthly price, the checkout default");
+  assert.equal(planSwitchPriceLabel("premium", "year", false), mo, "no annual price for the target: priceIdFor falls back to monthly, and so does the quote");
   for (const f of ["src/components/SubscriptionActions.tsx", "src/components/PremiumButton.tsx", "src/app/dashboard/page.tsx"]) {
     assert.match(read(f), /planSwitchPriceLabel\("premium", /, `${f} must quote the upgrade through planSwitchPriceLabel`);
   }
@@ -442,13 +444,15 @@ test("Plus's display prices and helpers are real and match the decided figures",
   assert.equal(premiumFromLine("plus"), "from $2.00/mo billed yearly, or $2.99/month month-to-month");
 });
 
-test("Premium's display prices and helpers match the 1 January 2027 figures ($5.99 / $49.99)", () => {
-  assert.equal(PREMIUM_PRICE_AMOUNT, "$5.99", "$5.99 since 1 January 2027 ($4.99 from 2026-11-05)");
-  assert.equal(PREMIUM_ANNUAL_AMOUNT, "$49.99");
-  // $49.99 vs 12 × $5.99 = $71.88: a 30% saving.
+test("Premium's display prices and helpers match the decided figures ($5.99 / $49.99; $7.79 / $64.99 from 1 March 2027)", () => {
+  const risen = silverRisen();
+  const [mo, yr, each] = risen ? ["$7.79", "$64.99", "$5.42"] : ["$5.99", "$49.99", "$4.17"];
+  assert.equal(PREMIUM_PRICE_AMOUNT, mo);
+  assert.equal(PREMIUM_ANNUAL_AMOUNT, yr);
+  // $49.99 against 12 × $5.99 = $71.88 saves 30%; $64.99 against $93.48 saves 30%.
   assert.equal(annualSavingPct("premium"), 30);
-  assert.equal(premiumEffectiveMonthly("premium"), "$4.17");
-  assert.equal(premiumFromLine("premium"), "from $4.17/mo billed yearly, or $5.99/month month-to-month");
+  assert.equal(premiumEffectiveMonthly("premium"), each);
+  assert.equal(premiumFromLine("premium"), `from ${each}/mo billed yearly, or ${mo}/month month-to-month`);
   // The two tiers must never cost the same: Plus is the cheaper one.
   assert.ok(premiumMoneyNum(PLUS_PRICE_AMOUNT) < premiumMoneyNum(PREMIUM_PRICE_AMOUNT));
   assert.ok(premiumMoneyNum(PLUS_ANNUAL_AMOUNT) < premiumMoneyNum(PREMIUM_ANNUAL_AMOUNT));

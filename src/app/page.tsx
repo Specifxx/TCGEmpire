@@ -14,6 +14,7 @@ import { boxingPush } from "@/lib/boxing-push";
 import { CinematicHero } from "@/components/home/CinematicHero";
 import { DayBar } from "@/components/plans/DayBar";
 import { FlagshipSisters } from "@/components/home/FlagshipSisters";
+import { LegacyAlertRow } from "@/components/LegacyAlertRow";
 import { HomeSections } from "@/components/home/HomeSections";
 import { HomeFeaturedListing } from "@/components/home/HomeFeaturedListing";
 import { getHomeBoxLine } from "@/lib/home-box-load";
@@ -376,6 +377,8 @@ export default async function HomePage() {
 
       {/* One section of moving prices (owner, 2026-12-28; HomeMoving.tsx), in place of the boxes shelf, Today's Top Deals and the Premium block. */}
       <HomeMoving dealsByCountry={topDealsByCountry} casesByCountry={casesByCountry} />
+
+      <LegacyAlertRow source="home" className="mt-8" />
 
       {/* The newest guides and posts with their photos, high on the page again (owner, 2026-12-20: "very easily accessible"). */}
       <HomeReads />

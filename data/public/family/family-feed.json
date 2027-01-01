@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "rift",
- "generatedAt": "2027-01-01T01:34:59.464Z",
+ "generatedAt": "2027-01-01T17:05:00.409Z",
  "links": {
   "US": {
    "deals": "https://riftcompare.com/black-friday",
@@ -100,20 +100,6 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "AU",
-   "title": "Riftbound Unleashed Champion Deck (Vex)",
-   "url": "https://riftcompare.com/sealed?q=Riftbound%20Unleashed%20Champion%20Deck%20(Vex)",
-   "cents": 2900,
-   "currency": "AUD",
-   "store": "Raptor Games",
-   "image": "https://cdn.shopify.com/s/files/1/0602/7021/5324/files/lol_riftbound-s3-render-championdeck-vex-right.jpg?v=1765954713",
-   "refCents": 4000,
-   "refLabel": "median store price",
-   "savingPct": 28
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "AU",
    "title": "Riftbound Origins Champion Deck (Jinx)",
    "url": "https://riftcompare.com/sealed?q=Riftbound%20Origins%20Champion%20Deck%20(Jinx)",
    "cents": 3000,
@@ -121,6 +107,20 @@
    "store": "Troll Aus Melbourne",
    "image": "https://cdn.shopify.com/s/files/1/0697/0700/6137/files/WebsiteImageTemplate_405.png?v=1762476602",
    "refCents": 3999,
+   "refLabel": "median store price",
+   "savingPct": 25
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "AU",
+   "title": "Riftbound Origins Champion Deck (Lee Sin)",
+   "url": "https://riftcompare.com/sealed?q=Riftbound%20Origins%20Champion%20Deck%20(Lee%20Sin)",
+   "cents": 3000,
+   "currency": "AUD",
+   "store": "Troll Aus Melbourne",
+   "image": "https://cdn.shopify.com/s/files/1/0697/0700/6137/files/WebsiteImageTemplate_404.png?v=1762476524",
+   "refCents": 3997,
    "refLabel": "median store price",
    "savingPct": 25
   },
@@ -208,20 +208,6 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "CA",
-   "title": "Riftbound Spirit Forged Champion Deck (Rumble)",
-   "url": "https://riftcompare.com/sealed?q=Riftbound%20Spirit%20Forged%20Champion%20Deck%20(Rumble)",
-   "cents": 1899,
-   "currency": "CAD",
-   "store": "Fantasy Forged",
-   "image": "https://cdn.shopify.com/s/files/1/0549/9876/1695/files/i22_5bc1e35a-a97f-474c-97b0-63d3b6928526.png?v=1789756715",
-   "refCents": 2999,
-   "refLabel": "median store price",
-   "savingPct": 37
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "CA",
    "title": "Riftbound Radiance Pre-Rift Kit",
    "url": "https://riftcompare.com/sealed?q=Riftbound%20Radiance%20Pre-Rift%20Kit",
    "cents": 2499,
@@ -231,6 +217,20 @@
    "refCents": 3997,
    "refLabel": "median store price",
    "savingPct": 37
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "CA",
+   "title": "Riftbound Origins Champion Deck (Lee Sin)",
+   "url": "https://riftcompare.com/sealed?q=Riftbound%20Origins%20Champion%20Deck%20(Lee%20Sin)",
+   "cents": 2899,
+   "currency": "CAD",
+   "store": "Enter the Battlefield",
+   "image": "https://cdn.shopify.com/s/files/1/0496/0098/7297/files/raw_c57a235e-7f6e-4697-b56d-2b98bec803a5.png?v=1746227150",
+   "refCents": 4497,
+   "refLabel": "median store price",
+   "savingPct": 36
   },
   {
    "kind": "preorder",
@@ -422,20 +422,6 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "UK",
-   "title": "Riftbound Radiance Booster Box",
-   "url": "https://riftcompare.com/sealed?q=Riftbound%20Radiance%20Booster%20Box",
-   "cents": 6500,
-   "currency": "GBP",
-   "store": "Mox in the Hole",
-   "image": "https://cdn.shopify.com/s/files/1/0550/7248/9648/files/UVSRB05BD01EN_BOX_cover_eadf.avif?v=1783705571",
-   "refCents": 9999,
-   "refLabel": "median store price",
-   "savingPct": 35
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "UK",
    "title": "Riftbound Vendetta Bundle",
    "url": "https://riftcompare.com/sealed?q=Riftbound%20Vendetta%20Bundle",
    "cents": 2000,
@@ -487,6 +473,20 @@
    "refCents": 1999,
    "refLabel": "median store price",
    "savingPct": 25
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "UK",
+   "title": "Riftbound Radiance Booster Box",
+   "url": "https://riftcompare.com/sealed?q=Riftbound%20Radiance%20Booster%20Box",
+   "cents": 7499,
+   "currency": "GBP",
+   "store": "Impact League TCG",
+   "image": "https://cdn.shopify.com/s/files/1/0936/9020/0410/files/radianceboosterdisplay.jpg?v=1792755151",
+   "refCents": 9750,
+   "refLabel": "median store price",
+   "savingPct": 23
   },
   {
    "kind": "preorder",

@@ -161,6 +161,7 @@ export async function loadGrowth(): Promise<{ series: Series[]; earningsBySource
     out.push(series("clicks-amazon", "Amazon link clicks", "count", "Counted apart from the stores since 8 Nov 2026 (before that they were in the store clicks).", days, get("amazon")));
     out.push(series("clicks-store", "Store link clicks", "count", note, days, get("store")));
     out.push(series("clicks-checkout", "Store clicks that opened checkout", "count", "Part of the store clicks above: the link put the item in the store's cart (since 6 Nov 2026).", days, get("checkout")));
+    out.push(series("clicks-member", "Buy clicks by members", "count", "Part of the clicks above: the visitor was signed in (since 1 Jan 2027). A count, never whose.", days, get("member")));
   } catch {
     errors.push("Clicks: could not read the click counters.");
   }

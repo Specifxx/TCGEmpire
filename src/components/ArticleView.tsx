@@ -31,6 +31,7 @@ import { AnswerBox } from "./AnswerBox";
 import { ArticleToc } from "./ArticleToc";
 import { ArticleFaq } from "./ArticleFaq";
 import { ArticleShare } from "./ArticleShare";
+import { GoogleFavorite } from "./GoogleFavorite";
 import { CopyCredit } from "./CopyCredit";
 import { ArticleTopValue } from "./ArticleTopValue";
 import { GuideSetBox } from "./GuideSetBox";
@@ -43,6 +44,7 @@ import { ScrollDepthTracker } from "./ScrollDepthTracker";
 import { ArticleSignupCta } from "./ArticleSignupCta";
 import { carriesRadiancePreorderCta, isBeforeRadianceRelease, RADIANCE_CALLOUT_SLUGS } from "@/lib/sets/radiance";
 import { RadiancePreorderCta } from "./RadiancePreorderCta";
+import { LegacyAlertRow } from "./LegacyAlertRow";
 import { LegacyPreorderCta } from "./LegacyPreorderCta";
 import { LEGACY_SET_CODE, carriesLegacyPreorderCta, isBeforeLegacyRelease } from "@/lib/sets/legacy";
 import { BanListTable } from "./BanListTable";
@@ -647,7 +649,10 @@ export async function ArticleView({ article }: { article: Article }) {
               <Fragment key={i}>
                 {intro.trim() ? <Markdown content={intro} cards={cards} /> : null}
                 {legacyCta && <LegacyPreorderCta placement="intro" page={isGuide ? "/guides" : "/blog"} />}
-                {chaseCards.length ? (
+                {/* A Legacy post asks for one email, the one its reader has a use for; the weekly one is asked for at the end (2027-01-01). */}
+                {legacyCta ? (
+                  <LegacyAlertRow source="article_top" className="not-prose my-6" />
+                ) : chaseCards.length ? (
                   <ChaseWatchCta cards={chaseCards} released={!radianceSeason} className="my-6" />
                 ) : (
                   <ArticleSignupCta placement="article_intro" radianceSeason={radianceSeason} legacySeason={legacySeason} />
@@ -954,6 +959,7 @@ export async function ArticleView({ article }: { article: Article }) {
 
       <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-ink-800 pt-4">
         <ArticleShare url={articleUrl} title={article.title} />
+        <GoogleFavorite />
         <Link href={backHref} className="text-sm text-slate-400 hover:text-white">
           ← {backLabel}
         </Link>

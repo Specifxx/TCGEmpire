@@ -23,6 +23,21 @@ async function safe<T>(label: string, f: () => Promise<T>): Promise<T | string> 
   }
 }
 
+/**
+ * Addresses holding an alert or a collection on a sister site, or an alert set by email alone. Kept by address, not account id, so until
+ * 1 Jan 2027 this census read every Dex and MTG member with an alert as having "set up nothing".
+ */
+async function savedEmails(): Promise<Set<string>> {
+  const [sister, stash, price, sealed] = await Promise.all([
+    prisma.sisterAlert.groupBy({ by: ["email"] }),
+    prisma.sisterStash.findMany({ select: { email: true, items: true } }),
+    prisma.priceAlert.groupBy({ by: ["email"] }),
+    prisma.sealedWatch.groupBy({ by: ["email"] }),
+  ]);
+  const kept = stash.filter((x) => Array.isArray(x.items) && x.items.length > 0);
+  return new Set([...sister, ...kept, ...price, ...sealed].map((x) => x.email.toLowerCase()));
+}
+
 async function main() {
   const real = NOT_SEED_WHERE;
   const u = (extra: object) => prisma.user.count({ where: { AND: [real, extra] } });
@@ -147,8 +162,9 @@ async function main() {
   const drivers = await safe("drivers", async () => {
     const rows = await prisma.user.findMany({
       where: { AND: [real, { createdAt: { gte: ago(120), lt: ago(8) } }] },
-      select: { id: true, createdAt: true, lastActiveAt: true, activeDays: true, signupSource: true, emailVerified: true, premiumUntil: true },
+      select: { id: true, email: true, createdAt: true, lastActiveAt: true, activeDays: true, signupSource: true, emailVerified: true, premiumUntil: true },
     });
+    const saved = await savedEmails();
     const ids = rows.map((r) => r.id);
     const [alerts, coll, sealed, deck] = await Promise.all([
       prisma.priceAlert.groupBy({ by: ["userId"], where: { userId: { in: ids } }, _count: true }),
@@ -170,7 +186,7 @@ async function main() {
     };
     for (const r of rows) {
       add("all", r);
-      const any = A.has(r.id) || C.has(r.id) || S.has(r.id) || D.has(r.id);
+      const any = A.has(r.id) || C.has(r.id) || S.has(r.id) || D.has(r.id) || saved.has(r.email.toLowerCase());
       add(any ? "setUpSomething" : "setUpNothing", r);
       add(A.has(r.id) ? "watchlistOrAlert:yes" : "watchlistOrAlert:no", r);
       if (A.has(r.id)) add(notified.has(r.id) ? "alertEverFired:yes" : "alertEverFired:no", r);
@@ -187,6 +203,57 @@ async function main() {
     return Object.fromEntries(Object.entries(seg).filter(([, v]) => v.n >= 5).map(([k, v]) => [k, fmt(v)]));
   });
   out["drivers.signups8to120d"] = drivers;
+
+  // Every account, by whether it has anything saved (any site): how many used a site in the last 7 and 30 days, how many were only
+  // ever here on one day, and the same by sign-up week and by the site they joined on (2027-01-01 member strategy).
+  out["members"] = await safe("members", async () => {
+    const [rows, saved, cc, dw, gw] = await Promise.all([
+      prisma.user.findMany({ where: real, select: { id: true, email: true, createdAt: true, lastActiveAt: true, activeDays: true, signupSource: true } }),
+      savedEmails(),
+      prisma.collectionCard.groupBy({ by: ["userId"] }),
+      prisma.deckWatch.groupBy({ by: ["userId"] }),
+      prisma.giveawayEntry.groupBy({ by: ["userId"] }),
+    ]);
+    const ids = new Set([...cc, ...dw].map((x) => x.userId));
+    const entered = new Set(gw.map((x) => x.userId));
+    const has = (r: (typeof rows)[number]) => ids.has(r.id) || saved.has(r.email.toLowerCase());
+    const line = (x: typeof rows) => {
+      const a = (d: number) => x.filter((r) => r.lastActiveAt && r.lastActiveAt >= ago(d)).length;
+      const back = x.filter((r) => r.lastActiveAt && r.lastActiveAt.getTime() - r.createdAt.getTime() >= 7 * DAY).length;
+      return `n=${x.length} saved=${x.filter(has).length} active7=${a(7)} active30=${a(30)} back7=${back} oneDay=${x.filter((r) => r.activeDays <= 1).length} days5=${x.filter((r) => r.activeDays >= 5).length}`;
+    };
+    const site = (r: (typeof rows)[number]) => /^sister:([a-z]+)/.exec(r.signupSource ?? "")?.[1] ?? "rift";
+    const res: Record<string, string> = { all: line(rows), saved: line(rows.filter(has)), nothing: line(rows.filter((r) => !has(r))) };
+    const old = rows.filter((r) => r.createdAt < ago(8) && r.createdAt >= ago(120));
+    res["8-120d saved"] = line(old.filter(has));
+    res["8-120d nothing"] = line(old.filter((r) => !has(r)));
+    for (const g of [true, false]) res[`entered giveaway ${g}`] = line(rows.filter((r) => entered.has(r.id) === g));
+    for (const k of ["rift", "dex", "mtg"]) {
+      res[`joined on ${k}`] = line(rows.filter((r) => site(r) === k));
+      res[`joined on ${k}, 8-120d saved`] = line(old.filter((r) => site(r) === k && has(r)));
+      res[`joined on ${k}, 8-120d nothing`] = line(old.filter((r) => site(r) === k && !has(r)));
+    }
+    for (let w = 0; w < 8; w++) {
+      const wk = rows.filter((r) => r.createdAt < ago(7 * w) && r.createdAt >= ago(7 * (w + 1)));
+      res[`joined ${w}-${w + 1}w ago`] = line(wk);
+      for (const k of ["rift", "dex", "mtg"]) if (w < 3) res[`joined ${w}-${w + 1}w ago on ${k}`] = line(wk.filter((r) => site(r) === k));
+    }
+    return res as never;
+  });
+
+  // Member points (2026-12-30): people checking in per day, how many keep it up, and free Premium days claimed.
+  out["loyalty"] = await safe("loyalty", async () => {
+    const days = await prisma.loyaltyDay.findMany({ where: { createdAt: { gte: ago(21) } }, select: { userId: true, day: true, site: true } });
+    const byDay: Record<string, number> = {}, bySite: Record<string, number> = {}, byUser = new Map<string, number>();
+    for (const d of days) {
+      byDay[d.day] = (byDay[d.day] ?? 0) + 1;
+      bySite[d.site] = (bySite[d.site] ?? 0) + 1;
+      byUser.set(d.userId, (byUser.get(d.userId) ?? 0) + 1);
+    }
+    const n = (k: number) => [...byUser.values()].filter((x) => x >= k).length;
+    return { byDay: Object.fromEntries(Object.entries(byDay).sort()), bySite, people21d: byUser.size, days2: n(2), days5: n(5), days10: n(10), claimed: await prisma.loyaltyRedemption.count() } as never;
+  });
+  out["push.bySite"] = await safe("push", () => prisma.webPushSubscription.groupBy({ by: ["site"], _count: true }) as never);
 
   // Lever 3, the weekly watched-cards email (lib/watch-digest.ts, 2026-11-18): accounts that watch a card, by arm (offer =
   // shown the opt-in on /watching, control = never). Active in the last 7 and 14 days, and opt-ins and sends.

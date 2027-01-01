@@ -1,6 +1,6 @@
 name: Premium rise prices
 
-# Creates the US$5.99 / US$49.99 Premium Prices for the 1 Jan 2027 rise (scripts/premium-rise-prices.ts).
+# Creates the US$7.79 / US$64.99 Silver Prices for the 1 March 2027 rise (scripts/premium-rise-prices.ts).
 # Dispatch only. Idempotent; creates Prices, changes no subscription and turns nothing live.
 
 on:

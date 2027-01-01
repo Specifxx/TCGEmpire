@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { silverPrice, silverRisen } from "../src/lib/plans";
 import { FOUNDER_SEATS, LIFETIME_UNTIL, OPEN_PASSES, PASSES, PASS_TEST, passArm, passOffersFor, passTestOpen, passUntil, parsePassKind, premiumSource, publicPassOffers } from "../src/lib/premium-pass";
 import { passSessionParams } from "../src/lib/premium-pass-server";
 
@@ -16,22 +17,23 @@ const old = mid - 30 * DAY;
 const base = { createdAt: old, onSubscription: false, lifetime: false, founderSold: 0, now: mid };
 const kinds = (o: Partial<typeof base> & { userId: string }) => passOffersFor({ ...base, ...o }).map((x) => x.kind);
 
-test("the prices are fixed in code: Day US$0.99, Week US$2.99, Month US$6.99, Founder US$99 in its 7-21 Dec test", () => {
+test("the prices are fixed in code: Day US$0.99, Week US$2.99, Month US$6.99 ($8.99 from 1 March 2027), Founder US$99 in its 7-21 Dec test", () => {
   assert.equal(new Date(PASS_TEST.start).toISOString(), "2026-12-07T00:00:00.000Z");
   assert.equal(new Date(PASS_TEST.end).toISOString(), "2026-12-21T00:00:00.000Z");
   assert.equal(passTestOpen(PASS_TEST.end), false);
-  assert.deepEqual([PASSES.day.cents, PASSES.week.cents, PASSES.month.cents, PASSES.founder.cents], [99, 299, 699, 9900]);
+  assert.deepEqual([PASSES.day.cents, PASSES.week.cents, PASSES.month.cents, PASSES.founder.cents], [99, 299, silverRisen() ? 899 : 699, 9900]);
   assert.deepEqual([PASSES.day.days, PASSES.week.days, PASSES.month.days], [1, 7, 30]);
   assert.equal(FOUNDER_SEATS, 100);
   for (const f of ["src/lib/premium-pass.ts", "src/lib/premium-pass-server.ts"]) assert.ok(!readFileSync(f, "utf8").includes("process.env"), f);
 });
 
 test("a pass costs more per day than the plan it sits beside, and never more than a month of the plan for a day", () => {
-  const monthlyPerDay = 499 / 30;
-  const yearlyPerDay = 3999 / 365;
+  const silver = silverPrice();
+  const monthlyPerDay = (silver.month * 100) / 30;
+  const yearlyPerDay = (silver.year * 100) / 365;
   for (const k of OPEN_PASSES) assert.ok(PASSES[k].cents / (PASSES[k].days as number) > monthlyPerDay, k);
-  assert.ok(PASSES.day.cents / yearlyPerDay > 9);
-  assert.ok(PASSES.month.cents > 499, "a one-off month costs more than a month of the subscription");
+  assert.ok(PASSES.day.cents / yearlyPerDay > 5);
+  assert.ok(PASSES.month.cents > silver.month * 100, "a one-off month costs more than a month of the subscription");
   assert.ok(PASSES.day.cents >= 50, "Stripe's minimum charge");
 });
 

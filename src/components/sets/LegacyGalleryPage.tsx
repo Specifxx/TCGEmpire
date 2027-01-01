@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { LaunchGallery } from "@/components/launch-gallery/LaunchGallery";
 import { LegacyPreorderCta } from "@/components/LegacyPreorderCta";
+import { LegacyAlertRow } from "@/components/LegacyAlertRow";
 import { LegacyPreorderShelf } from "@/components/LegacyPreorderShelf";
 import { RelatedGuides } from "@/components/RelatedGuides";
 import { DOMAINS } from "@/lib/constants";
@@ -110,7 +111,12 @@ export function LegacyGalleryPage({ gallery }: { gallery: LegacyGallery }) {
           colourLabel="Domain"
           swatches={SWATCHES}
           altSuffix="Riftbound Legacy card"
-          inset={isBeforeLegacyRelease() ? <LegacyPreorderCta placement="top" page={LEGACY_GALLERY_PATH} pageType="gallery" surface="gallery_box_rows" /> : undefined}
+          inset={isBeforeLegacyRelease() ? (
+            <>
+              <LegacyPreorderCta placement="top" page={LEGACY_GALLERY_PATH} pageType="gallery" surface="gallery_box_rows" />
+              <LegacyAlertRow source="gallery" className="mt-4" />
+            </>
+          ) : undefined}
         />
       </section>
 

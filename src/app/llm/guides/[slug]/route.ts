@@ -1,4 +1,5 @@
-import { draftNoindexHeaders, getArticle } from "@/lib/articles";
+import { draftNoindexHeaders } from "@/lib/articles";
+import { getLiveArticle } from "@/lib/fast-news/live";
 import { SITE_URL } from "@/lib/site";
 
 // Clean markdown version of a GUIDE for AI agents — the counterpart to
@@ -15,7 +16,7 @@ import { SITE_URL } from "@/lib/site";
 export const revalidate = 86400;
 
 export async function GET(_req: Request, { params }: { params: { slug: string } }) {
-  const post = getArticle(params.slug);
+  const post = await getLiveArticle(params.slug);
   if (!post || post.category !== "guide") {
     return new Response("Not found\n", { status: 404, headers: { "Content-Type": "text/markdown; charset=utf-8" } });
   }

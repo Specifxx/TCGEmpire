@@ -242,6 +242,9 @@ longer lands on its entry.
 - **Four plans: Bronze (free), Silver, Gold, Diamond (owner, 2026-12-25):** Silver is the old Premium at its old price; Gold US$9.99 / 79.99 adds nine
   market tools; Diamond US$79.99 / 799.99 is for stores. Levels come from `lib/plan-level.ts`; the tools use only our own store prices and store counts.
   [2026-12-25](../DECISIONS.md#2026-12-25-bronze-silver-gold-and-diamond)
+- **Silver rises 30% to US$7.79 / 64.99 for new members on 1 March 2027, 00:00 Sydney (owner, 2027-01-01):** by the clock (`RISE_AT`, `lib/plans.ts`), Month Pass
+  US$8.99 with it; said on pages now, with what waiting costs and that new members' price goes up every three months (1 June, 1 September, 1 December next: keep it
+  true); members keep their price. US$5.99 / 49.99 until then. [2027-01-01](../DECISIONS.md#2027-01-01-the-march-rise-is-30-and-it-is-said-now-with-what-waiting-costs-owner)
 - **20% off the first year of a new Silver or Gold plan until 10 January 2027 (owner, 2027-01-01):** one Stripe coupon, ends by itself
   (`lib/premium-sale.ts`, the same file on every site). [2027-01-01](../DECISIONS.md#2027-01-01-20-off-the-first-year-of-premium-until-10-january-owner)
 - **Premium looks quiet (owner, 2026-12-28: "more subtle and the same vibe as mtgstocks"):** plain text in the header, a short list of names, flat
@@ -249,7 +252,7 @@ longer lands on its entry.
 
 - **Traffic first (owner, 2026-12-11):** growth work goes to DexCompare, MTG Compare and RiftCompare (hooks: Rip the Box,
   TCG Prices); every other site is on autopilot (imports and fixes only) until 18 Jan 2027; Premium price and features frozen
-  until May 2027 (except where the owner asks: 16 and 22 Dec); at most one bold A/B test per focus site at a time. [2026-12-11](../DECISIONS.md#L27827)
+  until May 2027 (except where the owner asks: 16 and 22 Dec, 1 Jan); at most one bold A/B test per focus site at a time. [2026-12-11](../DECISIONS.md#L27827)
 - **A/B tests: cut a losing arm early (owner, 2026-12-20):** every running test, from its 2nd day: a variant 20%+ under the control on a
   money metric (first goal, guard, paid, buy) at p < 0.01 with 40+ control hits is switched off that day; the control is the answer;
   ops check `ab:cuts` emails the owner. [2026-12-20](../DECISIONS.md#2026-12-20-ab-tests-a-losing-arm-is-cut-early-every-test-every-read-owner)
@@ -845,6 +848,9 @@ longer lands on its entry.
   (`/blog/riftbound-legacy-signature-cards`) reads the same log: a star in the number makes a card a Signature.
   [2026-12-22](../DECISIONS.md#2026-12-22-legacy-previews-the-spoilers-post-opens-with-the-cards-and-a-reveal-is-live-in-minutes) ·
   [2026-12-22](../DECISIONS.md#2026-12-22-legacy-has-its-signature-page-before-the-first-preview-and-the-page-fills-itself)
+- **Riot's bans and official Legacy cards publish themselves (2027-01-01):** `fast-news-watch.yml` reads Riot all day, commits
+  `src/lib/fast-news/data/` and refreshes the ban guide, the wave's own post and the Legacy gallery. Bans by hand go in `HAND_BANNED_CARDS`; runbook `docs/fast-news.md`.
+  [2027-01-01](../DECISIONS.md#2027-01-01-riots-ban-posts-and-official-legacy-reveals-publish-themselves-owner)
 - **Radiance is released (2026-10-22):** RAD is no longer `comingSoon` (Legacy
   is, since 10-25); RAD is `recentlyReleased`. Every release check uses `streetDateStartMs()` (midnight
   AEDT on the street date), never midnight UTC. `/radiance-preorders` stays live

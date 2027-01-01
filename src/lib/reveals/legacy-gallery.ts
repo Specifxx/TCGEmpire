@@ -19,7 +19,7 @@ const plain = (text: string | null | undefined) => (text ? rulesParts(text).map(
 export function officialCard(i: RevealItem): LaunchCard {
   const { entry, facts, tile } = i;
   const hosted = entry.image.startsWith("/legacy-spoilers/");
-  const img = hosted ? revealImageSrc(entry) : (tile && cardImageSrc(tile)) || entry.image;
+  const img = hosted ? revealImageSrc(entry) : (tile && cardImageSrc(tile)) || revealImageSrc(entry, "thumb");
   const kind = printKind(i.collectorNumber);
   const domains = entry.domains ?? (facts?.domain && facts.domain !== "Colorless" ? [facts.domain] : []);
   return {
@@ -39,7 +39,7 @@ export function officialCard(i: RevealItem): LaunchCard {
     colours: domains,
     kind: kind === "basic" && !/^R/i.test(i.collectorNumber) ? "Token" : (facts?.type ?? undefined),
     img,
-    full: hosted ? revealImageSrc(entry, "hd") : img,
+    full: hosted || !tile ? revealImageSrc(entry, "hd") : img,
     ...(tile ? { href: cardHref(tile), hrefLabel: "Card page and every printing" } : {}),
     credit: `Shown by ${entry.shownBy}${entry.imageVia ? `, picture via ${entry.imageVia.name}` : ""}`,
     creditUrl: entry.source.url,

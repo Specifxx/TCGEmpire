@@ -10,6 +10,11 @@
 // The action text is written to be pasted to Claude: the owner's way of fixing things
 // is to say what is wrong in a sentence, not to read a runbook.
 import { STORE_PARTNER_DEALS, codesNeedingRecheck } from "../store-partner-deals";
+import { HAND_UPDATED } from "../banlist";
+import { mergeGallery, parseGallery } from "../fast-news/gallery";
+import { isBanHeadline } from "../fast-news/parse-ban";
+import { galleryOf, newsItems } from "../fast-news/riot-pages";
+import { isBeforeLegacyRelease, LEGACY_SET_CODE } from "../sets/legacy";
 import type { CheckResult, Severity, OpsArea } from "./types";
 import type { OpsDeps } from "./deps";
 import { SITE } from "./deps";
@@ -559,6 +564,7 @@ export const JOBS: { file: string; title: string; staleH: number; scheduledSince
   // Weekly (2026-11-18): every priced TCGplayer single has a card page, prices fresh, pages fast (scripts/coverage-audit.ts).
   // Every two days (2026-11-18): a set's revealed cards from Riot's gallery, a no-op outside reveal season.
   { file: "set-reveals.yml", title: "New-set reveals job", staleH: 60, scheduledSince: "2026-11-19T05:37:00Z" },
+  { file: "fast-news-watch.yml", title: "Fast news watch (Riot bans and reveals)", staleH: 30, scheduledSince: "2027-01-02T00:00:00Z" },
   { file: "coverage-audit.yml", title: "Riftbound coverage audit (weekly)", staleH: 200, scheduledSince: "2026-11-24T09:23:00Z" },
   // Weekly (2026-12-22): the public Hot 40 link Monday's Reddit post needs (/api/cron/hot-40, the hot-40 branch).
   { file: "hot-40.yml", title: "Hot 40 link job (weekly)", staleH: 200, scheduledSince: "2026-12-27T19:10:00Z" },
@@ -1762,6 +1768,61 @@ export async function bingSubmitCheck(d: OpsDeps): Promise<CheckResult> {
   return result(d, { id, area, title, severity: "ok", summary: `Pages in Bing: ${counts}. Sites under 25 get their best URLs submitted daily.` });
 }
 
+/**
+ * Riot's ban news and official Legacy reveals, compared with what our watcher published (fast-news-watch.yml, docs/fast-news.md).
+ * It reads Riot's pages itself, so it notices a watcher that stopped, a post it refused and a page whose shape changed alike. Two
+ * hours' grace, for the watcher reads at least every half hour (scripts/fast-news-watch.sh).
+ */
+export async function fastNewsCheck(d: OpsDeps): Promise<CheckResult> {
+  const id = "site:fast-news";
+  const area: OpsArea = "site";
+  const title = "Fast news from Riot";
+  const headers = { "User-Agent": "RiftCompareOpsMonitor/1.0 (+https://riftcompare.com)" };
+  const ours = async (file: string) => {
+    const r = await d.fetch(`https://raw.githubusercontent.com/Specifxx/TCGEmpire/main/src/lib/fast-news/data/${file}`, { headers });
+    if (!r.ok) throw new Error(`${file} on main answered HTTP ${r.status}`);
+    return r.json();
+  };
+  const page = async (path: string) => {
+    const r = await d.fetch(`https://playriftbound.com/en-us/${path}/`, { headers });
+    return r.ok ? r.text() : null;
+  };
+  const waves = ((await ours("bans.json")) as { waves: { url: string }[] }).waves;
+  const ignored = ((await ours("ignored.json")) as { ignore: { url: string }[] }).ignore;
+  const why = ((await ours("problems.json")) as { problems: { url: string; why: string }[] }).problems;
+  const news = await page("news");
+  if (!news) return unknown(d, id, area, title, "Riot's news page did not answer.");
+  const bad = (summary: string) =>
+    result(d, { id, area, title, severity: "crit", summary, action: 'Tell Claude: "a Riot news post is not on RiftCompare; follow docs/fast-news.md".' });
+
+  let posts;
+  try {
+    posts = newsItems(news);
+  } catch (e) {
+    return bad(`Riot's news page changed shape, so new bans are not picked up: ${msg(e)}.`);
+  }
+  const known = new Set([...waves, ...ignored].map((w) => w.url));
+  const missing = posts.filter((p) => isBanHeadline(p.title) && p.published.slice(0, 10) > HAND_UPDATED && !known.has(p.url) && hoursSince(new Date(p.published), d.now) > 2);
+  if (missing.length) {
+    return bad(`Not on the site: ${missing.map((m) => `"${m.title}" (${m.url}): ${why.find((w) => w.url === m.url)?.why ?? "the watcher has not read it"}`).join("; ")}.`);
+  }
+  if (isBeforeLegacyRelease(d.now)) {
+    const gallery = await page("card-gallery");
+    if (!gallery) return unknown(d, id, area, title, "Riot's card gallery did not answer.");
+    const held = parseGallery(await ours("legacy-gallery.json"));
+    let cards;
+    try {
+      cards = galleryOf(gallery);
+    } catch (e) {
+      return bad(`Riot's card gallery changed shape, so official Legacy cards are not picked up: ${msg(e)}.`);
+    }
+    // A few are normal just after a reveal; the watcher is at most a run behind.
+    const behind = mergeGallery(held, cards, LEGACY_SET_CODE, iso(d)).length - held.length;
+    if (behind > 5) return bad(`Riot's gallery shows ${behind} Legacy cards that ours does not have.`);
+  }
+  return result(d, { id, area, title, severity: "ok", summary: `Every Riot ban post since ${HAND_UPDATED} is on the site (${waves.length} read by the watcher), and its official Legacy cards match.` });
+}
+
 export async function runChecks(d: OpsDeps): Promise<CheckResult[]> {
   const out: CheckResult[] = [];
   const add = async (id: string, area: OpsArea, title: string, fn: () => Promise<CheckResult | CheckResult[]>) => out.push(...(await guarded(d, id, area, title, fn)));
@@ -1769,6 +1830,7 @@ export async function runChecks(d: OpsDeps): Promise<CheckResult[]> {
   await add("db:operational", "databases", "Main database answering", () => databaseReachable(d));
   await add("neon:operational", "databases", "Main database: monthly transfer", () => neonTransfer(d, "operational"));
   await add("neon:history", "databases", "History database: monthly transfer", () => neonTransfer(d, "history"));
+  await add("site:fast-news", "site", "Fast news from Riot", () => fastNewsCheck(d));
   await add("data:public-snapshot", "databases", "Safety-net copy of prices", async () => publicSnapshot(d));
 
   let token: string | null = null;

@@ -1,5 +1,6 @@
 "use client";
 
+import { knownSignedIn } from "@/lib/use-me";
 import { useEffect, type ReactNode } from "react";
 import { trackEvent } from "@/lib/analytics";
 import { isPaidLink, outboundRel } from "@/lib/affiliate";
@@ -322,6 +323,7 @@ export function OutboundLink({
     try {
       const q = new URLSearchParams({ r: retailer, c: country });
       if (isPaidLink(href)) q.set("paid", "1");
+      if (knownSignedIn()) q.set("m", "1");
       if (pageType) q.set("pg", pageType);
       if (positionInList) q.set("p", String(positionInList));
       if (price != null && cheapestPrice != null && cheapestPrice > 0) q.set("g", String(Math.round((price / cheapestPrice - 1) * 100)));

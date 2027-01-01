@@ -10,6 +10,8 @@
 //
 // Each section is built on demand by its own route (/sitemaps/<id>.xml), so a
 // request for one section never runs the other sections' queries.
+import { BANLIST_SLUG } from "@/lib/banlist";
+import { getWaveArticles } from "@/lib/fast-news/live";
 import { publicRead, routeRaw } from "./public-data/route";
 import { prisma } from "./db";
 import { cardHistoryLatestDay } from "./price-history-store";
@@ -607,7 +609,19 @@ async function content(): Promise<SitemapEntry[]> {
     priority: 0.7,
     lastModified: new Date(`${a.updated ?? a.date}T09:00:00+10:00`),
   }));
-  return [...articles, ...(await deckEntries())];
+  // A ban wave read since this release (lib/fast-news): its post, and the guide it changed.
+  const waves = await getWaveArticles().catch(() => []);
+  const newest = waves[0]?.date;
+  for (const a of articles) {
+    if (newest && a.url.endsWith(`/guides/${BANLIST_SLUG}`)) a.lastModified = new Date(Math.max(a.lastModified.getTime(), new Date(`${newest}T09:00:00+10:00`).getTime()));
+  }
+  const posts = waves.map((a) => ({
+    url: `${SITE_URL}/blog/${a.slug}`,
+    changeFrequency: "monthly" as const,
+    priority: 0.7,
+    lastModified: new Date(`${a.date}T09:00:00+10:00`),
+  }));
+  return [...posts, ...articles, ...(await deckEntries())];
 }
 
 // The public deck library (2026-09-26): /decks, every live published deck, and
