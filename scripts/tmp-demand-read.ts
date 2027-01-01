@@ -13,7 +13,7 @@ async function main() {
   const key = randomBytes(32), iv = randomBytes(12);
   const c = createCipheriv("aes-256-gcm", key, iv);
   const body = Buffer.concat([c.update(gzipSync(JSON.stringify(out))), c.final()]);
-  const pem = readFileSync("scripts/tmp-demand-read.pub.pem", "utf8");
+  const pem = readFileSync("scripts/tmp-demand-read.pub.txt", "utf8");
   writeFileSync("tmp-demand.enc.json", JSON.stringify({ k: publicEncrypt(pem, key).toString("base64"), iv: iv.toString("base64"), t: c.getAuthTag().toString("base64"), d: body.toString("base64") }));
   console.log("rows:", [...m.keys()].join(","));
 }
