@@ -1,6 +1,301 @@
 [
   {
     "domains": [
+      "ygocompare.com",
+      "ygocompare.vercel.app"
+    ],
+    "lastProd": "2026-12-31T23:53:46.297Z 6b8fb08 data: daily prices 2026-12-31 [deploy]",
+    "project": "ygocompare",
+    "id": "prj_Rc4pNHwfbnQ38cU2Az6WD9QbrT1X",
+    "firewallStatus": 200,
+    "enabled": true,
+    "aiBots": "-",
+    "botProtection": "-",
+    "botFilter": "-",
+    "attackMode": false,
+    "uaRules": [
+      {
+        "name": "Block scrapers",
+        "action": "deny",
+        "conditions": "[{\"conditions\":[{\"op\":\"re\",\"type\":\"user_agent\",\"value\":\"(Bytespider|bytespider|MJ12bot|mj12bot|DotBot|dotbot|PetalBot|petalbot|DataForSeoBot|dataforseobot|BLEXBot|blexbot|Barkrowler|barkrowler|SerpstatBot|serpstatbot|SeekportBot|seekportbot|ImagesiftBot|imagesiftbot|Timpibot|timpibot)\"}]}]"
+      },
+      {
+        "name": "AI crawlers: heavy paths only",
+        "action": "deny",
+        "conditions": "[{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\"value\":\"GPTBot\"},{\"op\":\"re\",\"type\":\"path\",\"value\":\"^/(api/|_next/image)\"}]},{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\"value\":\"Amazonbot\"},{\"op\":\"re\",\"type\":\"path\",\"value\":\"^/(api/|_next/image)\"}]},{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\""
+      }
+    ]
+  },
+  {
+    "domains": [
+      "gundamcompare.com",
+      "www.gundamcompare.com->gundamcompare.com",
+      "gundam-compare.vercel.app"
+    ],
+    "lastProd": "2026-12-31T23:46:45.924Z 38c1b53 data: daily prices 2026-12-31 [deploy]",
+    "project": "gundam-compare",
+    "id": "prj_0MtlaaCE7EU68JDITKkoe99HJdQK",
+    "firewallStatus": 200,
+    "enabled": true,
+    "aiBots": "-",
+    "botProtection": "-",
+    "botFilter": "-",
+    "attackMode": false,
+    "uaRules": [
+      {
+        "name": "Block scrapers",
+        "action": "deny",
+        "conditions": "[{\"conditions\":[{\"op\":\"re\",\"type\":\"user_agent\",\"value\":\"(Bytespider|bytespider|MJ12bot|mj12bot|DotBot|dotbot|PetalBot|petalbot|DataForSeoBot|dataforseobot|BLEXBot|blexbot|Barkrowler|barkrowler|SerpstatBot|serpstatbot|SeekportBot|seekportbot|ImagesiftBot|imagesiftbot|Timpibot|timpibot)\"}]}]"
+      },
+      {
+        "name": "AI crawlers: heavy paths only",
+        "action": "deny",
+        "conditions": "[{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\"value\":\"GPTBot\"},{\"op\":\"re\",\"type\":\"path\",\"value\":\"^/(api/|_next/image)\"}]},{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\"value\":\"Amazonbot\"},{\"op\":\"re\",\"type\":\"path\",\"value\":\"^/(api/|_next/image)\"}]},{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\""
+      }
+    ]
+  },
+  {
+    "domains": [
+      "tcgsinglesdb.com",
+      "tcgprices.app",
+      "tcgprices-sand.vercel.app"
+    ],
+    "lastProd": "2026-12-31T22:53:33.471Z 60328ab data: daily prices 2026-12-31 [deploy]",
+    "project": "tcgprices",
+    "id": "prj_auZ6GypWLqLj34JaTVHbSDNtgyfo",
+    "firewallStatus": 200,
+    "enabled": true,
+    "aiBots": "-",
+    "botProtection": "on:log",
+    "botFilter": "-",
+    "attackMode": false,
+    "uaRules": [
+      {
+        "name": "Deny ExaSearchBot",
+        "action": "deny",
+        "conditions": "[{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\"value\":\"ExaSearchBot\"}]}]"
+      },
+      {
+        "name": "Deny ExaSearchBot",
+        "action": "deny",
+        "conditions": "[{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\"value\":\"ExaSearchBot\"}]}]"
+      }
+    ]
+  },
+  {
+    "domains": [
+      "compareempire.com",
+      "www.compareempire.com->compareempire.com",
+      "compareempiretake2.vercel.app"
+    ],
+    "lastProd": "2026-12-31T01:26:06.093Z 6e034ed data: daily prices 2026-12-31 [deploy]",
+    "project": "compareempiretake2",
+    "id": "prj_AqAX5KSEjOYrAtuXeB4Gzm7WTu9O",
+    "firewallStatus": 200,
+    "enabled": true,
+    "aiBots": "-",
+    "botProtection": "-",
+    "botFilter": "-",
+    "attackMode": false,
+    "uaRules": [
+      {
+        "name": "Block scrapers",
+        "action": "deny",
+        "conditions": "[{\"conditions\":[{\"op\":\"re\",\"type\":\"user_agent\",\"value\":\"(Bytespider|bytespider|MJ12bot|mj12bot|DotBot|dotbot|PetalBot|petalbot|DataForSeoBot|dataforseobot|BLEXBot|blexbot|Barkrowler|barkrowler|SerpstatBot|serpstatbot|SeekportBot|seekportbot|ImagesiftBot|imagesiftbot|Timpibot|timpibot)\"}]}]"
+      },
+      {
+        "name": "AI crawlers: heavy paths only",
+        "action": "deny",
+        "conditions": "[{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\"value\":\"GPTBot\"},{\"op\":\"re\",\"type\":\"path\",\"value\":\"^/(api/|_next/image)\"}]},{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\"value\":\"Amazonbot\"},{\"op\":\"re\",\"type\":\"path\",\"value\":\"^/(api/|_next/image)\"}]},{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\""
+      }
+    ]
+  },
+  {
+    "domains": [
+      "brickcompare.app",
+      "brickcompare.vercel.app"
+    ],
+    "lastProd": "2026-12-31T22:03:43.607Z 250cd1b data: prices 2026-12-31T22:03Z [deploy]",
+    "project": "brickcompare",
+    "id": "prj_WtpIKSlpqz0yNoeiNF9ykpYqkpQ1",
+    "firewallStatus": 404,
+    "aiBots": "-",
+    "botProtection": "-",
+    "botFilter": "-",
+    "attackMode": false,
+    "uaRules": []
+  },
+  {
+    "domains": [
+      "www.mtgcompare.app->mtgcompare.app",
+      "mtgcompare.app",
+      "mtgcompare.vercel.app"
+    ],
+    "lastProd": "2026-12-31T01:56:38.620Z 838dffe MTG Compare data: 2026-12-31T01:56Z (sealed-import.yml run 5",
+    "project": "mtgcompare",
+    "id": "prj_fay7eVljU76NB9TAUVEKR0guKOn3",
+    "firewallStatus": 200,
+    "enabled": true,
+    "aiBots": "on:log",
+    "botProtection": "on:log",
+    "botFilter": "-",
+    "attackMode": false,
+    "uaRules": [
+      {
+        "name": "AI crawlers: heavy paths only",
+        "action": "deny",
+        "conditions": "[{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\"value\":\"GPTBot\"},{\"op\":\"re\",\"type\":\"path\",\"value\":\"^/(card-prices/[^/]+/[^/]+|api/|_next/image)\"}]},{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\"value\":\"Amazonbot\"},{\"op\":\"re\",\"type\":\"path\",\"value\":\"^/(card-prices/[^/]+/[^/]+|api/|_next/image)\"}]},"
+      },
+      {
+        "name": "Block scrapers",
+        "action": "deny",
+        "conditions": "[{\"conditions\":[{\"op\":\"re\",\"type\":\"user_agent\",\"value\":\"(Bytespider|bytespider|MJ12bot|mj12bot|DotBot|dotbot|PetalBot|petalbot|DataForSeoBot|dataforseobot|BLEXBot|blexbot|Barkrowler|barkrowler|SerpstatBot|serpstatbot|SeekportBot|seekportbot|ImagesiftBot|imagesiftbot|Timpibot|timpibot)\"}]}]"
+      }
+    ]
+  },
+  {
+    "domains": [
+      "www.pikacompare.com->pikacompare.com",
+      "pikacompare.com",
+      "pikacompare.vercel.app"
+    ],
+    "lastProd": "2026-12-31T02:07:11.957Z 8c17a6a DexCompare data: 2026-12-31T02:07Z (dexcompare-sealed-import",
+    "project": "pikacompare",
+    "id": "prj_F4QxKyoTJGz0uGYEwAugFF7OF3Qf",
+    "firewallStatus": 404,
+    "aiBots": "-",
+    "botProtection": "-",
+    "botFilter": "-",
+    "attackMode": false,
+    "uaRules": []
+  },
+  {
+    "domains": [
+      "www.dexcompare.io->dexcompare.io",
+      "dexcompare.io",
+      "dexcompare.app",
+      "www.dexcompare.app->dexcompare.app"
+    ],
+    "lastProd": "2026-12-31T02:07:11.867Z 8c17a6a DexCompare data: 2026-12-31T02:07Z (dexcompare-sealed-import",
+    "project": "dexcompare",
+    "id": "prj_xvK64IKlsjEZQuzGGNqgs3E3Rqad",
+    "firewallStatus": 200,
+    "enabled": true,
+    "aiBots": "-",
+    "botProtection": "on:log",
+    "botFilter": "-",
+    "attackMode": false,
+    "uaRules": [
+      {
+        "name": "AI crawlers: heavy paths only",
+        "action": "deny",
+        "conditions": "[{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\"value\":\"GPTBot\"},{\"op\":\"re\",\"type\":\"path\",\"value\":\"^/(api/|_next/image)\"}]},{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\"value\":\"Amazonbot\"},{\"op\":\"re\",\"type\":\"path\",\"value\":\"^/(api/|_next/image)\"}]},{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\""
+      },
+      {
+        "name": "Block scrapers",
+        "action": "deny",
+        "conditions": "[{\"conditions\":[{\"op\":\"re\",\"type\":\"user_agent\",\"value\":\"(Bytespider|bytespider|MJ12bot|mj12bot|DotBot|dotbot|PetalBot|petalbot|DataForSeoBot|dataforseobot|BLEXBot|blexbot|Barkrowler|barkrowler|SerpstatBot|serpstatbot|SeekportBot|seekportbot|ImagesiftBot|imagesiftbot|Timpibot|timpibot)\"}]}]"
+      }
+    ]
+  },
+  {
+    "domains": [
+      "scentcompare.app",
+      "scentcompare-pi.vercel.app"
+    ],
+    "lastProd": "2026-12-30T04:38:00.287Z 7d06604 [owner-now] [urgent] [deploy] No page spotlights the best pr",
+    "project": "scentcompare",
+    "id": "prj_pJUOv9hKHtvdzpA5ARyGUrgPe0nX",
+    "firewallStatus": 404,
+    "aiBots": "-",
+    "botProtection": "-",
+    "botFilter": "-",
+    "attackMode": false,
+    "uaRules": []
+  },
+  {
+    "domains": [
+      "figurecompare.com",
+      "www.figurecompare.com->figurecompare.com",
+      "figurecompare-three.vercel.app"
+    ],
+    "lastProd": "2026-12-31T16:45:07.778Z 72dc3c9 data: daily prices 2026-12-31 [deploy]",
+    "project": "figurecompare",
+    "id": "prj_hPm0pmjpClNGV7GjwS9pC856md30",
+    "firewallStatus": 200,
+    "enabled": true,
+    "aiBots": "-",
+    "botProtection": "-",
+    "botFilter": "-",
+    "attackMode": false,
+    "uaRules": [
+      {
+        "name": "Block scrapers",
+        "action": "deny",
+        "conditions": "[{\"conditions\":[{\"op\":\"re\",\"type\":\"user_agent\",\"value\":\"(Bytespider|bytespider|m(Bytespider|bytespider|meta-externalagent|Meta-ExternalAgent|MJ12bot|mj12bot|DotBot|dotbot|PetalBot|petalbot|DataForSeoBot|dataforseobot|BLEXBot|blexbot|Barkrowler|barkrowler|SerpstatBot|serpstatbot|SeekportBot|seekportb"
+      }
+    ]
+  },
+  {
+    "domains": [
+      "riftcompare.com",
+      "tcg-empire.vercel.app->riftcompare.com"
+    ],
+    "lastProd": "2026-12-31T16:45:03.376Z 1046d03 data: daily prices release [deploy]",
+    "project": "riftcompare",
+    "id": "prj_NMS9kruWolaGmFVwhwgBhJu6cBO6",
+    "firewallStatus": 200,
+    "enabled": true,
+    "aiBots": "on:log",
+    "botProtection": "off:challenge",
+    "botFilter": "-",
+    "attackMode": false,
+    "uaRules": [
+      {
+        "name": "AI crawlers: heavy paths only",
+        "action": "deny",
+        "conditions": "[{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\"value\":\"GPTBot\"},{\"op\":\"re\",\"type\":\"path\",\"value\":\"^/(card/|api/|_next/image)\"}]},{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\"value\":\"Amazonbot\"},{\"op\":\"re\",\"type\":\"path\",\"value\":\"^/(card/|api/|_next/image)\"}]},{\"conditions\":[{\"op\":\"sub\",\"type\":\"u"
+      },
+      {
+        "name": "Block scrapers",
+        "action": "deny",
+        "conditions": "[{\"conditions\":[{\"op\":\"re\",\"type\":\"user_agent\",\"value\":\"(Bytespider|bytespider|MJ12bot|mj12bot|DotBot|dotbot|PetalBot|petalbot|DataForSeoBot|dataforseobot|BLEXBot|blexbot|Barkrowler|barkrowler|SerpstatBot|serpstatbot|SeekportBot|seekportbot|ImagesiftBot|imagesiftbot|Timpibot|timpibot)\"}]}]"
+      }
+    ]
+  },
+  {
+    "domains": [
+      "tcgreleasedates.com",
+      "tcgreleasedates.vercel.app"
+    ],
+    "lastProd": "2026-12-31T03:46:04.898Z 4e2452b data: daily prices [deploy]",
+    "project": "tcgreleasedates",
+    "id": "prj_bls9AiTKhqljgxxh6wDHtAp5tDae",
+    "firewallStatus": 404,
+    "aiBots": "-",
+    "botProtection": "-",
+    "botFilter": "-",
+    "attackMode": false,
+    "uaRules": []
+  },
+  {
+    "domains": [
+      "www.ripthebox.com->ripthebox.com",
+      "ripthebox.com",
+      "ripthebox.vercel.app"
+    ],
+    "lastProd": "2026-12-31T03:50:52.760Z 0f2f820 data: daily prices [deploy]",
+    "project": "ripthebox",
+    "id": "prj_1iXGPP8HKpA5iliy9X8RFykUdZZz",
+    "firewallStatus": 404,
+    "aiBots": "-",
+    "botProtection": "-",
+    "botFilter": "-",
+    "attackMode": false,
+    "uaRules": []
+  },
+  {
+    "domains": [
       "wargamecompare.com",
       "wargamecompare.vercel.app"
     ],
@@ -56,275 +351,11 @@
   },
   {
     "domains": [
-      "www.dexcompare.io->dexcompare.io",
-      "dexcompare.io",
-      "dexcompare.app",
-      "www.dexcompare.app->dexcompare.app"
-    ],
-    "lastProd": "2026-12-30T08:07:22.309Z 1ec680f [owner-now] [urgent] [deploy] eBay listings get equal attent",
-    "project": "dexcompare",
-    "id": "prj_xvK64IKlsjEZQuzGGNqgs3E3Rqad",
-    "firewallStatus": 200,
-    "enabled": true,
-    "aiBots": "-",
-    "botProtection": "on:log",
-    "botFilter": "-",
-    "attackMode": false,
-    "uaRules": [
-      {
-        "name": "AI crawlers: heavy paths only",
-        "action": "deny",
-        "conditions": "[{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\"value\":\"GPTBot\"},{\"op\":\"re\",\"type\":\"path\",\"value\":\"^/(api/|_next/image)\"}]},{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\"value\":\"Amazonbot\"},{\"op\":\"re\",\"type\":\"path\",\"value\":\"^/(api/|_next/image)\"}]},{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\""
-      },
-      {
-        "name": "Block scrapers",
-        "action": "deny",
-        "conditions": "[{\"conditions\":[{\"op\":\"re\",\"type\":\"user_agent\",\"value\":\"(Bytespider|bytespider|MJ12bot|mj12bot|DotBot|dotbot|PetalBot|petalbot|DataForSeoBot|dataforseobot|BLEXBot|blexbot|Barkrowler|barkrowler|SerpstatBot|serpstatbot|SeekportBot|seekportbot|ImagesiftBot|imagesiftbot|Timpibot|timpibot)\"}]}]"
-      }
-    ]
-  },
-  {
-    "domains": [
-      "www.pikacompare.com->pikacompare.com",
-      "pikacompare.com",
-      "pikacompare.vercel.app"
-    ],
-    "lastProd": "2026-12-30T04:37:23.152Z 2bfb665 [owner-now] [urgent] [deploy] No page spotlights the best pr",
-    "project": "pikacompare",
-    "id": "prj_F4QxKyoTJGz0uGYEwAugFF7OF3Qf",
-    "firewallStatus": 404,
-    "aiBots": "-",
-    "botProtection": "-",
-    "botFilter": "-",
-    "attackMode": false,
-    "uaRules": []
-  },
-  {
-    "domains": [
-      "www.mtgcompare.app->mtgcompare.app",
-      "mtgcompare.app",
-      "mtgcompare.vercel.app"
-    ],
-    "lastProd": "2026-12-30T08:07:23.666Z 0300379 [owner-now] [urgent] [deploy] eBay listings get equal attent",
-    "project": "mtgcompare",
-    "id": "prj_fay7eVljU76NB9TAUVEKR0guKOn3",
-    "firewallStatus": 200,
-    "enabled": true,
-    "aiBots": "on:log",
-    "botProtection": "on:log",
-    "botFilter": "-",
-    "attackMode": false,
-    "uaRules": [
-      {
-        "name": "AI crawlers: heavy paths only",
-        "action": "deny",
-        "conditions": "[{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\"value\":\"GPTBot\"},{\"op\":\"re\",\"type\":\"path\",\"value\":\"^/(card-prices/[^/]+/[^/]+|api/|_next/image)\"}]},{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\"value\":\"Amazonbot\"},{\"op\":\"re\",\"type\":\"path\",\"value\":\"^/(card-prices/[^/]+/[^/]+|api/|_next/image)\"}]},"
-      },
-      {
-        "name": "Block scrapers",
-        "action": "deny",
-        "conditions": "[{\"conditions\":[{\"op\":\"re\",\"type\":\"user_agent\",\"value\":\"(Bytespider|bytespider|MJ12bot|mj12bot|DotBot|dotbot|PetalBot|petalbot|DataForSeoBot|dataforseobot|BLEXBot|blexbot|Barkrowler|barkrowler|SerpstatBot|serpstatbot|SeekportBot|seekportbot|ImagesiftBot|imagesiftbot|Timpibot|timpibot)\"}]}]"
-      }
-    ]
-  },
-  {
-    "domains": [
-      "ygocompare.com",
-      "ygocompare.vercel.app"
-    ],
-    "lastProd": "2026-12-30T23:54:14.325Z 8dfa73e data: daily prices 2026-12-30 [deploy]",
-    "project": "ygocompare",
-    "id": "prj_Rc4pNHwfbnQ38cU2Az6WD9QbrT1X",
-    "firewallStatus": 200,
-    "enabled": true,
-    "aiBots": "-",
-    "botProtection": "-",
-    "botFilter": "-",
-    "attackMode": false,
-    "uaRules": [
-      {
-        "name": "Block scrapers",
-        "action": "deny",
-        "conditions": "[{\"conditions\":[{\"op\":\"re\",\"type\":\"user_agent\",\"value\":\"(Bytespider|bytespider|MJ12bot|mj12bot|DotBot|dotbot|PetalBot|petalbot|DataForSeoBot|dataforseobot|BLEXBot|blexbot|Barkrowler|barkrowler|SerpstatBot|serpstatbot|SeekportBot|seekportbot|ImagesiftBot|imagesiftbot|Timpibot|timpibot)\"}]}]"
-      },
-      {
-        "name": "AI crawlers: heavy paths only",
-        "action": "deny",
-        "conditions": "[{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\"value\":\"GPTBot\"},{\"op\":\"re\",\"type\":\"path\",\"value\":\"^/(api/|_next/image)\"}]},{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\"value\":\"Amazonbot\"},{\"op\":\"re\",\"type\":\"path\",\"value\":\"^/(api/|_next/image)\"}]},{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\""
-      }
-    ]
-  },
-  {
-    "domains": [
-      "gundamcompare.com",
-      "www.gundamcompare.com->gundamcompare.com",
-      "gundam-compare.vercel.app"
-    ],
-    "lastProd": "2026-12-30T23:47:59.819Z bae92e0 data: daily prices 2026-12-30 [deploy]",
-    "project": "gundam-compare",
-    "id": "prj_0MtlaaCE7EU68JDITKkoe99HJdQK",
-    "firewallStatus": 200,
-    "enabled": true,
-    "aiBots": "-",
-    "botProtection": "-",
-    "botFilter": "-",
-    "attackMode": false,
-    "uaRules": [
-      {
-        "name": "Block scrapers",
-        "action": "deny",
-        "conditions": "[{\"conditions\":[{\"op\":\"re\",\"type\":\"user_agent\",\"value\":\"(Bytespider|bytespider|MJ12bot|mj12bot|DotBot|dotbot|PetalBot|petalbot|DataForSeoBot|dataforseobot|BLEXBot|blexbot|Barkrowler|barkrowler|SerpstatBot|serpstatbot|SeekportBot|seekportbot|ImagesiftBot|imagesiftbot|Timpibot|timpibot)\"}]}]"
-      },
-      {
-        "name": "AI crawlers: heavy paths only",
-        "action": "deny",
-        "conditions": "[{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\"value\":\"GPTBot\"},{\"op\":\"re\",\"type\":\"path\",\"value\":\"^/(api/|_next/image)\"}]},{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\"value\":\"Amazonbot\"},{\"op\":\"re\",\"type\":\"path\",\"value\":\"^/(api/|_next/image)\"}]},{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\""
-      }
-    ]
-  },
-  {
-    "domains": [
-      "tcgsinglesdb.com",
-      "tcgprices.app",
-      "tcgprices-sand.vercel.app"
-    ],
-    "lastProd": "2026-12-30T22:59:22.699Z c857a5e data: daily prices 2026-12-30 [deploy]",
-    "project": "tcgprices",
-    "id": "prj_auZ6GypWLqLj34JaTVHbSDNtgyfo",
-    "firewallStatus": 200,
-    "enabled": true,
-    "aiBots": "-",
-    "botProtection": "on:log",
-    "botFilter": "-",
-    "attackMode": false,
-    "uaRules": [
-      {
-        "name": "Deny ExaSearchBot",
-        "action": "deny",
-        "conditions": "[{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\"value\":\"ExaSearchBot\"}]}]"
-      },
-      {
-        "name": "Deny ExaSearchBot",
-        "action": "deny",
-        "conditions": "[{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\"value\":\"ExaSearchBot\"}]}]"
-      }
-    ]
-  },
-  {
-    "domains": [
-      "compareempire.com",
-      "www.compareempire.com->compareempire.com",
-      "compareempiretake2.vercel.app"
-    ],
-    "lastProd": "2026-12-30T04:38:12.055Z c22297c [owner-now] [urgent] [deploy] No page spotlights the best pr",
-    "project": "compareempiretake2",
-    "id": "prj_AqAX5KSEjOYrAtuXeB4Gzm7WTu9O",
-    "firewallStatus": 200,
-    "enabled": true,
-    "aiBots": "-",
-    "botProtection": "-",
-    "botFilter": "-",
-    "attackMode": false,
-    "uaRules": [
-      {
-        "name": "Block scrapers",
-        "action": "deny",
-        "conditions": "[{\"conditions\":[{\"op\":\"re\",\"type\":\"user_agent\",\"value\":\"(Bytespider|bytespider|MJ12bot|mj12bot|DotBot|dotbot|PetalBot|petalbot|DataForSeoBot|dataforseobot|BLEXBot|blexbot|Barkrowler|barkrowler|SerpstatBot|serpstatbot|SeekportBot|seekportbot|ImagesiftBot|imagesiftbot|Timpibot|timpibot)\"}]}]"
-      },
-      {
-        "name": "AI crawlers: heavy paths only",
-        "action": "deny",
-        "conditions": "[{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\"value\":\"GPTBot\"},{\"op\":\"re\",\"type\":\"path\",\"value\":\"^/(api/|_next/image)\"}]},{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\"value\":\"Amazonbot\"},{\"op\":\"re\",\"type\":\"path\",\"value\":\"^/(api/|_next/image)\"}]},{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\""
-      }
-    ]
-  },
-  {
-    "domains": [
-      "brickcompare.app",
-      "brickcompare.vercel.app"
-    ],
-    "lastProd": "2026-12-30T22:20:12.765Z 04495c9 data: prices 2026-12-30T22:20Z [deploy]",
-    "project": "brickcompare",
-    "id": "prj_WtpIKSlpqz0yNoeiNF9ykpYqkpQ1",
-    "firewallStatus": 404,
-    "aiBots": "-",
-    "botProtection": "-",
-    "botFilter": "-",
-    "attackMode": false,
-    "uaRules": []
-  },
-  {
-    "domains": [
-      "scentcompare.app",
-      "scentcompare-pi.vercel.app"
-    ],
-    "lastProd": "2026-12-30T04:38:00.287Z 7d06604 [owner-now] [urgent] [deploy] No page spotlights the best pr",
-    "project": "scentcompare",
-    "id": "prj_pJUOv9hKHtvdzpA5ARyGUrgPe0nX",
-    "firewallStatus": 404,
-    "aiBots": "-",
-    "botProtection": "-",
-    "botFilter": "-",
-    "attackMode": false,
-    "uaRules": []
-  },
-  {
-    "domains": [
-      "riftcompare.com",
-      "tcg-empire.vercel.app->riftcompare.com"
-    ],
-    "lastProd": "2026-12-30T16:26:22.460Z 490bb9e data: daily prices release [deploy]",
-    "project": "riftcompare",
-    "id": "prj_NMS9kruWolaGmFVwhwgBhJu6cBO6",
-    "firewallStatus": 200,
-    "enabled": true,
-    "aiBots": "on:log",
-    "botProtection": "off:challenge",
-    "botFilter": "-",
-    "attackMode": false,
-    "uaRules": [
-      {
-        "name": "AI crawlers: heavy paths only",
-        "action": "deny",
-        "conditions": "[{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\"value\":\"GPTBot\"},{\"op\":\"re\",\"type\":\"path\",\"value\":\"^/(card/|api/|_next/image)\"}]},{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\"value\":\"Amazonbot\"},{\"op\":\"re\",\"type\":\"path\",\"value\":\"^/(card/|api/|_next/image)\"}]},{\"conditions\":[{\"op\":\"sub\",\"type\":\"u"
-      },
-      {
-        "name": "Block scrapers",
-        "action": "deny",
-        "conditions": "[{\"conditions\":[{\"op\":\"re\",\"type\":\"user_agent\",\"value\":\"(Bytespider|bytespider|MJ12bot|mj12bot|DotBot|dotbot|PetalBot|petalbot|DataForSeoBot|dataforseobot|BLEXBot|blexbot|Barkrowler|barkrowler|SerpstatBot|serpstatbot|SeekportBot|seekportbot|ImagesiftBot|imagesiftbot|Timpibot|timpibot)\"}]}]"
-      }
-    ]
-  },
-  {
-    "domains": [
-      "figurecompare.com",
-      "www.figurecompare.com->figurecompare.com",
-      "figurecompare-three.vercel.app"
-    ],
-    "lastProd": "2026-12-30T16:24:31.241Z bcb8c94 data: daily prices 2026-12-30 [deploy]",
-    "project": "figurecompare",
-    "id": "prj_hPm0pmjpClNGV7GjwS9pC856md30",
-    "firewallStatus": 200,
-    "enabled": true,
-    "aiBots": "-",
-    "botProtection": "-",
-    "botFilter": "-",
-    "attackMode": false,
-    "uaRules": [
-      {
-        "name": "Block scrapers",
-        "action": "deny",
-        "conditions": "[{\"conditions\":[{\"op\":\"re\",\"type\":\"user_agent\",\"value\":\"(Bytespider|bytespider|m(Bytespider|bytespider|meta-externalagent|Meta-ExternalAgent|MJ12bot|mj12bot|DotBot|dotbot|PetalBot|petalbot|DataForSeoBot|dataforseobot|BLEXBot|blexbot|Barkrowler|barkrowler|SerpstatBot|serpstatbot|SeekportBot|seekportb"
-      }
-    ]
-  },
-  {
-    "domains": [
       "lorcanacompare.com",
       "www.lorcanacompare.com->lorcanacompare.com",
       "lorcana-compare.vercel.app"
     ],
-    "lastProd": "2026-12-30T14:31:30.223Z e002224 data: daily prices 2026-12-30 [deploy]",
+    "lastProd": "2026-12-31T14:43:28.554Z 7459835 data: daily prices 2026-12-31 [deploy]",
     "project": "lorcana-compare",
     "id": "prj_jvUbQHAQbN8v9S2WP2kknCpGwZQu",
     "firewallStatus": 200,
@@ -348,68 +379,9 @@
   },
   {
     "domains": [
-      "www.swucompare.com->swucompare.com",
-      "swucompare.com",
-      "swucompare.vercel.app"
-    ],
-    "lastProd": "2026-12-30T08:07:44.650Z 198a18b [owner-now] [urgent] [deploy] eBay listings get equal attent",
-    "project": "swucompare",
-    "id": "prj_Kr9ywHXurkgz9ynoS2ra3KHyyiU7",
-    "firewallStatus": 404,
-    "aiBots": "-",
-    "botProtection": "-",
-    "botFilter": "-",
-    "attackMode": false,
-    "uaRules": []
-  },
-  {
-    "domains": [
-      "fabcompare.app->www.fabcompare.app",
-      "www.fabcompare.app",
-      "fabcompare.vercel.app"
-    ],
-    "lastProd": "2026-12-30T08:07:41.308Z dbe889e [owner-now] [urgent] [deploy] eBay listings get equal attent",
-    "project": "fabcompare",
-    "id": "prj_NlcQejHxJ97ARug7tXqd0h2kuuhl",
-    "firewallStatus": 404,
-    "aiBots": "-",
-    "botProtection": "-",
-    "botFilter": "-",
-    "attackMode": false,
-    "uaRules": []
-  },
-  {
-    "domains": [
-      "cyberpunkcompare.com",
-      "cyberpunkcompare.vercel.app"
-    ],
-    "lastProd": "2026-12-30T08:07:38.986Z 9732c7a [owner-now] [urgent] [deploy] eBay listings get equal attent",
-    "project": "cyberpunkcompare",
-    "id": "prj_t5kTsnsNX4Lq9c88ZA6zZBSVmZiD",
-    "firewallStatus": 200,
-    "enabled": true,
-    "aiBots": "-",
-    "botProtection": "-",
-    "botFilter": "-",
-    "attackMode": false,
-    "uaRules": [
-      {
-        "name": "Block scrapers",
-        "action": "deny",
-        "conditions": "[{\"conditions\":[{\"op\":\"re\",\"type\":\"user_agent\",\"value\":\"(Bytespider|bytespider|MJ12bot|mj12bot|DotBot|dotbot|PetalBot|petalbot|DataForSeoBot|dataforseobot|BLEXBot|blexbot|Barkrowler|barkrowler|SerpstatBot|serpstatbot|SeekportBot|seekportbot|ImagesiftBot|imagesiftbot|Timpibot|timpibot)\"}]}]"
-      },
-      {
-        "name": "AI crawlers: heavy paths only",
-        "action": "deny",
-        "conditions": "[{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\"value\":\"GPTBot\"},{\"op\":\"re\",\"type\":\"path\",\"value\":\"^/(api/|_next/image)\"}]},{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\"value\":\"Amazonbot\"},{\"op\":\"re\",\"type\":\"path\",\"value\":\"^/(api/|_next/image)\"}]},{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\""
-      }
-    ]
-  },
-  {
-    "domains": [
       "comp-strength.vercel.app"
     ],
-    "lastProd": "2026-12-30T11:57:14.599Z ef12ce6 chore: refresh champion ratings and model data [skip ci]",
+    "lastProd": "2026-12-31T12:25:59.187Z 8e1894d chore: refresh champion ratings and model data [skip ci]",
     "project": "comp-strength",
     "id": "prj_2vo47ezBTJfnl94bJSUSiHfS4toS",
     "firewallStatus": 200,
@@ -443,12 +415,40 @@
   },
   {
     "domains": [
-      "tcgreleasedates.com",
-      "tcgreleasedates.vercel.app"
+      "cyberpunkcompare.com",
+      "cyberpunkcompare.vercel.app"
     ],
-    "lastProd": "2026-12-30T05:22:14.663Z b02ef02 [owner-now] [urgent] [deploy] No page names one store as the",
-    "project": "tcgreleasedates",
-    "id": "prj_bls9AiTKhqljgxxh6wDHtAp5tDae",
+    "lastProd": "2026-12-31T06:28:27.071Z 288c766 data: daily prices 2026-12-31 [deploy]",
+    "project": "cyberpunkcompare",
+    "id": "prj_t5kTsnsNX4Lq9c88ZA6zZBSVmZiD",
+    "firewallStatus": 200,
+    "enabled": true,
+    "aiBots": "-",
+    "botProtection": "-",
+    "botFilter": "-",
+    "attackMode": false,
+    "uaRules": [
+      {
+        "name": "Block scrapers",
+        "action": "deny",
+        "conditions": "[{\"conditions\":[{\"op\":\"re\",\"type\":\"user_agent\",\"value\":\"(Bytespider|bytespider|MJ12bot|mj12bot|DotBot|dotbot|PetalBot|petalbot|DataForSeoBot|dataforseobot|BLEXBot|blexbot|Barkrowler|barkrowler|SerpstatBot|serpstatbot|SeekportBot|seekportbot|ImagesiftBot|imagesiftbot|Timpibot|timpibot)\"}]}]"
+      },
+      {
+        "name": "AI crawlers: heavy paths only",
+        "action": "deny",
+        "conditions": "[{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\"value\":\"GPTBot\"},{\"op\":\"re\",\"type\":\"path\",\"value\":\"^/(api/|_next/image)\"}]},{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\"value\":\"Amazonbot\"},{\"op\":\"re\",\"type\":\"path\",\"value\":\"^/(api/|_next/image)\"}]},{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\""
+      }
+    ]
+  },
+  {
+    "domains": [
+      "www.swucompare.com->swucompare.com",
+      "swucompare.com",
+      "swucompare.vercel.app"
+    ],
+    "lastProd": "2026-12-31T04:02:46.697Z 71fcd3d data: daily prices [deploy]",
+    "project": "swucompare",
+    "id": "prj_Kr9ywHXurkgz9ynoS2ra3KHyyiU7",
     "firewallStatus": 404,
     "aiBots": "-",
     "botProtection": "-",
@@ -458,13 +458,13 @@
   },
   {
     "domains": [
-      "www.ripthebox.com->ripthebox.com",
-      "ripthebox.com",
-      "ripthebox.vercel.app"
+      "fabcompare.app->www.fabcompare.app",
+      "www.fabcompare.app",
+      "fabcompare.vercel.app"
     ],
-    "lastProd": "2026-12-30T05:23:17.169Z 282d965 data: daily prices [deploy]",
-    "project": "ripthebox",
-    "id": "prj_1iXGPP8HKpA5iliy9X8RFykUdZZz",
+    "lastProd": "2026-12-31T03:56:21.605Z a6ab836 data: daily prices [deploy]",
+    "project": "fabcompare",
+    "id": "prj_NlcQejHxJ97ARug7tXqd0h2kuuhl",
     "firewallStatus": 404,
     "aiBots": "-",
     "botProtection": "-",

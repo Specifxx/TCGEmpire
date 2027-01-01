@@ -1,0 +1,1473 @@
+{
+  "origin": "https://tcgprices.app",
+  "at": "2027-01-01T00:03:18.352Z",
+  "home": {
+    "status": 200,
+    "final": "https://tcgprices.app/",
+    "chain": []
+  },
+  "robots": {
+    "status": 200,
+    "sitemaps": [
+      "https://tcgprices.app/sitemap.xml",
+      "https://tcgprices.app/sitemap-index.xml",
+      "https://tcgprices.app/singles/sitemap.xml",
+      "https://tcgprices.app/sitemap-asia.xml"
+    ]
+  },
+  "reach": {
+    "browser": 200,
+    "GPTBot": 200,
+    "OAI-SearchBot": 200,
+    "ChatGPT-User": 200,
+    "ClaudeBot": 200,
+    "Claude-SearchBot": 200,
+    "PerplexityBot": 200,
+    "Perplexity-User": 200,
+    "Googlebot": 200,
+    "bingbot": 200,
+    "Applebot-Extended": 200,
+    "meta-externalagent": 200,
+    "DuckAssistBot": 200
+  },
+  "llms": {
+    "status": 200,
+    "type": "text/plain; charset=utf-8",
+    "kb": 22,
+    "links": 133
+  },
+  "llmsFull": 404,
+  "alias": {
+    "host": "tcgprices-sand.vercel.app",
+    "status": 308,
+    "location": "https://tcgprices.app/"
+  },
+  "entity": {
+    "about": 200,
+    "contact": 200
+  },
+  "geoSite": {
+    "methodology": 200,
+    "pricesJson": 200,
+    "vsPages": 1
+  },
+  "sitemap": {
+    "urls": 360,
+    "files": 35,
+    "status": {},
+    "groups": {
+      "/card": 120,
+      "/games": 45,
+      "/blog": 40,
+      "/ja": 38,
+      "/singles": 27,
+      "/preorders": 23,
+      "/ko": 23,
+      "/sealed": 12,
+      "/zh": 8,
+      "/tools": 4,
+      "/data": 4,
+      "/sets": 2,
+      "/the-spread": 2,
+      "/": 1,
+      "/compare-trading-card-game-prices": 1,
+      "/drops": 1,
+      "/movers": 1,
+      "/price-report": 1,
+      "/boxing-day": 1,
+      "/january-sales": 1,
+      "/daily": 1,
+      "/stores": 1,
+      "/about": 1,
+      "/methodology": 1,
+      "/booster-box-index": 1
+    }
+  },
+  "robotsBlocked": {
+    "meta-externalagent": [
+      "/singles/weiss-schwarz",
+      "/singles/universus"
+    ]
+  },
+  "pages": [
+    {
+      "url": "https://tcgprices.app/",
+      "final": "https://tcgprices.app/",
+      "title": "TCG Booster Box Prices — Compare 1374 Stores | TCG Prices",
+      "description": "Compare booster box, case, pack, deck and pre-order prices for Magic, Pokémon, One Piece and 28 more across TCGplayer, eBay and 1374 online stores. Cheapest in-stock first, in your currency.",
+      "canonical": "https://tcgprices.app",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "TCG Booster Box Prices",
+      "kb": 358,
+      "mainStartsAtKb": 33,
+      "textChars": 7163,
+      "priceInHtml": true,
+      "answer": "Cheapest in US stores, checked by TCG Prices on 31 December 2026 : Pokémon Delta Reign Booster Box US$159.98 , MTG Star Trek Play Booster Display US$104.99 , One Piece The Dominance of God (OP18) Booster Box US$159.99 .",
+      "answerAge": 1,
+      "ldTypes": [
+        "Organization",
+        "WebSite",
+        "ItemList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 5,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Prices",
+        "orgName": "TCG Prices",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://tcgprices.app/card/stardust-trails-booster-box",
+      "final": "https://tcgprices.app/card/stardust-trails-booster-box",
+      "title": "Gundam Stardust Trails Booster Box (GD06) Price | TCG Prices",
+      "description": "Gundam Stardust Trails Booster Box (GD06). In stock from US$74.99. TCGplayer market US$78.09.",
+      "canonical": "https://tcgprices.app/card/stardust-trails-booster-box",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Stardust Trails Booster Box price",
+      "kb": 473,
+      "mainStartsAtKb": 31,
+      "textChars": 7892,
+      "priceInHtml": true,
+      "answer": " Cheapest in-stock price for Stardust Trails Booster Box in US stores, checked by TCG Prices on 31 December 2026 : US$74.99 , before shipping.",
+      "answerAge": 1,
+      "ldTypes": [
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 2,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "TCG Prices",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://tcgprices.app/card/future-card-buddyfight-booster-box",
+      "final": "https://tcgprices.app/card/future-card-buddyfight-booster-box",
+      "title": "Vanguard Future Card Buddyfight Booster Box (DZ-TB01) Price",
+      "description": "Vanguard Future Card Buddyfight Booster Box (DZ-TB01). In stock from US$44.99. TCGplayer market US$47.88.",
+      "canonical": "https://tcgprices.app/card/future-card-buddyfight-booster-box",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Future Card Buddyfight Booster Box price",
+      "kb": 347,
+      "mainStartsAtKb": 31,
+      "textChars": 5593,
+      "priceInHtml": true,
+      "answer": " Cheapest in-stock price for Future Card Buddyfight Booster Box in US stores, checked by TCG Prices on 31 December 2026 : US$44.99 ( US$37.99 on TCGplayer), before shipping.",
+      "answerAge": 1,
+      "ldTypes": [
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 2,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "TCG Prices",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://tcgprices.app/card/dual-evolution-booster-box",
+      "final": "https://tcgprices.app/card/dual-evolution-booster-box",
+      "title": "Fusion World Dual Evolution Booster Box (FB09) Price",
+      "description": "Fusion World Dual Evolution Booster Box (FB09). In stock from US$299.99. TCGplayer market US$237.39.",
+      "canonical": "https://tcgprices.app/card/dual-evolution-booster-box",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Dual Evolution Booster Box price",
+      "kb": 347,
+      "mainStartsAtKb": 31,
+      "textChars": 4888,
+      "priceInHtml": true,
+      "answer": " Cheapest in-stock price for Dual Evolution Booster Box in US stores, checked by TCG Prices on 31 December 2026 : US$299.99 ( US$236.00 on TCGplayer), before shipping.",
+      "answerAge": 1,
+      "ldTypes": [
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 2,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "TCG Prices",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://tcgprices.app/games",
+      "final": "https://tcgprices.app/games",
+      "title": "Card Games We Compare — 31 Trading Card Games | TCG Prices",
+      "description": "Sealed prices for 31 trading card games: Magic, Pokémon, One Piece and 28 more. Pick one for its sets, booster boxes, cases and starter decks across every store.",
+      "canonical": "https://tcgprices.app/games",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "The card games we compare",
+      "kb": 218,
+      "mainStartsAtKb": 31,
+      "textChars": 3981,
+      "priceInHtml": false,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Prices",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://tcgprices.app/games/shadowverse-evolve",
+      "final": "https://tcgprices.app/games/shadowverse-evolve",
+      "title": "Shadowverse: Evolve Prices: Booster Boxes, Packs & Decks",
+      "description": "In stock in the US today: CS: Academy Royale & Dusk of Calamity Booster Box from $33.65 (TCGplayer market $36.56). Compare 74 Shadowverse Evolve sealed products from 46 sets across 1,374 stores, TCGplayer and eBay, updated daily.",
+      "canonical": "https://tcgprices.app/games/shadowverse-evolve",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Shadowverse: Evolve prices",
+      "kb": 286,
+      "mainStartsAtKb": 31,
+      "textChars": 6716,
+      "priceInHtml": true,
+      "answer": " Cheapest Shadowverse Evolve booster box in stock in US stores, checked by TCG Prices on 31 December 2026 : Neometropolis Booster Box, US$24.00 .",
+      "answerAge": 1,
+      "ldTypes": [
+        "ItemList",
+        "ListItem",
+        "BreadcrumbList",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 4,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Prices",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://tcgprices.app/games/weiss-schwarz/booster-box",
+      "final": "https://tcgprices.app/games/weiss-schwarz/booster-box",
+      "title": "Weiß Schwarz Booster Box Prices: All 78 Compared",
+      "description": "Newest in stock in the US: Persona 30th Anniversary Booster Box from $42.99 (TCGplayer market $42.81). Prices for all 78 Weiss Schwarz booster boxes across 1,374 stores, TCGplayer and eBay, newest set first.",
+      "canonical": "https://tcgprices.app/games/weiss-schwarz/booster-box",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Weiß Schwarz booster boxes",
+      "kb": 290,
+      "mainStartsAtKb": 31,
+      "textChars": 9573,
+      "priceInHtml": true,
+      "answer": "(price and date near the top, not in one sentence) 31 December 2026",
+      "answerAge": 1,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "ItemList",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 1,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Prices",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://tcgprices.app/blog",
+      "final": "https://tcgprices.app/blog",
+      "title": "TCG guides and price analysis | TCG Prices",
+      "description": "Guides to buying trading card game cards: set price guides, most valuable cards, where to buy and pre-order advice.",
+      "canonical": "https://tcgprices.app/blog",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "TCG guides",
+      "kb": 296,
+      "mainStartsAtKb": 30,
+      "textChars": 8845,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": -28,
+      "ldTypes": [],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Prices",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://tcgprices.app/blog/rarity-collection-5-booster-box-price",
+      "final": "https://tcgprices.app/blog/rarity-collection-5-booster-box-price",
+      "title": "Rarity Collection 5 booster box price: box, mini box or packs? | TCG Prices",
+      "description": "What the Rarity Collection 5 booster box, the retail mini box and a pack cost today at the cheapest store and on TCGplayer, and how to pick between them.",
+      "canonical": "https://tcgprices.app/blog/rarity-collection-5-booster-box-price",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Rarity Collection 5 booster box price: box, mini box or packs?",
+      "kb": 208,
+      "mainStartsAtKb": 31,
+      "textChars": 3421,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "Article",
+        "Organization",
+        "ImageObject",
+        "FAQPage",
+        "Question",
+        "Answer",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 4,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "TCG Prices",
+        "orgName": "TCG Prices",
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://tcgprices.app/blog/star-wars-unlimited-carbonite-edition-price",
+      "final": "https://tcgprices.app/blog/star-wars-unlimited-carbonite-edition-price",
+      "title": "Star Wars Unlimited Carbonite Edition Box Price vs Standard | TCG Prices",
+      "description": "Carbonite Edition booster box prices next to the standard box in every Star Wars Unlimited set, as a multiple of TCGplayer's market price, and when it pays.",
+      "canonical": "https://tcgprices.app/blog/star-wars-unlimited-carbonite-edition-price",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Star Wars Unlimited Carbonite Edition Box Price vs Standard",
+      "kb": 214,
+      "mainStartsAtKb": 31,
+      "textChars": 4916,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "Article",
+        "Organization",
+        "ImageObject",
+        "FAQPage",
+        "Question",
+        "Answer",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 4,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "TCG Prices",
+        "orgName": "TCG Prices",
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://tcgprices.app/ja",
+      "final": "https://tcgprices.app/ja",
+      "title": "トレカBOXの価格比較｜ポケカ・ワンピースカードの最安値 | TCG Prices",
+      "description": "ポケモンカード、ワンピースカードなどの未開封BOXの価格を、国内ショップと海外の相場で比べられます。毎日更新。",
+      "canonical": "https://tcgprices.app/ja",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "トレカBOXの価格を比べる",
+      "kb": 44,
+      "mainStartsAtKb": 8,
+      "textChars": 3169,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "WebSite"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Prices",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://tcgprices.app/ja/card/white-flare-booster-box",
+      "final": "https://tcgprices.app/ja/card/white-flare-booster-box",
+      "title": "ホワイトフレア（SV11W）BOXの最安値・在庫 | ポケモンカード",
+      "description": "2027年1月1日時点で、ポケモンカード「ホワイトフレア」（SV11W）日本語版BOXはカードショップ神速に23,000円で在庫があります。ポケモンカード「ホワイトフレア」（SV11W）の未開封BOXを、国内ショップと海外の相場で比較。",
+      "canonical": "https://tcgprices.app/ja/card/white-flare-booster-box",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "ホワイトフレア BOXの最安値",
+      "kb": 18,
+      "mainStartsAtKb": 9,
+      "textChars": 914,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "Product",
+        "AggregateOffer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Prices",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://tcgprices.app/ja/card/the-azure-seas-seven-booster-box",
+      "final": "https://tcgprices.app/ja/card/the-azure-seas-seven-booster-box",
+      "title": "蒼海の七傑（OP14）BOXの最安値・在庫 | ワンピースカード",
+      "description": "2027年1月1日時点で、ワンピースカード「蒼海の七傑」（OP14）日本語版BOXはカードショップ神速に9,100円で在庫があります。ワンピースカード「蒼海の七傑」（OP14）の未開封BOXを、国内ショップと海外の相場で比較。",
+      "canonical": "https://tcgprices.app/ja/card/the-azure-seas-seven-booster-box",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "蒼海の七傑 BOXの最安値",
+      "kb": 19,
+      "mainStartsAtKb": 9,
+      "textChars": 947,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "Product",
+        "AggregateOffer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Prices",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://tcgprices.app/singles",
+      "final": "https://tcgprices.app/singles",
+      "title": "Single Card Prices for Every Trading Card Game | TCG Prices",
+      "description": "What is a single card worth? TCGplayer market prices per printing, price history and the week's biggest movers for every trading card game, updated daily.",
+      "canonical": "https://tcgprices.app/singles",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Single card prices for every game",
+      "kb": 243,
+      "mainStartsAtKb": 31,
+      "textChars": 3189,
+      "priceInHtml": true,
+      "answer": " Most valuable card by game on 31 December 2026 , at TCGplayer's market price: Pokémon, Gengar ex (EX FireRed & LeafGreen) US$5,500 ; Yu-Gi-Oh!, Borreload Liberator Dragon (GMR) (Magnificent Maestros) US$2,500 ; Pokémon ",
+      "answerAge": 1,
+      "ldTypes": [],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Prices",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://tcgprices.app/singles/weiss-schwarz",
+      "final": "https://tcgprices.app/singles/weiss-schwarz",
+      "title": "Weiß Schwarz Card Prices: Every Set and Single | TCG Prices",
+      "description": "Weiß Schwarz single-card prices for 32,582 cards in 173 sets: TCGplayer market price per printing, price history and the week's biggest movers. Updated daily.",
+      "canonical": "https://tcgprices.app/singles/weiss-schwarz",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Weiß Schwarz card prices",
+      "kb": 432,
+      "mainStartsAtKb": 31,
+      "textChars": 12128,
+      "priceInHtml": true,
+      "answer": " Most valuable Weiß Schwarz card on 31 December 2026 : Renowned Actress, Mai Sakurajima (ABR) (Rascal Does Not Dream of Santa Claus), US$1,691 at TCGplayer's market price.",
+      "answerAge": 1,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Prices",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": true
+      }
+    },
+    {
+      "url": "https://tcgprices.app/singles/universus",
+      "final": "https://tcgprices.app/singles/universus",
+      "title": "UniVersus Card Prices: Every Set and Single | TCG Prices",
+      "description": "UniVersus single-card prices for 8,557 cards in 61 sets: TCGplayer market price per printing, price history and the week's biggest movers. Updated daily.",
+      "canonical": "https://tcgprices.app/singles/universus",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "UniVersus card prices",
+      "kb": 338,
+      "mainStartsAtKb": 31,
+      "textChars": 7041,
+      "priceInHtml": true,
+      "answer": " Most valuable UniVersus card on 31 December 2026 : Grog Strongjaw, Mighty Half-Giant (Serial Numbered) (Critical Role: Heroes of Exandria), US$620.48 at TCGplayer's market price.",
+      "answerAge": 1,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Prices",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": true
+      }
+    },
+    {
+      "url": "https://tcgprices.app/preorders",
+      "final": "https://tcgprices.app/preorders",
+      "title": "TCG Pre-Orders: Every Upcoming Release Compared | TCG Prices",
+      "description": "Every upcoming trading card game release with its release date and a page comparing every store's booster box and sealed pre-order prices, cheapest first. Updated daily.",
+      "canonical": "https://tcgprices.app/preorders",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "TCG pre-orders",
+      "kb": 265,
+      "mainStartsAtKb": 31,
+      "textChars": 9443,
+      "priceInHtml": true,
+      "answer": " Cheapest booster box pre-orders in US stores, checked by TCG Prices on 31 December 2026 : MTG Nauctis: The Sunken Realm US$107.99 , Pokémon Flowing Fists US$159.99 , Riftbound Legacy US$119.99 .",
+      "answerAge": 1,
+      "ldTypes": [
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 3,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Prices",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://tcgprices.app/preorders/eb06-extra-booster-east-blue",
+      "final": "https://tcgprices.app/preorders/eb06-extra-booster-east-blue",
+      "title": "One Piece EB06: Extra Booster East Blue Pre-Order Prices",
+      "description": "EB06: Extra Booster East Blue pre-order prices: booster boxes, packs and sealed from every TCG store we track, cheapest first, in your currency. Out 29 January 2027.",
+      "canonical": "https://tcgprices.app/preorders/eb06-extra-booster-east-blue",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "EB06: Extra Booster East Blue pre-order prices",
+      "kb": 257,
+      "mainStartsAtKb": 31,
+      "textChars": 4283,
+      "priceInHtml": true,
+      "answer": " Cheapest One Piece Extra Booster East Blue (EB06) pre-orders in US stores, checked by TCG Prices on 31 December 2026 : Booster Box US$229.99 , Case US$2,800 .",
+      "answerAge": 1,
+      "ldTypes": [
+        "FAQPage",
+        "Question",
+        "Answer",
+        "ItemList",
+        "ListItem",
+        "BreadcrumbList"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 3,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Prices",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://tcgprices.app/preorders/ue27bt-umamusume-pretty-derby",
+      "final": "https://tcgprices.app/preorders/ue27bt-umamusume-pretty-derby",
+      "title": "Union Arena UE27BT: Umamusume: Pretty Derby Pre-Order Prices",
+      "description": "UE27BT: Umamusume: Pretty Derby pre-order prices: booster boxes, packs and sealed from every TCG store we track, cheapest first, in your currency. Out 12 February 2027.",
+      "canonical": "https://tcgprices.app/preorders/ue27bt-umamusume-pretty-derby",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "UE27BT: Umamusume: Pretty Derby pre-order prices",
+      "kb": 233,
+      "mainStartsAtKb": 31,
+      "textChars": 4127,
+      "priceInHtml": true,
+      "answer": " TCGplayer's market price for Union Arena Umamusume: Pretty Derby (UE27BT) on 31 December 2026 : Booster Pack US$19.99 .",
+      "answerAge": 1,
+      "ldTypes": [
+        "FAQPage",
+        "Question",
+        "Answer",
+        "ItemList",
+        "ListItem",
+        "BreadcrumbList"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 3,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Prices",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://tcgprices.app/ko",
+      "final": "https://tcgprices.app/ko",
+      "title": "포켓몬 카드·원피스 카드 박스 가격 비교 | TCG Prices",
+      "description": "포켓몬 카드, 원피스 카드 미개봉 박스 가격을 국내 매장과 해외 시세로 비교하세요. 한글판과 일본판을 나눠 매일 확인합니다.",
+      "canonical": "https://tcgprices.app/ko",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "카드 박스 가격 비교",
+      "kb": 17,
+      "mainStartsAtKb": 8,
+      "textChars": 1174,
+      "priceInHtml": false,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "WebSite"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 4,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Prices",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://tcgprices.app/ko/card/nihil-zero-booster-box",
+      "final": "https://tcgprices.app/ko/card/nihil-zero-booster-box",
+      "title": "니힐제로 (M3) 박스 최저가·재고 | 포켓몬 카드",
+      "description": "2027년 1월 1일 기준 포켓몬 카드 니힐제로(M3) 일본판 박스 최저가는 데코데코의 102,000원입니다. 재고가 있는 매장은 2곳입니다. 포켓몬 카드 니힐제로(M3) 미개봉 박스를 국내 매장과 해외 시세로 비교합니다.",
+      "canonical": "https://tcgprices.app/ko/card/nihil-zero-booster-box",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "니힐제로 박스 가격 비교",
+      "kb": 15,
+      "mainStartsAtKb": 9,
+      "textChars": 720,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "Product",
+        "AggregateOffer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Prices",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://tcgprices.app/ko/card/battle-partners-booster-box",
+      "final": "https://tcgprices.app/ko/card/battle-partners-booster-box",
+      "title": "배틀파트너즈 (SV9) 박스 최저가·재고 | 포켓몬 카드",
+      "description": "2027년 1월 1일 기준 포켓몬 카드 배틀파트너즈(SV9) 일본판 박스 최저가는 데코데코의 126,000원입니다. 재고가 있는 매장은 2곳입니다. 포켓몬 카드 배틀파트너즈(SV9) 미개봉 박스를 국내 매장과 해외 시세로 비교합니다.",
+      "canonical": "https://tcgprices.app/ko/card/battle-partners-booster-box",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "배틀파트너즈 박스 가격 비교",
+      "kb": 15,
+      "mainStartsAtKb": 9,
+      "textChars": 730,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "Product",
+        "AggregateOffer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Prices",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://tcgprices.app/sealed",
+      "final": "https://tcgprices.app/sealed",
+      "title": "Sealed TCG Prices & Pre-orders: 31 Card Games | TCG Prices",
+      "description": "Newest box in stock in the US: Persona 30th Anniversary Booster Box from $42.99 (TCGplayer market $42.81). Compare 5,115 sealed products from 31 card games across 1,374 stores and TCGplayer: booster boxes, cases, ETBs, decks and pre-orders.",
+      "canonical": "https://tcgprices.app/sealed",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "TCG booster box and sealed prices",
+      "kb": 621,
+      "mainStartsAtKb": 31,
+      "textChars": 15062,
+      "priceInHtml": true,
+      "answer": " Cheapest in US stores, checked by TCG Prices on 31 December 2026 : Pokémon Delta Reign Booster Box US$159.98 , MTG Star Trek Play Booster Display US$104.99 , One Piece The Dominance of God (OP18) Booster Box US$159.99 .",
+      "answerAge": 1,
+      "ldTypes": [],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Prices",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://tcgprices.app/sealed/booster-pack",
+      "final": "https://tcgprices.app/sealed/booster-pack",
+      "title": "TCG Booster Packs: Prices by Set | TCG Prices",
+      "description": "Compare prices for 965 trading card game booster packs. Search by name, filter by stock or budget and sort by price to find a store.",
+      "canonical": "https://tcgprices.app/sealed/booster-pack",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "TCG booster packs",
+      "kb": 771,
+      "mainStartsAtKb": 31,
+      "textChars": 67447,
+      "priceInHtml": true,
+      "answer": " Cheapest in US stores, checked by TCG Prices on 31 December 2026 : Pokémon Delta Reign Booster Pack US$4.99 , MTG Marvel's Spider-Man Play Booster Pack US$3.99 , One Piece Double Pack Set Vol.",
+      "answerAge": 1,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "ItemList"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Prices",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://tcgprices.app/sealed/special-edition",
+      "final": "https://tcgprices.app/sealed/special-edition",
+      "title": "Yu-Gi-Oh! Special Editions: Prices by Set | TCG Prices",
+      "description": "Compare prices for 4 trading card game special editions. Search by name, filter by stock or budget and sort by price to find a store.",
+      "canonical": "https://tcgprices.app/sealed/special-edition",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "TCG special editions",
+      "kb": 201,
+      "mainStartsAtKb": 31,
+      "textChars": 562,
+      "priceInHtml": true,
+      "answer": "Rising Rampage (RIRA) Special Edition Box in US stores, checked by TCG Prices on 31 December 2026 : US$16.95 .",
+      "answerAge": 1,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "ItemList"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "TCG Prices",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    }
+  ],
+  "dupTitles": [],
+  "homeSchema": {
+    "types": [
+      "Organization",
+      "WebSite",
+      "ItemList",
+      "ListItem",
+      "FAQPage",
+      "Question",
+      "Answer"
+    ],
+    "sameAs": true
+  },
+  "score": 68,
+  "notes": [
+    "robots blocks sampled pages for meta-externalagent (2)",
+    "8 of 24 pages carry no Product/ItemList/Article/FAQ schema",
+    "4 of 7 product pages lack a dated price sentence under the h1"
+  ],
+  "geoScore": 55,
+  "geoNotes": [
+    "13 of 24 pages have no question heading or FAQ to quote",
+    "4 of 7 product pages have no FAQPage",
+    "4 of 7 product pages carry no fresh date (schema dateModified/priceValidUntil or a visible date within 3 days)",
+    "7 of 7 product answer lines don't name the store (\"$X at Store\")"
+  ],
+  "agentLinks": {
+    "total": 0,
+    "tagged": 0,
+    "pct": null
+  }
+}

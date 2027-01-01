@@ -1,6 +1,6 @@
 {
   "origin": "https://scentcompare.app",
-  "at": "2026-12-31T01:02:54.143Z",
+  "at": "2027-01-01T00:05:47.270Z",
   "home": {
     "status": 200,
     "final": "https://scentcompare.app/",
@@ -99,7 +99,7 @@
       "textChars": 21458,
       "priceInHtml": true,
       "answer": " Cheapest Creed Aventus (50ml) in US stores on 29 December 2026: US$284.00.",
-      "answerAge": 2,
+      "answerAge": 3,
       "ldTypes": [
         "Organization",
         "WebSite",
@@ -154,7 +154,7 @@
       "textChars": 17007,
       "priceInHtml": true,
       "answer": " Men's cologne 50ml Barcode 3508440505118 As of 29 December 2026: US$284.00 with free delivery is the cheapest delivered price we found in US stores for Creed Aventus (50ml), 16 stores compared.",
-      "answerAge": 2,
+      "answerAge": 3,
       "ldTypes": [
         "Product",
         "Brand",
@@ -212,7 +212,7 @@
       "textChars": 16536,
       "priceInHtml": true,
       "answer": " Men's cologne 100ml Barcode 8057971180547 As of 29 December 2026: US$46.98 (US$53.93 with delivery) is the cheapest delivered price we found in US stores for Dolce & Gabbana The One for Men Eau De Parfum 100ml, 7 stores",
-      "answerAge": 2,
+      "answerAge": 3,
       "ldTypes": [
         "Product",
         "Brand",
@@ -270,7 +270,7 @@
       "textChars": 15028,
       "priceInHtml": true,
       "answer": " Unisex fragrance 50ml Barcode 3701415902596 As of 29 December 2026: US$169.00 with free delivery is the cheapest delivered price we found in US stores for Initio Side Effect Eau de Parfum (50ml), 7 stores compared.",
-      "answerAge": 2,
+      "answerAge": 3,
       "ldTypes": [
         "Product",
         "Brand",
@@ -328,7 +328,7 @@
       "textChars": 3783,
       "priceInHtml": true,
       "answer": " Typical lowest price in US stores on 29 December 2026: Lattafa US$20.00, Versace US$62.98, Rabanne US$76.00, Carolina Herrera US$79.99, Dolce & Gabbana US$55.00.",
-      "answerAge": 2,
+      "answerAge": 3,
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
@@ -377,7 +377,7 @@
       "textChars": 4872,
       "priceInHtml": true,
       "answer": " Half of the 10 Armaf fragrances in US stores cost US$32.36 or less on 29 December 2026.",
-      "answerAge": 2,
+      "answerAge": 3,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem"
@@ -429,7 +429,7 @@
       "textChars": 2955,
       "priceInHtml": true,
       "answer": " Half of the 5 BDK Parfums fragrances in US stores cost US$198.99 or less on 29 December 2026.",
-      "answerAge": 2,
+      "answerAge": 3,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem"
@@ -481,7 +481,7 @@
       "textChars": 7586,
       "priceInHtml": true,
       "answer": " Closest cheaper match by notes in US stores on 29 December 2026: Parfums de Marly Haltane (125ml), US$269.99, 55% less per ml than Maison Francis Kurkdjian Baccarat Rouge 540 Extrait de Parfum (70ml) at US$424.99.",
-      "answerAge": 2,
+      "answerAge": 3,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem"
@@ -585,7 +585,7 @@
       "textChars": 2756,
       "priceInHtml": true,
       "answer": " Closest cheaper match by notes in US stores on 29 December 2026: Nautica Classic Eau de Toilette 100ml, US$12.49, 29% less per ml than Davidoff Cool Water Eau de Toilette 125ml at US$21.98.",
-      "answerAge": 2,
+      "answerAge": 3,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem"
@@ -637,7 +637,7 @@
       "textChars": 4344,
       "priceInHtml": false,
       "answer": null,
-      "answerAge": 24,
+      "answerAge": 25,
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
@@ -839,7 +839,7 @@
       "textChars": 3101,
       "priceInHtml": true,
       "answer": " Cheapest of the 2 most-stocked in US stores on 29 December 2026: Lattafa Yara 4 Piece Gift Set (0.85 oz.) 25ml, US$38.00; Carolina Herrera Good Girl Blush Set (80ml EDP + 10ml EDP) 2.7 oz, US$129.99.",
-      "answerAge": 2,
+      "answerAge": 3,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem"
@@ -891,7 +891,7 @@
       "textChars": 5089,
       "priceInHtml": true,
       "answer": " Lowest prices in UK stores on 29 December 2026: Jean Paul Gaultier Le Male Eau de Toilette 125ml, £61.50; Afnan 9pm Eau De Parfum Spray (Unisex) 100ml/3.4oz, £24.95.",
-      "answerAge": 2,
+      "answerAge": 3,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem"
@@ -943,7 +943,7 @@
       "textChars": 1234,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 29 Dec 2026",
-      "answerAge": 2,
+      "answerAge": 3,
       "ldTypes": [],
       "ldErrors": 0,
       "schemaProblems": [],
@@ -992,7 +992,7 @@
       "textChars": 4913,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 29 Dec 2026",
-      "answerAge": 2,
+      "answerAge": 3,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem"
@@ -1044,7 +1044,7 @@
       "textChars": 2056,
       "priceInHtml": false,
       "answer": null,
-      "answerAge": 2,
+      "answerAge": 3,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem"
@@ -1096,7 +1096,7 @@
       "textChars": 10604,
       "priceInHtml": true,
       "answer": " Cheapest Versace Bright Crystal edt 90ml in US stores on 29 December 2026: US$59.99.",
-      "answerAge": 2,
+      "answerAge": 3,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem"

@@ -1,0 +1,1583 @@
+{
+  "origin": "https://compareempire.com",
+  "at": "2027-01-01T00:05:32.755Z",
+  "home": {
+    "status": 200,
+    "final": "https://compareempire.com/",
+    "chain": []
+  },
+  "robots": {
+    "status": 200,
+    "sitemaps": [
+      "https://compareempire.com/sitemap.xml"
+    ]
+  },
+  "reach": {
+    "browser": 200,
+    "GPTBot": 200,
+    "OAI-SearchBot": 200,
+    "ChatGPT-User": 200,
+    "ClaudeBot": 200,
+    "Claude-SearchBot": 200,
+    "PerplexityBot": 200,
+    "Perplexity-User": 200,
+    "Googlebot": 200,
+    "bingbot": 200,
+    "Applebot-Extended": 200,
+    "meta-externalagent": 200,
+    "DuckAssistBot": 200
+  },
+  "llms": {
+    "status": 200,
+    "type": "text/plain; charset=utf-8",
+    "kb": 7,
+    "links": 43
+  },
+  "llmsFull": 404,
+  "alias": {
+    "host": "compareempiretake2.vercel.app",
+    "status": 308,
+    "location": "https://compareempire.com/"
+  },
+  "entity": {
+    "about": 200,
+    "contact": 200
+  },
+  "geoSite": {
+    "methodology": 200,
+    "pricesJson": 404,
+    "vsPages": 16
+  },
+  "sitemap": {
+    "urls": 574,
+    "files": 13,
+    "status": {},
+    "groups": {
+      "/*/cameras": 84,
+      "/*/tvs": 58,
+      "/lego": 52,
+      "/*/lego": 40,
+      "/tvs": 36,
+      "/brands": 22,
+      "/deals": 21,
+      "/browse": 21,
+      "/phones": 17,
+      "/compare": 16,
+      "/*/browse": 16,
+      "/guides": 14,
+      "/cpus": 13,
+      "/*/cpus": 13,
+      "/cameras": 11,
+      "/tablets": 10,
+      "/graphics-cards": 10,
+      "/drones": 10,
+      "/laptops": 8,
+      "/coffee-machines": 8,
+      "/monitors": 7,
+      "/headphones": 5,
+      "/*/headphones": 5,
+      "/*/speakers": 5,
+      "/speakers": 4,
+      "/*/deals": 4,
+      "/*/launches": 4,
+      "/*/boxing-day": 4,
+      "/*/january-sales": 4,
+      "/*/stores": 4,
+      "/routers": 3,
+      "/robot-vacuums": 3,
+      "/*/tablets": 3,
+      "/*/coffee-machines": 3,
+      "/smartwatches": 2,
+      "/soundbars": 2,
+      "/vacuums": 2,
+      "/*/gta-6": 2,
+      "/*/lego-pokemon": 2,
+      "/*/hot-toys": 2,
+      "/*/monitors": 2,
+      "/au": 1,
+      "/launches": 1,
+      "/gta-6": 1,
+      "/lego-pokemon": 1,
+      "/hot-toys": 1,
+      "/boxing-day": 1,
+      "/january-sales": 1,
+      "/price-report": 1,
+      "/is-this-a-good-price": 1,
+      "/categories": 1,
+      "/compare-prices": 1,
+      "/about": 1,
+      "/network": 1,
+      "/how-we-pick-stores": 1,
+      "/stores": 1,
+      "/reviews": 1,
+      "/desktops": 1,
+      "/consoles": 1,
+      "/": 1,
+      "/uk": 1,
+      "/ca": 1,
+      "/sg": 1
+    }
+  },
+  "robotsBlocked": {},
+  "pages": [
+    {
+      "url": "https://compareempire.com/",
+      "final": "https://compareempire.com/",
+      "title": "Tech Price Comparison: Phones, Laptops, TVs | Compare Empire",
+      "description": "Phones, laptops, TVs, headphones and more: every price at 96 US stores, checked daily, with price history to spot fake sales in the US.",
+      "canonical": "https://compareempire.com",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Compare US tech prices: phones, laptops, TVs and more",
+      "kb": 387,
+      "mainStartsAtKb": 30,
+      "textChars": 9883,
+      "priceInHtml": true,
+      "answer": " Cheapest Apple iPhone 18 Pro Max (256GB) in US stores on December 30, 2026: $1,299.",
+      "answerAge": 2,
+      "ldTypes": [
+        "Organization",
+        "ContactPoint",
+        "WebSite"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 1,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "Compare Empire",
+        "orgName": "Compare Empire",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://compareempire.com/us/cameras",
+      "final": "https://compareempire.com/us/cameras",
+      "title": "Cameras Price Comparison US (Dec 2026): 17 Stores",
+      "description": "Compare 603 cameras from Sony, Nikon, Canon and more across 17 US stores, from $409 today. See the cheapest store for each model, with prices checked daily and full price history.",
+      "canonical": "https://compareempire.com/us/cameras",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Cameras price comparison",
+      "kb": 273,
+      "mainStartsAtKb": 29,
+      "textChars": 8227,
+      "priceInHtml": true,
+      "answer": " 603 products across 17 US stores, from $409 (Compare Empire, checked December 30, 2026).",
+      "answerAge": 2,
+      "ldTypes": [
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 2,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": null,
+        "orgName": "Compare Empire",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://compareempire.com/us/cameras/om-system-tough-tg-7-digital-camera",
+      "final": "https://compareempire.com/us/cameras/om-system-tough-tg-7-digital-camera",
+      "title": "OM System Tough TG-7 Digital Camera price in the US: from $549.99",
+      "description": "OM System Tough TG-7 Digital Camera from $549.99. Sold at 6th Ave Electronics, Art's Cameras Plus and B&C Camera: compare 8 US stores. With price history.",
+      "canonical": "https://compareempire.com/us/cameras/om-system-tough-tg-7-digital-camera",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Tough TG-7 Digital Camera",
+      "kb": 207,
+      "mainStartsAtKb": 26,
+      "textChars": 6597,
+      "priceInHtml": true,
+      "answer": "$549.99, the lowest in-stock price across the 8 US stores we checked on December 30, 2026.",
+      "answerAge": 2,
+      "ldTypes": [
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 5,
+        "tagged": 5,
+        "ebay": [
+          4,
+          4
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          1,
+          1
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 3,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": null,
+        "orgName": "Compare Empire",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://compareempire.com/us/cameras/leica-sl3-mirrorless-camera-body",
+      "final": "https://compareempire.com/us/cameras/leica-sl3-mirrorless-camera-body",
+      "title": "Leica SL3 Mirrorless Camera Body price in the US: from $7,485",
+      "description": "Leica SL3 Mirrorless Camera Body from $7,485. Sold at Glazer's Camera and Pictureline: compare 2 US stores. With price history.",
+      "canonical": "https://compareempire.com/us/cameras/leica-sl3-mirrorless-camera-body",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "SL3 Mirrorless Camera Body",
+      "kb": 177,
+      "mainStartsAtKb": 26,
+      "textChars": 4520,
+      "priceInHtml": true,
+      "answer": "$7,485, the lowest in-stock price across the 5 US stores we checked on December 30, 2026.",
+      "answerAge": 2,
+      "ldTypes": [
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 5,
+        "tagged": 5,
+        "ebay": [
+          4,
+          4
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          1,
+          1
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 3,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": null,
+        "orgName": "Compare Empire",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://compareempire.com/us/tvs",
+      "final": "https://compareempire.com/us/tvs",
+      "title": "TVs Price Comparison US (Dec 2026): 11 Stores",
+      "description": "Compare 241 tvs from Samsung, Sony, LG and more across 11 US stores, from $847.99 today. See the cheapest store for each model, with prices checked daily and full price history.",
+      "canonical": "https://compareempire.com/us/tvs",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "TVs price comparison",
+      "kb": 253,
+      "mainStartsAtKb": 29,
+      "textChars": 8107,
+      "priceInHtml": true,
+      "answer": " 241 products across 11 US stores, from $847.99 (Compare Empire, checked December 30, 2026).",
+      "answerAge": 2,
+      "ldTypes": [
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 3,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": null,
+        "orgName": "Compare Empire",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://compareempire.com/us/tvs/lg-65-oled65c6pua-smart-tv-2026",
+      "final": "https://compareempire.com/us/tvs/lg-65-oled65c6pua-smart-tv-2026",
+      "title": "LG 65\" OLED65C6PUA Smart TV 2026 price in the US: from $1,399.99",
+      "description": "LG 65\" OLED65C6PUA Smart TV 2026 from $1,399.99. Sold at Abt, Beach Camera and ListenUp: compare 4 US stores. With price history.",
+      "canonical": "https://compareempire.com/us/tvs/lg-65-oled65c6pua-smart-tv-2026",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "65\" OLED65C6PUA Smart TV 2026",
+      "kb": 191,
+      "mainStartsAtKb": 26,
+      "textChars": 6116,
+      "priceInHtml": true,
+      "answer": "$1,399.99, the lowest in-stock price across the 5 US stores we checked on December 30, 2026.",
+      "answerAge": 2,
+      "ldTypes": [
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 5,
+        "tagged": 5,
+        "ebay": [
+          4,
+          4
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          1,
+          1
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 4,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": null,
+        "orgName": "Compare Empire",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://compareempire.com/uk/tvs/samsung-qe42s90haexxu-42-s90h-4k-hdr-oled-smart-tv",
+      "final": "https://compareempire.com/uk/tvs/samsung-qe42s90haexxu-42-s90h-4k-hdr-oled-smart-tv",
+      "title": "Samsung QE42S90HAEXXU 42\" S90H 4K HDR OLED Smart TV price in the UK",
+      "description": "Samsung QE42S90HAEXXU 42\" S90H 4K HDR OLED Smart TV from £849. Sold at Atlantic Electrics, Crampton & Moore and Laptops Direct: compare 5 UK stores.",
+      "canonical": "https://compareempire.com/uk/tvs/samsung-qe42s90haexxu-42-s90h-4k-hdr-oled-smart-tv",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "QE42S90HAEXXU 42\" S90H 4K HDR OLED Smart TV",
+      "kb": 193,
+      "mainStartsAtKb": 26,
+      "textChars": 5988,
+      "priceInHtml": true,
+      "answer": "£849, the lowest in-stock price across the 6 UK stores we checked on 31 December 2026.",
+      "answerAge": 1,
+      "ldTypes": [
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 5,
+        "tagged": 5,
+        "ebay": [
+          4,
+          4
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          1,
+          1
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 4,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": null,
+        "orgName": "Compare Empire",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://compareempire.com/lego",
+      "final": "https://compareempire.com/lego",
+      "title": "LEGO Price Comparison Australia (Dec 2026): 15 Stores",
+      "description": "Compare 139 lego from LEGO and more across 15 Australian stores, from $22 today. See the cheapest store for each model, with prices checked daily and full price history.",
+      "canonical": "https://compareempire.com/lego",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "LEGO price comparison",
+      "kb": 244,
+      "mainStartsAtKb": 34,
+      "textChars": 7316,
+      "priceInHtml": true,
+      "answer": " 139 products across 15 Australian stores, from $22 (Compare Empire, checked 31 December 2026).",
+      "answerAge": 1,
+      "ldTypes": [
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 3,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": null,
+        "orgName": "Compare Empire",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://compareempire.com/lego/lego-77082",
+      "final": "https://compareempire.com/lego/lego-77082",
+      "title": "LEGO Fortnite Rave Cave 77082 price in Australia: from $269",
+      "description": "LEGO Fortnite Rave Cave 77082 from $269. Sold at Discount Toy Co, Hobby Warehouse and The Playroom: compare 6 Australian stores. With price history.",
+      "canonical": "https://compareempire.com/lego/lego-77082",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Fortnite Rave Cave 77082",
+      "kb": 206,
+      "mainStartsAtKb": 32,
+      "textChars": 6336,
+      "priceInHtml": true,
+      "answer": "$269, the lowest in-stock price across the 9 Australian stores we checked on 31 December 2026.",
+      "answerAge": 1,
+      "ldTypes": [
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 5,
+        "tagged": 5,
+        "ebay": [
+          4,
+          4
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          1,
+          1
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 4,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": null,
+        "orgName": "Compare Empire",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://compareempire.com/lego/lego-11201",
+      "final": "https://compareempire.com/lego/lego-11201",
+      "title": "LEGO Bluey Playground Fun with Bluey and Chloe 11201 price in Australia",
+      "description": "LEGO Bluey Playground Fun with Bluey and Chloe 11201 from $26. Sold at Discount Toy Co, Toy Bricks and Toys R Us: compare 4 Australian stores.",
+      "canonical": "https://compareempire.com/lego/lego-11201",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Bluey Playground Fun with Bluey and Chloe 11201",
+      "kb": 200,
+      "mainStartsAtKb": 32,
+      "textChars": 5991,
+      "priceInHtml": true,
+      "answer": "$26, the lowest in-stock price across the 8 Australian stores we checked on 31 December 2026.",
+      "answerAge": 1,
+      "ldTypes": [
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 5,
+        "tagged": 5,
+        "ebay": [
+          4,
+          4
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          1,
+          1
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 4,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": null,
+        "orgName": "Compare Empire",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://compareempire.com/uk/lego",
+      "final": "https://compareempire.com/uk/lego",
+      "title": "LEGO Price Comparison UK (Dec 2026): 14 Stores",
+      "description": "Compare 75 lego from LEGO and more across 14 UK stores, from £10 today. See the cheapest store for each model, with prices checked daily and full price history.",
+      "canonical": "https://compareempire.com/uk/lego",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "LEGO price comparison",
+      "kb": 233,
+      "mainStartsAtKb": 29,
+      "textChars": 6862,
+      "priceInHtml": true,
+      "answer": " 75 products across 14 UK stores, from £10 (Compare Empire, checked 31 December 2026).",
+      "answerAge": 1,
+      "ldTypes": [
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 1,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": null,
+        "orgName": "Compare Empire",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://compareempire.com/uk/lego/lego-72306",
+      "final": "https://compareempire.com/uk/lego/lego-72306",
+      "title": "LEGO PlayStation 72306 price in the UK: £124.99, 5 stores compared",
+      "description": "LEGO PlayStation 72306 from £124.99. Sold at AJ Toys, Sam Turner & Sons and Starlings: compare 5 UK stores. With price history.",
+      "canonical": "https://compareempire.com/uk/lego/lego-72306",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "PlayStation 72306",
+      "kb": 188,
+      "mainStartsAtKb": 26,
+      "textChars": 5413,
+      "priceInHtml": true,
+      "answer": "£124.99, the lowest in-stock price across the 7 UK stores we checked on 31 December 2026.",
+      "answerAge": 1,
+      "ldTypes": [
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 5,
+        "tagged": 5,
+        "ebay": [
+          4,
+          4
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          1,
+          1
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 3,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": null,
+        "orgName": "Compare Empire",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://compareempire.com/uk/lego/lego-11217",
+      "final": "https://compareempire.com/uk/lego/lego-11217",
+      "title": "LEGO Bluey Brick-Built Bluey Family 11217 price in the UK: from £39.99",
+      "description": "LEGO Bluey Brick-Built Bluey Family 11217 from £39.99. Sold at AJ Toys, Fenwick and Sam Turner & Sons: compare 6 UK stores. With price history.",
+      "canonical": "https://compareempire.com/uk/lego/lego-11217",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Bluey Brick-Built Bluey Family 11217",
+      "kb": 187,
+      "mainStartsAtKb": 26,
+      "textChars": 5499,
+      "priceInHtml": true,
+      "answer": "£39.99, the lowest in-stock price across the 6 UK stores we checked on 31 December 2026.",
+      "answerAge": 1,
+      "ldTypes": [
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 5,
+        "tagged": 5,
+        "ebay": [
+          4,
+          4
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          1,
+          1
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 3,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": null,
+        "orgName": "Compare Empire",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://compareempire.com/tvs",
+      "final": "https://compareempire.com/tvs",
+      "title": "TVs Price Comparison Australia (Dec 2026): 11 Stores",
+      "description": "Compare 132 tvs from Samsung, LG, Hisense and more across 11 Australian stores, from $1,214 today. See the cheapest store for each model, with prices checked daily and full price history.",
+      "canonical": "https://compareempire.com/tvs",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "TVs price comparison",
+      "kb": 266,
+      "mainStartsAtKb": 34,
+      "textChars": 8929,
+      "priceInHtml": true,
+      "answer": " 132 products across 11 Australian stores, from $1,214 (Compare Empire, checked 31 December 2026).",
+      "answerAge": 1,
+      "ldTypes": [
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 3,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": null,
+        "orgName": "Compare Empire",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://compareempire.com/tvs/lg-48-b6-smart-4k-oled-ai-tv-2026",
+      "final": "https://compareempire.com/tvs/lg-48-b6-smart-4k-oled-ai-tv-2026",
+      "title": "LG 48\" B6 Smart 4K OLED AI TV (2026) price in Australia: from $1,288",
+      "description": "LG 48\" B6 Smart 4K OLED AI TV (2026) from $1,288. Sold at Betta, Billy Guyatts and BiRite: compare 6 Australian stores. With price history.",
+      "canonical": "https://compareempire.com/tvs/lg-48-b6-smart-4k-oled-ai-tv-2026",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "48\" B6 Smart 4K OLED AI TV (2026)",
+      "kb": 195,
+      "mainStartsAtKb": 32,
+      "textChars": 5811,
+      "priceInHtml": true,
+      "answer": "$1,288, the lowest in-stock price across the 6 Australian stores we checked on 31 December 2026.",
+      "answerAge": 1,
+      "ldTypes": [
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 5,
+        "tagged": 5,
+        "ebay": [
+          4,
+          4
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          1,
+          1
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 4,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": null,
+        "orgName": "Compare Empire",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://compareempire.com/tvs/lg-86-qned86b-smart-4k-qned-evo-mini-led-ai-tv-2026",
+      "final": "https://compareempire.com/tvs/lg-86-qned86b-smart-4k-qned-evo-mini-led-ai-tv-2026",
+      "title": "LG 86\" QNED86B Smart 4K QNED evo Mini-LED AI TV (2026) price in Australia",
+      "description": "LG 86\" QNED86B Smart 4K QNED evo Mini-LED AI TV (2026) from $2,866. Sold at Betta, Billy Guyatts and BiRite: compare 5 Australian stores. With price history.",
+      "canonical": "https://compareempire.com/tvs/lg-86-qned86b-smart-4k-qned-evo-mini-led-ai-tv-2026",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "86\" QNED86B Smart 4K QNED evo Mini-LED AI TV (2026)",
+      "kb": 193,
+      "mainStartsAtKb": 32,
+      "textChars": 5774,
+      "priceInHtml": true,
+      "answer": "$2,866, the lowest in-stock price across the 5 Australian stores we checked on 31 December 2026.",
+      "answerAge": 1,
+      "ldTypes": [
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 5,
+        "tagged": 5,
+        "ebay": [
+          4,
+          4
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          1,
+          1
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 4,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": null,
+        "orgName": "Compare Empire",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://compareempire.com/brands",
+      "final": "https://compareempire.com/brands",
+      "title": "Phone brands · Compare Empire",
+      "description": "Compare prices by brand — Apple, Samsung, LG, Sony, ASUS, Dell and more — across phones, TVs, laptops, monitors and graphics cards.",
+      "canonical": "https://compareempire.com/brands",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Brands",
+      "kb": 166,
+      "mainStartsAtKb": 31,
+      "textChars": 5330,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "Organization",
+        "ContactPoint",
+        "WebSite"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 12,
+        "tagged": 12,
+        "ebay": [
+          6,
+          6
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          6,
+          6
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 1,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "Compare Empire",
+        "orgName": "Compare Empire",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://compareempire.com/brands/lg",
+      "final": "https://compareempire.com/brands/lg",
+      "title": "LG prices in Australia · Compare Empire",
+      "description": "Compare prices on 66 LG products across Australian retailers, from $452.",
+      "canonical": "https://compareempire.com/brands/lg",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "LG",
+      "kb": 231,
+      "mainStartsAtKb": 32,
+      "textChars": 7267,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "Compare Empire",
+        "orgName": "Compare Empire",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://compareempire.com/brands/tcl",
+      "final": "https://compareempire.com/brands/tcl",
+      "title": "TCL prices in Australia · Compare Empire",
+      "description": "Compare prices on 20 TCL products across Australian retailers, from $1,395.",
+      "canonical": "https://compareempire.com/brands/tcl",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "TCL",
+      "kb": 157,
+      "mainStartsAtKb": 32,
+      "textChars": 3191,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "Compare Empire",
+        "orgName": "Compare Empire",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://compareempire.com/deals",
+      "final": "https://compareempire.com/deals",
+      "title": "Today's best tech deals in Australia — checked against real prices · Compare Empire",
+      "description": "The biggest real savings today on phones, TVs, laptops, headphones, consoles and more — price drops, retailer sales and store gaps, with no fake 'was' prices.",
+      "canonical": "https://compareempire.com/deals",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Today's deals",
+      "kb": 542,
+      "mainStartsAtKb": 32,
+      "textChars": 11325,
+      "priceInHtml": true,
+      "answer": " Top deals in Australia on 31 December 2026: Samsung Galaxy S26 (256GB), $1,098 at The Good Guys, $476 below the typical store price; TCL 98\" C8L Smart 4K Premium SQD-Mini LED UHD Google TV (2026), $5,477 at The Good Guy",
+      "answerAge": 1,
+      "ldTypes": [
+        "Organization",
+        "ContactPoint",
+        "WebSite"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": null,
+        "orgName": "Compare Empire",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": true
+      }
+    },
+    {
+      "url": "https://compareempire.com/deals/routers",
+      "final": "https://compareempire.com/deals/routers",
+      "title": "Wi-Fi & Networking deals in Australia today — real savings only · Compare Empire",
+      "description": "The best wi-fi & networking deals in Australia today, checked against every store's real price and our price history. No sponsored spots.",
+      "canonical": "https://compareempire.com/deals/routers",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Wi-Fi & Networking deals",
+      "kb": 263,
+      "mainStartsAtKb": 32,
+      "textChars": 3879,
+      "priceInHtml": true,
+      "answer": " Top deals in Australia on 31 December 2026: TP-Link TP-Link Archer BE9300 Tri-Band Wi-Fi 7 Gaming Router, $479 at PLE Computers, $140 below PLE Computers's earlier price; TP-Link TP-Link BE11000 Whole Home Mesh Wi-Fi 7 ",
+      "answerAge": 1,
+      "ldTypes": [
+        "Organization",
+        "ContactPoint",
+        "WebSite"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": null,
+        "orgName": "Compare Empire",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": true
+      }
+    },
+    {
+      "url": "https://compareempire.com/deals/consoles",
+      "final": "https://compareempire.com/deals/consoles",
+      "title": "Consoles deals in Australia today — real savings only · Compare Empire",
+      "description": "The best consoles deals in Australia today, checked against every store's real price and our price history. No sponsored spots.",
+      "canonical": "https://compareempire.com/deals/consoles",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Consoles deals",
+      "kb": 124,
+      "mainStartsAtKb": 32,
+      "textChars": 742,
+      "priceInHtml": true,
+      "answer": " Top deal in Australia on 31 December 2026: Nintendo Switch 2 Console, $648 at digiDirect, $91 below the typical store price.",
+      "answerAge": 1,
+      "ldTypes": [
+        "Organization",
+        "ContactPoint",
+        "WebSite"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": null,
+        "orgName": "Compare Empire",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": true
+      }
+    },
+    {
+      "url": "https://compareempire.com/browse",
+      "final": "https://compareempire.com/browse",
+      "title": "Browse every product we compare in Australia · Compare Empire",
+      "description": "An A to Z list of every product and category Compare Empire tracks across Australian stores.",
+      "canonical": "https://compareempire.com/browse",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Browse every product",
+      "kb": 119,
+      "mainStartsAtKb": 32,
+      "textChars": 552,
+      "priceInHtml": false,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "Organization",
+        "ContactPoint",
+        "WebSite"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "Compare Empire",
+        "orgName": "Compare Empire",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://compareempire.com/browse/routers",
+      "final": "https://compareempire.com/browse/routers",
+      "title": "All wi-fi & networking A to Z — Australia · Compare Empire",
+      "description": "Every router we compare in Australia, listed A to Z with today's lowest price.",
+      "canonical": "https://compareempire.com/browse/routers",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "All wi-fi & networking , A to Z",
+      "kb": 167,
+      "mainStartsAtKb": 31,
+      "textChars": 6469,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "Organization",
+        "ContactPoint",
+        "WebSite"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "Compare Empire",
+        "orgName": "Compare Empire",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://compareempire.com/browse/consoles",
+      "final": "https://compareempire.com/browse/consoles",
+      "title": "All consoles A to Z — Australia · Compare Empire",
+      "description": "Every console we compare in Australia, listed A to Z with today's lowest price.",
+      "canonical": "https://compareempire.com/browse/consoles",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "All consoles , A to Z",
+      "kb": 114,
+      "mainStartsAtKb": 31,
+      "textChars": 1636,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "Organization",
+        "ContactPoint",
+        "WebSite"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "Compare Empire",
+        "orgName": "Compare Empire",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    }
+  ],
+  "dupTitles": [],
+  "homeSchema": {
+    "types": [
+      "Organization",
+      "ContactPoint",
+      "WebSite"
+    ],
+    "sameAs": false
+  },
+  "score": 89,
+  "notes": [
+    "home schema has no sameAs",
+    "9 of 24 pages carry no Product/ItemList/Article/FAQ schema"
+  ],
+  "geoScore": 78,
+  "geoNotes": [
+    "10 of 10 product answer lines don't name the store (\"$X at Store\")",
+    "home Organization has no sameAs (needs real profiles: Instagram, Reddit, X, Discord)",
+    "no open data (/prices.json or Dataset schema)"
+  ],
+  "agentLinks": {
+    "total": 62,
+    "tagged": 62,
+    "pct": 100
+  }
+}
