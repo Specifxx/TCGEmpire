@@ -31515,3 +31515,10 @@ Owner: "I got like an email from Mediavine. Can we reply to them, please? I gues
   header (the owner removed the top banner on 2026-12-21), and no pop-up, sticky or video unit.
 - Nothing shows until Mediavine launches it. Two weeks after launch, compare its earnings with buy clicks per article visit; if the buy clicks lost cost more
   than the ads earn, switch it off. `tests/ads-off.test.ts`.
+
+## 2027-01-01: The region row is on the phone home page (owner)
+
+Owner: "On mobile phone we should include the region switcher on the home page to pick a region".
+
+- The hero's row of six flags was hidden below 640px on 26 November to cut clutter. It is back: one line under the search, all six regions
+  in view. The header keeps its own region menu. Nothing changes at 640px and up. `tests/phone-region-row.test.ts`.
