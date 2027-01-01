@@ -31493,3 +31493,13 @@ Owner: "lets drive those legacy viewers into the preorders and get them to buy p
 - After an article's intro, not its first section: on the Legends guide that section is ten phone screens long. The release email form stays where it was.
 - /sets/legacy and /legacy-preorders are in the 5 January read of the December change; their email forms and the price table did not move.
 - Surface `preorder_shelf`, page type says where; read on 14 January with the box rows. `tests/legacy-box-line.test.ts`.
+
+## 2027-01-01 — The side ads are off; the listings lead from under the title (owner)
+
+Owner: "are the ads on the sides doing anything? if not we can get rid of them".
+- They were not. From their return on 30 December to 1 January (under two days, over New Year) the side rails took 4 of about 720 computer buy
+  clicks on DexCompare, MTG Compare, RiftCompare, OP Compare and TCG Prices together. In two weeks of December they made A$128 on five orders, A$117
+  of it one order.
+- `GUTTER_ADS_ON` is false on every card site (`lib/gutter-switch.ts`). The strip under a page's title (`<InlineAds at="top">`), eBay and TCGplayer taking
+  turns, now shows at every width, where wide windows used to hide it. Home pages keep their hero and browse ads.
+- The rail's code stays, unused, so the switch can go back. `tests/phone-tcg-ads.test.ts` pins it off.

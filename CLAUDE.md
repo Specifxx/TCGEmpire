@@ -133,13 +133,13 @@ variables only; `tests/amazon-api.test.ts` and the ops monitor's `amazon:prices`
 The quick view's order (`components/ItemLayout.tsx`): left photo and name, TCGplayer's listings, the alert; right eBay's listings, price history, then the
 price rows. No best-price box, no jump links; an empty block is not drawn. `tests/item-page-order.test.ts`.
 
-## TCGplayer's listings lead every page (owner, 2026-12-30)
+## TCGplayer's and eBay's listings lead every page, under its title (owner, 2026-12-30; no side ads since 2027-01-01)
 
-"Why are the TCGPlayer ads listings at the bottom of every page. They should be higher up or on the sides"; homes "on the sides" too. From 1440px: the two side
-rails (`GutterAds`, `lib/gutter-switch.ts`), on a home page starting under the hero and its shop ads (`lib/use-rail-top.ts`), never following the scroll. Narrower:
-one strip right UNDER the page's title (`<InlineAds at="top">`; `HubIntro` places it), never above the title, and then none below the content. `tests/phone-tcg-ads.test.ts`.
-**eBay shares both spots (owner, the same day: "get more eBay ads more attention"):** the left rail is eBay with a solid button, the right TCGplayer; the strip takes
-turns, eBay first. Never TCGplayer alone again while eBay has something to show. `tests/ebay-attention.test.ts`.
+"Why are the TCGPlayer ads listings at the bottom of every page. They should be higher up or on the sides." One strip right UNDER the page's title at every width
+(`<InlineAds at="top">`; `HubIntro` places it), never above it, and then no block below the content. `tests/phone-tcg-ads.test.ts`.
+**No side rails (owner, 2027-01-01: "are the ads on the sides doing anything? if not we can get rid of them"):** 4 of ~720 computer buy clicks on five sites.
+`GUTTER_ADS_ON` stays false. **eBay shares the strip (owner: "get more eBay ads more attention"):** the two take turns, eBay first; never TCGplayer alone while
+eBay has something to show. `tests/ebay-attention.test.ts`.
 
 ## URL freeze, and no surprise navigation (owner, 2026-11-17; Grok growth report, items 5 and 9)
 

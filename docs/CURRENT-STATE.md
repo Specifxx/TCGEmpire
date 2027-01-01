@@ -852,7 +852,7 @@ longer lands on its entry.
 - **"Last looked at" bar (owner, 2027-01-01; in place of "Suggested for you", 8 clicks in 1,349 showings):** one slim bar at the foot of the screen for
   visitors who aren't Premium: the product they just opened, with its eBay and TCGplayer price. Nothing opened, nothing shown; never on a product page, over a
   prompt or on a buy button (`lib/last-looked.ts`; [2027-01-01](../DECISIONS.md#L31453)).
-- **No-click ad placements off (owner, 2026-12-03; the rails are on again since 2026-12-30):** `InlineAds`, `PhoneDockAds` and Journey (`MEDIAVINE_ON`) are
+- **No-click ad placements off (owner, 2026-12-03; the side rails were on 2026-12-30 to 2027-01-01, now off):** `InlineAds`, `PhoneDockAds` and Journey (`MEDIAVINE_ON`) are
   switched off: about 1 click per 1,000 visitors, under the pop-up bar ([2026-12-03](../DECISIONS.md#2026-12-03-ad-placements-that-get-no-clicks-are-switched-off-owner)).
 - **AdSense off; Journey on articles only (owner, 2026-11-03; Journey off since 2026-12-03):**
   AdSense was switched off, back on "for now", off again the next day because
@@ -1046,8 +1046,8 @@ longer lands on its entry.
   no footer pair, no in-page pair, no AdSlot (`AD_FREE_GAME_ROUTES`), and
   Auto ads' requests paused there by the boot script and on every client
   navigation (`syncAdPause`, [2026-10-16](../DECISIONS.md#L17845)).
-  From 1440px a labelled TCGplayer rail stands in each empty side of the window (`GutterAds`; both on again 2026-12-30), never over
-  or narrowing the page; narrower, one strip sits under the page's title. [2026-12-30](../DECISIONS.md#L31260)
+  No side rails (owner, 2027-01-01; `GUTTER_ADS_ON` false): one eBay and TCGplayer strip sits under the page's title at every width.
+  [2027-01-01](../DECISIONS.md#2027-01-01-the-side-ads-are-off-the-listings-lead-from-under-the-title-owner)
   [2026-09-26](../DECISIONS.md#L14680), [2026-10-01](../DECISIONS.md#L16105), [2026-10-02](../DECISIONS.md#L16478)
 - **Phones get fewer Google ads (2026-10-16, owner: "reduce the impact of ads
   on a mobile phone"):** below 1024px, no ad intents on any page
