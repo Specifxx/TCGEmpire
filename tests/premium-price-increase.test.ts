@@ -141,8 +141,8 @@ test("the announced-increase branch, when it DOES fire, names both the current a
   const src = read("src/lib/site.ts");
   assert.match(src, /premiumPriceIncreaseAnnounced\(\)\s*\? RISE_LINE/);
   assert.match(src, /premiumPriceIncreaseAnnounced\(\)\s*\? RISE_HEADLINE/);
-  assert.ok(RISE_LINE.includes("US$5.99 a month today"), "the announced sentence must still state today's price");
-  assert.ok(RISE_LINE.includes(`US${PREMIUM_NEXT_PRICE_AMOUNT} from then`), "the announced sentence must state the future price");
+  assert.ok(RISE_LINE.includes("from US$5.99"), "the announced sentence must still state today's price");
+  assert.ok(RISE_LINE.includes(`to US${PREMIUM_NEXT_PRICE_AMOUNT} a month`), "the announced sentence must state the future price");
 });
 
 test("the announced copy names the decided 1 March 2027 date; the steady state names none", { skip: premiumPriceIncreaseAnnounced() && "steady-state copy does not apply while the rise is announced" }, () => {
@@ -371,8 +371,8 @@ test("the premium-interest beacon still fires from every retired dialog entry po
 test("the announcement names the decided 1 March 2027 date and the $7.79 / $64.99 prices (2027-01-01)", { skip: !riseNoteOn() && "said until the rise of 1 March 2027 only" }, () => {
   assert.ok(premiumPriceIncreaseAnnounced(), "announced until the cutover");
   assert.match(premiumLockInHeadline(), /30% on 1 March 2027/);
-  assert.match(premiumLockInLine(), /US\$7\.79 from then, so waiting costs US\$21\.60 more a year\. The yearly plan goes from US\$49\.99 to US\$64\.99/);
-  assert.match(premiumLockInLine(), /every three months; yours stays the same for as long as you stay/);
+  assert.match(premiumLockInLine(), /US\$5\.99 to US\$7\.79 a month, or US\$49\.99 to US\$64\.99 a year\. Paid monthly, waiting costs you US\$21\.60 more a year/);
+  assert.match(premiumLockInLine(), /every three months, but never for members who stay/);
 });
 
 test("the 1 March 2027 cutover switches new checkouts to the rise Prices by date, not by a Vercel edit (2026-12-08)", async () => {

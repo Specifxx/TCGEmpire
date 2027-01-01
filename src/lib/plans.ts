@@ -45,7 +45,7 @@ export const usd = (n: number) => `$${n.toFixed(2)}`;
 
 /** The rise, in the same words everywhere it is said. Every figure is worked out from the two prices above. */
 export const RISE_HEADLINE = `Silver goes up ${Math.round((SILVER_NEXT.month / SILVER_NOW.month - 1) * 100)}% on ${RISE_DAY}.`;
-export const RISE_LINE = `It is US${usd(SILVER_NOW.month)} a month today and US${usd(SILVER_NEXT.month)} from then, so waiting costs US${usd((SILVER_NEXT.month - SILVER_NOW.month) * 12)} more a year. The yearly plan goes from US${usd(SILVER_NOW.year)} to US${usd(SILVER_NEXT.year)}. The price for new members goes up every three months; yours stays the same for as long as you stay.`;
+export const RISE_LINE = `It goes from US${usd(SILVER_NOW.month)} to US${usd(SILVER_NEXT.month)} a month, or US${usd(SILVER_NOW.year)} to US${usd(SILVER_NEXT.year)} a year. Paid monthly, waiting costs you US${usd((SILVER_NEXT.month - SILVER_NOW.month) * 12)} more a year. The price rises every three months, but never for members who stay.`;
 export const perMonth = (p: TierPrice) => Math.floor((p.year / 12) * 100) / 100;
 export const yearSaving = (p: TierPrice) => Math.round((p.month * 12 - p.year) * 100) / 100;
 export const savingPct = (p: TierPrice) => Math.round((yearSaving(p) / (p.month * 12)) * 100);

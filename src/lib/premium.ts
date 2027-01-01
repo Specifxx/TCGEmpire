@@ -92,8 +92,8 @@ export function plusAnnualEnabled(): boolean {
 // cutover without a Vercel edit. Existing subscribers stay on their own Price; nothing here re-prices a subscription.
 export const PREMIUM_NOW_PRICE_ID = "price_1UkCJFIw3OkCigu5CZS0oouZ";
 export const PREMIUM_NOW_ANNUAL_PRICE_ID = "price_1UkCJFIw3OkCigu51jx25qdX";
-export const PREMIUM_RISE_PRICE_ID = "price_1Ut3quIw3OkCigu5BfrChwrj";
-export const PREMIUM_RISE_ANNUAL_PRICE_ID = "price_1Ut3qvIw3OkCigu5dFS5NTYx";
+export const PREMIUM_RISE_PRICE_ID = "price_1Ut4sMIw3OkCigu5OTchJ2iM";
+export const PREMIUM_RISE_ANNUAL_PRICE_ID = "price_1Ut4sMIw3OkCigu5gRF55t3G";
 export function priceIdFor(tier: PremiumTier, plan: "monthly" | "annual"): string {
   if (tier === "plus") {
     return plan === "annual" && PLUS_ANNUAL_PRICE_ID ? PLUS_ANNUAL_PRICE_ID : PLUS_PRICE_ID;
