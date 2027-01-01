@@ -851,17 +851,17 @@ longer lands on its entry.
 - **"Last looked at" bar (owner, 2027-01-01; in place of "Suggested for you", 8 clicks in 1,349 showings):** one slim bar at the foot of the screen for
   visitors who aren't Premium: the product they just opened, with its eBay and TCGplayer price. Nothing opened, nothing shown; never on a product page, over a
   prompt or on a buy button (`lib/last-looked.ts`; [2027-01-01](../DECISIONS.md#L31453)).
-- **No-click ad placements off (owner, 2026-12-03; the side rails were on 2026-12-30 to 2027-01-01, now off):** `InlineAds`, `PhoneDockAds` and Journey (`MEDIAVINE_ON`) are
+- **No-click ad placements off (owner, 2026-12-03; the side rails were on 2026-12-30 to 2027-01-01, now off):** `InlineAds` and `PhoneDockAds` are
   switched off: about 1 click per 1,000 visitors, under the pop-up bar ([2026-12-03](../DECISIONS.md#2026-12-03-ad-placements-that-get-no-clicks-are-switched-off-owner)).
-- **AdSense off; Journey on articles only (owner, 2026-11-03; Journey off since 2026-12-03):**
+- **AdSense off; Mediavine on articles only (owner, 2026-11-03; on again 2027-01-01, `MEDIAVINE_ON`; no ad has run yet: Mediavine still has to launch it):**
   AdSense was switched off, back on "for now", off again the next day because
   the ads were too annoying, back on 2026-11-01, and off again 2026-11-03
   because visitors complained:
   `ADSENSE_SERVING` (`lib/adsense.ts`) is the one switch for the loader and
   every unit; the ownership meta tag and ads.txt stay. Mediavine's script loads only on `/blog/[slug]` and
-  `/guides/[slug]`, never for an ad-free member, and links off an article do a
+  `/guides/[slug]`, for Premium members too, and links off an article do a
   full page load so it never reaches card, set, sealed or price pages.
-  Review 2026-11-23. [2026-10-26](../DECISIONS.md#L19693), [2026-10-26](../DECISIONS.md#L20023), [2026-10-27](../DECISIONS.md#L20039), [2026-11-01](../DECISIONS.md#L21131), [2026-11-03](../DECISIONS.md#L21864)
+  [2027-01-01](../DECISIONS.md#2027-01-01--mediavine-back-on-blog-and-guide-articles-owner), [2026-10-26](../DECISIONS.md#L19693), [2026-10-26](../DECISIONS.md#L20023), [2026-10-27](../DECISIONS.md#L20039), [2026-11-01](../DECISIONS.md#L21131), [2026-11-03](../DECISIONS.md#L21864)
 - **Paid ads: a measured test, not a ban (2026-10-16):** AdSense pays per page,
   so a paid click is worth its page views plus any sign-up. The test (small
   fixed budget, free high-RPM pages only, `utm_source=*_ads` → entry bucket

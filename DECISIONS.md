@@ -31489,3 +31489,15 @@ Owner: "are the ads on the sides doing anything? if not we can get rid of them".
 - `GUTTER_ADS_ON` is false on every card site (`lib/gutter-switch.ts`). The strip under a page's title (`<InlineAds at="top">`), eBay and TCGplayer taking
   turns, now shows at every width, where wide windows used to hide it. Home pages keep their hero and browse ads.
 - The rail's code stays, unused, so the switch can go back. `tests/phone-tcg-ads.test.ts` pins it off.
+
+## 2027-01-01 — Mediavine back on blog and guide articles (owner)
+
+Owner: "I got like an email from Mediavine. Can we reply to them, please? I guess we can turn on Mediavine ads on like on our blog pages or on our guide pages."
+- **Why it never earned:** the script has loaded only on articles since 2026-10-26 and nowhere since 2026-12-03, and Mediavine never launched ads on the
+  site. The zero on the dashboard was "never launched", not "no clicks".
+- `MEDIAVINE_ON` is true. Same rule as before: `/blog/[slug]` and `/guides/[slug]` only, loaded after the page has rendered, and a link off an article is a
+  full page load. Mediavine's own help page allows the script on only the pages that should carry ads.
+- `mv-article-body` marks the article text in `ArticleView`, the container Mediavine asked for. Ads go between sections inside it: no leaderboard under the
+  header (the owner removed the top banner on 2026-12-21), and no pop-up, sticky or video unit.
+- Nothing shows until Mediavine launches it. Two weeks after launch, compare its earnings with buy clicks per article visit; if the buy clicks lost cost more
+  than the ads earn, switch it off. `tests/ads-off.test.ts`.

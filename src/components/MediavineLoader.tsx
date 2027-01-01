@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Journey by Mediavine — on blog and guide articles ONLY (owner, 2026-10-26).
+// Mediavine — on blog and guide articles ONLY (owner, 2026-10-26).
 // ─────────────────────────────────────────────────────────────────────────────
 // Added site-wide on 2026-10-24 after the Journey approval. Since 2026-10-26 it
 // is rendered only by /blog/[slug] and /guides/[slug], never on a card, set,
@@ -25,9 +25,9 @@ export const MEDIAVINE_SCRIPT_SRC =
 
 const ARTICLE_PATH = /^\/(blog|guides)\/[^/]+\/?$/;
 
-/** OFF since 2026-12-03 (owner: remove the ads that earn nothing): Journey has never shown an earning on the dashboard in six weeks,
- *  and every link off an article became a full page reload. DECISIONS.md, 2026-12-03. */
-export const MEDIAVINE_ON = false;
+/** ON again since 2027-01-01 (owner: "we can turn on Mediavine ads on like on our blog pages or on our guide pages"). It was off from
+ *  3 to 31 December for never showing an earning, but Mediavine had not launched the site: no ad ever ran. DECISIONS.md, 2027-01-01. */
+export const MEDIAVINE_ON = true;
 
 export function MediavineLoader() {
   useEffect(() => {
