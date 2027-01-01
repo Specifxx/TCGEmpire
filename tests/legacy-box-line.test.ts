@@ -40,7 +40,7 @@ test("the spoilers post keeps the cards first and links down to the box prices f
 });
 
 test("a Legacy article opens with the box's own price rows: eBay, TCGplayer, then stores, and every other offer one link away", async () => {
-  assert.match(read("src/components/LegacyPreorderCta.tsx"), /pageType === "article" && placement === "top" \? await getSetBoxRows/);
+  assert.match(read("src/components/LegacyPreorderCta.tsx"), /pageType !== "set_hub" && placement === "top" \? await getSetBoxRows/);
   const { LegacyPreorderCtaView } = await import("../src/components/LegacyPreorderCtaView");
   const { CountryProvider } = await import("../src/components/CountryProvider");
   const { AppRouterContext } = await import("next/dist/shared/lib/app-router-context.shared-runtime");
@@ -61,4 +61,33 @@ test("a Legacy article opens with the box's own price rows: eBay, TCGplayer, the
   const withEbay = draw([row("ebay_us", "eBay", 12999, true), row("a", "Store A", 11999)], 2);
   assert.doesNotMatch(withEbay, /Search eBay|See all/);
   assert.doesNotMatch(withoutEbay + withEbay, /cheapest|best price/i);
+});
+
+test("the card gallery and the pack opener draw the same rows, each counted on its own (2027-01-01)", () => {
+  const gallery = read("src/components/sets/LegacyGalleryPage.tsx");
+  assert.match(gallery, /inset=\{isBeforeLegacyRelease\(\) \? <LegacyPreorderCta placement="top" page=\{LEGACY_GALLERY_PATH\} pageType="gallery" surface="gallery_box_rows"/);
+  // The pictures lead: the rows come after the first cards, and go while a filter is on.
+  assert.match(read("src/components/launch-gallery/LaunchGallery.tsx"), /inset && !filtered && n === insetAfter/);
+  // The opener reads the rows with the set it deals, one answer for everyone, and keeps the plain link where a market has none.
+  assert.match(read("src/app/api/games/pack-pool/route.ts"), /getSetBoxRows\(set\.code, "\/games\/pack-sim"\)/);
+  const opener = read("src/components/games/PackSim.tsx");
+  assert.ok(opener.indexOf("<Rip") < opener.indexOf("<BoxRows") && opener.includes("Compare sealed prices"));
+});
+
+test("a released set's rows say Buy, a coming one's Pre-order, and none is called the cheapest", async () => {
+  const { BoxRows } = await import("../src/components/BoxRows");
+  const { CountryProvider } = await import("../src/components/CountryProvider");
+  const { AppRouterContext } = await import("next/dist/shared/lib/app-router-context.shared-runtime");
+  const { createElement: h } = await import("react");
+  const { renderToStaticMarkup } = await import("react-dom/server");
+  const router = { refresh() {}, push() {}, replace() {}, prefetch() {}, back() {}, forward() {} };
+  const box = { offers: 9, rows: [{ retailer: "ebay_us", retailerName: "eBay", priceCents: 15000, href: "https://ebay.example/x", paid: true }, { retailer: "a", retailerName: "Store A", priceCents: 14000, href: "https://a.example/x", paid: false }] };
+  const draw = (outOn: string | null) =>
+    renderToStaticMarkup(h(AppRouterContext.Provider, { value: router }, h(CountryProvider, { initial: "US", children: h(BoxRows, { box, setName: "Radiance", outOn, surface: "pack_sim_box_rows", pageType: "pack_sim", moreHref: "/sealed?set=RAD" }) })));
+  const out = draw(null);
+  assert.match(out, /Radiance booster box prices/);
+  assert.match(out, />Buy<\/a>/);
+  assert.match(out, /See all 9 box prices/);
+  assert.match(draw("29 January"), />Pre-order<\/a>/);
+  assert.doesNotMatch(out, /cheapest|best price|Pre-order/i);
 });

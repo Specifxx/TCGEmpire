@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useCountry } from "./CountryProvider";
 import { OutboundLink } from "./OutboundLink";
-import { AffiliateDisclosure, PaidLinkTag } from "./AffiliateDisclosure";
+import { BoxRows, type BoxRowsSurface } from "./BoxRows";
+import { AffiliateDisclosure } from "./AffiliateDisclosure";
 import { ReleaseAlertSignup } from "./ReleaseAlertSignup";
 import { formatMoney } from "@/lib/format";
 import { currencyOf } from "@/lib/country";
@@ -21,12 +22,15 @@ export function LegacyPreorderCtaView({
   rows,
   placement,
   pageType,
+  surface = "legacy_guide_rows",
 }: {
   offers: SetBoxOffers;
-  /** The first price rows per market, on an article's top block only. */
+  /** The first price rows per market, on an article's or the gallery's top block only. */
   rows?: SetBoxRows;
   placement: "top" | "section";
-  pageType: "article" | "set_hub";
+  pageType: "article" | "set_hub" | "gallery";
+  /** Which page's rows these are, for the click counts. */
+  surface?: BoxRowsSurface;
 }) {
   const { country } = useCountry();
   const offer = offers[country];
@@ -36,72 +40,19 @@ export function LegacyPreorderCtaView({
 
   const box = rows?.[country];
   if (box) {
-    const hasEbay = box.rows.some((r) => r.retailer.startsWith("ebay"));
-    const button = "btn-ghost min-h-11 shrink-0 justify-center px-3 text-sm [font-feature-settings:'lnum'_1]";
     return (
-      <aside aria-label="Legacy booster box prices" data-legacy-cta={placement} id={placement === "top" ? "legacy-box-prices" : undefined} className="scroll-mt-header not-prose my-6">
-        <div className="card-surface overflow-hidden">
-          <div className="border-b border-ink-800 px-4 py-3">
-            <p className="font-bold text-white">Legacy booster box pre-orders</p>
-            <p className="mt-0.5 text-xs text-slate-400">Out 29 January 2027</p>
-          </div>
-          <ul className="divide-y divide-ink-800">
-            {!hasEbay && (
-              // No listing of the box in this market today: eBay keeps its place as a search, with no price claimed.
-              <li className="flex items-center justify-between gap-3 px-4 py-2">
-                <span className="min-w-0 text-sm text-slate-200">
-                  {label} <PaidLinkTag className="ml-1" />
-                </span>
-                <OutboundLink
-                  href={ebaySearchUrl(country, "Riftbound Legacy booster (box,display)", "legacy-guide-rows")}
-                  retailer="ebay_search"
-                  country={country}
-                  kind="sealed"
-                  pageType="article"
-                  surface="legacy_guide_rows"
-                  className={button}
-                >
-                  Search eBay
-                </OutboundLink>
-              </li>
-            )}
-            {box.rows.map((r, i) => (
-              <li key={r.retailer} className="flex items-center justify-between gap-3 px-4 py-2">
-                <span className="min-w-0 text-sm text-slate-200">
-                  <span className="break-words">{r.retailerName}</span>
-                  {r.paid && <PaidLinkTag className="ml-1" />}
-                </span>
-                <span className="flex shrink-0 items-center gap-3">
-                  <span className="num text-sm font-semibold text-white">{formatMoney(r.priceCents, currencyOf(country))}</span>
-                  <OutboundLink
-                    href={r.href}
-                    retailer={r.retailer}
-                    country={country}
-                    kind="sealed"
-                    cardName="Legacy Booster Box"
-                    price={r.priceCents / 100}
-                    positionInList={i + 1}
-                    inStock
-                    pageType="article"
-                    surface="legacy_guide_rows"
-                    className={button}
-                  >
-                    {r.retailer.startsWith("ebay") ? "View on eBay" : "Pre-order"}
-                  </OutboundLink>
-                </span>
-              </li>
-            ))}
-          </ul>
-          <Link
-            href="/legacy-preorders"
-            onClick={onCompare}
-            className="flex min-h-11 items-center justify-center border-t border-ink-800 px-4 text-sm font-semibold text-brand-400 hover:underline"
-          >
-            {box.offers > box.rows.length ? `See all ${box.offers} box prices and every Legacy product` : "See every Legacy product"}
-          </Link>
-        </div>
-        <AffiliateDisclosure partner="both" tight />
-      </aside>
+      <div data-legacy-cta={placement} className="my-6">
+        <BoxRows
+          id={placement === "top" ? "legacy-box-prices" : undefined}
+          box={box}
+          setName="Legacy"
+          outOn="29 January 2027"
+          surface={surface}
+          pageType={pageType}
+          moreHref="/legacy-preorders"
+          onMore={onCompare}
+        />
+      </div>
     );
   }
 
