@@ -32,6 +32,7 @@ export async function GET() {
     if (index) {
       lines.push(`## The RiftCompare Index (${index.market} market, base 100)`);
       lines.push(`- Level: ${index.latest.toFixed(1)} (base 100 on ${index.startDay})`);
+      lines.push(`- The level follows one worldwide price per card (the cheapest across the US, UK, Australia and Singapore). Each country's own change: ${SITE_URL}/market/report`);
       lines.push(`- Change: latest ${pct(index.d1)} · 7d ${pct(index.d7)} · 30d ${pct(index.d30)} · all-time ${pct(index.sinceStart)}`);
       if (index.stats) {
         lines.push(

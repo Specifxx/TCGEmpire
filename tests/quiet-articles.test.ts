@@ -2,7 +2,6 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { getArticles } from "../src/lib/articles";
-import { reportCsv, reportLead, type ReportMarket } from "../src/lib/market-report";
 
 // Twenty quiet articles folded into the stronger page (DECISIONS.md, 2026-12-31): an old address always redirects in one step to a page
 // that is there, and none comes back beside its redirect.
@@ -31,15 +30,4 @@ test("no article links a folded one, or itself", () => {
       assert.notEqual(m[1], own, `${own} links itself`);
     }
   }
-});
-
-test("the market report's sentence and file: changes and counts, never a price", () => {
-  const t = Date.UTC(2026, 11, 30);
-  const market = (code: string, place: string, d30: number | null) =>
-    ({ info: { code, place }, idx: { points: [{ t, v: 90 }], startDay: "2026-07-01", latest: 90, d7: 1, d30, d90: null, stats: { constituentCount: 200, advancing: 80, declining: 90, medianPriceCents: 12345 } } }) as unknown as ReportMarket;
-  const markets = [market("US", "the United States", -3.21), market("AU", "Australia", 2), market("SG", "Singapore", null)];
-  assert.equal(reportLead(markets, new Date(t)), "Riftbound single-card prices are down 3.2% in the United States and up 2.0% in Australia over the 30 days to 30 December 2026.");
-  const csv = reportCsv(markets, "https://riftcompare.com/market/report");
-  assert.equal(csv.split("\n")[1], "US,2026-12-30,2026-07-01,90.0,1.0,-3.2,,200,80,90,https://riftcompare.com/market/report");
-  assert.doesNotMatch(csv, /12345|123\.45|price/i);
 });

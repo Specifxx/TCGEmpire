@@ -23,7 +23,8 @@ export async function GET() {
   lines.push(
     "",
     "> A search-weighted price index of the most-searched Riftbound: League of Legends TCG " +
-      `singles (base 100), updated weekly. ${index.market} market by default; switch regions on the page.`,
+      `singles (base 100), updated daily. The level follows one worldwide price per card, the cheapest across the US, UK, Australia and Singapore; ` +
+      `each country's own change is at ${SITE_URL}/market/report.`,
     "",
     `- Level: ${index.latest.toFixed(1)} (base 100 on ${index.startDay})`,
     `- Change: latest ${pct(index.d1)} · 7d ${pct(index.d7)} · 30d ${pct(index.d30)} · all-time ${pct(index.sinceStart)}`
