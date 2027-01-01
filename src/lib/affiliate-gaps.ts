@@ -190,3 +190,12 @@ export function trackedShare(t: SiteTally): number {
   const all = tracked + t.storeLinks + t.broken.length;
   return all ? Math.round((tracked / all) * 100) : 0;
 }
+
+// WHAT THE WEEKLY LEAK AUDIT COUNTS AS A CLICK RECORDED, AND WHAT IT HOLDS BACK (scripts/affiliate-leak-audit.ts).
+// Vercel's newer script (@vercel/analytics 2, `/next`) sends to a per-project address, /<16 hex>/event, not /_vercel/insights/event:
+// CamCompare read "0 of 40 clicks tracked" from 19 Dec to 1 Jan although its clicks are sent, and the audit's own test clicks there were not held back.
+export const TRACK = /\/_vercel\/insights\/event|\/api\/(click|clicks|track|event|events|buy|out-click|beacon|analytics)|google-analytics\.com\/(g\/)?collect|\/g\/collect|plausible\.io\/api\/event|\/api\/v\d\/click|\/[0-9a-f]{12,}\/event(\?|$)/i;
+// Every analytics request the audit's pages make is answered here and never reaches the site's stats (Lena's A42, 25 Dec:
+// the 19-20 Dec runs counted ~80-120 test clicks per site as real buy clicks). The click test still SEES the request.
+// Vercel's own script.js is let through: without it no page sends an event, and the run of 25 Dec read 0 of 9 on two sites.
+export const ANALYTICS = /\/_vercel\/(insights|speed-insights)\/(?!script(\.debug)?\.js)|google-analytics\.com\/(g\/)?collect|googletagmanager\.com\/.*collect|\/g\/collect|plausible\.io\/api\/event|\/api\/(click|clicks|track|event|events|buy|out-click|beacon|analytics)(\/|\?|$)|\/api\/[a-z-]+-view(\/|\?|$)|\/api\/v\d\/click|\/[0-9a-f]{12,}\/(view|event|session|vitals)(\?|$)/i;

@@ -19,7 +19,7 @@
 // Usage: npx tsx scripts/affiliate-leak-audit.ts   (SITES=swucompare,fab… to narrow; PAGES=18; PARALLEL=3)
 import { appendFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { chromium, type Browser, type BrowserContext, type Page } from "playwright";
-import { classifyLink, hostOf, FAMILY_HOSTS, KNOWN_TCGPLAYER_VANITY } from "../src/lib/affiliate-gaps";
+import { ANALYTICS, classifyLink, hostOf, FAMILY_HOSTS, KNOWN_TCGPLAYER_VANITY, TRACK } from "../src/lib/affiliate-gaps";
 
 type Market = { id: string; tz: string; locale: string };
 const MARKETS: Market[] = [
@@ -71,11 +71,6 @@ const GO = /^\/(?:[a-z]{2}\/)?(go|out|api\/go|api\/out|l|r)(\/|$)/;
 /** The page types that carry a price table, with or without a market in front. */
 const PRODUCT_SEG = /^(?:\/singles)?\/(?:[a-z]{2}\/)?(product|p|card|sealed|set|figure|kit|cameras|lenses)\/[^/]+/i;
 const SKIP_SEG = /^(about|terms|privacy|contact|login|signin|sign-in|account|admin|api|our-sites|premium|disclosure|methodology|cookies|feedback|advertise|creators|press|careers|_next|cdn-cgi|auth|me|profile|settings|watching|dashboard|alerts)$/i;
-const TRACK = /\/_vercel\/insights\/event|\/api\/(click|clicks|track|event|events|buy|out-click|beacon|analytics)|google-analytics\.com\/(g\/)?collect|\/g\/collect|plausible\.io\/api\/event|\/api\/v\d\/click/i;
-// Every analytics request the audit's pages make is answered here and never reaches the site's stats (Lena's A42, 25 Dec:
-// the 19-20 Dec runs counted ~80-120 test clicks per site as real buy clicks). The click test still SEES the request.
-// Vercel's own script.js is let through: without it no page sends an event, and the run of 25 Dec read 0 of 9 on two sites.
-const ANALYTICS = /\/_vercel\/(insights|speed-insights)\/(?!script(\.debug)?\.js)|google-analytics\.com\/(g\/)?collect|googletagmanager\.com\/.*collect|\/g\/collect|plausible\.io\/api\/event|\/api\/(click|clicks|track|event|events|buy|out-click|beacon|analytics)(\/|\?|$)|\/api\/[a-z-]+-view(\/|\?|$)|\/api\/v\d\/click/i;
 async function muteAnalytics(ctx: BrowserContext) {
   await ctx.route((u) => ANALYTICS.test(u.toString()) || TRACK.test(u.toString()), (route) => route.fulfill({ status: 204, body: "" }));
 }
