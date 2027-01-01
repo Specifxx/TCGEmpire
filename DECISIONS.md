@@ -31717,3 +31717,12 @@ first tile said "Today so far" and "Yesterday" with no such word.
 
 - A line under the four tiles now names the days eBay has nothing for yet, and its newest day with money (`ebayWaiting`, `lib/earnings/overview.ts`).
   It goes once yesterday has an eBay sale. A failed read keeps its own flag. `tests/earnings-overview.test.ts`.
+
+## 2027-01-02: CamCompare's buy clicks were counted; the leak audit could not see them
+
+The weekly leak audit had said "0 of 40 clicks tracked" for CamCompare since 19 December. A browser on the live site showed the click leaving, to
+`/<16 hex>/event`: Vercel's newer script (`@vercel/analytics` 2, `/next`) uses a per-project address instead of `/_vercel/insights/event`.
+
+- The audit now knows that address (`TRACK`, `ANALYTICS`, `lib/affiliate-gaps.ts`, `tests/affiliate-gaps.test.ts`).
+- It also holds its own test clicks back there. Until now they went through, so each audit run added test clicks to CamCompare's stats (Scent and
+  the other sites are on the older address). Nothing on CamCompare changed.
