@@ -249,7 +249,9 @@ function readPage(html: string, url: string, final: string) {
   return {
     url, final, title, description: description ? decode(description) : null, canonical,
     selfCanonical: canonical ? stripSlash(new URL(canonical, final).toString()) === stripSlash(final) : false,
-    noindex: /noindex/i.test(robotsMeta), h1: h1s.length, h1Text: h1Text.slice(0, 120), kb: Math.round(html.length / 1024),
+    noindex: /noindex/i.test(robotsMeta),
+    // Brave's own rule (brave/web-discovery-project): "noindex" anywhere in the <head>, whoever it names, and the page is never found.
+    braveDrops: /noindex/i.test(head), h1: h1s.length, h1Text: h1Text.slice(0, 120), kb: Math.round(html.length / 1024),
     mainStartsAtKb: mainAt > 0 ? Math.round(mainAt / 1024) : null, textChars: text.length,
     priceInHtml: PRICE.test(text), answer, answerAge, ldTypes: [...new Set(t)], ldErrors, schemaProblems: checkSchema(ld),
     sameAs: ld.some((n) => Array.isArray(n.sameAs) && (n.sameAs as unknown[]).length > 0),
@@ -404,6 +406,8 @@ function score(r: Record<string, any>) {
   const idx = ok.filter((p) => !p.noindex);
   const noindexInSitemap = ok.length - idx.length;
   add(noindexInSitemap === 0, 6, `${noindexInSitemap} sitemap URLs are noindex`);
+  const braveDrops = idx.filter((p) => p.braveDrops).length;
+  add(braveDrops === 0, 4, `${braveDrops} pages spell "noindex" in the <head> for another crawler: Brave (Claude's search) drops them; write googlebot "none"`);
   const noCanon = idx.filter((p) => !p.selfCanonical).length;
   add(noCanon === 0, 6, `${noCanon} indexable pages not self-canonical`);
   const h1 = idx.filter((p) => p.h1 !== 1).length;

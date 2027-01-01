@@ -1,3 +1,4 @@
+import { GoogleFavorite } from "@/components/GoogleFavorite";
 import { CopyCredit } from "@/components/CopyCredit";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -585,6 +586,7 @@ export default async function SetGalleryPage({ params }: { params: { set: string
               {s.name} gallery
             </Link>
           ))}
+          <GoogleFavorite />
         </div>
       </section>
     </div>
