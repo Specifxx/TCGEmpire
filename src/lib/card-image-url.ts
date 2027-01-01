@@ -216,6 +216,12 @@ export function webArt(src: string): string {
   return mirrored(src) ?? src;
 }
 
+/** Riot's art as a JPEG of under 200 KB, for share pictures and feeds (no WebP there); any other URL unchanged. */
+export function riotArtJpg(src: string): string {
+  const riot = RIOT_ART.exec(src);
+  return riot ? `${riot[1]}?accountingTag=RB&fm=jpg&w=${CARD_ART_FULL_WIDTH}` : src;
+}
+
 /** The 320w rendition of a mirrored card-art URL (the smallest), else the URL unchanged. */
 export function cardArtThumb(src: string, width: (typeof CARD_ART_THUMB_WIDTHS)[number] = 320): string {
   const riot = RIOT_ART.exec(src);

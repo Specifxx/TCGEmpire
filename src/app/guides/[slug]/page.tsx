@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { notFoundMetadata } from "@/lib/not-found-metadata";
 import { notFound } from "next/navigation";
-import { getArticle, getArticles } from "@/lib/articles";
+import { getArticles } from "@/lib/articles";
+import { getLiveArticle } from "@/lib/fast-news/live";
 import { ArticleView } from "@/components/ArticleView";
 import { MediavineLoader } from "@/components/MediavineLoader";
 import { SITE_URL } from "@/lib/site";
@@ -40,7 +41,7 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
-  const a = getArticle(params.slug);
+  const a = await getLiveArticle(params.slug);
   if (!a || a.category !== "guide") return notFoundMetadata("Guide");
   const description = clampText(a.excerpt, DESCRIPTION_MAX);
   return {
@@ -70,8 +71,8 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   };
 }
 
-export default function GuideArticlePage({ params }: { params: { slug: string } }) {
-  const a = getArticle(params.slug);
+export default async function GuideArticlePage({ params }: { params: { slug: string } }) {
+  const a = await getLiveArticle(params.slug);
   if (!a || a.category !== "guide") notFound();
   return (
     <>

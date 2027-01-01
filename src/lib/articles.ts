@@ -7319,7 +7319,7 @@ For the full picture, read the **[Empower](/guides/riftbound-empower-explained)*
 | 26 to 28 March 2027 | Dallas Continental |
 | **Friday 9 April 2027** | Ban window after Dallas |
 
-"The current list" means the one at the top of this page, in force since 23 November 2026. Sources: [Riot's ban announcement](https://playriftbound.com/en-us/news/announcements/radiance-ban-list-updates-effective-november-23-2026/) and [Riot's early 2027 event dates](https://playriftbound.com/en-us/news/organizedplay/riftbound-premier-play-early-2027-events).
+"The current list" means the one at the top of this page. Sources: [Riot's ban announcement](https://playriftbound.com/en-us/news/announcements/radiance-ban-list-updates-effective-november-23-2026/) and [Riot's early 2027 event dates](https://playriftbound.com/en-us/news/organizedplay/riftbound-premier-play-early-2027-events).
 
 ## November 2026 update: 10 more bans, led by Riven
 

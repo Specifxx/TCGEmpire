@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { ARTICLES } from "../src/lib/articles";
-import { BANNED_CARDS, BANLIST_UPDATED, banFor, banIsUpcoming } from "../src/lib/banlist";
+import { HAND_BANNED_CARDS as BANNED_CARDS, HAND_UPDATED as BANLIST_UPDATED, BUNDLED_WAVES, banFor, banIsUpcoming } from "../src/lib/banlist";
 
 // Riot announced its fourth ban wave on 13 November 2026, effective 23
 // November: eight cards and two battlefields, on the Standard and Constructed
@@ -51,7 +51,8 @@ test("a ban that is announced but not in force reads as upcoming, and stops on i
 
 test("the guide names every November card, and its title counts 23", () => {
   const g = ARTICLES.find((a) => a.slug === "riftbound-banlist-explained")!;
-  assert.equal(g.title, "Riftbound Ban List (Nov 2026): 23 Banned Cards");
+  // A wave the watcher commits (lib/fast-news) moves the title on; until then it is November's.
+  if (!BUNDLED_WAVES.length) assert.equal(g.title, "Riftbound Ban List (Nov 2026): 23 Banned Cards");
   for (const name of WAVE) assert.ok(g.body.includes(name), `${name} missing from the guide`);
   assert.match(g.body, /\/blog\/riftbound-november-2026-bans-riven-baited-hook/);
 });

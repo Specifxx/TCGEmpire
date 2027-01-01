@@ -126,10 +126,10 @@ export async function generateMetadata({ params }: { params: { slug: string } })
 }
 
 export default async function BlogArticlePage({ params }: { params: { slug: string } }) {
-  // File-based editorial posts render as plain articles. Anything else (including
+  // File-based editorial posts and ban-wave posts (lib/fast-news) render as plain articles. Anything else (including
   // the retired auto-generated market-report slugs) is not found.
-  const file = getArticle(params.slug);
-  if (file && file.category === "blog") return (
+  const file = await getBlogPost(params.slug);
+  if (file) return (
     <>
       <MediavineLoader />
       <ArticleView article={file} />
