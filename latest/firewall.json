@@ -1,6 +1,77 @@
 [
   {
     "domains": [
+      "applynofurther.com",
+      "www.applynofurther.com->applynofurther.com",
+      "applynofurther.vercel.app"
+    ],
+    "lastProd": "2027-01-01T13:11:23.300Z e3632d7 Articles and compare page: new prices, US$49 auto apply and ",
+    "project": "applynofurther",
+    "id": "prj_ETjiKpoHmYYu0ctuOXM7sFXkwfTw",
+    "firewallStatus": 404,
+    "aiBots": "-",
+    "botProtection": "-",
+    "botFilter": "-",
+    "attackMode": false,
+    "uaRules": []
+  },
+  {
+    "domains": [
+      "riftcompare.com",
+      "tcg-empire.vercel.app->riftcompare.com"
+    ],
+    "lastProd": "2027-01-01T09:42:01.593Z 9e72cbd [urgent] [deploy] 20% off the first year of Premium until 10",
+    "project": "riftcompare",
+    "id": "prj_NMS9kruWolaGmFVwhwgBhJu6cBO6",
+    "firewallStatus": 200,
+    "enabled": true,
+    "aiBots": "on:log",
+    "botProtection": "off:challenge",
+    "botFilter": "-",
+    "attackMode": false,
+    "uaRules": [
+      {
+        "name": "AI crawlers: heavy paths only",
+        "action": "deny",
+        "conditions": "[{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\"value\":\"GPTBot\"},{\"op\":\"re\",\"type\":\"path\",\"value\":\"^/(card/|api/|_next/image)\"}]},{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\"value\":\"Amazonbot\"},{\"op\":\"re\",\"type\":\"path\",\"value\":\"^/(card/|api/|_next/image)\"}]},{\"conditions\":[{\"op\":\"sub\",\"type\":\"u"
+      },
+      {
+        "name": "Block scrapers",
+        "action": "deny",
+        "conditions": "[{\"conditions\":[{\"op\":\"re\",\"type\":\"user_agent\",\"value\":\"(Bytespider|bytespider|MJ12bot|mj12bot|DotBot|dotbot|PetalBot|petalbot|DataForSeoBot|dataforseobot|BLEXBot|blexbot|Barkrowler|barkrowler|SerpstatBot|serpstatbot|SeekportBot|seekportbot|ImagesiftBot|imagesiftbot|Timpibot|timpibot)\"}]}]"
+      }
+    ]
+  },
+  {
+    "domains": [
+      "tcgsinglesdb.com",
+      "tcgprices.app",
+      "tcgprices-sand.vercel.app"
+    ],
+    "lastProd": "2027-01-01T13:01:58.565Z ff7d107 data: daily prices 2027-01-01 [deploy]",
+    "project": "tcgprices",
+    "id": "prj_auZ6GypWLqLj34JaTVHbSDNtgyfo",
+    "firewallStatus": 200,
+    "enabled": true,
+    "aiBots": "-",
+    "botProtection": "on:log",
+    "botFilter": "-",
+    "attackMode": false,
+    "uaRules": [
+      {
+        "name": "Deny ExaSearchBot",
+        "action": "deny",
+        "conditions": "[{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\"value\":\"ExaSearchBot\"}]}]"
+      },
+      {
+        "name": "Deny ExaSearchBot",
+        "action": "deny",
+        "conditions": "[{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\"value\":\"ExaSearchBot\"}]}]"
+      }
+    ]
+  },
+  {
+    "domains": [
       "ygocompare.com",
       "ygocompare.vercel.app"
     ],
@@ -44,33 +115,6 @@
         "name": "Block scrapers",
         "action": "deny",
         "conditions": "[{\"conditions\":[{\"op\":\"re\",\"type\":\"user_agent\",\"value\":\"(Bytespider|bytespider|meta-externalagent|Meta-ExternalAgent|MJ12bot|mj12bot|DotBot|dotbot|PetalBot|petalbot|DataForSeoBot|dataforseobot|BLEXBot|blexbot|Barkrowler|barkrowler|SerpstatBot|serpstatbot|SeekportBot|seekportbot|ImagesiftBot|imagesif"
-      }
-    ]
-  },
-  {
-    "domains": [
-      "riftcompare.com",
-      "tcg-empire.vercel.app->riftcompare.com"
-    ],
-    "lastProd": "2027-01-01T09:42:01.593Z 9e72cbd [urgent] [deploy] 20% off the first year of Premium until 10",
-    "project": "riftcompare",
-    "id": "prj_NMS9kruWolaGmFVwhwgBhJu6cBO6",
-    "firewallStatus": 200,
-    "enabled": true,
-    "aiBots": "on:log",
-    "botProtection": "off:challenge",
-    "botFilter": "-",
-    "attackMode": false,
-    "uaRules": [
-      {
-        "name": "AI crawlers: heavy paths only",
-        "action": "deny",
-        "conditions": "[{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\"value\":\"GPTBot\"},{\"op\":\"re\",\"type\":\"path\",\"value\":\"^/(card/|api/|_next/image)\"}]},{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\"value\":\"Amazonbot\"},{\"op\":\"re\",\"type\":\"path\",\"value\":\"^/(card/|api/|_next/image)\"}]},{\"conditions\":[{\"op\":\"sub\",\"type\":\"u"
-      },
-      {
-        "name": "Block scrapers",
-        "action": "deny",
-        "conditions": "[{\"conditions\":[{\"op\":\"re\",\"type\":\"user_agent\",\"value\":\"(Bytespider|bytespider|MJ12bot|mj12bot|DotBot|dotbot|PetalBot|petalbot|DataForSeoBot|dataforseobot|BLEXBot|blexbot|Barkrowler|barkrowler|SerpstatBot|serpstatbot|SeekportBot|seekportbot|ImagesiftBot|imagesiftbot|Timpibot|timpibot)\"}]}]"
       }
     ]
   },
@@ -168,34 +212,6 @@
     "botFilter": "-",
     "attackMode": false,
     "uaRules": []
-  },
-  {
-    "domains": [
-      "tcgsinglesdb.com",
-      "tcgprices.app",
-      "tcgprices-sand.vercel.app"
-    ],
-    "lastProd": "2027-01-01T09:52:47.006Z 9ddcac1 [owner-now] [urgent] [deploy] 20% off the first year of Prem",
-    "project": "tcgprices",
-    "id": "prj_auZ6GypWLqLj34JaTVHbSDNtgyfo",
-    "firewallStatus": 200,
-    "enabled": true,
-    "aiBots": "-",
-    "botProtection": "on:log",
-    "botFilter": "-",
-    "attackMode": false,
-    "uaRules": [
-      {
-        "name": "Deny ExaSearchBot",
-        "action": "deny",
-        "conditions": "[{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\"value\":\"ExaSearchBot\"}]}]"
-      },
-      {
-        "name": "Deny ExaSearchBot",
-        "action": "deny",
-        "conditions": "[{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\"value\":\"ExaSearchBot\"}]}]"
-      }
-    ]
   },
   {
     "domains": [
@@ -456,22 +472,6 @@
         "conditions": "[{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\"value\":\"GPTBot\"},{\"op\":\"re\",\"type\":\"path\",\"value\":\"^/(api/|_next/image)\"}]},{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\"value\":\"Amazonbot\"},{\"op\":\"re\",\"type\":\"path\",\"value\":\"^/(api/|_next/image)\"}]},{\"conditions\":[{\"op\":\"sub\",\"type\":\"user_agent\",\""
       }
     ]
-  },
-  {
-    "domains": [
-      "applynofurther.com",
-      "www.applynofurther.com->applynofurther.com",
-      "applynofurther.vercel.app"
-    ],
-    "lastProd": "2027-01-01T12:16:28.203Z ba48fe2 Redesign the site, the app and the extension: white, teal an",
-    "project": "applynofurther",
-    "id": "prj_ETjiKpoHmYYu0ctuOXM7sFXkwfTw",
-    "firewallStatus": 404,
-    "aiBots": "-",
-    "botProtection": "-",
-    "botFilter": "-",
-    "attackMode": false,
-    "uaRules": []
   },
   {
     "domains": [
