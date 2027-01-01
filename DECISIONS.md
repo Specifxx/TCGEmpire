@@ -31465,3 +31465,13 @@ at the foot of the screen shows the product they just opened (quick view closed,
 - An eBay price is a held listing's own; without one the button is a search and says so. No price from either shop, no bar.
 - It is a judgement, not a tested result. Event `looked` {k: shown|click|open|close, v: "<site>:l1-<shop or bar>:<phone|desk>"}; buy clicks
   carry surface `last_looked`, sub-ids `looked_<market>` (eBay) and `tcg_looked`. Read about a week after release; if it earns no more than the panel did, take it off.
+
+## 2027-01-01 — The side ads are off; the listings lead from under the title (owner)
+
+Owner: "are the ads on the sides doing anything? if not we can get rid of them".
+- They were not. From their return on 30 December to 1 January (under two days, over New Year) the side rails took 4 of about 720 computer buy
+  clicks on DexCompare, MTG Compare, RiftCompare, OP Compare and TCG Prices together. In two weeks of December they made A$128 on five orders, A$117
+  of it one order.
+- `GUTTER_ADS_ON` is false on every card site (`lib/gutter-switch.ts`). The strip under a page's title (`<InlineAds at="top">`), eBay and TCGplayer taking
+  turns, now shows at every width, where wide windows used to hide it. Home pages keep their hero and browse ads.
+- The rail's code stays, unused, so the switch can go back. `tests/phone-tcg-ads.test.ts` pins it off.
