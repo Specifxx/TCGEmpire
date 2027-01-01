@@ -1,1758 +1,30 @@
 [
   {
     "origin": "https://riftcompare.com",
-    "at": "2027-01-01T17:40:00.996Z",
+    "at": "2027-01-01T21:42:56.579Z",
     "home": {
-      "status": 200,
+      "status": 0,
       "final": "https://riftcompare.com/",
       "chain": []
     },
-    "robots": {
-      "status": 200,
-      "sitemaps": [
-        "https://riftcompare.com/sitemap.xml",
-        "https://riftcompare.com/sitemaps/core.xml",
-        "https://riftcompare.com/sitemaps/cards.xml",
-        "https://riftcompare.com/sitemaps/sets.xml",
-        "https://riftcompare.com/sitemaps/domains.xml",
-        "https://riftcompare.com/sitemaps/keywords.xml",
-        "https://riftcompare.com/sitemaps/facets.xml",
-        "https://riftcompare.com/sitemaps/champions.xml",
-        "https://riftcompare.com/sitemaps/stores.xml",
-        "https://riftcompare.com/sitemaps/content.xml",
-        "https://riftcompare.com/news-sitemap.xml"
-      ]
-    },
-    "reach": {
-      "browser": 200,
-      "GPTBot": 200,
-      "OAI-SearchBot": 200,
-      "ChatGPT-User": 200,
-      "ClaudeBot": 200,
-      "Claude-SearchBot": 200,
-      "PerplexityBot": 200,
-      "Perplexity-User": 200,
-      "Googlebot": 200,
-      "bingbot": 200,
-      "Applebot-Extended": 200,
-      "meta-externalagent": 200,
-      "DuckAssistBot": 200
-    },
-    "llms": {
-      "status": 200,
-      "type": "text/markdown; charset=utf-8",
-      "kb": 13,
-      "links": 83
-    },
-    "llmsFull": 200,
-    "alias": {
-      "host": "tcg-empire.vercel.app",
-      "status": 307,
-      "location": "https://riftcompare.com/"
-    },
-    "entity": {
-      "about": 200,
-      "contact": 200
-    },
-    "geoSite": {
-      "methodology": 200,
-      "pricesJson": 200,
-      "vsPages": 3
-    },
-    "sitemap": {
-      "urls": 2282,
-      "files": 11,
-      "status": {},
-      "groups": {
-        "/card": 1529,
-        "/stores": 269,
-        "/sealed": 127,
-        "/champions": 64,
-        "/guides": 63,
-        "/blog": 60,
-        "/decks": 46,
-        "/cards": 18,
-        "/keywords": 17,
-        "/tools": 13,
-        "/sets": 9,
-        "/domains": 8,
-        "/*/compare-riftbound-card-prices": 5,
-        "/games": 4,
-        "/market": 3,
-        "/authors": 3,
-        "/creators": 2,
-        "/": 1,
-        "/uk": 1,
-        "/au": 1,
-        "/ca": 1,
-        "/sg": 1,
-        "/eu": 1,
-        "/browse": 1,
-        "/price-guide": 1,
-        "/singles": 1,
-        "/movers": 1,
-        "/auctions": 1,
-        "/graded": 1,
-        "/deck": 1,
-        "/deck-builder": 1,
-        "/trade": 1,
-        "/learn": 1,
-        "/riftle": 1,
-        "/pull-rates": 1,
-        "/alerts": 1,
-        "/premium": 1,
-        "/gallery": 1,
-        "/release-dates": 1,
-        "/radiance-preorders": 1,
-        "/legacy-preorders": 1,
-        "/preorders": 1,
-        "/black-friday": 1,
-        "/giveaway": 1,
-        "/cyber-monday": 1,
-        "/boxing-day": 1,
-        "/january-sales": 1,
-        "/about": 1,
-        "/tcg-price-comparison": 1,
-        "/advertise": 1,
-        "/embed": 1,
-        "/resources": 1,
-        "/editorial-policy": 1,
-        "/methodology": 1,
-        "/how-we-pick-stores": 1,
-        "/contact": 1,
-        "/support": 1,
-        "/privacy": 1,
-        "/terms": 1
-      }
-    },
-    "robotsBlocked": {
-      "meta-externalagent": [
-        "/card/miss-fortune-buccaneer-t1s-004s-005-promo",
-        "/card/portable-portal-rad-087-167-promo",
-        "/card/seraphine-inspiring-rad-065-167"
-      ]
-    },
-    "pages": [
-      {
-        "url": "https://riftcompare.com/",
-        "final": "https://riftcompare.com/",
-        "title": "Riftbound Card Prices & Price Guide: Compare 271 Stores",
-        "description": "Compare Riftbound card prices for 1,833 cards across 271 stores + eBay — price check any card across six markets, cheapest first. Updated daily.",
-        "canonical": "https://riftcompare.com",
-        "selfCanonical": true,
-        "noindex": false,
-        "braveDrops": false,
-        "h1": 1,
-        "h1Text": "Riftbound Card Prices",
-        "kb": 637,
-        "mainStartsAtKb": 38,
-        "textChars": 12557,
-        "priceInHtml": true,
-        "answer": "Radiance booster box in US stores on 1 Jan 2027: from US$84.95, 58 stores with it.",
-        "answerAge": 1,
-        "ldTypes": [
-          "Organization",
-          "Person",
-          "Country",
-          "ContactPoint",
-          "WebSite",
-          "SearchAction",
-          "EntryPoint",
-          "ItemList",
-          "ListItem",
-          "WebPage",
-          "WebApplication",
-          "Offer",
-          "FAQPage",
-          "Question",
-          "Answer"
-        ],
-        "ldErrors": 0,
-        "schemaProblems": [],
-        "sameAs": true,
-        "buyLinks": {
-          "total": 0,
-          "tagged": 0,
-          "ebay": [
-            0,
-            0
-          ],
-          "tcgplayer": [
-            0,
-            0
-          ],
-          "amazon": [
-            0,
-            0
-          ],
-          "untaggedSample": []
-        },
-        "geo": {
-          "qHeads": 8,
-          "faq": true,
-          "freshLd": false,
-          "metaDesc": true,
-          "siteName": "RiftCompare",
-          "orgName": "RiftCompare",
-          "orgLogo": true,
-          "dataset": false,
-          "answerNamesStore": false
-        }
-      },
-      {
-        "url": "https://riftcompare.com/card/miss-fortune-buccaneer-t1s-004s-005-promo",
-        "final": "https://riftcompare.com/card/miss-fortune-buccaneer-t1s-004s-005-promo",
-        "title": "Miss Fortune Signature Price — Riftbound T1S 004*/005",
-        "description": "Miss Fortune, Buccaneer (Showcase, Signature, Promo) price: from US$8,214.05 at 1 store, cheapest first, in six markets. Chaos Showcase unit, the Signature printing, Riftbound T1S 004*/005. Updated daily.",
-        "canonical": "https://riftcompare.com/card/miss-fortune-buccaneer-t1s-004s-005-promo",
-        "selfCanonical": true,
-        "noindex": false,
-        "braveDrops": false,
-        "h1": 1,
-        "h1Text": "Miss Fortune, Buccaneer (Showcase, Signature, Promo)",
-        "kb": 426,
-        "mainStartsAtKb": 35,
-        "textChars": 9682,
-        "priceInHtml": true,
-        "answer": " 004*/005 Watch price Share As of 1 Jan 2027: US$8,214.05 is the lowest in-stock price in US stores for Miss Fortune, Buccaneer (Showcase, Signature, Promo) (T1S 004*/005).",
-        "answerAge": 1,
-        "ldTypes": [
-          "Organization",
-          "Person",
-          "Country",
-          "ContactPoint",
-          "WebSite",
-          "SearchAction",
-          "EntryPoint",
-          "Product",
-          "Brand",
-          "CreativeWorkSeries",
-          "PropertyValue",
-          "AggregateOffer",
-          "FAQPage",
-          "Question",
-          "Answer",
-          "BreadcrumbList",
-          "ListItem"
-        ],
-        "ldErrors": 0,
-        "schemaProblems": [],
-        "sameAs": true,
-        "buyLinks": {
-          "total": 4,
-          "tagged": 4,
-          "ebay": [
-            2,
-            2
-          ],
-          "tcgplayer": [
-            2,
-            2
-          ],
-          "amazon": [
-            0,
-            0
-          ],
-          "untaggedSample": []
-        },
-        "geo": {
-          "qHeads": 6,
-          "faq": true,
-          "freshLd": true,
-          "metaDesc": true,
-          "siteName": "RiftCompare",
-          "orgName": "RiftCompare",
-          "orgLogo": true,
-          "dataset": false,
-          "answerNamesStore": false
-        }
-      },
-      {
-        "url": "https://riftcompare.com/card/portable-portal-rad-087-167-promo",
-        "final": "https://riftcompare.com/card/portable-portal-rad-087-167-promo",
-        "title": "Portable Portal Promo — Riftbound RAD 087/167",
-        "description": "Portable Portal (Promo) (Riftbound RAD 087/167) from US$0.62, or US$2.11 with postage for one copy. In stock at 1 US store. Body Rare gear, the promo printing.",
-        "canonical": "https://riftcompare.com/card/portable-portal-rad-087-167-promo",
-        "selfCanonical": true,
-        "noindex": false,
-        "braveDrops": false,
-        "h1": 1,
-        "h1Text": "Portable Portal (Promo)",
-        "kb": 436,
-        "mainStartsAtKb": 35,
-        "textChars": 8501,
-        "priceInHtml": true,
-        "answer": " 087/167 Watch price Share As of 1 Jan 2027: US$0.62 is the lowest in-stock price in US stores for Portable Portal (Promo) (RAD 087/167).",
-        "answerAge": 1,
-        "ldTypes": [
-          "Organization",
-          "Person",
-          "Country",
-          "ContactPoint",
-          "WebSite",
-          "SearchAction",
-          "EntryPoint",
-          "Product",
-          "Brand",
-          "CreativeWorkSeries",
-          "PropertyValue",
-          "AggregateOffer",
-          "FAQPage",
-          "Question",
-          "Answer",
-          "BreadcrumbList",
-          "ListItem"
-        ],
-        "ldErrors": 0,
-        "schemaProblems": [],
-        "sameAs": true,
-        "buyLinks": {
-          "total": 4,
-          "tagged": 4,
-          "ebay": [
-            2,
-            2
-          ],
-          "tcgplayer": [
-            2,
-            2
-          ],
-          "amazon": [
-            0,
-            0
-          ],
-          "untaggedSample": []
-        },
-        "geo": {
-          "qHeads": 6,
-          "faq": true,
-          "freshLd": true,
-          "metaDesc": true,
-          "siteName": "RiftCompare",
-          "orgName": "RiftCompare",
-          "orgLogo": true,
-          "dataset": false,
-          "answerNamesStore": false
-        }
-      },
-      {
-        "url": "https://riftcompare.com/card/seraphine-inspiring-rad-065-167",
-        "final": "https://riftcompare.com/card/seraphine-inspiring-rad-065-167",
-        "title": "Seraphine Price — Riftbound RAD 065/167",
-        "description": "Seraphine, Inspiring (Riftbound RAD 065/167) from US$0.05, or US$1.54 with postage for one copy. In stock at 22 US stores. Mind Rare unit.",
-        "canonical": "https://riftcompare.com/card/seraphine-inspiring-rad-065-167",
-        "selfCanonical": true,
-        "noindex": false,
-        "braveDrops": false,
-        "h1": 1,
-        "h1Text": "Seraphine, Inspiring",
-        "kb": 685,
-        "mainStartsAtKb": 35,
-        "textChars": 10814,
-        "priceInHtml": true,
-        "answer": " 065/167 Watch price Share As of 1 Jan 2027: US$0.05 is the lowest in-stock price in US stores for Seraphine, Inspiring (RAD 065/167).",
-        "answerAge": 1,
-        "ldTypes": [
-          "Organization",
-          "Person",
-          "Country",
-          "ContactPoint",
-          "WebSite",
-          "SearchAction",
-          "EntryPoint",
-          "Product",
-          "Brand",
-          "CreativeWorkSeries",
-          "PropertyValue",
-          "AggregateOffer",
-          "FAQPage",
-          "Question",
-          "Answer",
-          "BreadcrumbList",
-          "ListItem"
-        ],
-        "ldErrors": 0,
-        "schemaProblems": [],
-        "sameAs": true,
-        "buyLinks": {
-          "total": 4,
-          "tagged": 4,
-          "ebay": [
-            2,
-            2
-          ],
-          "tcgplayer": [
-            2,
-            2
-          ],
-          "amazon": [
-            0,
-            0
-          ],
-          "untaggedSample": []
-        },
-        "geo": {
-          "qHeads": 5,
-          "faq": true,
-          "freshLd": true,
-          "metaDesc": true,
-          "siteName": "RiftCompare",
-          "orgName": "RiftCompare",
-          "orgLogo": true,
-          "dataset": false,
-          "answerNamesStore": false
-        }
-      },
-      {
-        "url": "https://riftcompare.com/stores/tracked",
-        "final": "https://riftcompare.com/stores/tracked",
-        "title": "Stores we track — every Riftbound retailer in the comparison — RiftCompare",
-        "description": "The full list of Riftbound stores RiftCompare compares prices across, by market (Australia, the US, the UK, Singapore, Canada and the EU). Don't see your store? Request it.",
-        "canonical": "https://riftcompare.com/stores/tracked",
-        "selfCanonical": true,
-        "noindex": false,
-        "braveDrops": false,
-        "h1": 1,
-        "h1Text": "Stores we track",
-        "kb": 526,
-        "mainStartsAtKb": 35,
-        "textChars": 45556,
-        "priceInHtml": true,
-        "answer": " free from US$100.00 — measured 16 Oct 2026 See live prices & stock → ATOMILI COLLECTABLES No postage: Has no shipping zone at all (Shopify lists no ship-to countries): local pickup in Houston only See live prices & stoc",
-        "answerAge": 78,
-        "ldTypes": [
-          "Organization",
-          "Person",
-          "Country",
-          "ContactPoint",
-          "WebSite",
-          "SearchAction",
-          "EntryPoint",
-          "FAQPage",
-          "Question",
-          "Answer",
-          "BreadcrumbList",
-          "ListItem"
-        ],
-        "ldErrors": 0,
-        "schemaProblems": [],
-        "sameAs": true,
-        "buyLinks": {
-          "total": 0,
-          "tagged": 0,
-          "ebay": [
-            0,
-            0
-          ],
-          "tcgplayer": [
-            0,
-            0
-          ],
-          "amazon": [
-            0,
-            0
-          ],
-          "untaggedSample": []
-        },
-        "geo": {
-          "qHeads": 1,
-          "faq": true,
-          "freshLd": false,
-          "metaDesc": true,
-          "siteName": "RiftCompare",
-          "orgName": "RiftCompare",
-          "orgLogo": true,
-          "dataset": false,
-          "answerNamesStore": false
-        }
-      },
-      {
-        "url": "https://riftcompare.com/stores/spankyscardshop",
-        "final": "https://riftcompare.com/stores/spankyscardshop",
-        "title": "Spanky's Card Shop — Riftbound Singles | RiftCompare",
-        "description": "Compare live Riftbound singles prices at Spanky's Card Shop — 1044 cards in stock, from Stormclaw Ursine at US$0.20. See how this US store compares to every other store we track.",
-        "canonical": "https://riftcompare.com/stores/spankyscardshop",
-        "selfCanonical": true,
-        "noindex": false,
-        "braveDrops": false,
-        "h1": 1,
-        "h1Text": "Spanky's Card Shop — Riftbound singles, live prices & stock",
-        "kb": 330,
-        "mainStartsAtKb": 34,
-        "textChars": 5268,
-        "priceInHtml": true,
-        "answer": null,
-        "answerAge": null,
-        "ldTypes": [
-          "Organization",
-          "Person",
-          "Country",
-          "ContactPoint",
-          "WebSite",
-          "SearchAction",
-          "EntryPoint",
-          "BreadcrumbList",
-          "ListItem"
-        ],
-        "ldErrors": 0,
-        "schemaProblems": [],
-        "sameAs": true,
-        "buyLinks": {
-          "total": 0,
-          "tagged": 0,
-          "ebay": [
-            0,
-            0
-          ],
-          "tcgplayer": [
-            0,
-            0
-          ],
-          "amazon": [
-            0,
-            0
-          ],
-          "untaggedSample": []
-        },
-        "geo": {
-          "qHeads": 1,
-          "faq": false,
-          "freshLd": false,
-          "metaDesc": true,
-          "siteName": "RiftCompare",
-          "orgName": "RiftCompare",
-          "orgLogo": true,
-          "dataset": false,
-          "answerNamesStore": false
-        }
-      },
-      {
-        "url": "https://riftcompare.com/stores/clawmebaby",
-        "final": "https://riftcompare.com/stores/clawmebaby",
-        "title": "Claw Me Baby Riftbound Singles — Live Prices | RiftCompare",
-        "description": "Compare live Riftbound singles prices at Claw Me Baby — 859 cards in stock, from Armed Assailant at C$0.03. See how this Canadian store compares to every other store we track.",
-        "canonical": "https://riftcompare.com/stores/clawmebaby",
-        "selfCanonical": true,
-        "noindex": false,
-        "braveDrops": false,
-        "h1": 1,
-        "h1Text": "Claw Me Baby — Riftbound singles, live prices & stock",
-        "kb": 325,
-        "mainStartsAtKb": 34,
-        "textChars": 4991,
-        "priceInHtml": true,
-        "answer": null,
-        "answerAge": null,
-        "ldTypes": [
-          "Organization",
-          "Person",
-          "Country",
-          "ContactPoint",
-          "WebSite",
-          "SearchAction",
-          "EntryPoint",
-          "BreadcrumbList",
-          "ListItem"
-        ],
-        "ldErrors": 0,
-        "schemaProblems": [],
-        "sameAs": true,
-        "buyLinks": {
-          "total": 0,
-          "tagged": 0,
-          "ebay": [
-            0,
-            0
-          ],
-          "tcgplayer": [
-            0,
-            0
-          ],
-          "amazon": [
-            0,
-            0
-          ],
-          "untaggedSample": []
-        },
-        "geo": {
-          "qHeads": 1,
-          "faq": false,
-          "freshLd": false,
-          "metaDesc": true,
-          "siteName": "RiftCompare",
-          "orgName": "RiftCompare",
-          "orgLogo": true,
-          "dataset": false,
-          "answerNamesStore": false
-        }
-      },
-      {
-        "url": "https://riftcompare.com/sealed",
-        "final": "https://riftcompare.com/sealed",
-        "title": "Riftbound Sealed Prices — Boxes, Packs & Sets — RiftCompare",
-        "description": "Compare prices on Riftbound booster boxes, packs, bundles & Proving Grounds across the stores we track in your market, with an at-MSRP flag — find the cheapest sealed. Updated twice a day.",
-        "canonical": "https://riftcompare.com/sealed",
-        "selfCanonical": true,
-        "noindex": false,
-        "braveDrops": false,
-        "h1": 1,
-        "h1Text": "Sealed Products",
-        "kb": 973,
-        "mainStartsAtKb": 35,
-        "textChars": 13041,
-        "priceInHtml": true,
-        "answer": " Radiance booster box in US stores on 1 Jan 2027: from US$84.95, 58 stores with it.",
-        "answerAge": 1,
-        "ldTypes": [
-          "Organization",
-          "Person",
-          "Country",
-          "ContactPoint",
-          "WebSite",
-          "SearchAction",
-          "EntryPoint",
-          "BreadcrumbList",
-          "ListItem",
-          "ItemList",
-          "Product",
-          "AggregateOffer"
-        ],
-        "ldErrors": 0,
-        "schemaProblems": [],
-        "sameAs": true,
-        "buyLinks": {
-          "total": 5,
-          "tagged": 5,
-          "ebay": [
-            5,
-            5
-          ],
-          "tcgplayer": [
-            0,
-            0
-          ],
-          "amazon": [
-            0,
-            0
-          ],
-          "untaggedSample": []
-        },
-        "geo": {
-          "qHeads": 0,
-          "faq": false,
-          "freshLd": false,
-          "metaDesc": true,
-          "siteName": "RiftCompare",
-          "orgName": "RiftCompare",
-          "orgLogo": true,
-          "dataset": false,
-          "answerNamesStore": false
-        }
-      },
-      {
-        "url": "https://riftcompare.com/sealed/ven-showdown-decks",
-        "final": "https://riftcompare.com/sealed/ven-showdown-decks",
-        "title": "Vendetta Showdown Decks Price — Compare Riftbound Stores — RiftCompare",
-        "description": "The Vendetta Showdown Decks costs from US$10.00 in the United States (checked 1 Jan 2027). 79 of the 98 stores we track have it in stock.",
-        "canonical": "https://riftcompare.com/sealed/ven-showdown-decks",
-        "selfCanonical": true,
-        "noindex": false,
-        "braveDrops": false,
-        "h1": 1,
-        "h1Text": "Vendetta Showdown Decks prices",
-        "kb": 580,
-        "mainStartsAtKb": 35,
-        "textChars": 6574,
-        "priceInHtml": true,
-        "answer": " The Vendetta Showdown Decks costs from US$10.00 in the United States (checked 1 Jan 2027).",
-        "answerAge": 1,
-        "ldTypes": [
-          "Organization",
-          "Person",
-          "Country",
-          "ContactPoint",
-          "WebSite",
-          "SearchAction",
-          "EntryPoint",
-          "Product",
-          "Brand",
-          "AggregateOffer",
-          "BreadcrumbList",
-          "ListItem",
-          "FAQPage",
-          "Question",
-          "Answer"
-        ],
-        "ldErrors": 0,
-        "schemaProblems": [],
-        "sameAs": true,
-        "buyLinks": {
-          "total": 5,
-          "tagged": 5,
-          "ebay": [
-            2,
-            2
-          ],
-          "tcgplayer": [
-            3,
-            3
-          ],
-          "amazon": [
-            0,
-            0
-          ],
-          "untaggedSample": []
-        },
-        "geo": {
-          "qHeads": 3,
-          "faq": true,
-          "freshLd": false,
-          "metaDesc": true,
-          "siteName": "RiftCompare",
-          "orgName": "RiftCompare",
-          "orgLogo": true,
-          "dataset": false,
-          "answerNamesStore": false
-        }
-      },
-      {
-        "url": "https://riftcompare.com/sealed/rad-sleeved-booster",
-        "final": "https://riftcompare.com/sealed/rad-sleeved-booster",
-        "title": "Radiance Sleeved Booster Price — Compare Riftbound Stores — RiftCompare",
-        "description": "The Radiance Sleeved Booster costs from US$7.49 in the United States (checked 1 Jan 2027). 2 of the 3 stores we track have it in stock.",
-        "canonical": "https://riftcompare.com/sealed/rad-sleeved-booster",
-        "selfCanonical": true,
-        "noindex": false,
-        "braveDrops": false,
-        "h1": 1,
-        "h1Text": "Radiance Sleeved Booster prices",
-        "kb": 278,
-        "mainStartsAtKb": 35,
-        "textChars": 2034,
-        "priceInHtml": true,
-        "answer": " The Radiance Sleeved Booster costs from US$7.49 in the United States (checked 1 Jan 2027).",
-        "answerAge": 1,
-        "ldTypes": [
-          "Organization",
-          "Person",
-          "Country",
-          "ContactPoint",
-          "WebSite",
-          "SearchAction",
-          "EntryPoint",
-          "Product",
-          "Brand",
-          "AggregateOffer",
-          "BreadcrumbList",
-          "ListItem",
-          "FAQPage",
-          "Question",
-          "Answer"
-        ],
-        "ldErrors": 0,
-        "schemaProblems": [],
-        "sameAs": true,
-        "buyLinks": {
-          "total": 4,
-          "tagged": 4,
-          "ebay": [
-            1,
-            1
-          ],
-          "tcgplayer": [
-            3,
-            3
-          ],
-          "amazon": [
-            0,
-            0
-          ],
-          "untaggedSample": []
-        },
-        "geo": {
-          "qHeads": 3,
-          "faq": true,
-          "freshLd": false,
-          "metaDesc": true,
-          "siteName": "RiftCompare",
-          "orgName": "RiftCompare",
-          "orgLogo": true,
-          "dataset": false,
-          "answerNamesStore": false
-        }
-      },
-      {
-        "url": "https://riftcompare.com/champions",
-        "final": "https://riftcompare.com/champions",
-        "title": "Riftbound Champions — Every Card by Champion & Live Prices | RiftCompare",
-        "description": "Browse every Riftbound champion and see all their cards across every set, with live prices compared across stores — cheapest printing, most valuable printing and what a full set costs.",
-        "canonical": "https://riftcompare.com/champions",
-        "selfCanonical": true,
-        "noindex": false,
-        "braveDrops": false,
-        "h1": 1,
-        "h1Text": "Riftbound champions",
-        "kb": 407,
-        "mainStartsAtKb": 34,
-        "textChars": 6368,
-        "priceInHtml": true,
-        "answer": null,
-        "answerAge": null,
-        "ldTypes": [
-          "Organization",
-          "Person",
-          "Country",
-          "ContactPoint",
-          "WebSite",
-          "SearchAction",
-          "EntryPoint",
-          "CollectionPage",
-          "FAQPage",
-          "Question",
-          "Answer",
-          "BreadcrumbList",
-          "ListItem"
-        ],
-        "ldErrors": 0,
-        "schemaProblems": [],
-        "sameAs": true,
-        "buyLinks": {
-          "total": 0,
-          "tagged": 0,
-          "ebay": [
-            0,
-            0
-          ],
-          "tcgplayer": [
-            0,
-            0
-          ],
-          "amazon": [
-            0,
-            0
-          ],
-          "untaggedSample": []
-        },
-        "geo": {
-          "qHeads": 5,
-          "faq": true,
-          "freshLd": false,
-          "metaDesc": true,
-          "siteName": "RiftCompare",
-          "orgName": "RiftCompare",
-          "orgLogo": true,
-          "dataset": false,
-          "answerNamesStore": false
-        }
-      },
-      {
-        "url": "https://riftcompare.com/champions/jax",
-        "final": "https://riftcompare.com/champions/jax",
-        "title": "Jax Riftbound Cards — Legend & Prices | RiftCompare",
-        "description": "Jax Riftbound cards. Legend from US$0.05, Unit from US$0.05 before postage. Compare 8 printings by set and check US store prices.",
-        "canonical": "https://riftcompare.com/champions/jax",
-        "selfCanonical": true,
-        "noindex": false,
-        "braveDrops": false,
-        "h1": 1,
-        "h1Text": "Jax Riftbound cards — all printings & live prices",
-        "kb": 292,
-        "mainStartsAtKb": 35,
-        "textChars": 3707,
-        "priceInHtml": true,
-        "answer": null,
-        "answerAge": null,
-        "ldTypes": [
-          "Organization",
-          "Person",
-          "Country",
-          "ContactPoint",
-          "WebSite",
-          "SearchAction",
-          "EntryPoint",
-          "ItemList",
-          "ListItem",
-          "BreadcrumbList"
-        ],
-        "ldErrors": 0,
-        "schemaProblems": [],
-        "sameAs": true,
-        "buyLinks": {
-          "total": 1,
-          "tagged": 1,
-          "ebay": [
-            1,
-            1
-          ],
-          "tcgplayer": [
-            0,
-            0
-          ],
-          "amazon": [
-            0,
-            0
-          ],
-          "untaggedSample": []
-        },
-        "geo": {
-          "qHeads": 0,
-          "faq": false,
-          "freshLd": false,
-          "metaDesc": true,
-          "siteName": "RiftCompare",
-          "orgName": "RiftCompare",
-          "orgLogo": true,
-          "dataset": false,
-          "answerNamesStore": false
-        }
-      },
-      {
-        "url": "https://riftcompare.com/champions/ornn",
-        "final": "https://riftcompare.com/champions/ornn",
-        "title": "Ornn Riftbound Cards — Legend & Prices | RiftCompare",
-        "description": "Ornn Riftbound cards. Legend from US$0.10, Unit from US$0.22 before postage. Compare 8 printings by set and check US store prices.",
-        "canonical": "https://riftcompare.com/champions/ornn",
-        "selfCanonical": true,
-        "noindex": false,
-        "braveDrops": false,
-        "h1": 1,
-        "h1Text": "Ornn Riftbound cards — all printings & live prices",
-        "kb": 291,
-        "mainStartsAtKb": 35,
-        "textChars": 3762,
-        "priceInHtml": true,
-        "answer": null,
-        "answerAge": null,
-        "ldTypes": [
-          "Organization",
-          "Person",
-          "Country",
-          "ContactPoint",
-          "WebSite",
-          "SearchAction",
-          "EntryPoint",
-          "ItemList",
-          "ListItem",
-          "BreadcrumbList"
-        ],
-        "ldErrors": 0,
-        "schemaProblems": [],
-        "sameAs": true,
-        "buyLinks": {
-          "total": 1,
-          "tagged": 1,
-          "ebay": [
-            1,
-            1
-          ],
-          "tcgplayer": [
-            0,
-            0
-          ],
-          "amazon": [
-            0,
-            0
-          ],
-          "untaggedSample": []
-        },
-        "geo": {
-          "qHeads": 0,
-          "faq": false,
-          "freshLd": false,
-          "metaDesc": true,
-          "siteName": "RiftCompare",
-          "orgName": "RiftCompare",
-          "orgLogo": true,
-          "dataset": false,
-          "answerNamesStore": false
-        }
-      },
-      {
-        "url": "https://riftcompare.com/guides",
-        "final": "https://riftcompare.com/guides",
-        "title": "Riftbound Guides — Learn the Game & Build Decks — RiftCompare",
-        "description": "Beginner-friendly guides for Riftbound: League of Legends TCG — deckbuilding, where to buy, and more.",
-        "canonical": "https://riftcompare.com/guides",
-        "selfCanonical": true,
-        "noindex": false,
-        "braveDrops": false,
-        "h1": 1,
-        "h1Text": "Guides",
-        "kb": 418,
-        "mainStartsAtKb": 35,
-        "textChars": 15885,
-        "priceInHtml": true,
-        "answer": null,
-        "answerAge": 7,
-        "ldTypes": [
-          "Organization",
-          "Person",
-          "Country",
-          "ContactPoint",
-          "WebSite",
-          "SearchAction",
-          "EntryPoint",
-          "BreadcrumbList",
-          "ListItem",
-          "ItemList"
-        ],
-        "ldErrors": 0,
-        "schemaProblems": [],
-        "sameAs": true,
-        "buyLinks": {
-          "total": 0,
-          "tagged": 0,
-          "ebay": [
-            0,
-            0
-          ],
-          "tcgplayer": [
-            0,
-            0
-          ],
-          "amazon": [
-            0,
-            0
-          ],
-          "untaggedSample": []
-        },
-        "geo": {
-          "qHeads": 10,
-          "faq": false,
-          "freshLd": false,
-          "metaDesc": true,
-          "siteName": "RiftCompare",
-          "orgName": "RiftCompare",
-          "orgLogo": true,
-          "dataset": false,
-          "answerNamesStore": false
-        }
-      },
-      {
-        "url": "https://riftcompare.com/guides/riftbound-showoff-explained",
-        "final": "https://riftcompare.com/guides/riftbound-showoff-explained",
-        "title": "Riftbound Show Off Explained: Official Rules + Cards",
-        "description": "Show Off: as you play the card, reveal a matching card from hand or pick a friendly one in play to improve its effect. The rules and every card priced.",
-        "canonical": "https://riftcompare.com/guides/riftbound-showoff-explained",
-        "selfCanonical": true,
-        "noindex": false,
-        "braveDrops": false,
-        "h1": 1,
-        "h1Text": "Riftbound Show Off Explained: Official Rules",
-        "kb": 430,
-        "mainStartsAtKb": 36,
-        "textChars": 12515,
-        "priceInHtml": true,
-        "answer": null,
-        "answerAge": 116,
-        "ldTypes": [
-          "Organization",
-          "Person",
-          "Country",
-          "ContactPoint",
-          "WebSite",
-          "SearchAction",
-          "EntryPoint",
-          "TechArticle",
-          "BreadcrumbList",
-          "ListItem",
-          "FAQPage",
-          "Question",
-          "Answer"
-        ],
-        "ldErrors": 0,
-        "schemaProblems": [],
-        "sameAs": true,
-        "buyLinks": {
-          "total": 1,
-          "tagged": 1,
-          "ebay": [
-            1,
-            1
-          ],
-          "tcgplayer": [
-            0,
-            0
-          ],
-          "amazon": [
-            0,
-            0
-          ],
-          "untaggedSample": []
-        },
-        "geo": {
-          "qHeads": 10,
-          "faq": true,
-          "freshLd": true,
-          "metaDesc": true,
-          "siteName": "RiftCompare",
-          "orgName": "RiftCompare",
-          "orgLogo": true,
-          "dataset": false,
-          "answerNamesStore": false
-        }
-      },
-      {
-        "url": "https://riftcompare.com/guides/cheapest-way-to-start-riftbound",
-        "final": "https://riftcompare.com/guides/cheapest-way-to-start-riftbound",
-        "title": "The Cheapest Way to Start Riftbound — RiftCompare",
-        "description": "Every realistic way into Riftbound compared on cost: a ready-to-play deck, a starter, singles, or a booster box. What to buy and what to skip.",
-        "canonical": "https://riftcompare.com/guides/cheapest-way-to-start-riftbound",
-        "selfCanonical": true,
-        "noindex": false,
-        "braveDrops": false,
-        "h1": 1,
-        "h1Text": "The Cheapest Way to Start Riftbound",
-        "kb": 320,
-        "mainStartsAtKb": 35,
-        "textChars": 8922,
-        "priceInHtml": true,
-        "answer": null,
-        "answerAge": 155,
-        "ldTypes": [
-          "Organization",
-          "Person",
-          "Country",
-          "ContactPoint",
-          "WebSite",
-          "SearchAction",
-          "EntryPoint",
-          "TechArticle",
-          "BreadcrumbList",
-          "ListItem",
-          "FAQPage",
-          "Question",
-          "Answer"
-        ],
-        "ldErrors": 0,
-        "schemaProblems": [],
-        "sameAs": true,
-        "buyLinks": {
-          "total": 2,
-          "tagged": 2,
-          "ebay": [
-            2,
-            2
-          ],
-          "tcgplayer": [
-            0,
-            0
-          ],
-          "amazon": [
-            0,
-            0
-          ],
-          "untaggedSample": []
-        },
-        "geo": {
-          "qHeads": 8,
-          "faq": true,
-          "freshLd": true,
-          "metaDesc": true,
-          "siteName": "RiftCompare",
-          "orgName": "RiftCompare",
-          "orgLogo": true,
-          "dataset": false,
-          "answerNamesStore": false
-        }
-      },
-      {
-        "url": "https://riftcompare.com/blog",
-        "final": "https://riftcompare.com/blog",
-        "title": "Riftbound Blog — News, Guides & Market Updates — RiftCompare",
-        "description": "News, metagame snapshots and buying guides for Riftbound: League of Legends TCG from RiftCompare.",
-        "canonical": "https://riftcompare.com/blog",
-        "selfCanonical": true,
-        "noindex": false,
-        "braveDrops": false,
-        "h1": 1,
-        "h1Text": "Blog",
-        "kb": 408,
-        "mainStartsAtKb": 35,
-        "textChars": 15541,
-        "priceInHtml": true,
-        "answer": "(price and date near the top, not in one sentence) 29 Dec 2026",
-        "answerAge": 4,
-        "ldTypes": [
-          "Organization",
-          "Person",
-          "Country",
-          "ContactPoint",
-          "WebSite",
-          "SearchAction",
-          "EntryPoint",
-          "BreadcrumbList",
-          "ListItem",
-          "Blog",
-          "BlogPosting"
-        ],
-        "ldErrors": 0,
-        "schemaProblems": [],
-        "sameAs": true,
-        "buyLinks": {
-          "total": 0,
-          "tagged": 0,
-          "ebay": [
-            0,
-            0
-          ],
-          "tcgplayer": [
-            0,
-            0
-          ],
-          "amazon": [
-            0,
-            0
-          ],
-          "untaggedSample": []
-        },
-        "geo": {
-          "qHeads": 5,
-          "faq": false,
-          "freshLd": false,
-          "metaDesc": true,
-          "siteName": "RiftCompare",
-          "orgName": "RiftCompare",
-          "orgLogo": true,
-          "dataset": false,
-          "answerNamesStore": false
-        }
-      },
-      {
-        "url": "https://riftcompare.com/blog/riftbound-kda-cards",
-        "final": "https://riftcompare.com/blog/riftbound-kda-cards",
-        "title": "Riftbound K/DA Cards: All 5 Specials & Prices — RiftCompare",
-        "description": "All five Riftbound K/DA specials, SP1 to SP5: Ahri, Akali, Evelynn, Kai'Sa and Seraphine. What each does, and what they cost a month after release.",
-        "canonical": "https://riftcompare.com/blog/riftbound-kda-cards",
-        "selfCanonical": true,
-        "noindex": false,
-        "braveDrops": false,
-        "h1": 1,
-        "h1Text": "Riftbound K/DA Cards: All 5 Specials & Prices",
-        "kb": 524,
-        "mainStartsAtKb": 35,
-        "textChars": 19584,
-        "priceInHtml": true,
-        "answer": "(price and date near the top, not in one sentence) 15 Oct 2026",
-        "answerAge": 79,
-        "ldTypes": [
-          "Organization",
-          "Person",
-          "Country",
-          "ContactPoint",
-          "WebSite",
-          "SearchAction",
-          "EntryPoint",
-          "BlogPosting",
-          "BreadcrumbList",
-          "ListItem",
-          "FAQPage",
-          "Question",
-          "Answer"
-        ],
-        "ldErrors": 0,
-        "schemaProblems": [],
-        "sameAs": true,
-        "buyLinks": {
-          "total": 13,
-          "tagged": 13,
-          "ebay": [
-            13,
-            13
-          ],
-          "tcgplayer": [
-            0,
-            0
-          ],
-          "amazon": [
-            0,
-            0
-          ],
-          "untaggedSample": []
-        },
-        "geo": {
-          "qHeads": 8,
-          "faq": true,
-          "freshLd": true,
-          "metaDesc": true,
-          "siteName": "RiftCompare",
-          "orgName": "RiftCompare",
-          "orgLogo": true,
-          "dataset": false,
-          "answerNamesStore": false
-        }
-      },
-      {
-        "url": "https://riftcompare.com/blog/riftcompare-premium-explained",
-        "final": "https://riftcompare.com/blog/riftcompare-premium-explained",
-        "title": "RiftCompare Premium: Every Feature Explained — RiftCompare",
-        "description": "What's free on RiftCompare, and what Premium adds, one feature at a time: the set checklist, alerts, sealed watches, store plans and more.",
-        "canonical": "https://riftcompare.com/blog/riftcompare-premium-explained",
-        "selfCanonical": true,
-        "noindex": false,
-        "braveDrops": false,
-        "h1": 1,
-        "h1Text": "RiftCompare Premium: Every Feature Explained",
-        "kb": 409,
-        "mainStartsAtKb": 36,
-        "textChars": 25153,
-        "priceInHtml": true,
-        "answer": "(price and date near the top, not in one sentence) 20 Aug 2026",
-        "answerAge": 135,
-        "ldTypes": [
-          "Organization",
-          "Person",
-          "Country",
-          "ContactPoint",
-          "WebSite",
-          "SearchAction",
-          "EntryPoint",
-          "BlogPosting",
-          "BreadcrumbList",
-          "ListItem",
-          "ItemList",
-          "FAQPage",
-          "Question",
-          "Answer"
-        ],
-        "ldErrors": 0,
-        "schemaProblems": [],
-        "sameAs": true,
-        "buyLinks": {
-          "total": 0,
-          "tagged": 0,
-          "ebay": [
-            0,
-            0
-          ],
-          "tcgplayer": [
-            0,
-            0
-          ],
-          "amazon": [
-            0,
-            0
-          ],
-          "untaggedSample": []
-        },
-        "geo": {
-          "qHeads": 19,
-          "faq": true,
-          "freshLd": true,
-          "metaDesc": true,
-          "siteName": "RiftCompare",
-          "orgName": "RiftCompare",
-          "orgLogo": true,
-          "dataset": false,
-          "answerNamesStore": false
-        }
-      },
-      {
-        "url": "https://riftcompare.com/decks",
-        "final": "https://riftcompare.com/decks",
-        "title": "Budget Riftbound Decks: 24 Decklists, Cheapest First — RiftCompare",
-        "description": "What a Riftbound deck costs today: every decklist priced card by card from live store prices, cheapest first. Filter by legend, domain and budget.",
-        "canonical": "https://riftcompare.com/decks",
-        "selfCanonical": true,
-        "noindex": false,
-        "braveDrops": false,
-        "h1": 1,
-        "h1Text": "Riftbound decks by price, cheapest first",
-        "kb": 280,
-        "mainStartsAtKb": 35,
-        "textChars": 4203,
-        "priceInHtml": true,
-        "answer": null,
-        "answerAge": null,
-        "ldTypes": [
-          "Organization",
-          "Person",
-          "Country",
-          "ContactPoint",
-          "WebSite",
-          "SearchAction",
-          "EntryPoint",
-          "ItemList",
-          "ListItem",
-          "BreadcrumbList"
-        ],
-        "ldErrors": 0,
-        "schemaProblems": [],
-        "sameAs": true,
-        "buyLinks": {
-          "total": 0,
-          "tagged": 0,
-          "ebay": [
-            0,
-            0
-          ],
-          "tcgplayer": [
-            0,
-            0
-          ],
-          "amazon": [
-            0,
-            0
-          ],
-          "untaggedSample": []
-        },
-        "geo": {
-          "qHeads": 0,
-          "faq": false,
-          "freshLd": false,
-          "metaDesc": true,
-          "siteName": "RiftCompare",
-          "orgName": "RiftCompare",
-          "orgLogo": true,
-          "dataset": false,
-          "answerNamesStore": false
-        }
-      },
-      {
-        "url": "https://riftcompare.com/decks/legend/rengar",
-        "final": "https://riftcompare.com/decks/legend/rengar",
-        "title": "Rengar Decks — Riftbound Decklists Priced Across Stores — RiftCompare",
-        "description": "Riftbound Rengar decks published by players, each priced card by card at the cheapest store in your market.",
-        "canonical": "https://riftcompare.com/decks/legend/rengar",
-        "selfCanonical": true,
-        "noindex": false,
-        "braveDrops": false,
-        "h1": 1,
-        "h1Text": "Rengar decks",
-        "kb": 235,
-        "mainStartsAtKb": 35,
-        "textChars": 596,
-        "priceInHtml": true,
-        "answer": null,
-        "answerAge": null,
-        "ldTypes": [
-          "Organization",
-          "Person",
-          "Country",
-          "ContactPoint",
-          "WebSite",
-          "SearchAction",
-          "EntryPoint",
-          "BreadcrumbList",
-          "ListItem"
-        ],
-        "ldErrors": 0,
-        "schemaProblems": [],
-        "sameAs": true,
-        "buyLinks": {
-          "total": 0,
-          "tagged": 0,
-          "ebay": [
-            0,
-            0
-          ],
-          "tcgplayer": [
-            0,
-            0
-          ],
-          "amazon": [
-            0,
-            0
-          ],
-          "untaggedSample": []
-        },
-        "geo": {
-          "qHeads": 0,
-          "faq": false,
-          "freshLd": false,
-          "metaDesc": true,
-          "siteName": "RiftCompare",
-          "orgName": "RiftCompare",
-          "orgLogo": true,
-          "dataset": false,
-          "answerNamesStore": false
-        }
-      },
-      {
-        "url": "https://riftcompare.com/decks/mel-soul-s-reflection-tier-3-89cc0a",
-        "final": "https://riftcompare.com/decks/mel-soul-s-reflection-tier-3-89cc0a",
-        "title": "Mel deck — US$93.50 to build | RiftCompare",
-        "description": "Mel, Soul's Reflection — Tier 3: a 56-card Mel, Soul's Reflection deck by Joshua Vallejo, priced card by card at the cheapest store in your market — US$93.50 in the US today.",
-        "canonical": "https://riftcompare.com/decks/mel-soul-s-reflection-tier-3-89cc0a",
-        "selfCanonical": true,
-        "noindex": false,
-        "braveDrops": false,
-        "h1": 1,
-        "h1Text": "Mel, Soul's Reflection — Tier 3",
-        "kb": 336,
-        "mainStartsAtKb": 34,
-        "textChars": 2090,
-        "priceInHtml": true,
-        "answer": "(price and date near the top, not in one sentence) Sep 27, 2026",
-        "answerAge": 97,
-        "ldTypes": [
-          "Organization",
-          "Person",
-          "Country",
-          "ContactPoint",
-          "WebSite",
-          "SearchAction",
-          "EntryPoint",
-          "BreadcrumbList",
-          "ListItem",
-          "CreativeWork",
-          "Thing",
-          "ItemList"
-        ],
-        "ldErrors": 0,
-        "schemaProblems": [],
-        "sameAs": true,
-        "buyLinks": {
-          "total": 19,
-          "tagged": 19,
-          "ebay": [
-            0,
-            0
-          ],
-          "tcgplayer": [
-            19,
-            19
-          ],
-          "amazon": [
-            0,
-            0
-          ],
-          "untaggedSample": []
-        },
-        "geo": {
-          "qHeads": 0,
-          "faq": false,
-          "freshLd": false,
-          "metaDesc": true,
-          "siteName": null,
-          "orgName": "RiftCompare",
-          "orgLogo": true,
-          "dataset": false,
-          "answerNamesStore": false
-        }
-      },
-      {
-        "url": "https://riftcompare.com/cards",
-        "final": "https://riftcompare.com/cards",
-        "title": "Browse Riftbound Cards by Type, Rarity & Printing | RiftCompare",
-        "description": "Every way to browse the Riftbound card database — by domain, card type, rarity and printing — each with live prices across every store we track.",
-        "canonical": "https://riftcompare.com/cards",
-        "selfCanonical": true,
-        "noindex": false,
-        "braveDrops": false,
-        "h1": 1,
-        "h1Text": "Browse Riftbound cards",
-        "kb": 252,
-        "mainStartsAtKb": 34,
-        "textChars": 2104,
-        "priceInHtml": false,
-        "answer": null,
-        "answerAge": null,
-        "ldTypes": [
-          "Organization",
-          "Person",
-          "Country",
-          "ContactPoint",
-          "WebSite",
-          "SearchAction",
-          "EntryPoint",
-          "BreadcrumbList",
-          "ListItem"
-        ],
-        "ldErrors": 0,
-        "schemaProblems": [],
-        "sameAs": true,
-        "buyLinks": {
-          "total": 0,
-          "tagged": 0,
-          "ebay": [
-            0,
-            0
-          ],
-          "tcgplayer": [
-            0,
-            0
-          ],
-          "amazon": [
-            0,
-            0
-          ],
-          "untaggedSample": []
-        },
-        "geo": {
-          "qHeads": 1,
-          "faq": false,
-          "freshLd": false,
-          "metaDesc": true,
-          "siteName": "RiftCompare",
-          "orgName": "RiftCompare",
-          "orgLogo": true,
-          "dataset": false,
-          "answerNamesStore": false
-        }
-      },
-      {
-        "url": "https://riftcompare.com/cards/type/rune",
-        "final": "https://riftcompare.com/cards/type/rune",
-        "title": "Riftbound Rune Cards — Prices & Full List | RiftCompare",
-        "description": "Runes power your domains, letting you cast the spells and units your deck needs. Compare live prices across every store we track.",
-        "canonical": "https://riftcompare.com/cards/type/rune",
-        "selfCanonical": true,
-        "noindex": false,
-        "braveDrops": false,
-        "h1": 1,
-        "h1Text": "Riftbound Rune cards — prices & full list",
-        "kb": 490,
-        "mainStartsAtKb": 34,
-        "textChars": 6671,
-        "priceInHtml": true,
-        "answer": null,
-        "answerAge": null,
-        "ldTypes": [
-          "Organization",
-          "Person",
-          "Country",
-          "ContactPoint",
-          "WebSite",
-          "SearchAction",
-          "EntryPoint",
-          "BreadcrumbList",
-          "ListItem",
-          "ItemList"
-        ],
-        "ldErrors": 0,
-        "schemaProblems": [],
-        "sameAs": true,
-        "buyLinks": {
-          "total": 1,
-          "tagged": 1,
-          "ebay": [
-            1,
-            1
-          ],
-          "tcgplayer": [
-            0,
-            0
-          ],
-          "amazon": [
-            0,
-            0
-          ],
-          "untaggedSample": []
-        },
-        "geo": {
-          "qHeads": 0,
-          "faq": false,
-          "freshLd": false,
-          "metaDesc": true,
-          "siteName": "RiftCompare",
-          "orgName": "RiftCompare",
-          "orgLogo": true,
-          "dataset": false,
-          "answerNamesStore": false
-        }
-      },
-      {
-        "url": "https://riftcompare.com/cards/rarity/epic",
-        "final": "https://riftcompare.com/cards/rarity/epic",
-        "title": "Riftbound Epic Cards — Prices & Full List | RiftCompare",
-        "description": "One of Riftbound's premium rarity tiers — the cards collectors chase. Compare live prices across every store we track.",
-        "canonical": "https://riftcompare.com/cards/rarity/epic",
-        "selfCanonical": true,
-        "noindex": false,
-        "braveDrops": false,
-        "h1": 1,
-        "h1Text": "Riftbound Epic cards — prices & full list",
-        "kb": 469,
-        "mainStartsAtKb": 34,
-        "textChars": 6522,
-        "priceInHtml": true,
-        "answer": null,
-        "answerAge": null,
-        "ldTypes": [
-          "Organization",
-          "Person",
-          "Country",
-          "ContactPoint",
-          "WebSite",
-          "SearchAction",
-          "EntryPoint",
-          "BreadcrumbList",
-          "ListItem",
-          "ItemList"
-        ],
-        "ldErrors": 0,
-        "schemaProblems": [],
-        "sameAs": true,
-        "buyLinks": {
-          "total": 1,
-          "tagged": 1,
-          "ebay": [
-            1,
-            1
-          ],
-          "tcgplayer": [
-            0,
-            0
-          ],
-          "amazon": [
-            0,
-            0
-          ],
-          "untaggedSample": []
-        },
-        "geo": {
-          "qHeads": 0,
-          "faq": false,
-          "freshLd": false,
-          "metaDesc": true,
-          "siteName": "RiftCompare",
-          "orgName": "RiftCompare",
-          "orgLogo": true,
-          "dataset": false,
-          "answerNamesStore": false
-        }
-      }
-    ],
-    "dupTitles": [],
-    "homeSchema": {
-      "types": [
-        "Organization",
-        "Person",
-        "Country",
-        "ContactPoint",
-        "WebSite",
-        "SearchAction",
-        "EntryPoint",
-        "ItemList",
-        "ListItem",
-        "WebPage",
-        "WebApplication",
-        "Offer",
-        "FAQPage",
-        "Question",
-        "Answer"
-      ],
-      "sameAs": true
-    },
-    "score": 84,
+    "down": true,
+    "score": 0,
     "notes": [
-      "robots blocks sampled pages for meta-externalagent (3)",
-      "8 pages show an answer date older than 3 days"
+      "home returned 0"
     ],
-    "geoScore": 90,
+    "geoScore": 0,
     "geoNotes": [
-      "6 of 6 product answer lines don't name the store (\"$X at Store\")"
+      "site down"
     ],
     "agentLinks": {
-      "total": 65,
-      "tagged": 65,
-      "pct": 100
+      "total": 0,
+      "tagged": 0,
+      "pct": null
     }
   },
   {
     "origin": "https://dexcompare.io",
-    "at": "2027-01-01T17:40:19.911Z",
+    "at": "2027-01-01T21:43:36.586Z",
     "home": {
       "status": 200,
       "final": "https://dexcompare.io/",
@@ -1855,7 +127,7 @@
         "h1Text": "Compare Pokémon sealed prices, cheapest first.",
         "kb": 491,
         "mainStartsAtKb": 46,
-        "textChars": 15430,
+        "textChars": 15414,
         "priceInHtml": true,
         "answer": " Cheapest Delta Reign Booster Box in US stores on 1 Jan 2027 : $159.98 .",
         "answerAge": 1,
@@ -1914,9 +186,9 @@
         "h1Text": "Best Pokémon Booster Boxes to Buy Right Now (January 2027)",
         "kb": 490,
         "mainStartsAtKb": 46,
-        "textChars": 14901,
+        "textChars": 14968,
         "priceInHtml": true,
-        "answer": " Best booster box in the US on 1 Jan 2027 : Perfect Order, $159.95 ($4.44 a pack, 70 stores).",
+        "answer": " Best booster box in the US on 1 Jan 2027 : Delta Reign, $159.98 ($4.44 a pack, 80 stores).",
         "answerAge": 1,
         "ldTypes": [
           "BreadcrumbList",
@@ -2039,7 +311,7 @@
         "h1Text": "Pokémon Flowing Fists card list and chase cards",
         "kb": 561,
         "mainStartsAtKb": 46,
-        "textChars": 12473,
+        "textChars": 12471,
         "priceInHtml": true,
         "answer": null,
         "answerAge": 36,
@@ -2095,19 +367,19 @@
       {
         "url": "https://dexcompare.io/us/p/delta-reign-elite-trainer-box",
         "final": "https://dexcompare.io/us/p/delta-reign-elite-trainer-box",
-        "title": "Pokémon Delta Reign Elite Trainer Box — from $59.99 at 96 US stores",
-        "description": "Pokémon Delta Reign Elite Trainer Box: in stock at 96 US stores and on TCGplayer, from $59.99 today. Every store's price and stock, checked about twice a day.",
+        "title": "Pokémon Delta Reign Elite Trainer Box — from $59.99 at 94 US stores",
+        "description": "Pokémon Delta Reign Elite Trainer Box: in stock at 94 US stores and on TCGplayer, from $59.99 today. Every store's price and stock, checked about twice a day.",
         "canonical": "https://dexcompare.io/us/p/delta-reign-elite-trainer-box",
         "selfCanonical": true,
         "noindex": false,
         "braveDrops": false,
         "h1": 1,
         "h1Text": "Pokémon Delta Reign Elite Trainer Box",
-        "kb": 642,
+        "kb": 641,
         "mainStartsAtKb": 46,
-        "textChars": 15078,
+        "textChars": 15075,
         "priceInHtml": true,
-        "answer": " Cheapest in-stock price for Pokémon Delta Reign Elite Trainer Box in US stores (checked by DexCompare 1 Jan 2027 ): $59.99 , 96 of 137 US stores in stock.",
+        "answer": " Cheapest in-stock price for Pokémon Delta Reign Elite Trainer Box in US stores (checked by DexCompare 1 Jan 2027 ): $59.99 , 94 of 136 US stores in stock.",
         "answerAge": 1,
         "ldTypes": [
           "BreadcrumbList",
@@ -2170,7 +442,7 @@
         "h1Text": "Pokémon Perfect Order Booster Bundle",
         "kb": 596,
         "mainStartsAtKb": 46,
-        "textChars": 14887,
+        "textChars": 14893,
         "priceInHtml": true,
         "answer": " Cheapest in-stock price for Pokémon Perfect Order Booster Bundle in US stores (checked by DexCompare 1 Jan 2027 ): $29.99 , 35 of 90 US stores in stock.",
         "answerAge": 1,
@@ -2233,11 +505,11 @@
         "braveDrops": false,
         "h1": 1,
         "h1Text": "Phantasmal Flames Pokémon Center Elite Trainer Box",
-        "kb": 546,
+        "kb": 545,
         "mainStartsAtKb": 46,
-        "textChars": 14208,
+        "textChars": 14158,
         "priceInHtml": true,
-        "answer": " Cheapest in-stock price for Phantasmal Flames Pokémon Center Elite Trainer Box in US stores (checked by DexCompare 1 Jan 2027 ): $224.17 ( $222.49 on TCGplayer) , 17 of 41 US stores in stock.",
+        "answer": " Cheapest in-stock price for Phantasmal Flames Pokémon Center Elite Trainer Box in US stores (checked by DexCompare 1 Jan 2027 ): $224.17 ( $222.49 on TCGplayer) , 17 of 40 US stores in stock.",
         "answerAge": 1,
         "ldTypes": [
           "BreadcrumbList",
@@ -2348,8 +620,8 @@
       {
         "url": "https://dexcompare.io/us/sets/chaos-rising",
         "final": "https://dexcompare.io/us/sets/chaos-rising",
-        "title": "Pokémon Chaos Rising: booster box from $164.50 in the US",
-        "description": "Pokémon Chaos Rising in the US: cheapest booster box $164.50; 19 of 19 products in stock; released 22 May 2026. Is it worth it? Compare stores.",
+        "title": "Pokémon Chaos Rising: booster box from $159.99 in the US",
+        "description": "Pokémon Chaos Rising in the US: cheapest booster box $159.99; 19 of 19 products in stock; released 22 May 2026. Is it worth it? Compare stores.",
         "canonical": "https://dexcompare.io/us/sets/chaos-rising",
         "selfCanonical": true,
         "noindex": false,
@@ -2358,9 +630,9 @@
         "h1Text": "Pokémon Chaos Rising: cheapest price and where to buy now",
         "kb": 480,
         "mainStartsAtKb": 46,
-        "textChars": 8993,
+        "textChars": 8992,
         "priceInHtml": true,
-        "answer": " Cheapest Pokémon Chaos Rising prices in the US on 1 Jan 2027 : Booster Box $164.50 (59 stores) , Elite Trainer Box $64.99 (68 stores) .",
+        "answer": " Cheapest Pokémon Chaos Rising prices in the US on 1 Jan 2027 : Booster Box $159.99 (60 stores) , Elite Trainer Box $64.99 (68 stores) .",
         "answerAge": 1,
         "ldTypes": [
           "BreadcrumbList",
@@ -2420,9 +692,9 @@
         "h1Text": "Pokémon Black Bolt: cheapest price and where to buy now",
         "kb": 424,
         "mainStartsAtKb": 46,
-        "textChars": 7871,
+        "textChars": 7853,
         "priceInHtml": true,
-        "answer": " Cheapest Pokémon Black Bolt prices in the US on 1 Jan 2027 : Elite Trainer Box $149.99 (11 stores) , Booster Bundle $93.00 (7 stores) .",
+        "answer": " Cheapest Pokémon Black Bolt prices in the US on 1 Jan 2027 : Elite Trainer Box $149.99 (11 stores) , Booster Bundle $95.00 (7 stores) .",
         "answerAge": 1,
         "ldTypes": [
           "BreadcrumbList",
@@ -2661,19 +933,19 @@
       {
         "url": "https://dexcompare.io/us/type/booster-boxes",
         "final": "https://dexcompare.io/us/type/booster-boxes",
-        "title": "Pokémon Booster Boxes in the US — from $159.95, 51 in stock",
-        "description": "Perfect Order Booster Box from $159.95 in the US. Compare 53 Pokémon booster box by price and availability before shipping.",
+        "title": "Pokémon Booster Boxes in the US — from $159.98, 50 in stock",
+        "description": "Delta Reign Booster Box from $159.98 in the US. Compare 53 Pokémon booster box by price and availability before shipping.",
         "canonical": "https://dexcompare.io/us/type/booster-boxes",
         "selfCanonical": true,
         "noindex": false,
         "braveDrops": false,
         "h1": 1,
         "h1Text": "Pokémon Booster Boxes in the US",
-        "kb": 527,
+        "kb": 531,
         "mainStartsAtKb": 46,
-        "textChars": 9231,
+        "textChars": 9304,
         "priceInHtml": true,
-        "answer": " The lowest in-stock price DexCompare found in the US on 1 Jan 2027 is $159.95 USD for Perfect Order Booster Box .",
+        "answer": " The lowest in-stock price DexCompare found in the US on 1 Jan 2027 is $159.98 USD for Delta Reign Booster Box .",
         "answerAge": 1,
         "ldTypes": [
           "BreadcrumbList",
@@ -2733,7 +1005,7 @@
         "h1Text": "Pokémon Elite Trainer Boxes in the US",
         "kb": 544,
         "mainStartsAtKb": 46,
-        "textChars": 10029,
+        "textChars": 10014,
         "priceInHtml": true,
         "answer": " The lowest in-stock price DexCompare found in the US on 1 Jan 2027 is $59.99 USD for Delta Reign Elite Trainer Box .",
         "answerAge": 1,
@@ -2795,7 +1067,7 @@
         "h1Text": "Pokémon Center Elite Trainer Boxes in the US",
         "kb": 485,
         "mainStartsAtKb": 47,
-        "textChars": 9164,
+        "textChars": 9160,
         "priceInHtml": true,
         "answer": " The lowest in-stock price DexCompare found in the US on 1 Jan 2027 is $95.60 USD for Perfect Order Pokémon Center Elite Trainer Box .",
         "answerAge": 1,
@@ -2973,7 +1245,7 @@
         "h1Text": "Compare Pokémon sealed prices, cheapest first.",
         "kb": 491,
         "mainStartsAtKb": 46,
-        "textChars": 15430,
+        "textChars": 15414,
         "priceInHtml": true,
         "answer": " Cheapest Delta Reign Booster Box in US stores on 1 Jan 2027 : $159.98 .",
         "answerAge": 1,
@@ -3114,7 +1386,7 @@
   },
   {
     "origin": "https://mtgcompare.app",
-    "at": "2027-01-01T17:40:32.069Z",
+    "at": "2027-01-01T21:43:50.848Z",
     "home": {
       "status": 200,
       "final": "https://mtgcompare.app/",
@@ -3231,7 +1503,7 @@
         "h1Text": "MTG booster box, bundle & Commander deck prices, cheapest first.",
         "kb": 445,
         "mainStartsAtKb": 46,
-        "textChars": 5620,
+        "textChars": 5573,
         "priceInHtml": true,
         "answer": " Cheapest Star Trek Play Booster Box in US stores on 1 Jan 2027 : $104.99 .",
         "answerAge": 1,
@@ -3289,7 +1561,7 @@
         "h1Text": "MTG Commander Collection: Black",
         "kb": 434,
         "mainStartsAtKb": 45,
-        "textChars": 9106,
+        "textChars": 9114,
         "priceInHtml": true,
         "answer": " Cheapest in-stock price for MTG Commander Collection: Black in Australian stores (checked by MTG Compare 1 Jan 2027 ): A$70.00 , 3 of 5 Australian stores in stock.",
         "answerAge": 1,
@@ -3344,18 +1616,18 @@
         "url": "https://mtgcompare.app/us/p/commander-masters-commander-deck-planeswalker-party",
         "final": "https://mtgcompare.app/us/p/commander-masters-commander-deck-planeswalker-party",
         "title": "MTG Commander Masters Commander Deck - Planeswalker Party price, US",
-        "description": "MTG Commander Masters Commander Deck - Planeswalker Party: in stock at 3 US stores and on TCGplayer, from $220 today. Every store's price and stock, checked…",
+        "description": "MTG Commander Masters Commander Deck - Planeswalker Party: in stock at 4 US stores and on TCGplayer, from $220 today. Every store's price and stock, checked…",
         "canonical": "https://mtgcompare.app/us/p/commander-masters-commander-deck-planeswalker-party",
         "selfCanonical": true,
         "noindex": false,
         "braveDrops": false,
         "h1": 1,
         "h1Text": "MTG Commander Masters Commander Deck - Planeswalker Party",
-        "kb": 522,
+        "kb": 525,
         "mainStartsAtKb": 46,
-        "textChars": 11485,
+        "textChars": 11684,
         "priceInHtml": true,
-        "answer": " Cheapest in-stock price for MTG Commander Masters Commander Deck - Planeswalker Party in US stores (checked by MTG Compare 1 Jan 2027 ): $220 , 3 of 20 US stores in stock.",
+        "answer": " Cheapest in-stock price for MTG Commander Masters Commander Deck - Planeswalker Party in US stores (checked by MTG Compare 1 Jan 2027 ): $220 , 4 of 21 US stores in stock.",
         "answerAge": 1,
         "ldTypes": [
           "BreadcrumbList",
@@ -3418,7 +1690,7 @@
         "h1Text": "MTG Teenage Mutant Ninja Turtles - Pizza Bundle",
         "kb": 550,
         "mainStartsAtKb": 46,
-        "textChars": 13208,
+        "textChars": 13221,
         "priceInHtml": true,
         "answer": " Cheapest in-stock price for MTG Teenage Mutant Ninja Turtles - Pizza Bundle in UK stores (checked by MTG Compare 1 Jan 2027 ): £69.95 , 17 of 34 UK stores in stock.",
         "answerAge": 1,
@@ -3717,7 +1989,7 @@
         "h1Text": "MTG Modern Horizons 2",
         "kb": 385,
         "mainStartsAtKb": 46,
-        "textChars": 3414,
+        "textChars": 3415,
         "priceInHtml": true,
         "answer": " Cheapest MTG Modern Horizons 2 prices in the US on 1 Jan 2027 : Collector Booster Box $660 (on TCGplayer) , Bundle $137.99 (on TCGplayer) .",
         "answerAge": 1,
@@ -3776,7 +2048,7 @@
         "h1Text": "MTG Dominaria Remastered",
         "kb": 353,
         "mainStartsAtKb": 47,
-        "textChars": 2437,
+        "textChars": 2438,
         "priceInHtml": true,
         "answer": " Cheapest MTG Dominaria Remastered prices in Canada on 1 Jan 2027 : Collector Booster Box C$829.95 (1 store) , Collector Booster Pack C$74.95 (3 stores) .",
         "answerAge": 1,
@@ -3835,7 +2107,7 @@
         "h1Text": "MTG Play Booster Boxes in Australia",
         "kb": 428,
         "mainStartsAtKb": 47,
-        "textChars": 4408,
+        "textChars": 4409,
         "priceInHtml": true,
         "answer": " The lowest in-stock price MTG Compare found in Australia on 1 Jan 2027 is A$140 AUD for Teenage Mutant Ninja Turtles Play Booster Box .",
         "answerAge": 1,
@@ -3894,7 +2166,7 @@
         "h1Text": "MTG Draft Booster Boxes in the UK",
         "kb": 426,
         "mainStartsAtKb": 47,
-        "textChars": 3367,
+        "textChars": 3368,
         "priceInHtml": true,
         "answer": " The lowest in-stock price MTG Compare found in the UK on 1 Jan 2027 is £134.95 GBP for Unfinity Draft Booster Box .",
         "answerAge": 1,
@@ -3953,7 +2225,7 @@
         "h1Text": "MTG Special Bundles in New Zealand",
         "kb": 359,
         "mainStartsAtKb": 47,
-        "textChars": 1575,
+        "textChars": 1576,
         "priceInHtml": true,
         "answer": " The lowest in-stock price MTG Compare found in New Zealand on 1 Jan 2027 is NZ$99.00 NZD for Turtle Team-Up Bundle - Teenage Mutant Ninja Turtles .",
         "answerAge": 1,
@@ -4012,7 +2284,7 @@
         "h1Text": "Best MTG Booster Boxes to Buy Right Now (January 2027)",
         "kb": 538,
         "mainStartsAtKb": 45,
-        "textChars": 16598,
+        "textChars": 16597,
         "priceInHtml": true,
         "answer": " Best Play Booster box in the US on 1 Jan 2027 : Marvel Super Heroes, $98.99 ($3.30 a pack, 128 stores).",
         "answerAge": 1,
@@ -4077,7 +2349,7 @@
         "h1Text": "Nauctis Commander decks: all 4 precons compared",
         "kb": 419,
         "mainStartsAtKb": 45,
-        "textChars": 9527,
+        "textChars": 9524,
         "priceInHtml": true,
         "answer": " Nauctis has four Commander decks, from $39.99 on 1 Jan 2027 : Merfolk Regiment, Terrors of the Abyss (sea monsters), Blood in the Water (Sharks) and Seal the Deal (Seals).",
         "answerAge": 1,
@@ -4141,7 +2413,7 @@
         "h1Text": "Star Trek MTG: which product to buy in the UK",
         "kb": 490,
         "mainStartsAtKb": 45,
-        "textChars": 10881,
+        "textChars": 10887,
         "priceInHtml": true,
         "answer": " Cheapest Star Trek prices in the UK on 1 Jan 2027 : Play Booster Box £119 (34 stores) , Collector Booster Box £389.95 (9 stores) .",
         "answerAge": 1,
@@ -4564,9 +2836,9 @@
         "braveDrops": false,
         "h1": 1,
         "h1Text": "MTG Nauctis: The Sunken Realm pre-order prices in United States",
-        "kb": 1649,
+        "kb": 1650,
         "mainStartsAtKb": 46,
-        "textChars": 94927,
+        "textChars": 95230,
         "priceInHtml": true,
         "answer": " Cheapest Nauctis: The Sunken Realm pre-orders in US stores on 1 Jan 2027 : Play Booster Box $107.99 , Collector Booster Box $375 .",
         "answerAge": 1,
@@ -4629,9 +2901,9 @@
         "braveDrops": false,
         "h1": 1,
         "h1Text": "MTG Nauctis: The Sunken Realm pre-order prices in United Kingdom",
-        "kb": 1330,
+        "kb": 1331,
         "mainStartsAtKb": 46,
-        "textChars": 76482,
+        "textChars": 76700,
         "priceInHtml": true,
         "answer": " Cheapest Nauctis: The Sunken Realm pre-orders in UK stores on 1 Jan 2027 : Play Booster Box £114.95 , Collector Booster Box £289.95 .",
         "answerAge": 1,
@@ -4696,7 +2968,7 @@
         "h1Text": "MTG Nauctis: The Sunken Realm pre-order prices in New Zealand",
         "kb": 663,
         "mainStartsAtKb": 46,
-        "textChars": 37762,
+        "textChars": 37780,
         "priceInHtml": true,
         "answer": " Cheapest Nauctis: The Sunken Realm pre-orders in New Zealand stores on 1 Jan 2027 : Play Booster Box NZ$320 , Collector Booster Box NZ$715 .",
         "answerAge": 1,
@@ -4780,7 +3052,7 @@
   },
   {
     "origin": "https://opcompare.app",
-    "at": "2027-01-01T17:40:48.459Z",
+    "at": "2027-01-01T21:44:09.462Z",
     "home": {
       "status": 200,
       "final": "https://opcompare.app/",
@@ -5085,7 +3357,7 @@
         "h1Text": "OP18 The Dominance of God Booster Box Case",
         "kb": 353,
         "mainStartsAtKb": 31,
-        "textChars": 6811,
+        "textChars": 6809,
         "priceInHtml": true,
         "answer": " released 20 November 2026 As of 1 January 2027: US$1,814 is the cheapest price in US stores (US$1,760 on TCGplayer) for OP18 The Dominance of God Booster Box Case (OP-18 The Dominance of God), in stock at 3 stores OP Co",
         "answerAge": 43,
@@ -5152,9 +3424,9 @@
         "braveDrops": false,
         "h1": 1,
         "h1Text": "Nico Robin Manga",
-        "kb": 449,
+        "kb": 452,
         "mainStartsAtKb": 32,
-        "textChars": 11947,
+        "textChars": 12062,
         "priceInHtml": true,
         "answer": " OP18-031 As of 1 Jan 2027: US$899.00 is the cheapest in-stock price in US stores for Nico Robin (Manga) OP18-031.",
         "answerAge": 1,
@@ -5182,11 +3454,11 @@
         "schemaProblems": [],
         "sameAs": true,
         "buyLinks": {
-          "total": 17,
-          "tagged": 17,
+          "total": 18,
+          "tagged": 18,
           "ebay": [
-            10,
-            10
+            11,
+            11
           ],
           "tcgplayer": [
             7,
@@ -6483,14 +4755,14 @@
       "6 of 6 product answer lines don't name the store (\"$X at Store\")"
     ],
     "agentLinks": {
-      "total": 223,
-      "tagged": 223,
+      "total": 224,
+      "tagged": 224,
       "pct": 100
     }
   },
   {
     "origin": "https://tcgprices.app",
-    "at": "2027-01-01T17:41:08.181Z",
+    "at": "2027-01-01T21:44:29.786Z",
     "home": {
       "status": 200,
       "final": "https://tcgprices.app/",
@@ -6591,11 +4863,11 @@
         "braveDrops": false,
         "h1": 1,
         "h1Text": "TCG Sealed Prices",
-        "kb": 363,
+        "kb": 362,
         "mainStartsAtKb": 33,
-        "textChars": 7395,
+        "textChars": 7346,
         "priceInHtml": true,
-        "answer": "Cheapest in US stores, checked by TCG Prices on 1 January 2027 : Pokémon Delta Reign Booster Box US$159.98 , MTG Star Trek Play Booster Pack US$3.95 , One Piece The Dominance of God (OP18) Booster Box Case US$1,818 .",
+        "answer": "Cheapest in US stores, checked by TCG Prices on 1 January 2027 : Pokémon Delta Reign Booster Box US$159.98 , MTG Star Trek Play Booster Pack US$3.95 , One Piece The Dominance of God (OP18) Booster Box Case US$1,814 .",
         "answerAge": 1,
         "ldTypes": [
           "Organization",
@@ -6651,7 +4923,7 @@
         "h1Text": "Stardust Trails Booster Box price",
         "kb": 472,
         "mainStartsAtKb": 31,
-        "textChars": 7740,
+        "textChars": 7725,
         "priceInHtml": true,
         "answer": " Cheapest in-stock price for Stardust Trails Booster Box in US stores, checked by TCG Prices on 1 January 2027 : US$74.99 , before shipping.",
         "answerAge": 1,
@@ -7478,7 +5750,7 @@
         "h1Text": "TCG pre-orders",
         "kb": 261,
         "mainStartsAtKb": 31,
-        "textChars": 9602,
+        "textChars": 9603,
         "priceInHtml": true,
         "answer": " Cheapest booster box pre-orders in US stores, checked by TCG Prices on 1 January 2027 : MTG Nauctis: The Sunken Realm US$107.99 , Pokémon Flowing Fists US$159.99 , Riftbound Legacy US$119.99 .",
         "answerAge": 1,
@@ -7799,18 +6071,18 @@
         "url": "https://tcgprices.app/sealed",
         "final": "https://tcgprices.app/sealed",
         "title": "Sealed TCG Products & Pre-orders: 32 Card Games | TCG Prices",
-        "description": "Newest box in stock in the US: Persona 30th Anniversary Booster Box from $42.99 (TCGplayer market $42.81). Compare 5,114 sealed products from 32 card games across 1,372 stores and TCGplayer: booster boxes, packs, cases, ETBs, decks and pre-orders.",
+        "description": "Newest box in stock in the US: Persona 30th Anniversary Booster Box from $42.99 (TCGplayer market $42.81). Compare 5,115 sealed products from 32 card games across 1,372 stores and TCGplayer: booster boxes, packs, cases, ETBs, decks and pre-orders.",
         "canonical": "https://tcgprices.app/sealed",
         "selfCanonical": true,
         "noindex": false,
         "braveDrops": false,
         "h1": 1,
         "h1Text": "All TCG sealed products",
-        "kb": 562,
+        "kb": 563,
         "mainStartsAtKb": 31,
-        "textChars": 13300,
+        "textChars": 13324,
         "priceInHtml": true,
-        "answer": " Cheapest in US stores, checked by TCG Prices on 1 January 2027 : Pokémon Delta Reign Booster Box US$159.98 , MTG Star Trek Play Booster Pack US$3.95 , One Piece The Dominance of God (OP18) Booster Box Case US$1,818 .",
+        "answer": " Cheapest in US stores, checked by TCG Prices on 1 January 2027 : Pokémon Delta Reign Booster Box US$159.98 , MTG Star Trek Play Booster Pack US$3.95 , One Piece The Dominance of God (OP18) Booster Box Case US$1,814 .",
         "answerAge": 1,
         "ldTypes": [],
         "ldErrors": 0,
@@ -7858,9 +6130,9 @@
         "h1Text": "TCG bundles",
         "kb": 324,
         "mainStartsAtKb": 31,
-        "textChars": 13557,
+        "textChars": 13540,
         "priceInHtml": true,
-        "answer": " Cheapest in US stores, checked by TCG Prices on 1 January 2027 : Pokémon Delta Reign Booster Bundle US$29.99 , MTG Avatar: The Last Airbender Bundle US$59.99 , Yu-Gi-Oh!",
+        "answer": " Cheapest in US stores, checked by TCG Prices on 1 January 2027 : Pokémon Delta Reign Booster Bundle US$29.99 , MTG Star Trek Bundle US$39.99 , Yu-Gi-Oh!",
         "answerAge": 1,
         "ldTypes": [
           "BreadcrumbList",
@@ -7988,7 +6260,7 @@
   },
   {
     "origin": "https://lorcanacompare.com",
-    "at": "2027-01-01T17:41:27.326Z",
+    "at": "2027-01-01T21:44:57.514Z",
     "home": {
       "status": 200,
       "final": "https://lorcanacompare.com/",
@@ -8075,7 +6347,7 @@
         "h1Text": "Lorcana Booster Box Prices",
         "kb": 309,
         "mainStartsAtKb": 24,
-        "textChars": 8532,
+        "textChars": 8526,
         "priceInHtml": true,
         "answer": " Compare prices on Lorcana booster boxes and decks Cheapest Lorcana Hyperia City Booster Box in US stores, checked by Lorcana Compare on 1 January 2027 : $119.99 .",
         "answerAge": 1,
@@ -9073,7 +7345,7 @@
         "h1Text": "Lorcana Booster Box Prices",
         "kb": 309,
         "mainStartsAtKb": 24,
-        "textChars": 8532,
+        "textChars": 8526,
         "priceInHtml": true,
         "answer": " Compare prices on Lorcana booster boxes and decks Cheapest Lorcana Hyperia City Booster Box in US stores, checked by Lorcana Compare on 1 January 2027 : $119.99 .",
         "answerAge": 1,
@@ -9206,7 +7478,7 @@
   },
   {
     "origin": "https://gundamcompare.com",
-    "at": "2027-01-01T17:41:38.489Z",
+    "at": "2027-01-01T21:45:11.276Z",
     "home": {
       "status": 200,
       "final": "https://gundamcompare.com/",
@@ -10228,7 +8500,7 @@
   },
   {
     "origin": "https://cyberpunkcompare.com",
-    "at": "2027-01-01T17:41:48.365Z",
+    "at": "2027-01-01T21:45:22.978Z",
     "home": {
       "status": 200,
       "final": "https://cyberpunkcompare.com/",
@@ -11380,7 +9652,7 @@
   },
   {
     "origin": "https://ygocompare.com",
-    "at": "2027-01-01T17:41:59.178Z",
+    "at": "2027-01-01T21:45:35.857Z",
     "home": {
       "status": 200,
       "final": "https://ygocompare.com/",
@@ -11429,11 +9701,11 @@
       "vsPages": 1
     },
     "sitemap": {
-      "urls": 921,
+      "urls": 922,
       "files": 1,
       "status": {},
       "groups": {
-        "/card": 654,
+        "/card": 655,
         "/sets": 224,
         "/blog": 13,
         "/sealed": 10,
@@ -11466,7 +9738,7 @@
         "h1Text": "Yu-Gi-Oh! Booster Box Prices",
         "kb": 293,
         "mainStartsAtKb": 25,
-        "textChars": 9956,
+        "textChars": 9952,
         "priceInHtml": true,
         "answer": "Glorious Victors Booster Box [1st Edition] in US stores , checked by YGO Compare on 1 January 2027 : $40.00 .",
         "answerAge": 1,
@@ -11524,7 +9796,7 @@
         "h1Text": "Pride and Soul Booster Pack [1st Edition] price",
         "kb": 206,
         "mainStartsAtKb": 24,
-        "textChars": 2689,
+        "textChars": 2691,
         "priceInHtml": true,
         "answer": "(price and date near the top, not in one sentence) 1 January 2027",
         "answerAge": 1,
@@ -11577,7 +9849,7 @@
         "h1Text": "Brothers of Legend Booster Pack [1st Edition] price",
         "kb": 234,
         "mainStartsAtKb": 24,
-        "textChars": 3638,
+        "textChars": 3640,
         "priceInHtml": true,
         "answer": " Checked by YGO Compare on 1 January 2027 : $2.80 on TCGplayer.",
         "answerAge": 1,
@@ -11633,7 +9905,7 @@
         "h1Text": "High-Speed Riders Booster Pack price",
         "kb": 223,
         "mainStartsAtKb": 23,
-        "textChars": 3011,
+        "textChars": 3009,
         "priceInHtml": true,
         "answer": " Checked by YGO Compare on 1 January 2027 : $9.86 on TCGplayer.",
         "answerAge": 1,
@@ -12016,9 +10288,9 @@
         "braveDrops": false,
         "h1": 1,
         "h1Text": "Yu-Gi-Oh! booster box and sealed prices",
-        "kb": 351,
+        "kb": 352,
         "mainStartsAtKb": 23,
-        "textChars": 7828,
+        "textChars": 7857,
         "priceInHtml": true,
         "answer": "Glorious Victors Booster Box [1st Edition] in US stores , checked by YGO Compare on 1 January 2027 : $40.00 .",
         "answerAge": 1,
@@ -12498,7 +10770,7 @@
         "h1Text": "Yu-Gi-Oh! Booster Box Prices",
         "kb": 293,
         "mainStartsAtKb": 25,
-        "textChars": 9956,
+        "textChars": 9952,
         "priceInHtml": true,
         "answer": "Glorious Victors Booster Box [1st Edition] in US stores , checked by YGO Compare on 1 January 2027 : $40.00 .",
         "answerAge": 1,
@@ -12630,7 +10902,7 @@
   },
   {
     "origin": "https://swucompare.com",
-    "at": "2027-01-01T17:42:11.816Z",
+    "at": "2027-01-01T21:45:51.109Z",
     "home": {
       "status": 200,
       "final": "https://swucompare.com/",
@@ -13776,7 +12048,7 @@
   },
   {
     "origin": "https://www.fabcompare.app",
-    "at": "2027-01-01T17:42:23.272Z",
+    "at": "2027-01-01T21:46:04.566Z",
     "home": {
       "status": 200,
       "final": "https://www.fabcompare.app/",
@@ -14927,7 +13199,7 @@
   },
   {
     "origin": "https://wargamecompare.com",
-    "at": "2027-01-01T17:42:34.854Z",
+    "at": "2027-01-01T21:46:18.166Z",
     "home": {
       "status": 200,
       "final": "https://wargamecompare.com/",
@@ -16097,7 +14369,7 @@
   },
   {
     "origin": "https://brickcompare.app",
-    "at": "2027-01-01T17:42:47.915Z",
+    "at": "2027-01-01T21:46:33.954Z",
     "home": {
       "status": 200,
       "final": "https://brickcompare.app/",
@@ -17381,7 +15653,7 @@
   },
   {
     "origin": "https://ripthebox.com",
-    "at": "2027-01-01T17:43:01.588Z",
+    "at": "2027-01-01T21:46:50.082Z",
     "home": {
       "status": 200,
       "final": "https://ripthebox.com/",
@@ -18034,7 +16306,7 @@
   },
   {
     "origin": "https://tcgreleasedates.com",
-    "at": "2027-01-01T17:43:09.159Z",
+    "at": "2027-01-01T21:46:58.783Z",
     "home": {
       "status": 200,
       "final": "https://tcgreleasedates.com/",
@@ -19477,7 +17749,7 @@
   },
   {
     "origin": "https://compareempire.com",
-    "at": "2027-01-01T17:43:22.288Z",
+    "at": "2027-01-01T21:47:14.518Z",
     "home": {
       "status": 200,
       "final": "https://compareempire.com/",
@@ -21085,7 +19357,7 @@
   },
   {
     "origin": "https://kaeyoung.com",
-    "at": "2027-01-01T17:43:38.209Z",
+    "at": "2027-01-01T21:47:33.220Z",
     "home": {
       "status": 503,
       "final": "https://kaeyoung.com/",
@@ -21108,7 +19380,7 @@
   },
   {
     "origin": "https://scentcompare.app",
-    "at": "2027-01-01T17:43:38.500Z",
+    "at": "2027-01-01T21:47:33.620Z",
     "home": {
       "status": 200,
       "final": "https://scentcompare.app/",
@@ -22188,7 +20460,7 @@
   },
   {
     "origin": "https://www.camcompare.app",
-    "at": "2027-01-01T17:43:48.732Z",
+    "at": "2027-01-01T21:47:46.364Z",
     "home": {
       "status": 200,
       "final": "https://www.camcompare.app/",
@@ -22287,9 +20559,9 @@
         "braveDrops": false,
         "h1": 1,
         "h1Text": "Camera & lens prices, compared. Best deals first.",
-        "kb": 628,
+        "kb": 668,
         "mainStartsAtKb": 47,
-        "textChars": 12379,
+        "textChars": 12359,
         "priceInHtml": true,
         "answer": " Cheapest store price for a new Ricoh GR IV in the US on January 1, 2027: $1,596.95, in stock at 4 stores.",
         "answerAge": 1,
@@ -22304,11 +20576,11 @@
         "schemaProblems": [],
         "sameAs": false,
         "buyLinks": {
-          "total": 15,
-          "tagged": 15,
+          "total": 16,
+          "tagged": 16,
           "ebay": [
-            15,
-            15
+            16,
+            16
           ],
           "tcgplayer": [
             0,
@@ -22449,9 +20721,9 @@
         "braveDrops": false,
         "h1": 1,
         "h1Text": "Leica M10 Monochrom vs Leica M11 Monochrom",
-        "kb": 160,
+        "kb": 159,
         "mainStartsAtKb": 45,
-        "textChars": 4003,
+        "textChars": 3991,
         "priceInHtml": true,
         "answer": null,
         "answerAge": null,
@@ -22504,7 +20776,7 @@
         "h1Text": "Cameras",
         "kb": 545,
         "mainStartsAtKb": 44,
-        "textChars": 10879,
+        "textChars": 10882,
         "priceInHtml": true,
         "answer": " Cheapest store price for a new Ricoh GR IV in the US on January 1, 2027: $1,596.95, in stock at 4 stores.",
         "answerAge": 1,
@@ -22547,8 +20819,8 @@
       {
         "url": "https://www.camcompare.app/cameras/nikon-z50-ii",
         "final": "https://www.camcompare.app/cameras/nikon-z50-ii",
-        "title": "Nikon Z50II price 2027: from $849.95, 5 stores | CamCompare",
-        "description": "Nikon Z50II price in the US: new from $849.95 at 5 stores, used from $849.99. 20.9 MP aps-c mirrorless, announced 2024. Specs and price history.",
+        "title": "Nikon Z50II price 2027: from $956.95, 4 stores | CamCompare",
+        "description": "Nikon Z50II price in the US: new from $956.95 at 4 stores. 20.9 MP aps-c mirrorless, announced 2024. Full specs, price history and side-by-side comparisons.",
         "canonical": "https://www.camcompare.app/cameras/nikon-z50-ii",
         "selfCanonical": true,
         "noindex": false,
@@ -22557,7 +20829,7 @@
         "h1Text": "Nikon Z50II",
         "kb": 476,
         "mainStartsAtKb": 44,
-        "textChars": 15879,
+        "textChars": 15832,
         "priceInHtml": true,
         "answer": " Cheapest store price for a new Nikon Z50II body in the US on January 1, 2027: $956.95, in stock at 4 stores.",
         "answerAge": 1,
@@ -22597,7 +20869,7 @@
           "freshLd": true,
           "metaDesc": true,
           "siteName": "CamCompare",
-          "orgName": "redtagcamera",
+          "orgName": "Abt",
           "orgLogo": false,
           "dataset": false,
           "answerNamesStore": false
@@ -22614,7 +20886,7 @@
         "braveDrops": false,
         "h1": 1,
         "h1Text": "Insta360 X3",
-        "kb": 313,
+        "kb": 315,
         "mainStartsAtKb": 44,
         "textChars": 8736,
         "priceInHtml": true,
@@ -22669,7 +20941,7 @@
         "h1Text": "Lenses",
         "kb": 751,
         "mainStartsAtKb": 44,
-        "textChars": 22282,
+        "textChars": 22293,
         "priceInHtml": true,
         "answer": " Cheapest store price for a new Sony FE 24-70mm F2.8 GM II in the US on January 1, 2027: $2,348, in stock at 9 stores.",
         "answerAge": 1,
@@ -22720,9 +20992,9 @@
         "braveDrops": false,
         "h1": 1,
         "h1Text": "Sigma 35mm F1.2 DG II | Art",
-        "kb": 370,
+        "kb": 372,
         "mainStartsAtKb": 44,
-        "textChars": 10336,
+        "textChars": 10341,
         "priceInHtml": true,
         "answer": " Cheapest store price for a new Sigma 35mm F1.2 DG II | Art in the US on January 1, 2027: $1,549, in stock at 5 stores.",
         "answerAge": 1,
@@ -22779,7 +21051,7 @@
         "braveDrops": false,
         "h1": 1,
         "h1Text": "Hasselblad XCD 3,2-4,5/20-35E",
-        "kb": 288,
+        "kb": 290,
         "mainStartsAtKb": 44,
         "textChars": 7331,
         "priceInHtml": true,
@@ -22888,9 +21160,9 @@
         "braveDrops": false,
         "h1": 1,
         "h1Text": "Best full-frame cameras under $2,000 in 2026",
-        "kb": 199,
+        "kb": 197,
         "mainStartsAtKb": 44,
-        "textChars": 5095,
+        "textChars": 5044,
         "priceInHtml": true,
         "answer": "(price and date near the top, not in one sentence) 2026-10-30",
         "answerAge": 64,
@@ -22904,11 +21176,11 @@
         "schemaProblems": [],
         "sameAs": false,
         "buyLinks": {
-          "total": 13,
-          "tagged": 13,
+          "total": 10,
+          "tagged": 10,
           "ebay": [
-            13,
-            13
+            10,
+            10
           ],
           "tcgplayer": [
             0,
@@ -23040,8 +21312,8 @@
       {
         "url": "https://www.camcompare.app/brands/laowa",
         "final": "https://www.camcompare.app/brands/laowa",
-        "title": "Laowa lens prices US – new from $399 | CamCompare",
-        "description": "Compare 15 lenses from Laowa (US). New from $399 (Laowa 85mm f/5.6 2X Ultra Macro APO). Used from $195 (Laowa 9mm f/2.8 Zero-D).",
+        "title": "Laowa lens prices US – new from $359 | CamCompare",
+        "description": "Compare 15 lenses from Laowa (US). New from $359 (Laowa 25mm f/2.8 2.5-5X Ultra Macro). Used from $160 (Laowa 9mm f/2.8 Zero-D).",
         "canonical": "https://www.camcompare.app/brands/laowa",
         "selfCanonical": true,
         "noindex": false,
@@ -23050,7 +21322,7 @@
         "h1Text": "Laowa",
         "kb": 394,
         "mainStartsAtKb": 44,
-        "textChars": 11796,
+        "textChars": 11831,
         "priceInHtml": true,
         "answer": " Cheapest store price for a new Laowa 10mm f/2.8 Zero-D FF in the US on January 1, 2027: $799, in stock at 4 stores.",
         "answerAge": 1,
@@ -23094,7 +21366,7 @@
         "url": "https://www.camcompare.app/brands/samyang",
         "final": "https://www.camcompare.app/brands/samyang",
         "title": "Samyang lens prices US – new from $324.95 | CamCompare",
-        "description": "Compare 3 lenses from Samyang (US). New from $324.95 (Samyang 14mm F2.8 ED AS IF UMC). Used from $159.55 (Samyang 14mm F2.8 ED AS IF UMC).",
+        "description": "Compare 3 lenses from Samyang (US). New from $324.95 (Samyang 14mm F2.8 ED AS IF UMC). Used from $153.95 (Samyang AF 24mm F2.8 FE).",
         "canonical": "https://www.camcompare.app/brands/samyang",
         "selfCanonical": true,
         "noindex": false,
@@ -23103,7 +21375,7 @@
         "h1Text": "Samyang",
         "kb": 143,
         "mainStartsAtKb": 44,
-        "textChars": 1836,
+        "textChars": 1847,
         "priceInHtml": true,
         "answer": " A used Samyang 14mm F2.8 ED AS IF UMC typically costs $199.99 in the US (asking prices, January 1, 2027).",
         "answerAge": 1,
@@ -23156,7 +21428,7 @@
         "h1Text": "Prices around the world",
         "kb": 163,
         "mainStartsAtKb": 45,
-        "textChars": 5815,
+        "textChars": 5813,
         "priceInHtml": true,
         "answer": "(price and date near the top, not in one sentence) 2026-12-31",
         "answerAge": 2,
@@ -23256,7 +21528,7 @@
         "h1Text": "Nikon Z mirrorless cameras: global price comparison",
         "kb": 137,
         "mainStartsAtKb": 45,
-        "textChars": 4050,
+        "textChars": 4068,
         "priceInHtml": true,
         "answer": "(price and date near the top, not in one sentence) 2026-12-31",
         "answerAge": 2,
@@ -23354,9 +21626,9 @@
         "braveDrops": false,
         "h1": 1,
         "h1Text": "Nikon Z",
-        "kb": 503,
+        "kb": 501,
         "mainStartsAtKb": 43,
-        "textChars": 17501,
+        "textChars": 17337,
         "priceInHtml": true,
         "answer": " Cheapest store price for a new Nikon Z5IIC body in the US on January 1, 2027: $1,296.95, in stock at 8 stores.",
         "answerAge": 1,
@@ -23409,7 +21681,7 @@
         "h1Text": "Micro Four Thirds",
         "kb": 448,
         "mainStartsAtKb": 44,
-        "textChars": 15966,
+        "textChars": 15953,
         "priceInHtml": true,
         "answer": " Cheapest store price for a new OM System OM-5 body in the US on January 1, 2027: $899, in stock at 5 stores.",
         "answerAge": 1,
@@ -23462,7 +21734,7 @@
         "h1Text": "Best cameras for everyday & travel",
         "kb": 187,
         "mainStartsAtKb": 44,
-        "textChars": 4361,
+        "textChars": 4340,
         "priceInHtml": true,
         "answer": " Top picks for everyday & travel in the US on January 1, 2027: OM System PEN, $999.99; OM System OM-5 Mark II, $1,049.99.",
         "answerAge": 1,
@@ -23512,7 +21784,7 @@
         "h1Text": "Best cameras for sports & kids",
         "kb": 189,
         "mainStartsAtKb": 44,
-        "textChars": 4717,
+        "textChars": 4681,
         "priceInHtml": true,
         "answer": " Top picks for sports & kids in the US on January 1, 2027: Canon EOS R8 Mark II, $1,899; OM System PEN, $999.99.",
         "answerAge": 1,
@@ -23562,7 +21834,7 @@
         "h1Text": "Best cameras for landscape & studio",
         "kb": 187,
         "mainStartsAtKb": 44,
-        "textChars": 4579,
+        "textChars": 4549,
         "priceInHtml": true,
         "answer": " Top picks for landscape & studio in the US on January 1, 2027: Leica SL3-P, $6,690; Sony α7R VI, $4,469.",
         "answerAge": 1,
@@ -23626,8 +21898,8 @@
       "no open data (/prices.json or Dataset schema)"
     ],
     "agentLinks": {
-      "total": 60,
-      "tagged": 60,
+      "total": 58,
+      "tagged": 58,
       "pct": 100
     }
   }

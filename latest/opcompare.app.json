@@ -1,6 +1,6 @@
 {
   "origin": "https://opcompare.app",
-  "at": "2027-01-01T17:40:48.459Z",
+  "at": "2027-01-01T21:44:09.462Z",
   "home": {
     "status": 200,
     "final": "https://opcompare.app/",
@@ -305,7 +305,7 @@
       "h1Text": "OP18 The Dominance of God Booster Box Case",
       "kb": 353,
       "mainStartsAtKb": 31,
-      "textChars": 6811,
+      "textChars": 6809,
       "priceInHtml": true,
       "answer": " released 20 November 2026 As of 1 January 2027: US$1,814 is the cheapest price in US stores (US$1,760 on TCGplayer) for OP18 The Dominance of God Booster Box Case (OP-18 The Dominance of God), in stock at 3 stores OP Co",
       "answerAge": 43,
@@ -372,9 +372,9 @@
       "braveDrops": false,
       "h1": 1,
       "h1Text": "Nico Robin Manga",
-      "kb": 449,
+      "kb": 452,
       "mainStartsAtKb": 32,
-      "textChars": 11947,
+      "textChars": 12062,
       "priceInHtml": true,
       "answer": " OP18-031 As of 1 Jan 2027: US$899.00 is the cheapest in-stock price in US stores for Nico Robin (Manga) OP18-031.",
       "answerAge": 1,
@@ -402,11 +402,11 @@
       "schemaProblems": [],
       "sameAs": true,
       "buyLinks": {
-        "total": 17,
-        "tagged": 17,
+        "total": 18,
+        "tagged": 18,
         "ebay": [
-          10,
-          10
+          11,
+          11
         ],
         "tcgplayer": [
           7,
@@ -1703,8 +1703,8 @@
     "6 of 6 product answer lines don't name the store (\"$X at Store\")"
   ],
   "agentLinks": {
-    "total": 223,
-    "tagged": 223,
+    "total": 224,
+    "tagged": 224,
     "pct": 100
   }
 }
