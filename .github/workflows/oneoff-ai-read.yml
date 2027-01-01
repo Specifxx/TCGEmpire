@@ -1,0 +1,14 @@
+name: One-off AI read
+on: { push: { branches: ["claude/oneoff-ai-read"] } }
+permissions: { contents: read }
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node oneoff-heads.mjs || true
+      - run: npx --yes tsx@4 scripts/gsc-ai-answers.ts
+        env: { GSC_SA_KEY: "${{ secrets.GSC_SA_KEY }}" }
