@@ -2149,13 +2149,12 @@ html[data-pab1="b"] .pab1-b { display: block; }
 }
 /* ── The phone's home page, tidied (owner, 2026-11-26: "there's just too much going on, especially for mobile phone"). On a phone
    the page is one path: the headline, a row of ways in, the popular cards, the giveaway, the deals, the sets. What the header already
-   offers (the search and the market, in its own chooser) and what repeats (the sale strip is the page's one promo, so the gift pill
+   offers (the search; the region row is back on phones since 2027-01-01, owner) and what repeats (the sale strip is the page's one promo, so the gift pill
    goes while it shows; the sub-lines and the line of counts) is hidden below 640px. The same HTML at every width: nothing leaves the
    page for a crawler or a desktop, no URL, heading or JSON-LD changes, and no ad moves. DECISIONS.md, 2026-11-26. ── */
 @media (max-width: 639px) {
   body:has([data-holiday-strip]:not([style*="none"])) .hero-gift,
   .hero-sub,
-  .hero-markets,
   .hero-meta,
   .home-shelf .shelf-note {
     display: none;

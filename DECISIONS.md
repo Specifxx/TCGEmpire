@@ -31529,3 +31529,10 @@ Owner: "lets continue to make changes to get more SEO and AEO authority keeping 
 - A card is named as a mover only with three or more shops, a price that held three days, and a move of 60% or less.
 - The index level and its 90-day change left this page; /market keeps the index, which already says its level is worldwide. The CSV's columns
   changed with it. `/llms-full.txt` and `/llm/market` now say so too. `tests/market-report.test.ts`.
+
+## 2027-01-01: The region row is on the phone home page (owner)
+
+Owner: "On mobile phone we should include the region switcher on the home page to pick a region".
+
+- The hero's row of six flags was hidden below 640px on 26 November to cut clutter. It is back: one line under the search, all six regions
+  in view. The header keeps its own region menu. Nothing changes at 640px and up. `tests/phone-region-row.test.ts`.
