@@ -215,11 +215,11 @@ const email = buildPremiumOfferEmail({
   oneClickUrl: "https://riftcompare.com/api/announcements/unsubscribe?token=abc",
 });
 
-test("the prices are the site's own constants ($5.99, $4.17 billed yearly; $6.99 and $5.00 from 1 March 2027)", () => {
+test("the prices are the site's own constants ($5.99, $4.17 billed yearly; $7.79 and $5.42 from 1 March 2027)", () => {
   const risen = silverRisen();
-  assert.equal(premiumEffectiveMonthly("premium"), risen ? "$5.00" : "$4.17");
+  assert.equal(premiumEffectiveMonthly("premium"), risen ? "$5.42" : "$4.17");
   assert.equal(premiumEffectiveMonthly("plus"), "$2.00");
-  assert.equal(annualSavingPct("premium"), risen ? 28 : 30, "the year against twelve months");
+  assert.equal(annualSavingPct("premium"), 30, "the year against twelve months");
   assert.equal(annualSavingPct("plus"), 33);
   assert.equal(premiumOfferSubject(), "9 new Riftbound price tools in Premium");
   assert.equal(email.subject, premiumOfferSubject());
@@ -316,7 +316,7 @@ test("it sells Silver and Gold with all nine Gold tools, and mentions Diamond fo
     assert.match(body, /cancel from your account page/i);
     assert.match(body, /30-day money-back guarantee on your first monthly or yearly payment/);
     assert.doesNotMatch(body, /No ads on any page|No pop-up ads/, "Premium keeps the ads (owner, 2026-12-01)");
-    assert.equal(/goes up to \$6\.99 a month or \$59\.99 a year for new members on 1 March 2027/.test(body), premiumPriceIncreaseAnnounced(), "the rise is said while it is still ahead, and never after");
+    assert.equal(/goes up to \$7\.79 a month or \$64\.99 a year for new members on 1 March 2027/.test(body), premiumPriceIncreaseAnnounced(), "the rise is said while it is still ahead, and never after");
   }
 });
 

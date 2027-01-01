@@ -242,8 +242,9 @@ longer lands on its entry.
 - **Four plans: Bronze (free), Silver, Gold, Diamond (owner, 2026-12-25):** Silver is the old Premium at its old price; Gold US$9.99 / 79.99 adds nine
   market tools; Diamond US$79.99 / 799.99 is for stores. Levels come from `lib/plan-level.ts`; the tools use only our own store prices and store counts.
   [2026-12-25](../DECISIONS.md#2026-12-25-bronze-silver-gold-and-diamond)
-- **Silver rises to US$6.99 / 59.99 for new members on 1 March 2027, 00:00 Sydney (owner, 2027-01-01):** by the clock (`RISE_AT`, `lib/plans.ts`), Month Pass US$7.99 with it;
-  said on pages from 1 February; members keep their price. US$5.99 / 49.99 until then. [2027-01-01](../DECISIONS.md#2027-01-01-silvers-next-price-rise-is-1-march-2027-and-product-pages-say-what-premium-does-owner)
+- **Silver rises 30% to US$7.79 / 64.99 for new members on 1 March 2027, 00:00 Sydney (owner, 2027-01-01):** by the clock (`RISE_AT`, `lib/plans.ts`), Month Pass
+  US$8.99 with it; said on pages now, with what waiting costs and that new members' price goes up every three months (1 June, 1 September, 1 December next: keep it
+  true); members keep their price. US$5.99 / 49.99 until then. [2027-01-01](../DECISIONS.md#2027-01-01-the-march-rise-is-30-and-it-is-said-now-with-what-waiting-costs-owner)
 - **20% off the first year of a new Silver or Gold plan until 10 January 2027 (owner, 2027-01-01):** one Stripe coupon, ends by itself
   (`lib/premium-sale.ts`, the same file on every site). [2027-01-01](../DECISIONS.md#2027-01-01-20-off-the-first-year-of-premium-until-10-january-owner)
 - **Premium looks quiet (owner, 2026-12-28: "more subtle and the same vibe as mtgstocks"):** plain text in the header, a short list of names, flat
