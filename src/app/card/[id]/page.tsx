@@ -38,6 +38,8 @@ import { COUNTRIES, COUNTRY_LIST, DEFAULT_COUNTRY, priceField, type Country } fr
 import { cardAnswer } from "@/lib/card-answer";
 import { setByCode, hasSetHub, isPreorderSetCode } from "@/lib/constants";
 import { preordersHrefForSet, releaseDateLabel, spoilersHrefForSet } from "@/lib/release-calendar";
+import { LEGACY_SET_CODE } from "@/lib/sets/legacy";
+import { LegacyPreorderShelf } from "@/components/LegacyPreorderShelf";
 import { REVEAL_KIND_LABEL, isOfficialKind, legacyRevealFor, revealDayLabel } from "@/lib/reveals/legacy";
 import { domainSlug } from "@/lib/domains";
 import { SITE_URL } from "@/lib/site";
@@ -1169,6 +1171,8 @@ export default async function CardPage({ params }: { params: { id: string } }) {
                 . {isOfficialKind(revealEntry.kind) ? "" : "Text and art can change before Riot lists it."}
               </p>
             )}
+            {/* A Legacy card has no price yet, but its set is on sale (2027-01-01). */}
+            {card.setCode === LEGACY_SET_CODE && <LegacyPreorderShelf page="/card" pageType="card_detail" className="mt-4" />}
             {preview && (spoilersHref || hasSetPage || preordersHref) && (
               <div className="mt-3 flex flex-wrap gap-2">
                 {spoilersHref && (

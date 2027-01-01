@@ -253,6 +253,7 @@ export function OutboundLink({
     | "browse_box" // "open the set" under the card list's header (bb1, components/browse/BrowseSetBox.tsx, 2026-12-18)
     | "card_box" // "open the set" under a card's price comparison (cb1, components/card/CardSetBox.tsx, 2026-12-17)
     | "guide_box" // "open the set" after a set guide's first section (boxes and cases W6, components/GuideSetBox.tsx, 2026-12-18)
+    | "preorder_shelf" // Legacy's case, box, bundle and decks on eBay and TCGplayer (components/PreorderShelf.tsx, 2027-01-01)
     | "case_buy" // "Get the sealed case" above a box's price rows, page and quick view (components/CaseBuy.tsx, owner 2026-12-31)
     | "featured_tile" // a sponsor's Featured tile, top of the left rail (boxes and cases W11, lib/featured-tile.ts; off while empty)
     | "watch_cheaper"; // a watched card's cheaper eBay or TCGplayer copy (components/CheaperFindLine.tsx, 2026-12-28)

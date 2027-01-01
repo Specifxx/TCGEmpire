@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { LaunchGallery } from "@/components/launch-gallery/LaunchGallery";
 import { LegacyPreorderCta } from "@/components/LegacyPreorderCta";
+import { LegacyPreorderShelf } from "@/components/LegacyPreorderShelf";
 import { RelatedGuides } from "@/components/RelatedGuides";
 import { DOMAINS } from "@/lib/constants";
 import { guidesForSet } from "@/lib/content/related-guides";
@@ -113,15 +114,7 @@ export function LegacyGalleryPage({ gallery }: { gallery: LegacyGallery }) {
         />
       </section>
 
-      <section className="border-y border-ink-700 py-6">
-        <h2 className="text-xl font-extrabold text-white">Buy Legacy before 29 January</h2>
-        <p className="mt-1 max-w-2xl text-sm leading-relaxed text-slate-400">
-          Booster boxes, Vault Bundles and Champion Decks at every store we track, cheapest first.
-        </p>
-        <Link href="/legacy-preorders" className="btn-primary mt-3 inline-flex text-sm">
-          Compare Legacy pre-orders
-        </Link>
-      </section>
+      <LegacyPreorderShelf page={LEGACY_GALLERY_PATH} pageType="gallery" className="max-w-3xl" />
 
       {leaks.length > 0 && (
         <section>
