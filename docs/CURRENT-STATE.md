@@ -242,6 +242,8 @@ longer lands on its entry.
 - **Four plans: Bronze (free), Silver, Gold, Diamond (owner, 2026-12-25):** Silver is the old Premium at its old price; Gold US$9.99 / 79.99 adds nine
   market tools; Diamond US$79.99 / 799.99 is for stores. Levels come from `lib/plan-level.ts`; the tools use only our own store prices and store counts.
   [2026-12-25](../DECISIONS.md#2026-12-25-bronze-silver-gold-and-diamond)
+- **20% off the first year of a new Silver or Gold plan until 10 January 2027 (owner, 2027-01-01):** one Stripe coupon, ends by itself
+  (`lib/premium-sale.ts`, the same file on every site). [2027-01-01](../DECISIONS.md#2027-01-01-20-off-the-first-year-of-premium-until-10-january-owner)
 - **Premium looks quiet (owner, 2026-12-28: "more subtle and the same vibe as mtgstocks"):** plain text in the header, a short list of names, flat
   plan cards, one solid button; no gradients, medals or photos (`tests/premium-quiet.test.ts`). [2026-12-28](../DECISIONS.md#2026-12-28-premium-quieter-owner)
 

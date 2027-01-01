@@ -19,7 +19,7 @@
 // retries; the window caps that at three days of attempts.
 import { prisma } from "./db";
 import type Stripe from "stripe";
-import { NOT_SEED_WHERE, RIFT_SIGNUP_WHERE, PREMIUM_TRIAL_DAYS, PREMIUM_TRIAL_FEE_CENTS, trialOfferedTo, trialFeeCentsOf, subscriptionChargeLine, subscriptionIsCancelling, isIntroCouponId, tierFromPriceId } from "./premium";
+import { NOT_SEED_WHERE, RIFT_SIGNUP_WHERE, PREMIUM_TRIAL_DAYS, PREMIUM_TRIAL_FEE_CENTS, trialOfferedTo, trialFeeCentsOf, subscriptionChargeLine, subscriptionIsCancelling, isIntroCouponId, saleAmountOffNext, tierFromPriceId } from "./premium";
 import { premiumFromLine, introOfferEnabled, introPriceLine, PREMIUM_ANNUAL_AMOUNT } from "./site";
 import { sendWelcomeEmail, sendTrialWelcomeEmail } from "./email";
 import { stripe, stripeEnabled } from "./stripe";
@@ -55,6 +55,7 @@ async function liveTrial(stripeCustomerId: string | null) {
         currency: price?.currency ?? null,
         interval: interval === "month" || interval === "year" ? interval : null,
         introAmountOff: coupon && isIntroCouponId(coupon.id) ? coupon.amount_off ?? 0 : 0,
+        saleAmountOff: saleAmountOffNext(sub, price?.unit_amount),
       }),
     };
   } catch {

@@ -5,6 +5,8 @@ import { createPortal } from "react-dom";
 import { featureId, GOLD_TOOLS, TIER_NAME, TRIAL_DAYS, type PlanLevel } from "@/lib/plans";
 import { PLAN_SITE } from "@/lib/plan-config";
 import { planClick, usePlan } from "./plan-adapter";
+import { SALE } from "@/lib/premium-sale";
+import { useSale } from "./sale";
 import "./plans.css";
 
 // THE PREMIUM DROP-DOWN (owner, 2026-12-25: "a little drop-down menu of premium, which basically has all the features", on every
@@ -26,13 +28,14 @@ const items = (region: string | undefined, member: boolean): Item[] => [
 /** The drop-down: one plain column of names, and the plans under a line. */
 export function PremiumPanelList({ region, extra }: { region?: string; extra?: ReactNode }) {
   const { level, trial } = usePlan();
+  const sale = useSale();
   return (
     <div className="pl-menu-grid">
       {extra && <div className="pl-menu-extra">{extra}</div>}
       <ul>
         {items(region, !!level).map((i) => <li key={i.name}><a href={i.href}>{i.name}</a></li>)}
       </ul>
-      <a className="pl-menu-all" href={PLAN_SITE.plansHref} onClick={() => !level && planClick("nav:premium-menu")}><span>{level ? "Your dashboard" : "See Premium plans"}</span>{!level && trial !== false && <small>{TRIAL_DAYS} days free</small>}</a>
+      <a className="pl-menu-all" href={PLAN_SITE.plansHref} onClick={() => !level && planClick("nav:premium-menu")}><span>{level ? "Your dashboard" : "See Premium plans"}</span>{!level && (sale || trial !== false) && <small>{sale ? `${SALE.pct}% off until ${SALE.endsText}` : `${TRIAL_DAYS} days free`}</small>}</a>
     </div>
   );
 }
@@ -180,6 +183,7 @@ export function PremiumMenu({ region, className = "", label, compact = false, fi
  */
 export function PremiumMenuList({ region, open = false, onNavigate }: { region?: string; open?: boolean; onNavigate?: () => void }) {
   const { level, trial } = usePlan();
+  const sale = useSale();
   return (
     <>
     {level && (
@@ -190,7 +194,7 @@ export function PremiumMenuList({ region, open = false, onNavigate }: { region?:
     <div className="pl pl-mrow">
     {!level && (
       <a className="pl-mrow-go" href={PLAN_SITE.plansHref} onClick={() => { planClick("nav:menu"); onNavigate?.(); }}>
-        Premium{trial !== false && <small>{TRIAL_DAYS} days free</small>}
+        Premium{(sale || trial !== false) && <small>{sale ? `${SALE.pct}% off` : `${TRIAL_DAYS} days free`}</small>}
       </a>
     )}
     <details className="pl-mlist" open={open || undefined} data-premium-mobile>

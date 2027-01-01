@@ -26,6 +26,7 @@
 import type Stripe from "stripe";
 import { SITE_URL, TIER_NAMES, introPriceLine, premiumCurrencySymbol, tierAnnualAmount, tierMonthlyAmount, type PremiumTierKey } from "./site";
 import { discountedAmount } from "./creator-affiliate-code";
+import { SALE } from "./premium-sale";
 
 /**
  * A creator code at checkout (2026-10-16, lib/creator-affiliate.ts). `code` is
@@ -64,6 +65,8 @@ export interface CheckoutParamsInput {
   trial: CheckoutTrial | null;
   /** The intro half-price coupon id, or null (off by default since 2026-09-26). */
   coupon: string | null;
+  /** The New Year offer's coupon id (lib/premium-sale.ts), or null. Its own field: `coupon` above means the half-price intro. */
+  sale?: string | null;
   /** A creator code, or null. */
   affiliate?: CheckoutAffiliate | null;
   surface?: string | null;
@@ -85,7 +88,11 @@ export interface CheckoutParamsInput {
 }
 
 /** The plan's price after the trial, in the words the checkout text uses: "$2.99/month" or "$23.99/year". */
-export function afterTrialPrice(tier: PremiumTierKey, plan: "monthly" | "annual", coupon: string | null, percentOff = 0): string {
+export function afterTrialPrice(tier: PremiumTierKey, plan: "monthly" | "annual", coupon: string | null, percentOff = 0, sale = false): string {
+  if (sale && !coupon)
+    return plan === "annual"
+      ? `${discountedAmount(tierAnnualAmount(tier), SALE.pct)} for your first year, then ${tierAnnualAmount(tier)}/year`
+      : `${discountedAmount(tierMonthlyAmount(tier), SALE.pct)}/month for your first year, then ${tierMonthlyAmount(tier)}/month`;
   const cut = (a: string) => (percentOff > 0 ? discountedAmount(a, percentOff) : a);
   return plan === "annual" ? `${cut(tierAnnualAmount(tier))}/year` : coupon ? introPriceLine(tier) : `${cut(tierMonthlyAmount(tier))}/month`;
 }
@@ -113,9 +120,11 @@ export function buildCheckoutSessionParams(i: CheckoutParamsInput): Stripe.Check
   const surfaceMeta: { surface?: string } = i.surface ? { surface: i.surface } : {};
   // The creator code rides on both metadata blocks; its discount takes the one
   // discount slot only when the intro coupon does not.
-  const affiliateMeta: { affiliateCode?: string } = i.affiliate ? { affiliateCode: i.affiliate.code } : {};
-  const affiliateDiscount = !coupon && i.affiliate?.discount ? i.affiliate.discount : null;
-  const discounts = coupon ? [{ coupon }] : affiliateDiscount ? [affiliateDiscount] : null;
+  // A session holds one discount: the intro, else a creator code worth at least the New Year offer, else the offer.
+  const affiliateDiscount = !coupon && i.affiliate?.discount && (!i.sale || i.affiliate.percentOff >= SALE.pct) ? i.affiliate.discount : null;
+  const sale = !coupon && !affiliateDiscount && i.sale ? i.sale : null;
+  const discounts = coupon ? [{ coupon }] : affiliateDiscount ? [affiliateDiscount] : sale ? [{ coupon: sale }] : null;
+  const affiliateMeta: { affiliateCode?: string; sale?: string } = { ...(i.affiliate ? { affiliateCode: i.affiliate.code } : {}), ...(sale ? { sale } : {}) };
   const fee = trial?.feeCents ?? 0;
 
   // ONE-TIME line: only for a paid trial. Inline price_data (no `recurring`) in the
@@ -195,7 +204,7 @@ export function buildCheckoutSessionParams(i: CheckoutParamsInput): Stripe.Check
               message: [
                 i.brand?.sister ? i.brand.billedBy : "",
                 trial
-                  ? trialCheckoutMessage(trial, afterTrialPrice(tier, plan, coupon, affiliateDiscount ? i.affiliate!.percentOff : 0)) +
+                  ? trialCheckoutMessage(trial, afterTrialPrice(tier, plan, coupon, affiliateDiscount ? i.affiliate!.percentOff : 0, !!sale)) +
                     (i.adaptivePricing ? ADAPTIVE_PRICING_NOTE : "")
                   : "",
               ]

@@ -87,7 +87,7 @@ test("checkout: monthly, never-paid accounts get the coupon; codes are not offer
   const builder = read("src/lib/checkout-params.ts");
   assert.match(route, /introOfferEnabled\(\) && plan === "monthly" && !\(await hasEverPaid\(dbUser\?\.stripeCustomerId\)\)/);
   // One discount slot: the intro coupon, else a creator code's discount (2026-10-16), else codes typed at Stripe.
-  assert.match(builder, /const discounts = coupon \? \[\{ coupon \}\] : affiliateDiscount \? \[affiliateDiscount\] : null;/);
+  assert.match(builder, /const discounts = coupon \? \[\{ coupon \}\] : affiliateDiscount \? \[affiliateDiscount\] : sale \? \[\{ coupon: sale \}\] : null;/);
   assert.match(builder, /\.\.\.\(discounts \? \{ discounts \} : \{ allow_promotion_codes: true \}\)/);
   // A coupon Stripe rejects (deleted in the dashboard, still cached on a warm
   // instance) retries once at full price instead of a 500 (2026-09-25 review).
