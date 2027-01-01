@@ -20,13 +20,13 @@ test("eBay from the visitor's own market, TCGplayer from the US, and only rows a
   assert.equal(caseBuyFor({}, "US", NOW), null);
 });
 
-test("on the page and in the quick view, under the history and above the rows; eBay first; a tagged ad for everyone", () => {
+test("on the page and in the quick view, under the history and above the rows; TCGplayer first; a tagged ad for everyone", () => {
   const read = (f: string) => readFileSync(f, "utf8");
   const page = read("src/components/SealedProductView.tsx"), quick = read("src/components/SealedQuickView.tsx"), block = read("src/components/CaseBuy.tsx");
   for (const s of [page, quick]) assert.ok(s.indexOf("<QuickHistory ") < s.indexOf("<CaseBuy ") && s.indexOf("<CaseBuy ") < s.indexOf("<SealedOffers "));
   assert.match(block, /data-ad="case-buy" data-tier="case"/);
   assert.match(read("src/components/OutboundLink.tsx"), /\| "case_buy"/);
-  assert.ok(block.indexOf("<span>eBay") < block.indexOf("<span>TCGplayer"));
+  assert.ok(block.indexOf("<span>TCGplayer") < block.indexOf("<span>eBay"));
   assert.doesNotMatch(block, /bx-only|amazon|className="[^"]*fixed/i);
 });
 

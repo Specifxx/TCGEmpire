@@ -962,18 +962,16 @@ longer lands on its entry.
   from 09-27). [2026-09-26](../DECISIONS.md#L13640),
   [2026-09-26](../DECISIONS.md#L13751)
 - **Product pages: stores first, marketplaces below** (owner's UX review, [2026-11-24](../DECISIONS.md#2026-11-24-the-owners-ux-review-on-riftcompare-p0-p1-p2)):
-  the card page and the sealed product page draw the stores in price order, then eBay, TCGplayer and Amazon under a labelled
+  the card page and the sealed product page draw the stores in price order, then TCGplayer, eBay and Amazon under a labelled
   "Marketplaces · Ad" block. The quick views keep the pinned order below.
   Every quick view (cards, sealed, Pokémon) puts the listings first (owner, 2026-12-28): photo, name, cheapest price and TCGplayer's listings on
   the left, eBay's listings on the right above the history and the price rows; one column on a phone (`QuickLayout`, `QuickAds`,
   `tests/quick-view-layout.test.ts`). A block with nothing to show is not drawn. [2026-12-28](../DECISIONS.md#L31028)
 - The card, sealed and Pokémon pages have the same order, with no best-price box (owner, 2026-12-30). [2026-12-30](../DECISIONS.md#L31150)
 - No page names one store as the cheapest or the place to buy: "From $X · N stores" and the rows (owner, 2026-12-30). [2026-12-30](../DECISIONS.md#L31243)
-- **eBay and TCGplayer lead every price list** (owner, 2026-10-27; product pages since 2026-11-24: above): the
-  QuickView draws the cheapest eBay row and the
-  cheapest TCGplayer row, eBay always on top since [2026-11-06](../DECISIONS.md#2026-11-06--ebay-and-amazon-rows-are-full-price-rows-on-top-outlined) (no
-  coloured outline since [2026-11-12](../DECISIONS.md#2026-11-12--a-calmer-price-table-owner): only the cheapest row is marked, with a
-  green edge; `tcgFirst` is always false; the sealed page's Amazon row second),
+- **TCGplayer leads every price list, then eBay, then Amazon** (owner, [2027-01-02](../DECISIONS.md#2027-01-02-tcgplayer-first-ebay-second-amazon-third-owner)):
+  strips, ads, case offers and listing blocks the same; replaces every "eBay first" below. The QuickView draws the cheapest TCGplayer row and
+  the cheapest eBay row (no coloured outline since [2026-11-12](../DECISIONS.md#2026-11-12--a-calmer-price-table-owner)),
   then the stores by price (`pinMarketplaces`); with no eBay row, eBay's search
   leads; outside the US TCGplayer's US market price is a
   labelled reference row. A "Paid link" tag (no "Shown first" chip since [2026-10-30](../DECISIONS.md#L20903)), the price rank in
@@ -990,7 +988,7 @@ longer lands on its entry.
 - **eBay beside every comparison, never inside the ranking** (owner, 09-26:
   push eBay clicks even where stores are cheaper) — **with ONE exception since
   10-15 (owner):** the pre-order table (`PreorderPriceTable`, on
-  `/radiance-preorders` and `/sets/radiance`) pins every OPEN eBay row first in
+  `/radiance-preorders` and `/sets/radiance`) pins every OPEN TCGplayer, then eBay row first in
   each product (`orderPreorderRows`; stale or sold-out eBay rows are not
   pinned), each tagged "Paid link" (no "Shown first" chip since 2026-10-30), the table's top line
   saying so. The headline stays the cheapest open offer from anyone and the

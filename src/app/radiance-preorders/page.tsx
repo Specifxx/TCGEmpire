@@ -74,7 +74,7 @@ const HEADER_ART = [
 const FAQS = [
   {
     q: "How much does a Riftbound Radiance booster box cost to pre-order?",
-    a: "Pre-order prices vary widely between stores because nothing has shipped yet and stores are setting their own opening price. This page compares every tracked store's live pre-order price in your market — open eBay listings first in each product, then the stores taking pre-orders, cheapest first — so you can see the real spread rather than the first price you find.",
+    a: "Pre-order prices vary widely between stores because nothing has shipped yet and stores are setting their own opening price. This page compares every tracked store's live pre-order price in your market — TCGplayer and eBay first in each product (paid links), then the stores taking pre-orders, cheapest first — so you can see the real spread rather than the first price you find.",
   },
   {
     q: "When does Riftbound Radiance release?",
@@ -258,8 +258,8 @@ export default async function RadiancePreordersPage() {
             <p className="mt-2 text-sm leading-relaxed text-slate-300">
               Nothing has shipped yet, so every store is simply picking an opening price, and they are picking very
               different ones. Below is every Radiance product our tracked {info.adjective} stores are taking pre-orders
-              on, booster boxes and packs first, in {currency}. Within each product, an eBay search comes first, then open eBay
-              listings (both paid links), then the stores taking pre-orders, cheapest first. Sold-out stores are left
+              on, booster boxes and packs first, in {currency}. Within each product, TCGplayer comes first, then eBay
+              (both paid links), then the stores taking pre-orders, cheapest first. Sold-out stores are left
               out.
             </p>
           ) : (

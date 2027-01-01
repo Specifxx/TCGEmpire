@@ -241,8 +241,8 @@ const CSS = `
 .llk-cell{flex:none;display:flex}
 .llk .llk-buy{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:78px;height:46px;padding:0 8px;border-radius:11px;text-decoration:none;white-space:nowrap;transition:filter .15s ease}
 .llk .llk-buy:hover{filter:brightness(1.12)}
-.llk .llk-ebay{background:#0064d2;color:#fff}
-.llk .llk-tcgplayer{background:var(--k);color:var(--ki)}
+.llk .llk-tcgplayer{background:#1f6fe5;color:#fff}
+.llk .llk-ebay{background:var(--k);color:var(--ki)}
 .llk-shop{font-size:11px;font-weight:500;line-height:14px}
 .llk-price{font-size:14px;font-weight:700;line-height:17px;font-variant-numeric:tabular-nums}
 .llk .llk-x{display:grid;place-items:center;flex:none;width:34px;height:60px;margin:0;padding:0 4px 0 0;border:0;background:none;color:var(--m);cursor:pointer}

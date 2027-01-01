@@ -16,8 +16,8 @@ test("a product needs a photo and a real price from one of the two shops", () =>
   assert.ok(!worthABar(null));
 });
 
-test("eBay comes first (owner, 2026-12-30)", () => {
-  assert.deepEqual(lookedLinks(item).map((l) => l.shop), ["ebay", "tcgplayer"]);
+test("TCGplayer comes first (owner, 2027-01-02)", () => {
+  assert.deepEqual(lookedLinks(item).map((l) => l.shop), ["tcgplayer", "ebay"]);
   assert.deepEqual(lookedLinks({ ...item, ebay: null }).map((l) => l.shop), ["tcgplayer"]);
 });
 

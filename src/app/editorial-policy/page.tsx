@@ -323,14 +323,14 @@ export default function EditorialPolicyPage() {
 
               2026-10-15: ONE exception, stated here because a policy page that
               promised an order the site no longer had would be the worst kind of
-              wrong. The owner asked for eBay rows to lead each product on the
+              wrong. The owner asked for paid rows to lead each product on the
               Radiance pre-order table; they do, and this paragraph says so
               instead of claiming "the order of any ranked comparison" is
               untouched. Every other ranked comparison still is. */}
           <p>
             None of it affects the prices we show. It affects the order of a comparison in one labelled
             way: since 27 October 2026 every card comparison, and each product on our Radiance pre-order
-            table, shows eBay and TCGplayer, our affiliate partners, first,
+            table, shows TCGplayer and eBay, our affiliate partners, first,
             marked as paid links, whatever their price. They are often not the cheapest: the number
             beside each row is its rank by price, a pinned row that costs more says by how much, the
             &ldquo;Cheapest&rdquo; badge stays on the cheapest copy, and the headline price is always the

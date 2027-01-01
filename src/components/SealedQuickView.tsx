@@ -286,9 +286,9 @@ export function SealedOffers({ group, currency, amazon = false, source = "sealed
   // Booster Box" also matched Pokémon's Astral Radiance on eBay.
   const ebayQuery = riftboundEbayQuery(group.name);
   const ebayHref = source === "sealed-page" ? ebaySearchUrl(country, ebayQuery, "sealed-page") : ebaySearchUrl(country, ebayQuery, "sealed-quickview");
-  // eBay and TCGplayer first, the cheaper on top, as on every card list (owner,
-  // 2026-10-27; pinMarketplaces). Open rows only: a sold-out marketplace row is
-  // not worth the top slot. With no open eBay row, eBay's search leads instead
+  // TCGplayer first, then eBay, as on every card list (owner,
+  // 2027-01-02; pinMarketplaces). Open rows only: a sold-out marketplace row is
+  // not worth the top slot. With no open eBay row, eBay's search takes its place instead
   // of sitting under the list. Display only: "Best price" stays on `best`.
   const pin = pinMarketplaces(listings.filter((l) => offerStock(l) === "open"));
   // Stale marketplace fallback (owner, 2026-12-02): when eBay or TCGplayer have
@@ -546,13 +546,13 @@ export function SealedOffers({ group, currency, amazon = false, source = "sealed
     ) : (
       <ul className="divide-y divide-ink-800">
         {/* One order on both surfaces (owner, 2026-12-02: "eBay and TCGplayer should behave exactly like the other store prices … except
-            they have an extra best price tag, are always shown on top, and have coloured buttons"): eBay and TCGplayer (the cheaper on
-            top), then Amazon, then every store in price order, in one list with no separate label. This reverses the BUG-02 order
+            they have an extra best price tag, are always shown on top, and have coloured buttons"): TCGplayer, then eBay (owner, 2027-01-02),
+            then Amazon, then every store in price order, in one list with no separate label. This reverses the BUG-02 order
             (stores first, a "Sponsored" block below). "Best price" stays on the cheapest row, whoever it is. */}
-        {!pin.ebay && fallbackEbay ? fallbackRow(fallbackEbay, "eBay") : !pin.ebay && ebaySearchRow}
-        {lead.map((l) => renderRow(l))}
         {tcgUsdRow}
         {!pin.tcgplayer && fallbackTcgplayer && fallbackRow(fallbackTcgplayer, "TCGplayer")}
+        {lead.map((l) => renderRow(l))}
+        {!pin.ebay && fallbackEbay ? fallbackRow(fallbackEbay, "eBay") : !pin.ebay && ebaySearchRow}
         {amazonRow}
         {checkRow}
         {marketRest.map((l) => renderRow(l))}

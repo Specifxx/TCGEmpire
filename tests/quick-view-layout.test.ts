@@ -38,9 +38,9 @@ const seen = new Date(now - 3600_000).toISOString();
 test("every quick view: photo and TCGplayer on the left; eBay, history, price rows, the rest on the right", () => {
   const html = draw(createElement(QuickLayout, { onClose() {}, head: "H", ebay: "E", tcg: "T", history: "P", rows: "R", rest: "X" }));
   assert.deepEqual([...html.matchAll(/data-qv="(\w+)"/g)].map((m) => m[1]), ["head", "tcg", "ebay", "history", "rows", "rest"]);
-  // Phones: one column, by CSS order: head, eBay, TCGplayer, history, rows, rest.
+  // Phones: one column, by CSS order: head, TCGplayer, eBay, history, rows, rest.
   const order = [...html.matchAll(/data-qv="(\w+)" class="order-(\d)/g)].sort((a, b) => +a[2] - +b[2]).map((m) => m[1]);
-  assert.deepEqual(order, ["head", "ebay", "tcg", "history", "rows", "rest"]);
+  assert.deepEqual(order, ["head", "tcg", "ebay", "history", "rows", "rest"]);
   for (const f of QUICK) {
     const s = read(f);
     assert.match(s, /<QuickLayout/, f);
@@ -81,7 +81,7 @@ test("the sealed quick view's extras: TCGplayer's own US price, the set first, a
   assert.equal(sealedTcgUsd(null), null);
 });
 
-test("Australia's TCGplayer row on the sealed board: after eBay, US$, the note, the paid-link tag, never the best price", () => {
+test("Australia's TCGplayer row on the sealed board: first, above eBay, US$, the note, the paid-link tag, never the best price", () => {
   const au = { ...group("RAD|Booster Box", "RAD", [{ retailer: "ebay", priceCents: 25000 }, { retailer: "someshop", priceCents: 20000 }]), lowestPriceCents: 20000, msrpCents: null, atMsrp: false, overMsrpPct: null, firstSeenAt: null };
   const g = { ...au, listings: au.listings.map((l) => ({ ...l, retailerName: l.retailer === "ebay" ? "eBay" : "Some Shop" })) };
   const html = draw(createElement(SealedOffers, { group: g, currency: "AUD", tcgUsd: { priceCents: 9900, url: "https://www.tcgplayer.com/product/1" } }));
@@ -89,7 +89,7 @@ test("Australia's TCGplayer row on the sealed board: after eBay, US$, the note, 
   assert.match(li, /US\$99\.00|\$99\.00/);
   assert.ok(li.includes(TCGPLAYER_AU_NOTE) && />\s*(Ad|Paid link)\s*</.test(li));
   assert.doesNotMatch(li, /Best price|Cheapest/);
-  assert.ok(html.indexOf(">eBay<") < html.indexOf("data-tcg-usd-row") && html.indexOf("data-tcg-usd-row") < html.indexOf("Some Shop"));
+  assert.ok(html.indexOf("data-tcg-usd-row") < html.indexOf(">eBay<") && html.indexOf(">eBay<") < html.indexOf("Some Shop"));
   assert.doesNotMatch(draw(createElement(SealedOffers, { group: g, currency: "AUD" })), /data-tcg-usd-row/);
   assert.match(read("components/SealedProductView.tsx"), /tcgUsd=\{own && country === "AU" \? sealedTcgUsd\(byMarket\.US\) : null\}/, "the sealed page too, Australia only");
 });

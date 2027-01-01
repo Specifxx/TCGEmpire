@@ -34,10 +34,10 @@ export function QuickLayout({
         <div className="flex flex-col gap-4 p-4 lg:grid lg:grid-cols-[17.5rem_minmax(0,1fr)] lg:gap-6 lg:p-5">
           <div className="contents lg:flex lg:min-w-0 lg:flex-col lg:gap-4">
             <div data-qv="head" className="order-1 min-w-0">{head}</div>
-            <div data-qv="tcg" className="order-3 min-w-0 empty:hidden">{tcg}</div>
+            <div data-qv="tcg" className="order-2 min-w-0 empty:hidden">{tcg}</div>
           </div>
           <div className="contents lg:flex lg:min-w-0 lg:flex-col lg:gap-5">
-            <div data-qv="ebay" className="order-2 min-w-0 empty:hidden lg:order-1">{ebay}</div>
+            <div data-qv="ebay" className="order-3 min-w-0 empty:hidden lg:order-1">{ebay}</div>
             <div data-qv="history" className="order-4 min-w-0 empty:hidden">{history}</div>
             <div data-qv="rows" className="order-5 min-w-0">{rows}</div>
             <div data-qv="rest" className="order-6 min-w-0 empty:hidden">{rest}</div>

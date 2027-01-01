@@ -164,7 +164,7 @@ export default async function AutoPreorderPage({ params }: Params) {
           </h1>
           <p className="mt-2 text-sm leading-relaxed text-slate-300">
             {upcoming
-              ? `${name} is Riftbound's next set${when ? `, out ${when}` : ""}. Nothing has shipped, so every store is picking its own opening price. Below is every ${name} product our tracked ${info.adjective} stores are taking pre-orders on, in ${currency}: within each product an eBay search first, then open eBay listings (both paid links), then the stores taking pre-orders, cheapest first. Sold-out stores are left out.`
+              ? `${name} is Riftbound's next set${when ? `, out ${when}` : ""}. Nothing has shipped, so every store is picking its own opening price. Below is every ${name} product our tracked ${info.adjective} stores are taking pre-orders on, in ${currency}: within each product TCGplayer first, then eBay (both paid links), then the stores taking pre-orders, cheapest first. Sold-out stores are left out.`
               : `${name} is out. Below is every ${name} product our tracked ${info.adjective} stores have in stock, in ${currency}, cheapest first. Sold-out stores are left out.`}
           </p>
         </div>

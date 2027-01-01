@@ -31737,3 +31737,15 @@ the dashboard, 29 on the portal.
 - Nothing is removed unless the rows match the portal's own order count and earnings for that range, nor when more than two orders (or a tenth)
   would go at once. A signed-out or empty read was already refused. The answer says what was dropped, or why nothing was.
   `tests/earnings-goaffpro.test.ts`.
+
+## 2027-01-02: TCGplayer first, eBay second, Amazon third (owner)
+
+Owner: "If there was a priority, it would be number 1 TCG Player, number 2 would be eBay, and then number 3 would be Amazon ... make all the
+changes you need." This replaces every older "eBay first" and "cheaper of the two on top" rule (27 October, 6 and 17 November, 30 December).
+
+- One order wherever the three sit together: the pinned rows above the shops, the strip under a page's title, the home page's ads, the sealed
+  case offer, the "last viewed" bar, the quick view and the item page. The strip and the home ads still take turns; TCGplayer has the first.
+- On a phone TCGplayer's listings now come before eBay's in the quick view and on item pages. A computer keeps the two columns (TCGplayer
+  left, eBay right).
+- Unchanged: shop rows stay sorted by price, the Best price tag stays on the real cheapest, paid rows keep their small Ad tag, and no Amazon
+  in strips or pop-ups.
