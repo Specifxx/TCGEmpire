@@ -7,6 +7,10 @@ import { RelatedGuides } from "@/components/RelatedGuides";
 import { DeckLibrary, type LibraryDeck } from "@/components/decks/DeckLibrary";
 import { guidesForTool } from "@/lib/content/tool-guides";
 import { currentTotals, liveDecksOrNull } from "@/lib/published-decks-server";
+import { AnswerBox } from "@/components/AnswerBox";
+import { DEFAULT_COUNTRY, currencyOf } from "@/lib/country";
+import { formatMoney } from "@/lib/format";
+import { deckCostSummary } from "@/lib/published-decks";
 import { pageAlternates } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
 
@@ -31,10 +35,10 @@ export async function generateMetadata(): Promise<Metadata> {
   const decks = await loadDecks();
   return {
     title: decks && decks.length > 1
-      ? `Riftbound Decks — ${decks.length} Decklists by Legend & Budget`
+      ? `Budget Riftbound Decks: ${decks.length} Decklists, Cheapest First`
       : "Riftbound Decks — Player Decklists Priced Across Stores",
     description:
-      "Riftbound decks published by players, each priced card by card at the cheapest store in your market. Filter by legend, domain and budget.",
+      "What a Riftbound deck costs today: every decklist priced card by card from live store prices, cheapest first. Filter by legend, domain and budget.",
     alternates: pageAlternates("/decks"),
     ...(decks !== null && decks.length === 0 ? { robots: { index: false, follow: true } } : {}),
   };
@@ -54,12 +58,14 @@ export default async function DecksPage() {
     createdAt: d.createdAt.toISOString(),
     totals: totals[d.id] ?? {},
   }));
+  const money = (cents: number) => formatMoney(cents, currencyOf(DEFAULT_COUNTRY));
+  const cost = deckCostSummary(rows, DEFAULT_COUNTRY);
   const legends = [...new Map(rows.map((d) => [d.legendSlug, { slug: d.legendSlug, name: d.legendName.split(",")[0] }])).values()].sort(
     (a, b) => a.name.localeCompare(b.name),
   );
   const domains = [...new Set(rows.flatMap((d) => d.domains))].sort();
 
-  // ItemList of the newest decks the library lists (capped, so the JSON-LD
+  // ItemList in the order the library opens in, cheapest first (capped, so the JSON-LD
   // stays small); only when there are decks, the same rule as the index tag.
   const itemListLd =
     rows.length > 0
@@ -67,7 +73,7 @@ export default async function DecksPage() {
           "@context": "https://schema.org",
           "@type": "ItemList",
           name: "Riftbound decks",
-          itemListElement: rows.slice(0, 50).map((d, i) => ({
+          itemListElement: [...rows].sort((a, b) => (a.totals[DEFAULT_COUNTRY] ?? Infinity) - (b.totals[DEFAULT_COUNTRY] ?? Infinity)).slice(0, 50).map((d, i) => ({
             "@type": "ListItem",
             position: i + 1,
             name: d.title,
@@ -80,7 +86,23 @@ export default async function DecksPage() {
     <div>
       {itemListLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListLd) }} />}
       <Breadcrumbs trail={[{ name: "Decks", href: "/decks" }]} />
-      <h1 className="text-2xl font-extrabold text-white">Riftbound decks</h1>
+      <h1 className="text-2xl font-extrabold text-white">Riftbound decks by price, cheapest first</h1>
+      {/* The answer the search asks for, from this page's own totals (2027-01-01, DECISIONS.md). */}
+      {cost && (
+        <AnswerBox heading="What a Riftbound deck costs">
+          The cheapest complete Riftbound decklist here today is{" "}
+          <Link href={`/decks/${cost.slug}`} className="font-semibold text-brand-300 hover:underline">
+            a {cost.legendName} deck
+          </Link>{" "}
+          at <strong className="text-white">{money(cost.cents)}</strong> for {cost.cardCount} cards. Of the {cost.priced} lists with every card priced,{" "}
+          {cost.under50} cost under {money(5000)} and the middle one costs {money(cost.medianCents)}. Prices are US store prices before shipping; pick your
+          market and the list below changes to it. Building your own?{" "}
+          <Link href="/guides/budget-riftbound-decks" className="font-semibold text-brand-300 hover:underline">
+            How to build a budget deck
+          </Link>
+          .
+        </AnswerBox>
+      )}
       {/* How a deck's total is worked out and what a missing one means
           (2026-09-26, "Blog and tools, joined up"): lib/content/hub-intros.ts,
           in place of a one-sentence lede. */}

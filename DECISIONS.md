@@ -31557,3 +31557,14 @@ Owner: "I want to try tiktok ads for 7 days please", then "actually lets do it f
   `utm_medium=paid` and `utm_campaign=dex-tiktok-2027-01`; their sales carry the `paidad` mark.
 - The Ad tests panel shows it (`lib/earnings/ad-tests.ts`) and names TikTok. Its spend is TikTok's figure, before GST.
 - November's Meta clicks cost more than they earned, so this is a test with a fixed end, not a standing campaign. `tests/paid-visit.test.ts`.
+
+## 2027-01-01: The deck library opens with what a deck costs
+
+Owner: "I need to rank higher on google".
+
+- Most searches that show /decks ask for a cheap deck ("riftbound budget decks", "cheap riftbound decks", "riftbound deck prices"), at
+  places 7 to 9 over 28 days, while the page opened with the newest list and no price. It now opens with the cheapest complete list, how
+  many cost under US$50 and the middle one (`deckCostSummary`, from the totals the page already reads, no new query), and the library
+  sorts cheapest first. Newest is still one pick away.
+- The line names the Legend, never a member's own deck title, and no store. Same address, no new page. Read the places again about
+  1 February. `tests/public-decks.test.ts`.

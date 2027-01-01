@@ -155,3 +155,24 @@ export function checkPublishText(titleRaw: unknown, descRaw: unknown): PublishCh
 export function totalFor(totals: MarketTotals | null | undefined, country: Country): number | null {
   return totals?.[country] ?? null;
 }
+
+/**
+ * What a deck costs, in one line for the top of /decks (2027-01-01): the cheapest complete list, how many sit under 50
+ * and the middle one, in one market's own currency. Only decks with every card priced there count; null under three, where
+ * a "typical" price would be a guess. Names the Legend, never the member-written deck title.
+ */
+export function deckCostSummary(
+  decks: { slug: string; legendName: string; cardCount: number; totals: MarketTotals }[],
+  country: Country,
+): { slug: string; legendName: string; cardCount: number; cents: number; under50: number; medianCents: number; priced: number } | null {
+  const priced = decks
+    .flatMap((d) => {
+      const cents = totalFor(d.totals, country);
+      return cents == null ? [] : [{ slug: d.slug, legendName: d.legendName, cardCount: d.cardCount, cents }];
+    })
+    .sort((a, b) => a.cents - b.cents);
+  if (priced.length < 3) return null;
+  const mid = Math.floor(priced.length / 2);
+  const medianCents = priced.length % 2 ? priced[mid].cents : Math.round((priced[mid - 1].cents + priced[mid].cents) / 2);
+  return { ...priced[0], under50: priced.filter((d) => d.cents < 5000).length, medianCents, priced: priced.length };
+}
