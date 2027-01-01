@@ -31660,6 +31660,14 @@ every quarter". This replaces the figures and the February start in the entry ab
 - Stripe: `premium_monthly_779_2027_03` / `premium_annual_6499_2027_03`. The US$6.99 / 59.99 Prices made earlier the same day were never sold. The dashboard, watchlist and
   collection pages carry the same line for a free account.
 
+## 2027-01-01: FabCompare and SWUCompare get their own demand file
+
+- `/api/demand/fab` and `/api/demand/swu` answered 404: the two sites of 18 December were never added to `DEMAND_ROUTES`. Both ranked their home
+  page, lists and ads by TCG Prices' few shoppers of those games (FabCompare by two pages), not by their own visitors.
+- Both are in the list now. Each site pulls its file in its daily price job (`scripts/pull-demand.sh` there) and keeps the borrowed one until it
+  has 20 product page views of its own in 28 days.
+- A new site needs a line here on its first day. `tests/item-demand.test.ts`.
+
 ## 2027-01-01: Google's AI answers are counted weekly, and two small openings
 
 Owner, 1 Jan: "im sure there are better SEO and AEO things we should be doing that we are not using".
