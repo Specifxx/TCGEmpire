@@ -125,3 +125,19 @@ test("on a phone the launch board is the product with its stock and MSRP, and th
     assert.ok(said.includes(part), `"${part}" in "${said}"`);
   }
 });
+
+test("Legacy's stock alert also stands where its readers land, as one slim row, until release day (2027-01-01)", async () => {
+  const { RELEASE_ALERT_SOURCES } = await import("../src/lib/release-alerts");
+  for (const [file, source] of [
+    ["src/app/page.tsx", "home"],
+    ["src/components/sets/LegacyGalleryPage.tsx", "gallery"],
+    ["src/app/games/pack-sim/page.tsx", "pack_sim"],
+    ["src/components/ArticleView.tsx", "article_top"],
+  ] as const) {
+    assert.ok(readFileSync(file, "utf8").includes(`<LegacyAlertRow source="${source}"`), file);
+    assert.ok(RELEASE_ALERT_SOURCES.includes(source), `${source} is refused by the sign-up route`);
+  }
+  const home = readFileSync("src/app/page.tsx", "utf8");
+  assert.ok(home.indexOf("<LegacyAlertRow") > home.indexOf("<HomeMoving"), "under the prices, never above them");
+  assert.match(readFileSync("src/components/LegacyAlertRow.tsx", "utf8"), /if \(!isBeforeLegacyRelease\(\)\) return null;/);
+});

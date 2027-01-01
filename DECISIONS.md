@@ -31590,3 +31590,15 @@ Owner, on a pop-up with a clear TCGplayer button in place of a click anywhere op
 - MTG Compare only, 2 to 15 January, half of new visitors. The card and its rules are in mtgcompare (DECISIONS.md, same date); this repo only
   reads it (`lib/earnings/experiments.ts`), on paid clicks per visitor with all buy clicks as the guard.
 - It stays, and is offered to the sister sites, only if paid clicks rise and buy clicks hold.
+
+## 2027-01-01: Legacy's stock alert stands where Legacy's readers land (owner: "yep lets do all of these then")
+
+The offer he answered: a bigger "alert me" sign-up before the 29 January launches, so visitors come back.
+
+- "Tell me when Legacy is in stock under MSRP" stood on /legacy-preorders and the set hub only: no sign-up from 18 December to 1 January,
+  while most Legacy readers land on the Legends guide, the card gallery, the pack opener and the spoiler posts.
+- It is now also one slim row (`LegacyAlertRow`) on those pages and on the home page under "See what's moving". Never above the prices, never
+  floating, never a pop-up. In a Legacy post it takes the place of the weekly email's form near the top; that form is still at the end.
+- Same alert, same promise: one email after release, once a store has it at or under MSRP. The rows go on release day; the two first pages keep theirs.
+- `source` on `msrp_alert_submit` and on the saved row says which spot earned it (`home`, `gallery`, `pack_sim`, `article_top`). Read 15 and
+  29 January; a spot with none goes. `tests/launch-fortnight.test.ts`.
