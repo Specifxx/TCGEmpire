@@ -1,0 +1,983 @@
+{
+ "blades": [
+  {
+   "productId": "rb",
+   "rsoModal": {
+    "palette": "palette2",
+    "rsoModalTitle": "Get Set Up To Play",
+    "signupPrompt": "I don’t have a Riot Account",
+    "signupLink": {
+     "title": "Create One",
+     "action": {
+      "type": "weblink",
+      "requiresAuthentication": true,
+      "payload": {
+       "url": "https://playriftbound.com/"
+      }
+     }
+    },
+    "loginPrompt": "I have a Riot Account",
+    "loginLink": {
+     "title": "Sign In",
+     "action": {
+      "type": "weblink",
+      "requiresAuthentication": true,
+      "payload": {
+       "url": "https://playriftbound.com/"
+      }
+     }
+    },
+    "productAttribution": "riftbound"
+   },
+   "type": "riotbar"
+  },
+  {
+   "banner": {
+    "type": "image",
+    "provider": "sanity",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/764e2893755989d8e984f1e330cfdf0f4c9e0b82-1920x1080.jpg?accountingTag=RB",
+    "dimensions": {
+     "width": 1920,
+     "height": 1080,
+     "aspectRatio": 1.7777777777777777
+    },
+    "colors": {
+     "primary": "#264B3D",
+     "secondary": "#F9EFDC",
+     "label": "#082118"
+    },
+    "mimeType": "image/jpeg"
+   },
+   "title": "Legacy Preview Season",
+   "description": {
+    "type": "html",
+    "body": "Previews kick off December 13 at Convergence Fest, then in full swing on January 4."
+   },
+   "publishDate": "2026-12-18T17:00:00.000Z",
+   "category": {
+    "machineName": "announcements",
+    "title": "Announcements",
+    "action": {
+     "type": "weblink",
+     "payload": {
+      "url": "/en-us/news/announcements"
+     }
+    }
+   },
+   "socialLinks": [],
+   "tags": [],
+   "authors": [],
+   "type": "articleMasthead"
+  },
+  {
+   "richText": {
+    "type": "html",
+    "body": "<p>Below is a list of places or people you can check out on each of these days. The majority of them are being shared with friends, partners, and outlets all around the world though you’ll still find more than this list captures.&nbsp;</p><p>Check our&nbsp;<a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://riftbound.leagueoflegends.com/en-us/card-gallery/\">Card Gallery</a> which will get updated every day at 5pm PT with the previous day’s reveals (excluding weekends)!&nbsp;</p><p>Worried that you might not follow everyone we tap? Follow the hashtag #RBLegacy to see every single reveal.&nbsp;</p><h2>The Preview Schedule</h2><h3>December 13</h3><ul><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://teamfighttactics.leagueoflegends.com/en-us/news/esports/convergence-fest-everything-you-need-to-know/\">Convergence Fest</a> Previews</li></ul><h3>January 4</h3><ul><li>Overview Article &amp; Dev Drop</li></ul><h3>January 5</h3><ul><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://cgames.com/\">竞核</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://space.bilibili.com/114557384?spm_id_from=333.337.0.0\">乔-克里夫Lee</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://space.bilibili.com/310649?spm_id_from=333.337.0.0\">光头竹老师</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://space.bilibili.com/1666036?spm_id_from=333.337.0.0\">冲锋犀牛Icarus</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://space.bilibili.com/653040?spm_id_from=333.337.0.0\">废柴27</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://space.bilibili.com/1985178427?spm_id_from=333.337.0.0\">这个还是这个</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://x.com/davetron\">Dave Guskin</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.instagram.com/drawphasetcg\">DrawPhase TCG</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.instagram.com/gojesper123/\">GoJesper123</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://x.com/mikyx\">Mikyx</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.youtube.com/Necrit\">Necrit</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.youtube.com/@Zelonius-Riftbound\">Zelonius</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.youtube.com/@ChallengerTCG\">CTCG Villionaire</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://x.com/EclipseFactor\">EclipseFactor</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.tiktok.com/@kehroro\">kehroro</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.instagram.com/m3usli?dmpr=MWtuM29yOWFwaTFheg%3D%3D&amp;utm_source=qr\">m3usli</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.instagram.com/nexusnightnith/\">NexusNightNith</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.youtube.com/@hypocriticgg\">HypocriticGG</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://insider-gaming.com/\">Insider Gaming</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.youtube.com/channel/UCFuwYWTFQJDQOaKJYIU5JsQ\">Summoner's Weekly</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://br.ign.com/\">IGN Brasil</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.youtube.com/@einerdtv\">Ei Nerd</a></li></ul><h3>January 6</h3><ul><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://space.bilibili.com/38450966?spm_id_from=333.337.0.0\">crazy小魚儿</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://space.bilibili.com/27456404?spm_id_from=333.337.0.0\">YoungNewNew</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://space.bilibili.com/11293248?spm_id_from=333.337.0.0\">猛男离离</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://space.bilibili.com/412394390?spm_id_from=333.337.0.0\">老狗不吃糖</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://space.bilibili.com/149234895\">阿门Amon</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.instagram.com/itsabbycat?dmpr=MWlnejVhcDU4OTR2eg%3D%3D&amp;utm_source=qr\">AbbyCat</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.youtube.com/@RiftlabTCG\">Jibbs</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.youtube.com/@krowzriftbound\">krowz</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.instagram.com/laiapaf/\">laiapaf</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.youtube.com/Necrit\">Necrit</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.instagram.com/plumv_tcg\">PlumV</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://x.com/wandakunpls\">Wanda</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.instagram.com/bamboojellytcg/\">bamboojelly</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.instagram.com/ramenjuice_rb/\">RamenJuice</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.tiktok.com/@rikki_tea\">Rikki Tea</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"http://youtube.com/@samdsherman\">Sam Sherman</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://x.com/SimoOSRS\">Simo</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.instagram.com/sleppy_oce?gwpx=amJ2NW12amh4eDJ5&amp;utm_source=qr\">sleppyoce</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://bleedingcool.com/comics/\">Bleeding Cool</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://player2.net.au/\">Stephen del Prado (Player 2)</a></li></ul><h3>January 7</h3><ul><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.yystv.cn/\">游研社</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://space.bilibili.com/8993635?spm_id_from=333.337.0.0\">一只树奈奈啊</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://space.bilibili.com/319251828?spm_id_from=333.337.0.0\">张右利</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://space.bilibili.com/327303757?spm_id_from=333.337.0.0\">风灵TVT</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.instagram.com/myrddandwyrd/\">myrddandwyrd</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.instagram.com/swammytcg/\">Swammy</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://youtube.com/@realaramarimo?si=h3XXFktBAJAFVmId\">AraMarimo</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://x.com/collinka\">CTCG Collin K</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.tiktok.com/@imfromthesoul\">from the soul</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.instagram.com/gooshazz/\">GooShazz</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://youtube.com/@cptpianta?si=M5FHr0i3fp-g1BJw\">Pianta</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.youtube.com/channel/UC1Mr72edUxy74QtQWutVURQ\">silent knight</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.youtube.com/@TurnemSideways\">Turn 'em Sideways</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.cgmagonline.com/\">CGMagazine</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://tierragamer.com/\">Tierra Gamer</a></li></ul><h3>January 8</h3><ul><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://space.bilibili.com/84337810?spm_id_from=333.337.0.0\">Rift-Rain</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://space.bilibili.com/1508894474?spm_id_from=333.337.0.0\">东东菠菠的卡牌屋</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://space.bilibili.com/1473201911?spm_id_from=333.337.0.0\">学术型王白开</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://space.bilibili.com/16041697\">少侠SNnnnn</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://space.bilibili.com/11421405?spm_id_from=333.337.0.0\">谷神未死</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://d330g904.eu1.hs-salescrm-engage.com/Ctc/OS+23284/d330G904/JkM2-6qcW6N1vHY6lZ3pJW7RlYr37RcnRZV3dnsJ7yVSFtW7TFJn77mwC2dW57SsTv7XDD8yW1gYpnS4yxtXnW3mQhsg4P55s0VdJZC62Nr1FMW6Szwvf2xszsWW7kQbLY8JbwfHVtfrPW5MJn2WW64J8RB8LBt0wW8DtwmK3-wW4cW5dwF4N3zqWBlW1vQjQV4_9Xd5W7h35rJ45CFt-W1XHtC15g5K2ZN4gz3LK35bmMW5gmjqk7m7WNFW7v4Xxt359rFKW1LkWHc6D5YwQW8Lp1R62QMRr_N5q8FtkR0bpBf130b2x04\">Charlyne</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"http://youtube.com/LotharHSRiftbound\">Lothar</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.youtube.com/Necrit\">Necrit</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.instagram.com/recycle2tcg/\">Recycle2TCG</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.youtube.com/@RunesAndRift\">Runes &amp; Rift</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://x.com/silverfuseplays\">Silverfuse</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"http://twitch.tv/sonii\">SONII</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.gamesradar.com/\">Gamesradar+</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.invenglobal.com/\">Inven Global</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.mmorpg.com/\">MMORPG</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://next-play.com.au/\">NextPlay AU</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.wargamer.com/\">Wargamer</a></li></ul><h3>January 9</h3><p>&nbsp;</p><ul><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://space.bilibili.com/574931060?spm_id_from=333.337.0.0\">一个小乐色砍瓜切菜</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://space.bilibili.com/3539610?spm_id_from=333.337.0.0\">节能の手</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://space.bilibili.com/286884088?spm_id_from=333.337.0.0\">颜赫_HE</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://x.com/AlanzqTFT\">Alanzq</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"http://instagram.com/iconstitchcosplay\">Icon Stitch</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.instagram.com/lizulani?jplx=MXdieGJtNTRkNzVwcg%3D%3D&amp;utm_source=qr\">Lizulani</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"http://www.instagram.com/riftbound.felipe\">Riftbound.Felipe</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"http://youtube.com/emoetional\">eMOEtional</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://x.com/housesarebig\">housesarebig</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.tiktok.com/@nikkinami_\">nikkinami</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"http://www.instagram.com/ribaibu\">Ribaibu</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.instagram.com/breakflip/?hl=fr\">Breakflip</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.shacknews.com/\">Shacknews</a></li></ul><h3>January 11</h3><ul><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://space.bilibili.com/320997232?spm_id_from=333.337.0.0\">Swood22</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://space.bilibili.com/254843914?spm_id_from=333.337.0.0\">卡牌狂魔张老伯</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://space.bilibili.com/18112887?spm_id_from=333.337.0.0\">焦糖布丁忆梦梦</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://space.bilibili.com/28580393?spm_id_from=333.337.0.0\">高冷的沐封寒</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.instagram.com/deckdemon_/\">Deck Demon</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://x.com/FrobeiF\">Frobei</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.youtube.com/Necrit\">Necrit</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.instagram.com/diannmadolche/\">DiannMadolche</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.youtube.com/@KylenRiftbound\">Kylen Riftbound</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.instagram.com/lesssleegg/\">lesssleeGG</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://youtube.com/@lullabyanto?si=vVRnH8lX2642gSnI\">LullabyAnto</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.twitch.tv/mendo\">Mendo</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://x.com/peterparkTV\">Peter Park</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.instagram.com/xumiiz/\">xumiiz</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.press-start.com.au/\">Press Start AU</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.screenrant.com/\">ScreenRant</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.theouterhaven.net/\">The Outerhaven</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.youtube.com/@RiftboundTGI\">Travis Gafford</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"http://www.twitter.com/magarky1\">Magarky</a></li></ul><h3>January 12</h3><ul><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://space.bilibili.com/3546756480501832?spm_id_from=333.337.0.0\">F博士的卡牌实验室</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://space.bilibili.com/4532623?spm_id_from=333.337.0.0\">加州与Lay的符文旅馆</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://space.bilibili.com/496304532?spm_id_from=333.337.0.0\">吃鱼FisHeater</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://space.bilibili.com/6125879?spm_id_from=333.337.0.0\">百变少女周敢敢</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://space.bilibili.com/14461932?spm_id_from=333.337.0.0\">阿瑞ARu1</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://space.bilibili.com/16395825?spm_id_from=333.337.0.0\">阿芙芙芙洛</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.instagram.com/dunctcg/\">DUNC TCG</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.twitch.tv/elite500\">Elite500</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://x.com/Harmii_\">Liquid Harmii</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.instagram.com/theporopack/\">ThePoroPack</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://solo.to/nacktcg\">Nack</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.twitch.tv/nubbinsinc\">NubbinsInc</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.gameblog.fr/\">Gameblog</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://de.ign.com/\">IGN Germany</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.vice.com/en/section/via-vice/\">VICE</a></li></ul><h3>January 13</h3><ul><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://space.bilibili.com/647428303?spm_id_from=333.337.0.0\">塔塔TarotGrey</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://space.bilibili.com/401801554?spm_id_from=333.337.0.0\">小音子ww</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://space.bilibili.com/33210401?spm_id_from=333.337.0.0\">怀南小子</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.youtube.com/channel/UCKINr4fag0PyR-HNsLHeZKA/\">FlashShadow</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://x.com/KhasinoTTV\">Khasino</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.youtube.com/Necrit\">Necrit</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.youtube.com/@OtsunaRiftbound\">Otsuna</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://x.com/Rabenstag\">Rabenstag</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://x.com/RiftboundReport\">RiftboundReport</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://x.com/Bloody\">Bloody</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.youtube.com/@BobaRiftbound\">Boba Riftbound</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.instagram.com/brodenkainen/\">Brodenkainen</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://x.com/BasiilLeaf\">Basil</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"http://twitter.com/Gangly_\">Gangly</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://x.com/CLE_TFT\">Jack (CLE) Hopkins</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"http://twitch.tv/starsmitten\">starsmitten</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.gamespot.com/\">GameSpot</a></li></ul><h3>January 14</h3><ul><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://space.bilibili.com/397155210?spm_id_from=333.337.0.0\">十月_April</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://space.bilibili.com/258861598?spm_id_from=333.337.0.0\">墨陵inko</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://space.bilibili.com/36906909?spm_id_from=333.337.0.0\">奕灯老师</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://space.bilibili.com/14268675?spm_id_from=333.337.0.0\">解说祥麟</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://x.com/Twisted_Chips\">Chips</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://x.com/IosuaRodriguez\">Iosua TCG</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://x.com/MomonKun_\">MomonKun</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://x.com/xNavalha\">xNavalha</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.instagram.com/adcourtneyy?knvt=MXBnMGNpdmx4YWlyYg%3D%3D&amp;utm_source=qr\">ADCourtney</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"http://twitch.tv/sydeon\">Sydeon</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://x.com/queuep0p?s=11&amp;t=alQ8ILKRKwuzubHGxwTbFQ\">Queuep0p</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.twitch.tv/Rojankhzxr\">rojantcg</a></li><li>Cooperativa</li></ul><h3>January 15</h3><ul><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://space.bilibili.com/26731472?spm_id_from=333.337.0.0\">BTMxEDG-AP</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://space.bilibili.com/5558232?spm_id_from=333.337.0.0\">墨弥miki</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://space.bilibili.com/21726607?spm_id_from=333.337.0.0\">沈阳海瑞卡牌</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://space.bilibili.com/354557774?spm_id_from=333.337.0.0\">澄匿梦霞</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.instagram.com/tpk_live/\">TPK</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.instagram.com/mylo_tcg\">Mylo_tcg</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://x.com/Myrwnn\">Myrwn</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.youtube.com/Necrit\">Necrit</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.youtube.com/@SpuzieTCG\">Spuzie</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.youtube.com/anzidtcg\">AnzidTCG</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://x.com/ashurvok\">Ashurvok</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.youtube.com/channel/UCkuNM01o_pKE3tUSPmUOw_g?view_as=subscriber\">LilAmericanPunk</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://piltoverarchive.com/\">Piltover Archive</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.youtube.com/@NicoleTippleTCG\">Nicole Tipple</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.youtube.com/@PelaoRiftbound\">Pelao Riftbound</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.twitch.tv/Rojankhzxr\">rojantcg</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.instagram.com/seijicosplay/\">Seiji Cosplay</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://cardgamer.com/\">Card Gamer</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.tiktok.com/@ceci_cio\">Cecilia Ciocchetti</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.ign.com/\">IGN</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.polygon.com/\">Polygon</a></li></ul><h3>January 16</h3><ul><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://space.bilibili.com/493905983?spm_id_from=333.337.0.0\">Aipotu就是Ace呀</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://space.bilibili.com/326897974?spm_id_from=333.337.0.0\">保底人生研究所</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://space.bilibili.com/12038508?spm_id_from=333.337.0.0\">晴空闪电少年郎</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.youtube.com/@TabernaDeDam\">Dam</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.tiktok.com/@revilvage\">Revilvage</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://x.com/sikak0?s=11&amp;t=o9PCLfZ2ofora4LbTNp7jg\">Sikako</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.instagram.com/miyuki_tcg/\">miyuki_TCG</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.youtube.com/@PoroPartyTCG/featured\">Poro Party TCG</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.tiktok.com/@starriebun\">starriebun</a></li><li><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://piltoverarchive.com/\">Piltover Archive</a></li></ul>"
+   },
+   "type": "articleRichText"
+  },
+  {
+   "layout": "3up",
+   "fragmentId": "related-articles",
+   "palette": "palette1",
+   "header": {
+    "title": "Related Articles"
+   },
+   "items": [
+    {
+     "media": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/764e2893755989d8e984f1e330cfdf0f4c9e0b82-1920x1080.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1920,
+       "height": 1080,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#264B3D",
+       "secondary": "#F9EFDC",
+       "label": "#082118"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "imageMedia": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/764e2893755989d8e984f1e330cfdf0f4c9e0b82-1920x1080.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1920,
+       "height": 1080,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#264B3D",
+       "secondary": "#F9EFDC",
+       "label": "#082118"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "title": "Legacy Preview Season",
+     "action": {
+      "type": "weblink",
+      "payload": {
+       "url": "/en-us/news/announcements/legacy-preview-season"
+      }
+     },
+     "analytics": {
+      "contentId": "53fe46e8-d587-4f95-bc69-0f314c2482b5.en-us",
+      "contentLocale": "en-us",
+      "rev": "IJhiLH4D3Qr6jjmolTFrhJ",
+      "publishDate": "2026-12-18T17:00:00.000Z"
+     },
+     "category": {
+      "machineName": "announcements",
+      "title": "Announcements"
+     },
+     "description": {
+      "type": "html",
+      "body": "Previews kick off December 13 at Convergence Fest, then in full swing on January 4."
+     },
+     "publishedAt": "2026-12-18T17:00:00.000Z",
+     "product": {
+      "title": "Riftbound",
+      "machineName": "riftbound",
+      "id": "product.riftbound.en-us",
+      "media": {
+       "type": "image",
+       "provider": "sanity",
+       "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/riotbar_live/4da88ec91ad2d6d108ce89a62dcd1c05e764f724-24x24.svg?accountingTag=RB",
+       "dimensions": {
+        "width": 24,
+        "height": 24,
+        "aspectRatio": 1
+       },
+       "mimeType": "image/svg+xml"
+      }
+     }
+    },
+    {
+     "media": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/acc0e86f4347f8b728afc9914f0bc76780804cfd-1920x1080.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1920,
+       "height": 1080,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#332850",
+       "secondary": "#F9DCDF",
+       "label": "#110A27"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "imageMedia": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/acc0e86f4347f8b728afc9914f0bc76780804cfd-1920x1080.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1920,
+       "height": 1080,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#332850",
+       "secondary": "#F9DCDF",
+       "label": "#110A27"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "title": "Best-Ofs for the North American Championship",
+     "action": {
+      "type": "weblink",
+      "payload": {
+       "url": "/en-us/news/announcements/best-ofs-for-the-north-american-championship"
+      }
+     },
+     "analytics": {
+      "contentId": "e5edc3f5-6957-4fe9-a8da-a533252b65cd.en-us",
+      "contentLocale": "en-us",
+      "rev": "W76JuX4mzX5fRYenl5pFFt",
+      "publishDate": "2026-12-17T17:00:00.000Z"
+     },
+     "category": {
+      "machineName": "announcements",
+      "title": "Announcements"
+     },
+     "description": {
+      "type": "html",
+      "body": "Kennen comes out victorious in Las Vegas!"
+     },
+     "publishedAt": "2026-12-17T17:00:00.000Z",
+     "product": {
+      "title": "Riftbound",
+      "machineName": "riftbound",
+      "id": "product.riftbound.en-us",
+      "media": {
+       "type": "image",
+       "provider": "sanity",
+       "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/riotbar_live/4da88ec91ad2d6d108ce89a62dcd1c05e764f724-24x24.svg?accountingTag=RB",
+       "dimensions": {
+        "width": 24,
+        "height": 24,
+        "aspectRatio": 1
+       },
+       "mimeType": "image/svg+xml"
+      }
+     }
+    },
+    {
+     "media": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/107f6db3b6e4be9fbaeee114acaa24ad896ac416-1267x713.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1267,
+       "height": 713,
+       "aspectRatio": 1.7769985974754559
+      },
+      "colors": {
+       "primary": "#141C28",
+       "secondary": "#F9EBDC",
+       "label": "#000000"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "imageMedia": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/107f6db3b6e4be9fbaeee114acaa24ad896ac416-1267x713.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1267,
+       "height": 713,
+       "aspectRatio": 1.7769985974754559
+      },
+      "colors": {
+       "primary": "#141C28",
+       "secondary": "#F9EBDC",
+       "label": "#000000"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "title": "January Merch Store Update",
+     "action": {
+      "type": "weblink",
+      "payload": {
+       "url": "/en-us/news/announcements/january-merch-store-update"
+      }
+     },
+     "analytics": {
+      "contentId": "418cff0b-34fe-4c97-abbc-23db9d3e6e02.en-us",
+      "contentLocale": "en-us",
+      "rev": "D4B5a7gK3EvR3EmWNrdcD1",
+      "publishDate": "2026-12-14T17:00:00.000Z"
+     },
+     "category": {
+      "machineName": "announcements",
+      "title": "Announcements"
+     },
+     "description": {
+      "type": "html",
+      "body": "Let’s talk about Legacy’s drawing"
+     },
+     "publishedAt": "2026-12-14T17:00:00.000Z",
+     "product": {
+      "title": "Riftbound",
+      "machineName": "riftbound",
+      "id": "product.riftbound.en-us",
+      "media": {
+       "type": "image",
+       "provider": "sanity",
+       "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/riotbar_live/4da88ec91ad2d6d108ce89a62dcd1c05e764f724-24x24.svg?accountingTag=RB",
+       "dimensions": {
+        "width": 24,
+        "height": 24,
+        "aspectRatio": 1
+       },
+       "mimeType": "image/svg+xml"
+      }
+     }
+    },
+    {
+     "media": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/c0bbde3a4c8fe3a31d62fd132865ce3d2136f6f3-1920x1080.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1920,
+       "height": 1080,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#101320",
+       "secondary": "#DCF0F9",
+       "label": "#000000"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "imageMedia": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/c0bbde3a4c8fe3a31d62fd132865ce3d2136f6f3-1920x1080.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1920,
+       "height": 1080,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#101320",
+       "secondary": "#DCF0F9",
+       "label": "#000000"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "title": "Convergence Fest Side Events and The Encore Details!",
+     "action": {
+      "type": "weblink",
+      "payload": {
+       "url": "http://teamfighttactics.leagueoflegends.com/en-us/news/community/convergence-fest-side-events-and-the-encore-details",
+       "isExternal": true
+      }
+     },
+     "analytics": {
+      "contentId": "b347bf16-ac0a-45a1-b982-c4b1bd937e90.en-us",
+      "contentLocale": "en-us",
+      "rev": "ZkOiR7WRUYpDVtUNIielBB",
+      "publishDate": "2026-11-17T15:00:00.000Z"
+     },
+     "category": {
+      "machineName": "announcements",
+      "title": "Announcements"
+     },
+     "description": {
+      "type": "html",
+      "body": "Take a peek at the weekend’s prismatically radiant lineup."
+     },
+     "publishedAt": "2026-11-17T15:00:00.000Z",
+     "promoCardSize": "small",
+     "product": {
+      "title": "Riftbound",
+      "machineName": "riftbound",
+      "id": "product.riftbound.en-us",
+      "media": {
+       "type": "image",
+       "provider": "sanity",
+       "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/riotbar_live/4da88ec91ad2d6d108ce89a62dcd1c05e764f724-24x24.svg?accountingTag=RB",
+       "dimensions": {
+        "width": 24,
+        "height": 24,
+        "aspectRatio": 1
+       },
+       "mimeType": "image/svg+xml"
+      }
+     }
+    },
+    {
+     "media": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/e5110a21f3633ca90a4a132ac3332230df5d18d0-2500x1407.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 2500,
+       "height": 1407,
+       "aspectRatio": 1.7768301350390903
+      },
+      "colors": {
+       "primary": "#29254A",
+       "secondary": "#F9F7DC",
+       "label": "#0A0820"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "imageMedia": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/e5110a21f3633ca90a4a132ac3332230df5d18d0-2500x1407.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 2500,
+       "height": 1407,
+       "aspectRatio": 1.7768301350390903
+      },
+      "colors": {
+       "primary": "#29254A",
+       "secondary": "#F9F7DC",
+       "label": "#0A0820"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "title": "Celebrate Convergence Fest at Your Local Game Store!",
+     "action": {
+      "type": "weblink",
+      "payload": {
+       "url": "/en-us/news/announcements/celebrate-convergence-fest-at-american-game-stores"
+      }
+     },
+     "analytics": {
+      "contentId": "e9fbf6db-8d61-414c-8f43-583daf0e321f.en-us",
+      "contentLocale": "en-us",
+      "rev": "5rcjy3pApxh1q5i6fAxRQI",
+      "publishDate": "2026-11-16T17:00:00.000Z"
+     },
+     "category": {
+      "machineName": "announcements",
+      "title": "Announcements"
+     },
+     "description": {
+      "type": "html",
+      "body": "Learn how players across the US can receive an exclusive Ionic Spark battlefield promo!"
+     },
+     "publishedAt": "2026-11-16T17:00:00.000Z",
+     "promoCardSize": "small",
+     "product": {
+      "title": "Riftbound",
+      "machineName": "riftbound",
+      "id": "product.riftbound.en-us",
+      "media": {
+       "type": "image",
+       "provider": "sanity",
+       "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/riotbar_live/4da88ec91ad2d6d108ce89a62dcd1c05e764f724-24x24.svg?accountingTag=RB",
+       "dimensions": {
+        "width": 24,
+        "height": 24,
+        "aspectRatio": 1
+       },
+       "mimeType": "image/svg+xml"
+      }
+     }
+    },
+    {
+     "media": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/040df0f1115ed94d03e2b4b4ad1ac4b521b3fcda-1920x1080.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1920,
+       "height": 1080,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#354221",
+       "secondary": "#F7F9DC",
+       "label": "#0F1606"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "imageMedia": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/040df0f1115ed94d03e2b4b4ad1ac4b521b3fcda-1920x1080.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1920,
+       "height": 1080,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#354221",
+       "secondary": "#F7F9DC",
+       "label": "#0F1606"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "title": "Radiance Ban List Updates (Effective November 23, 2026)",
+     "action": {
+      "type": "weblink",
+      "payload": {
+       "url": "/en-us/news/announcements/radiance-ban-list-updates-effective-november-23-2026"
+      }
+     },
+     "analytics": {
+      "contentId": "46d1ee50-f451-4d21-9d07-ff658fae9d0b.en-us",
+      "contentLocale": "en-us",
+      "rev": "5q50x86CnJ0y6ua5eFt8Q2",
+      "publishDate": "2026-11-13T16:00:00.000Z"
+     },
+     "category": {
+      "machineName": "announcements",
+      "title": "Announcements"
+     },
+     "description": {
+      "type": "html",
+      "body": "We’re announcing the latest cards added to the Standard and Constructed 2v2 ban list."
+     },
+     "publishedAt": "2026-11-13T16:00:00.000Z",
+     "promoCardSize": "small",
+     "product": {
+      "title": "Riftbound",
+      "machineName": "riftbound",
+      "id": "product.riftbound.en-us",
+      "media": {
+       "type": "image",
+       "provider": "sanity",
+       "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/riotbar_live/4da88ec91ad2d6d108ce89a62dcd1c05e764f724-24x24.svg?accountingTag=RB",
+       "dimensions": {
+        "width": 24,
+        "height": 24,
+        "aspectRatio": 1
+       },
+       "mimeType": "image/svg+xml"
+      }
+     }
+    },
+    {
+     "media": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/consumer_products_live/794ab83f812aea708173d416f0fdc1628f4bd958-2560x1440.png?accountingTag=RB",
+      "dimensions": {
+       "width": 2560,
+       "height": 1440,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#0E0709",
+       "secondary": "#FFF8D6",
+       "label": "#000000"
+      },
+      "mimeType": "image/png"
+     },
+     "imageMedia": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/consumer_products_live/794ab83f812aea708173d416f0fdc1628f4bd958-2560x1440.png?accountingTag=RB",
+      "dimensions": {
+       "width": 2560,
+       "height": 1440,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#0E0709",
+       "secondary": "#FFF8D6",
+       "label": "#000000"
+      },
+      "mimeType": "image/png"
+     },
+     "title": "Riftbound T1 Player Bundle and Worlds 2026 Drawing",
+     "action": {
+      "type": "weblink",
+      "payload": {
+       "url": "/en-us/news/announcements/product-drawing-faq/"
+      }
+     },
+     "analytics": {
+      "contentId": "8497fcb2-ceb4-4826-be44-ce9619857a45.en-us",
+      "contentLocale": "en-us",
+      "rev": "AKnx5JyaEJm60DD8QkCh81",
+      "publishDate": "2026-11-06T17:00:00.000Z"
+     },
+     "category": {
+      "machineName": "announcements",
+      "title": "Announcements"
+     },
+     "description": {
+      "type": "html",
+      "body": "Get the details on the T1 2025 Worlds Champion Player Bundle and Worlds 2026 Edition drawing."
+     },
+     "publishedAt": "2026-11-06T17:00:00.000Z",
+     "promoCardSize": "medium",
+     "product": {
+      "title": "Riftbound",
+      "machineName": "riftbound",
+      "id": "product.riftbound.en-us",
+      "media": {
+       "type": "image",
+       "provider": "sanity",
+       "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/riotbar_live/4da88ec91ad2d6d108ce89a62dcd1c05e764f724-24x24.svg?accountingTag=RB",
+       "dimensions": {
+        "width": 24,
+        "height": 24,
+        "aspectRatio": 1
+       },
+       "mimeType": "image/svg+xml"
+      }
+     }
+    },
+    {
+     "media": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/d75786e267be51162766e6c8380ea6c37d041c26-1920x1080.png?accountingTag=RB",
+      "dimensions": {
+       "width": 1920,
+       "height": 1080,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#211310",
+       "secondary": "#FFE0D6",
+       "label": "#070707"
+      },
+      "mimeType": "image/png"
+     },
+     "imageMedia": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/d75786e267be51162766e6c8380ea6c37d041c26-1920x1080.png?accountingTag=RB",
+      "dimensions": {
+       "width": 1920,
+       "height": 1080,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#211310",
+       "secondary": "#FFE0D6",
+       "label": "#070707"
+      },
+      "mimeType": "image/png"
+     },
+     "title": "Riftbound x K/DA: Behind the Scenes with Fortiche",
+     "action": {
+      "type": "weblink",
+      "payload": {
+       "url": "https://youtu.be/egXq3n8UHfE",
+       "isExternal": true
+      }
+     },
+     "analytics": {
+      "contentId": "2ec4a4f4-1ca7-4a30-937e-9d1048e5733b.en-us",
+      "contentLocale": "en-us",
+      "rev": "6LbxA4c5p2VL183RwhSqcs",
+      "publishDate": "2026-10-27T16:15:00.000Z"
+     },
+     "category": {
+      "machineName": "announcements",
+      "title": "Announcements"
+     },
+     "description": {
+      "type": "html",
+      "body": "Here’s how Fortiche designed Evelynn for the Riftbound x K/DA Couture Collection. Drawing live now!"
+     },
+     "publishedAt": "2026-10-27T16:15:00.000Z",
+     "product": {
+      "title": "Riftbound",
+      "machineName": "riftbound",
+      "id": "product.riftbound.en-us",
+      "media": {
+       "type": "image",
+       "provider": "sanity",
+       "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/riotbar_live/4da88ec91ad2d6d108ce89a62dcd1c05e764f724-24x24.svg?accountingTag=RB",
+       "dimensions": {
+        "width": 24,
+        "height": 24,
+        "aspectRatio": 1
+       },
+       "mimeType": "image/svg+xml"
+      }
+     }
+    },
+    {
+     "media": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/3dca0c33a0b7567ee83b4aa2b3a4d1175f68dda2-2880x1620.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 2880,
+       "height": 1620,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#070306",
+       "secondary": "#FFEAD6",
+       "label": "#000000"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "imageMedia": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/3dca0c33a0b7567ee83b4aa2b3a4d1175f68dda2-2880x1620.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 2880,
+       "height": 1620,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#070306",
+       "secondary": "#FFEAD6",
+       "label": "#000000"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "title": "Riftbound’s 2026 Drawings",
+     "action": {
+      "type": "weblink",
+      "payload": {
+       "url": "/en-us/news/announcements/riftbounds-2026-drawings"
+      }
+     },
+     "analytics": {
+      "contentId": "2c4ad6a6-a651-4c4b-a16b-2af14ba3244f.en-us",
+      "contentLocale": "en-us",
+      "rev": "1GJn7mOQ2hrxgpNWZvF5h6",
+      "publishDate": "2026-10-22T16:00:00.000Z"
+     },
+     "category": {
+      "machineName": "announcements",
+      "title": "Announcements"
+     },
+     "description": {
+      "type": "html",
+      "body": "Everything about the K/DA Collection, T1 Player Bundle, 2026 Worlds Bundle, and Gift of the Rift."
+     },
+     "publishedAt": "2026-10-22T16:00:00.000Z",
+     "product": {
+      "title": "Riftbound",
+      "machineName": "riftbound",
+      "id": "product.riftbound.en-us",
+      "media": {
+       "type": "image",
+       "provider": "sanity",
+       "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/riotbar_live/4da88ec91ad2d6d108ce89a62dcd1c05e764f724-24x24.svg?accountingTag=RB",
+       "dimensions": {
+        "width": 24,
+        "height": 24,
+        "aspectRatio": 1
+       },
+       "mimeType": "image/svg+xml"
+      }
+     }
+    }
+   ],
+   "type": "articleCardCarousel"
+  }
+ ],
+ "keys": [
+  "page",
+  "meta",
+  "environment",
+  "useLegacyBladeRenderer",
+  "showBladeDiagnostics",
+  "riotbarEnvironment",
+  "pollingIntervalMs",
+  "shouldRenderAvailability",
+  "datadogData",
+  "betaMetadata",
+  "pubHubSdkHost",
+  "vwoAccountId"
+ ],
+ "pageKeys": [
+  "id",
+  "translationId",
+  "locale",
+  "url",
+  "theme",
+  "blades",
+  "rsoModal",
+  "description",
+  "metaImage",
+  "analytics",
+  "favicon",
+  "displayedPublishDate",
+  "embargoDate",
+  "title",
+  "type",
+  "baseUrl",
+  "jsonLd",
+  "pcsUrl",
+  "mappersVersion",
+  "gtmContainerId",
+  "osanoPolicyId",
+  "warnings",
+  "hreflangs"
+ ],
+ "meta": {
+  "id": "53fe46e8-d587-4f95-bc69-0f314c2482b5.en-us",
+  "translationId": "53fe46e8-d587-4f95-bc69-0f314c2482b5_tm",
+  "locale": "en-us",
+  "url": "https://playriftbound.com/en-us/news/announcements/legacy-preview-season/",
+  "theme": {
+   "id": "RiotProductRiftboundBaseChroma"
+  },
+  "rsoModal": {
+   "palette": "palette2",
+   "rsoModalTitle": "Get Set Up To Play",
+   "signupPrompt": "I don’t have a Riot Account",
+   "signupLink": {
+    "title": "Create One",
+    "action": {
+     "type": "weblink",
+     "requiresAuthentication": true,
+     "payload": {
+      "url": "https://playriftbound.com/"
+     }
+    }
+   },
+   "loginPrompt": "I have a Riot Account",
+   "loginLink": {
+    "title": "Sign In",
+    "action": {
+     "type": "weblink",
+     "requiresAuthentication": true,
+     "payload": {
+      "url": "https://playriftbound.com/"
+     }
+    }
+   },
+   "productAttribution": "riftbound"
+  },
+  "description": "Previews kick off December 13 at Convergence Fest, then in full swing on January 4.",
+  "metaImage": {
+   "type": "image",
+   "provider": "sanity",
+   "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/764e2893755989d8e984f1e330cfdf0f4c9e0b82-1920x1080.jpg?accountingTag=RB",
+   "dimensions": {
+    "width": 1920,
+    "height": 1080,
+    "aspectRatio": 1.7777777777777777
+   },
+   "colors": {
+    "primary": "#264B3D",
+    "secondary": "#F9EFDC",
+    "label": "#082118"
+   },
+   "mimeType": "image/jpeg"
+  },
+  "analytics": {
+   "contentId": "53fe46e8-d587-4f95-bc69-0f314c2482b5.en-us",
+   "contentLocale": "en-us",
+   "rev": "IJhiLH4D3Qr6jjmolTFrhJ",
+   "publishDate": "2026-12-18T17:00:00.000Z"
+  },
+  "favicon": {
+   "icon": [
+    {
+     "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/content_organization/45270aab26c0d3f2f7377cba4147dd2ac01b473a-24x24.svg?accountingTag=RB",
+     "size": "any"
+    }
+   ]
+  },
+  "displayedPublishDate": "2026-12-18T17:00:00.000Z",
+  "embargoDate": "2026-12-18T17:00:00.000Z",
+  "title": "Legacy Preview Season",
+  "type": "article",
+  "baseUrl": "https://playriftbound.com",
+  "jsonLd": {
+   "@context": "https://schema.org",
+   "@graph": [
+    {
+     "@type": "Organization",
+     "@id": "https://www.riotgames.com/#organization",
+     "name": "Riot Games",
+     "url": "https://www.riotgames.com",
+     "logo": {
+      "@type": "ImageObject",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/content_organization/45270aab26c0d3f2f7377cba4147dd2ac01b473a-24x24.svg?accountingTag=RB"
+     }
+    },
+    {
+     "@type": "WebSite",
+     "@id": "https://playriftbound.com/#website",
+     "name": "Riftbound",
+     "url": "https://playriftbound.com",
+     "publisher": {
+      "@id": "https://www.riotgames.com/#organization"
+     }
+    },
+    {
+     "@type": "WebPage",
+     "@id": "https://playriftbound.com/en-us/news/announcements/legacy-preview-season#webpage",
+     "name": "Legacy Preview Season",
+     "url": "https://playriftbound.com/en-us/news/announcements/legacy-preview-season",
+     "inLanguage": "en-us",
+     "isPartOf": {
+      "@id": "https://playriftbound.com/#website"
+     },
+     "publisher": {
+      "@id": "https://www.riotgames.com/#organization"
+     },
+     "description": "Previews kick off December 13 at Convergence Fest, then in full swing on January 4.",
+     "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/764e2893755989d8e984f1e330cfdf0f4c9e0b82-1920x1080.jpg?accountingTag=RB&w=1200&h=630&fm=webp&fit=crop&crop=center",
+     "datePublished": "2026-12-18T17:00:00.000Z"
+    },
+    {
+     "@type": "BreadcrumbList",
+     "itemListElement": [
+      {
+       "@type": "ListItem",
+       "position": 1,
+       "name": "Riftbound",
+       "item": "https://playriftbound.com"
+      },
+      {
+       "@type": "ListItem",
+       "position": 2,
+       "name": "Legacy Preview Season",
+       "item": "https://playriftbound.com/en-us/news/announcements/legacy-preview-season"
+      }
+     ]
+    },
+    {
+     "@type": "NewsArticle",
+     "@id": "https://playriftbound.com/en-us/news/announcements/legacy-preview-season#newsarticle",
+     "headline": "Legacy Preview Season",
+     "inLanguage": "en-us",
+     "mainEntityOfPage": {
+      "@id": "https://playriftbound.com/en-us/news/announcements/legacy-preview-season#webpage"
+     },
+     "author": [
+      {
+       "@type": "Organization",
+       "@id": "https://www.riotgames.com/#organization"
+      }
+     ],
+     "publisher": {
+      "@id": "https://www.riotgames.com/#organization"
+     },
+     "description": "Previews kick off December 13 at Convergence Fest, then in full swing on January 4.",
+     "image": [
+      "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/764e2893755989d8e984f1e330cfdf0f4c9e0b82-1920x1080.jpg?accountingTag=RB&w=1200&h=630&fm=webp&fit=crop&crop=center"
+     ],
+     "datePublished": "2026-12-18T17:00:00.000Z",
+     "dateModified": "2026-12-18T17:00:00.000Z",
+     "articleSection": "Announcements"
+    }
+   ]
+  },
+  "pcsUrl": "https://content.publishing.riotgames.com/publishing-content/v2.0/build/channel/riftbound_website/page/%2Fnews%2Fannouncements%2Flegacy-preview-season%2F?locale=en-us",
+  "mappersVersion": "v1.4.0",
+  "gtmContainerId": "GTM-P3P34PVQ",
+  "osanoPolicyId": "c84de61e-21d7-4a4a-9591-3d3a28fb5b1d",
+  "warnings": [
+   "No hreflangs found in response, adding shim using locales."
+  ],
+  "hreflangs": [
+   {
+    "locale": "en-us",
+    "url": "https://playriftbound.com/en-us/news/announcements/legacy-preview-season/"
+   },
+   {
+    "locale": "es-es",
+    "url": "https://playriftbound.com/es-es/news/announcements/legacy-preview-season/"
+   },
+   {
+    "locale": "de-de",
+    "url": "https://playriftbound.com/de-de/news/announcements/legacy-preview-season/"
+   },
+   {
+    "locale": "fr-fr",
+    "url": "https://playriftbound.com/fr-fr/news/announcements/legacy-preview-season/"
+   },
+   {
+    "locale": "it-it",
+    "url": "https://playriftbound.com/it-it/news/announcements/legacy-preview-season/"
+   },
+   {
+    "locale": "ja-jp",
+    "url": "https://playriftbound.com/ja-jp/news/announcements/legacy-preview-season/"
+   },
+   {
+    "locale": "ko-kr",
+    "url": "https://playriftbound.com/ko-kr/news/announcements/legacy-preview-season/"
+   },
+   {
+    "locale": "zh-cn",
+    "url": "https://playriftbound.com/zh-cn/news/announcements/legacy-preview-season/"
+   },
+   {
+    "locale": "zh-tw",
+    "url": "https://playriftbound.com/zh-tw/news/announcements/legacy-preview-season/"
+   }
+  ]
+ }
+}

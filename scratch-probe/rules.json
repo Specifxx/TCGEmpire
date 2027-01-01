@@ -1,0 +1,1301 @@
+{
+ "blades": [
+  {
+   "productId": "rb",
+   "rsoModal": {
+    "palette": "palette2",
+    "rsoModalTitle": "Get Set Up To Play",
+    "signupPrompt": "I don’t have a Riot Account",
+    "signupLink": {
+     "title": "Create One",
+     "action": {
+      "type": "weblink",
+      "requiresAuthentication": true,
+      "payload": {
+       "url": "https://playriftbound.com/"
+      }
+     }
+    },
+    "loginPrompt": "I have a Riot Account",
+    "loginLink": {
+     "title": "Sign In",
+     "action": {
+      "type": "weblink",
+      "requiresAuthentication": true,
+      "payload": {
+       "url": "https://playriftbound.com/"
+      }
+     }
+    },
+    "productAttribution": "riftbound"
+   },
+   "type": "riotbar"
+  },
+  {
+   "palette": "palette2",
+   "header": {
+    "title": "Rules and Releases"
+   },
+   "type": "textMasthead"
+  },
+  {
+   "fragmentId": "news",
+   "items": [
+    {
+     "media": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/fc630fdb9141204f598e47c72ce3e4c3f8209327-1305x734.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1305,
+       "height": 734,
+       "aspectRatio": 1.7779291553133516
+      },
+      "colors": {
+       "primary": "#1B1225",
+       "secondary": "#FFDDD6",
+       "label": "#0A0A0A"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "imageMedia": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/fc630fdb9141204f598e47c72ce3e4c3f8209327-1305x734.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1305,
+       "height": 734,
+       "aspectRatio": 1.7779291553133516
+      },
+      "colors": {
+       "primary": "#1B1225",
+       "secondary": "#FFDDD6",
+       "label": "#0A0A0A"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "title": "Vendetta Rules FAQ and Clarifications",
+     "action": {
+      "type": "weblink",
+      "payload": {
+       "url": "/en-us/news/rules-and-releases/vendetta-rules-faq-and-clarifications"
+      }
+     },
+     "analytics": {
+      "contentId": "6abdb427-7e82-4f0b-9c98-15b5b0ec892d.en-us",
+      "contentLocale": "en-us",
+      "rev": "xOUhMZ9vc49S6GmzdkrIRK",
+      "publishDate": "2026-08-14T01:00:00.000Z"
+     },
+     "category": {
+      "machineName": "rules_and_releases",
+      "title": "Rules and Releases"
+     },
+     "description": {
+      "type": "html",
+      "body": "Answers for some frequent questions regarding Vendetta’s core rules update."
+     },
+     "publishedAt": "2026-08-14T01:00:00.000Z",
+     "promoCardSize": "small",
+     "product": {
+      "title": "Riftbound",
+      "machineName": "riftbound",
+      "id": "product.riftbound.en-us",
+      "media": {
+       "type": "image",
+       "provider": "sanity",
+       "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/riotbar_live/4da88ec91ad2d6d108ce89a62dcd1c05e764f724-24x24.svg?accountingTag=RB",
+       "dimensions": {
+        "width": 24,
+        "height": 24,
+        "aspectRatio": 1
+       },
+       "mimeType": "image/svg+xml"
+      }
+     }
+    },
+    {
+     "media": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/0a047257f8cc65c3806f80e27984e81ed001dc39-1920x1080.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1920,
+       "height": 1080,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#0E0A07",
+       "secondary": "#FFF8D6",
+       "label": "#000000"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "imageMedia": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/0a047257f8cc65c3806f80e27984e81ed001dc39-1920x1080.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1920,
+       "height": 1080,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#0E0A07",
+       "secondary": "#FFF8D6",
+       "label": "#000000"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "title": "Unleashed Rules FAQ and Clarifications",
+     "action": {
+      "type": "weblink",
+      "payload": {
+       "url": "/en-us/news/rules-and-releases/unleashed-rules-faq-and-clarifications"
+      }
+     },
+     "analytics": {
+      "contentId": "349eb9f8-f497-456a-b26f-2fdeab277484.en-us",
+      "contentLocale": "en-us",
+      "rev": "juolGRHVtjOsRLFYBEaf3Z",
+      "publishDate": "2026-04-29T16:00:00.000Z"
+     },
+     "category": {
+      "machineName": "rules_and_releases",
+      "title": "Rules and Releases"
+     },
+     "description": {
+      "type": "html",
+      "body": "Sharing clarifications and answering some frequent questions regarding Unleashed’s core rules updates."
+     },
+     "publishedAt": "2026-04-29T16:00:00.000Z",
+     "promoCardSize": "medium",
+     "product": {
+      "title": "Riftbound",
+      "machineName": "riftbound",
+      "id": "product.riftbound.en-us",
+      "media": {
+       "type": "image",
+       "provider": "sanity",
+       "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/riotbar_live/4da88ec91ad2d6d108ce89a62dcd1c05e764f724-24x24.svg?accountingTag=RB",
+       "dimensions": {
+        "width": 24,
+        "height": 24,
+        "aspectRatio": 1
+       },
+       "mimeType": "image/svg+xml"
+      }
+     }
+    },
+    {
+     "media": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/7e0907583129fccba4402b6a0945dbf30785c2ac-1920x1080.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1920,
+       "height": 1080,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#101C20",
+       "secondary": "#F9F9DC",
+       "label": "#000000"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "imageMedia": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/7e0907583129fccba4402b6a0945dbf30785c2ac-1920x1080.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1920,
+       "height": 1080,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#101C20",
+       "secondary": "#F9F9DC",
+       "label": "#000000"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "title": "Unleashed Errata Updates",
+     "action": {
+      "type": "weblink",
+      "payload": {
+       "url": "/en-us/news/rules-and-releases/unleashed-errata-updates"
+      }
+     },
+     "analytics": {
+      "contentId": "31206604-cb02-4d41-a9fb-1ebd3b35d3e0.en-us",
+      "contentLocale": "en-us",
+      "rev": "CBOnzl0gEDUl3TLD2Ros2W",
+      "publishDate": "2026-04-03T01:00:00.000Z"
+     },
+     "category": {
+      "machineName": "rules_and_releases",
+      "title": "Rules and Releases"
+     },
+     "description": {
+      "type": "html",
+      "body": "Updates on the rules wording for cards from Spiritforged and Unleashed."
+     },
+     "publishedAt": "2026-04-03T01:00:00.000Z",
+     "promoCardSize": "small",
+     "product": {
+      "title": "Riftbound",
+      "machineName": "riftbound",
+      "id": "product.riftbound.en-us",
+      "media": {
+       "type": "image",
+       "provider": "sanity",
+       "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/riotbar_live/4da88ec91ad2d6d108ce89a62dcd1c05e764f724-24x24.svg?accountingTag=RB",
+       "dimensions": {
+        "width": 24,
+        "height": 24,
+        "aspectRatio": 1
+       },
+       "mimeType": "image/svg+xml"
+      }
+     }
+    },
+    {
+     "media": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/38a893c42ef18319509824dd412c0c57604e465b-1920x1080.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1920,
+       "height": 1080,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#12090C",
+       "secondary": "#FFEED6",
+       "label": "#000000"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "imageMedia": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/38a893c42ef18319509824dd412c0c57604e465b-1920x1080.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1920,
+       "height": 1080,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#12090C",
+       "secondary": "#FFEED6",
+       "label": "#000000"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "title": "Riftbound Core Rules: Unleashed Patch Notes",
+     "action": {
+      "type": "weblink",
+      "payload": {
+       "url": "/en-us/news/rules-and-releases/riftbound-core-rules-unleashed-patch-notes"
+      }
+     },
+     "analytics": {
+      "contentId": "265aee8a-dad8-496c-b470-7479413d7940.en-us",
+      "contentLocale": "en-us",
+      "rev": "XCTgZQwSGIOEwOvRbvMYKc",
+      "publishDate": "2026-03-30T16:00:00.000Z"
+     },
+     "category": {
+      "machineName": "rules_and_releases",
+      "title": "Rules and Releases"
+     },
+     "description": {
+      "type": "html",
+      "body": "Learn all about the updates to Riftbound’s rules which arrive with Unleashed."
+     },
+     "publishedAt": "2026-03-30T16:00:00.000Z",
+     "promoCardSize": "medium",
+     "product": {
+      "title": "Riftbound",
+      "machineName": "riftbound",
+      "id": "product.riftbound.en-us",
+      "media": {
+       "type": "image",
+       "provider": "sanity",
+       "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/riotbar_live/4da88ec91ad2d6d108ce89a62dcd1c05e764f724-24x24.svg?accountingTag=RB",
+       "dimensions": {
+        "width": 24,
+        "height": 24,
+        "aspectRatio": 1
+       },
+       "mimeType": "image/svg+xml"
+      }
+     }
+    },
+    {
+     "media": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/e462968216c1fe10c67f5eccba360ad8bddc338e-1920x1080.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1920,
+       "height": 1080,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#231932",
+       "secondary": "#EFDCF9",
+       "label": "#020103"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "imageMedia": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/e462968216c1fe10c67f5eccba360ad8bddc338e-1920x1080.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1920,
+       "height": 1080,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#231932",
+       "secondary": "#EFDCF9",
+       "label": "#020103"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "title": "Tournament Rules, January Update",
+     "action": {
+      "type": "weblink",
+      "payload": {
+       "url": "/en-us/news/announcements/tournament-rules-january-update"
+      }
+     },
+     "analytics": {
+      "contentId": "48481d4c-9cb6-4b6a-b19f-f8df71148490.en-us",
+      "contentLocale": "en-us",
+      "rev": "K6OBYVD123yLLpF7jBugK5",
+      "publishDate": "2026-01-30T02:00:00.000Z"
+     },
+     "category": {
+      "machineName": "rules_and_releases",
+      "title": "Rules and Releases"
+     },
+     "description": {
+      "type": "html",
+      "body": "Rules, responsibilities and procedures to be followed in all Riftbound competitions."
+     },
+     "publishedAt": "2026-01-30T02:00:00.000Z",
+     "promoCardSize": "small",
+     "product": {
+      "title": "Riftbound",
+      "machineName": "riftbound",
+      "id": "product.riftbound.en-us",
+      "media": {
+       "type": "image",
+       "provider": "sanity",
+       "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/riotbar_live/4da88ec91ad2d6d108ce89a62dcd1c05e764f724-24x24.svg?accountingTag=RB",
+       "dimensions": {
+        "width": 24,
+        "height": 24,
+        "aspectRatio": 1
+       },
+       "mimeType": "image/svg+xml"
+      }
+     }
+    },
+    {
+     "media": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/92cabc219b2a863e28648045924809be2b8bc08e-1920x1080.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1920,
+       "height": 1080,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#221511",
+       "secondary": "#DCF9F9",
+       "label": "#000000"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "imageMedia": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/92cabc219b2a863e28648045924809be2b8bc08e-1920x1080.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1920,
+       "height": 1080,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#221511",
+       "secondary": "#DCF9F9",
+       "label": "#000000"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "title": "Riftbound Spiritforged FAQ",
+     "action": {
+      "type": "weblink",
+      "payload": {
+       "url": "/en-us/news/rules-and-releases/riftbound-spiritforged-faq"
+      }
+     },
+     "analytics": {
+      "contentId": "628e49c4-c7e1-48b7-8f86-de891d90d749.en-us",
+      "contentLocale": "en-us",
+      "rev": "5xgDHibkxp25pk3FnVT0MH",
+      "publishDate": "2026-01-14T02:00:00.000Z"
+     },
+     "category": {
+      "machineName": "rules_and_releases",
+      "title": "Rules and Releases"
+     },
+     "description": {
+      "type": "html",
+      "body": "Everything you need to know about Origins and Spiritforged rules clarifications and errata"
+     },
+     "publishedAt": "2026-01-14T02:00:00.000Z",
+     "product": {
+      "title": "Riftbound",
+      "machineName": "riftbound",
+      "id": "product.riftbound.en-us",
+      "media": {
+       "type": "image",
+       "provider": "sanity",
+       "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/riotbar_live/4da88ec91ad2d6d108ce89a62dcd1c05e764f724-24x24.svg?accountingTag=RB",
+       "dimensions": {
+        "width": 24,
+        "height": 24,
+        "aspectRatio": 1
+       },
+       "mimeType": "image/svg+xml"
+      }
+     }
+    },
+    {
+     "media": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/2a626d9905ab5a582569d23301a5b25de637da90-1920x1080.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1920,
+       "height": 1080,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#3C2D1E",
+       "secondary": "#F9EEDC",
+       "label": "#0F0904"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "imageMedia": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/2a626d9905ab5a582569d23301a5b25de637da90-1920x1080.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1920,
+       "height": 1080,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#3C2D1E",
+       "secondary": "#F9EEDC",
+       "label": "#0F0904"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "title": "Riftbound Spiritforged Errata",
+     "action": {
+      "type": "weblink",
+      "payload": {
+       "url": "/en-us/news/rules-and-releases/riftbound-spiritforged-errata"
+      }
+     },
+     "analytics": {
+      "contentId": "8a37efa0-7ee4-4248-a882-e6ee1fc46da2.en-us",
+      "contentLocale": "en-us",
+      "rev": "lUOsIMoAHmGZdg2cOiAhmD",
+      "publishDate": "2026-01-14T02:00:00.000Z"
+     },
+     "category": {
+      "machineName": "rules_and_releases",
+      "title": "Rules and Releases"
+     },
+     "description": {
+      "type": "html",
+      "body": "A quick summary of the latest Origins and Spiritforged Errata"
+     },
+     "publishedAt": "2026-01-14T02:00:00.000Z",
+     "promoCardSize": "medium",
+     "product": {
+      "title": "Riftbound",
+      "machineName": "riftbound",
+      "id": "product.riftbound.en-us",
+      "media": {
+       "type": "image",
+       "provider": "sanity",
+       "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/riotbar_live/4da88ec91ad2d6d108ce89a62dcd1c05e764f724-24x24.svg?accountingTag=RB",
+       "dimensions": {
+        "width": 24,
+        "height": 24,
+        "aspectRatio": 1
+       },
+       "mimeType": "image/svg+xml"
+      }
+     }
+    },
+    {
+     "media": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/1562c655bbae2d9123d6bd08b11232d943f04bd4-1920x1080.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1920,
+       "height": 1080,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#543B2A",
+       "secondary": "#F9EEDC",
+       "label": "#2C180B"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "imageMedia": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/1562c655bbae2d9123d6bd08b11232d943f04bd4-1920x1080.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1920,
+       "height": 1080,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#543B2A",
+       "secondary": "#F9EEDC",
+       "label": "#2C180B"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "title": "Riftbound Core Rules: Spiritforged Patch Notes",
+     "action": {
+      "type": "weblink",
+      "payload": {
+       "url": "/en-us/news/rules-and-releases/riftbound-core-rules-spiritforged-patch-notes"
+      }
+     },
+     "analytics": {
+      "contentId": "0acb0450-27f4-4976-a1e7-4928cefdd1a6.en-us",
+      "contentLocale": "en-us",
+      "rev": "P2jdEKc6GZf6O4yCyb7qAi",
+      "publishDate": "2025-12-05T02:00:00.000Z"
+     },
+     "category": {
+      "machineName": "rules_and_releases",
+      "title": "Rules and Releases"
+     },
+     "description": {
+      "type": "html",
+      "body": "Here are the updates for Riftbound’s Core Rules that come with the arrival of Spiritforged."
+     },
+     "publishedAt": "2025-12-05T02:00:00.000Z",
+     "product": {
+      "title": "Riftbound",
+      "machineName": "riftbound",
+      "id": "product.riftbound.en-us",
+      "media": {
+       "type": "image",
+       "provider": "sanity",
+       "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/riotbar_live/4da88ec91ad2d6d108ce89a62dcd1c05e764f724-24x24.svg?accountingTag=RB",
+       "dimensions": {
+        "width": 24,
+        "height": 24,
+        "aspectRatio": 1
+       },
+       "mimeType": "image/svg+xml"
+      }
+     }
+    },
+    {
+     "media": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/a19e3ea09171610ba6b87ef9874f5c1e3e35d824-1215x717.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1215,
+       "height": 717,
+       "aspectRatio": 1.6945606694560669
+      },
+      "colors": {
+       "primary": "#1A2E35",
+       "secondary": "#F9EEDC",
+       "label": "#020506"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "imageMedia": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/a19e3ea09171610ba6b87ef9874f5c1e3e35d824-1215x717.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1215,
+       "height": 717,
+       "aspectRatio": 1.6945606694560669
+      },
+      "colors": {
+       "primary": "#1A2E35",
+       "secondary": "#F9EEDC",
+       "label": "#020506"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "title": "Riftbound: Origins Card Errata",
+     "action": {
+      "type": "weblink",
+      "payload": {
+       "url": "/en-us/news/rules-and-releases/riftbound-origins-card-errata"
+      }
+     },
+     "analytics": {
+      "contentId": "24c85d10-3c99-47d7-b629-0feee4a9f592.en-us",
+      "contentLocale": "en-us",
+      "rev": "P2jdEKc6GZf6O4yCyb7qAi",
+      "publishDate": "2025-10-28T01:00:00.000Z"
+     },
+     "category": {
+      "machineName": "rules_and_releases",
+      "title": "Rules and Releases"
+     },
+     "description": {
+      "type": "html",
+      "body": "The first batch of Riftbound cards errata for Origins."
+     },
+     "publishedAt": "2025-10-28T01:00:00.000Z",
+     "promoCardSize": "small",
+     "product": {
+      "title": "Riftbound",
+      "machineName": "riftbound",
+      "id": "product.riftbound.en-us",
+      "media": {
+       "type": "image",
+       "provider": "sanity",
+       "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/riotbar_live/4da88ec91ad2d6d108ce89a62dcd1c05e764f724-24x24.svg?accountingTag=RB",
+       "dimensions": {
+        "width": 24,
+        "height": 24,
+        "aspectRatio": 1
+       },
+       "mimeType": "image/svg+xml"
+      }
+     }
+    },
+    {
+     "media": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/7030bf4e339849cccc2fa71e3295cebb6958c10f-2560x1280.png?accountingTag=RB",
+      "dimensions": {
+       "width": 2560,
+       "height": 1280,
+       "aspectRatio": 2
+      },
+      "colors": {
+       "primary": "#15110A",
+       "secondary": "#FAFFD6",
+       "label": "#000000"
+      },
+      "mimeType": "image/png"
+     },
+     "imageMedia": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/7030bf4e339849cccc2fa71e3295cebb6958c10f-2560x1280.png?accountingTag=RB",
+      "dimensions": {
+       "width": 2560,
+       "height": 1280,
+       "aspectRatio": 2
+      },
+      "colors": {
+       "primary": "#15110A",
+       "secondary": "#FAFFD6",
+       "label": "#000000"
+      },
+      "mimeType": "image/png"
+     },
+     "title": "Riftbound Core Rules: Patch Notes",
+     "action": {
+      "type": "weblink",
+      "payload": {
+       "url": "/en-us/news/rules-and-releases/riftbound-core-rules-patch-notes"
+      }
+     },
+     "analytics": {
+      "contentId": "aa3ca03c-a075-4a2f-9f02-a4a3a3176307.en-us",
+      "contentLocale": "en-us",
+      "rev": "P2jdEKc6GZf6O4yCyb7qAi",
+      "publishDate": "2025-10-24T01:00:00.000Z"
+     },
+     "category": {
+      "machineName": "rules_and_releases",
+      "title": "Rules and Releases"
+     },
+     "description": {
+      "type": "html",
+      "body": "The first major Riftbound rules patch is here!"
+     },
+     "publishedAt": "2025-10-24T01:00:00.000Z",
+     "product": {
+      "title": "Riftbound",
+      "machineName": "riftbound",
+      "id": "product.riftbound.en-us",
+      "media": {
+       "type": "image",
+       "provider": "sanity",
+       "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/riotbar_live/4da88ec91ad2d6d108ce89a62dcd1c05e764f724-24x24.svg?accountingTag=RB",
+       "dimensions": {
+        "width": 24,
+        "height": 24,
+        "aspectRatio": 1
+       },
+       "mimeType": "image/svg+xml"
+      }
+     }
+    },
+    {
+     "media": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/b978bef29b49e1193eb3d3b87db652f25adae575-1920x1080.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1920,
+       "height": 1080,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#2A2142",
+       "secondary": "#F9E4DC",
+       "label": "#0A0616"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "imageMedia": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/b978bef29b49e1193eb3d3b87db652f25adae575-1920x1080.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1920,
+       "height": 1080,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#2A2142",
+       "secondary": "#F9E4DC",
+       "label": "#0A0616"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "title": "Riftbound Origins FAQ",
+     "action": {
+      "type": "weblink",
+      "payload": {
+       "url": "/en-us/news/rules-and-releases/riftbound-origins-faq"
+      }
+     },
+     "analytics": {
+      "contentId": "fc8226d7-f649-4493-abca-b76e9e4854b7.en-us",
+      "contentLocale": "en-us",
+      "rev": "K6OBYVD123yLLpF7jBugK5",
+      "publishDate": "2025-10-16T19:00:00.000Z"
+     },
+     "category": {
+      "machineName": "rules_and_releases",
+      "title": "Rules and Releases"
+     },
+     "description": {
+      "type": "html",
+      "body": "Frequently Asked Questions about the rules and interactions you'll commonly encounter."
+     },
+     "publishedAt": "2025-10-16T19:00:00.000Z",
+     "promoCardSize": "small",
+     "product": {
+      "title": "Riftbound",
+      "machineName": "riftbound",
+      "id": "product.riftbound.en-us",
+      "media": {
+       "type": "image",
+       "provider": "sanity",
+       "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/riotbar_live/4da88ec91ad2d6d108ce89a62dcd1c05e764f724-24x24.svg?accountingTag=RB",
+       "dimensions": {
+        "width": 24,
+        "height": 24,
+        "aspectRatio": 1
+       },
+       "mimeType": "image/svg+xml"
+      }
+     }
+    },
+    {
+     "media": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/8fbd9d62e4a45e48944bb80c5610c50aa5d79d3b-1920x1080.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1920,
+       "height": 1080,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#090E13",
+       "secondary": "#FFF9D6",
+       "label": "#000000"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "imageMedia": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/8fbd9d62e4a45e48944bb80c5610c50aa5d79d3b-1920x1080.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1920,
+       "height": 1080,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#090E13",
+       "secondary": "#FFF9D6",
+       "label": "#000000"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "title": "Riftbound Tournament Rules",
+     "action": {
+      "type": "weblink",
+      "payload": {
+       "url": "https://playriftbound.com/en-us/rules-hub/",
+       "isExternal": true
+      }
+     },
+     "analytics": {
+      "contentId": "24c515d9-8c43-4c33-bfe9-4067a1cb2bc6.en-us",
+      "contentLocale": "en-us",
+      "rev": "tW66LBkgPJjYITCQx2vD1e",
+      "publishDate": "2025-10-16T19:00:00.000Z"
+     },
+     "category": {
+      "machineName": "rules_and_releases",
+      "title": "Rules and Releases"
+     },
+     "description": {
+      "type": "html",
+      "body": "Rules, responsibilities and procedures to be followed in all Riftbound competitions."
+     },
+     "publishedAt": "2025-10-16T19:00:00.000Z",
+     "promoCardSize": "small",
+     "product": {
+      "title": "Riftbound",
+      "machineName": "riftbound",
+      "id": "product.riftbound.en-us",
+      "media": {
+       "type": "image",
+       "provider": "sanity",
+       "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/riotbar_live/4da88ec91ad2d6d108ce89a62dcd1c05e764f724-24x24.svg?accountingTag=RB",
+       "dimensions": {
+        "width": 24,
+        "height": 24,
+        "aspectRatio": 1
+       },
+       "mimeType": "image/svg+xml"
+      }
+     }
+    },
+    {
+     "media": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/fee10bd95fd88538f464e6b1b30a8f58681adfa0-1920x1080.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1920,
+       "height": 1080,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#4F3027",
+       "secondary": "#F9E4DC",
+       "label": "#260F09"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "imageMedia": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/fee10bd95fd88538f464e6b1b30a8f58681adfa0-1920x1080.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1920,
+       "height": 1080,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#4F3027",
+       "secondary": "#F9E4DC",
+       "label": "#260F09"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "title": "Deckbuilding Primer",
+     "action": {
+      "type": "weblink",
+      "payload": {
+       "url": "/en-us/news/rules-and-releases/deckbuilding-primer"
+      }
+     },
+     "analytics": {
+      "contentId": "c723591a-5464-428d-b32f-11c3e4c9407e.en-us",
+      "contentLocale": "en-us",
+      "rev": "XCTgZQwSGIOEwOvRbvV7z3",
+      "publishDate": "2025-07-28T20:00:00.000Z"
+     },
+     "category": {
+      "machineName": "rules_and_releases",
+      "title": "Rules and Releases"
+     },
+     "description": {
+      "type": "html",
+      "body": "Game Director Dave Guskin teaches the philosophy of deck construction and how to build a deck."
+     },
+     "publishedAt": "2025-07-28T20:00:00.000Z",
+     "promoCardSize": "small",
+     "product": {
+      "title": "Riftbound",
+      "machineName": "riftbound",
+      "id": "product.riftbound.en-us",
+      "media": {
+       "type": "image",
+       "provider": "sanity",
+       "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/riotbar_live/4da88ec91ad2d6d108ce89a62dcd1c05e764f724-24x24.svg?accountingTag=RB",
+       "dimensions": {
+        "width": 24,
+        "height": 24,
+        "aspectRatio": 1
+       },
+       "mimeType": "image/svg+xml"
+      }
+     }
+    },
+    {
+     "media": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/dee0abcb5fe6c41a37d6a88ab358dbb8f93a498a-1920x1080.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1920,
+       "height": 1080,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#2E1C17",
+       "secondary": "#F9F7DC",
+       "label": "#000000"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "imageMedia": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/dee0abcb5fe6c41a37d6a88ab358dbb8f93a498a-1920x1080.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1920,
+       "height": 1080,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#2E1C17",
+       "secondary": "#F9F7DC",
+       "label": "#000000"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "title": "How to Play: Get Started Now",
+     "action": {
+      "type": "weblink",
+      "payload": {
+       "url": "/en-us/news/rules-and-releases/how-to-play-get-started/"
+      }
+     },
+     "analytics": {
+      "contentId": "c2f149db-ed4b-4f60-a3ed-c5dda8e94943.en-us",
+      "contentLocale": "en-us",
+      "rev": "P2jdEKc6GZf6O4yCyb7qAi",
+      "publishDate": "2025-06-06T18:00:00.000Z"
+     },
+     "category": {
+      "machineName": "rules_and_releases",
+      "title": "Rules and Releases"
+     },
+     "description": {
+      "type": "html",
+      "body": "Get the download on Riftbound’s essential game rules"
+     },
+     "publishedAt": "2025-06-06T18:00:00.000Z",
+     "product": {
+      "title": "Riftbound",
+      "machineName": "riftbound",
+      "id": "product.riftbound.en-us",
+      "media": {
+       "type": "image",
+       "provider": "sanity",
+       "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/riotbar_live/4da88ec91ad2d6d108ce89a62dcd1c05e764f724-24x24.svg?accountingTag=RB",
+       "dimensions": {
+        "width": 24,
+        "height": 24,
+        "aspectRatio": 1
+       },
+       "mimeType": "image/svg+xml"
+      }
+     }
+    },
+    {
+     "media": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/b978bef29b49e1193eb3d3b87db652f25adae575-1920x1080.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1920,
+       "height": 1080,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#2A2142",
+       "secondary": "#F9E4DC",
+       "label": "#0A0616"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "imageMedia": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/b978bef29b49e1193eb3d3b87db652f25adae575-1920x1080.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1920,
+       "height": 1080,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#2A2142",
+       "secondary": "#F9E4DC",
+       "label": "#0A0616"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "title": "How to Play Riftbound: Core Rules and Gameplay Guide",
+     "action": {
+      "type": "weblink",
+      "payload": {
+       "url": "https://playriftbound.com/en-us/rules-hub/",
+       "isExternal": true
+      }
+     },
+     "analytics": {
+      "contentId": "584bec54-c55f-4b2a-96e1-36df6558829c.en-us",
+      "contentLocale": "en-us",
+      "rev": "tW66LBkgPJjYITCQx2vDAc",
+      "publishDate": "2025-06-06T18:00:00.000Z"
+     },
+     "category": {
+      "machineName": "rules_and_releases",
+      "title": "Rules and Releases"
+     },
+     "description": {
+      "type": "html",
+      "body": "The Core Rules document contains the technical rules that govern Riftbound play."
+     },
+     "publishedAt": "2025-06-06T18:00:00.000Z",
+     "product": {
+      "title": "Riftbound",
+      "machineName": "riftbound",
+      "id": "product.riftbound.en-us",
+      "media": {
+       "type": "image",
+       "provider": "sanity",
+       "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/riotbar_live/4da88ec91ad2d6d108ce89a62dcd1c05e764f724-24x24.svg?accountingTag=RB",
+       "dimensions": {
+        "width": 24,
+        "height": 24,
+        "aspectRatio": 1
+       },
+       "mimeType": "image/svg+xml"
+      }
+     }
+    }
+   ],
+   "type": "articleCardGrid",
+   "pager": {
+    "more": {
+     "action": {
+      "type": "weblink",
+      "url": "#"
+     },
+     "text": "SHOW MORE"
+    }
+   }
+  }
+ ],
+ "keys": [
+  "page",
+  "meta",
+  "environment",
+  "useLegacyBladeRenderer",
+  "showBladeDiagnostics",
+  "riotbarEnvironment",
+  "pollingIntervalMs",
+  "shouldRenderAvailability",
+  "datadogData",
+  "betaMetadata",
+  "pubHubSdkHost",
+  "vwoAccountId"
+ ],
+ "pageKeys": [
+  "id",
+  "translationId",
+  "locale",
+  "url",
+  "theme",
+  "blades",
+  "rsoModal",
+  "description",
+  "metaImage",
+  "analytics",
+  "favicon",
+  "title",
+  "type",
+  "baseUrl",
+  "pcsUrl",
+  "mappersVersion",
+  "gtmContainerId",
+  "osanoPolicyId",
+  "warnings",
+  "hreflangs"
+ ],
+ "meta": {
+  "id": "category.riftbound.rules_and_releases.en-us",
+  "translationId": "category.riftbound.rules_and_releases_tm",
+  "locale": "en-us",
+  "url": "https://playriftbound.com/en-us/news/rules-and-releases/",
+  "theme": {
+   "id": "RiotProductRiftboundBaseChroma"
+  },
+  "rsoModal": {
+   "palette": "palette2",
+   "rsoModalTitle": "Get Set Up To Play",
+   "signupPrompt": "I don’t have a Riot Account",
+   "signupLink": {
+    "title": "Create One",
+    "action": {
+     "type": "weblink",
+     "requiresAuthentication": true,
+     "payload": {
+      "url": "https://playriftbound.com/"
+     }
+    }
+   },
+   "loginPrompt": "I have a Riot Account",
+   "loginLink": {
+    "title": "Sign In",
+    "action": {
+     "type": "weblink",
+     "requiresAuthentication": true,
+     "payload": {
+      "url": "https://playriftbound.com/"
+     }
+    }
+   },
+   "productAttribution": "riftbound"
+  },
+  "description": "Riftbound is a new collectable trading card game featuring a vast array of characters and locales from League of Legends. Learn more here!",
+  "metaImage": {
+   "type": "image",
+   "provider": "sanity",
+   "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/6cf5ae382207a6569b542e215d49d0e4266fc617-1200x630.png?accountingTag=RB",
+   "dimensions": {
+    "width": 1200,
+    "height": 630,
+    "aspectRatio": 1.9047619047619047
+   },
+   "colors": {
+    "primary": "#29141F",
+    "secondary": "#F9DCDD",
+    "label": "#000000"
+   },
+   "mimeType": "image/png"
+  },
+  "analytics": {
+   "contentId": "category.riftbound.rules_and_releases.en-us",
+   "contentLocale": "en-us",
+   "rev": "eTy4VD3JhBXmkbejZgnIVd",
+   "publishDate": "2025-05-28T18:10:42Z"
+  },
+  "favicon": {
+   "icon": [
+    {
+     "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/content_organization/45270aab26c0d3f2f7377cba4147dd2ac01b473a-24x24.svg?accountingTag=RB",
+     "size": "any"
+    }
+   ]
+  },
+  "title": "Rules and Releases",
+  "type": "page",
+  "baseUrl": "https://playriftbound.com",
+  "pcsUrl": "https://content.publishing.riotgames.com/publishing-content/v2.0/build/channel/riftbound_website/page/%2Fnews%2Frules-and-releases%2F?locale=en-us",
+  "mappersVersion": "v1.4.0",
+  "gtmContainerId": "GTM-P3P34PVQ",
+  "osanoPolicyId": "c84de61e-21d7-4a4a-9591-3d3a28fb5b1d",
+  "warnings": [
+   "No hreflangs found in response, adding shim using locales.",
+   "pager.more.text missing in articleCardCarousel, using ad-hoc translations."
+  ],
+  "hreflangs": [
+   {
+    "locale": "en-us",
+    "url": "https://playriftbound.com/en-us/news/rules-and-releases/"
+   },
+   {
+    "locale": "es-es",
+    "url": "https://playriftbound.com/es-es/news/rules-and-releases/"
+   },
+   {
+    "locale": "de-de",
+    "url": "https://playriftbound.com/de-de/news/rules-and-releases/"
+   },
+   {
+    "locale": "fr-fr",
+    "url": "https://playriftbound.com/fr-fr/news/rules-and-releases/"
+   },
+   {
+    "locale": "it-it",
+    "url": "https://playriftbound.com/it-it/news/rules-and-releases/"
+   },
+   {
+    "locale": "ja-jp",
+    "url": "https://playriftbound.com/ja-jp/news/rules-and-releases/"
+   },
+   {
+    "locale": "ko-kr",
+    "url": "https://playriftbound.com/ko-kr/news/rules-and-releases/"
+   },
+   {
+    "locale": "zh-cn",
+    "url": "https://playriftbound.com/zh-cn/news/rules-and-releases/"
+   },
+   {
+    "locale": "zh-tw",
+    "url": "https://playriftbound.com/zh-tw/news/rules-and-releases/"
+   }
+  ]
+ }
+}

@@ -1,0 +1,995 @@
+{
+ "blades": [
+  {
+   "productId": "rb",
+   "rsoModal": {
+    "palette": "palette2",
+    "rsoModalTitle": "Get Set Up To Play",
+    "signupPrompt": "I don’t have a Riot Account",
+    "signupLink": {
+     "title": "Create One",
+     "action": {
+      "type": "weblink",
+      "requiresAuthentication": true,
+      "payload": {
+       "url": "https://playriftbound.com/"
+      }
+     }
+    },
+    "loginPrompt": "I have a Riot Account",
+    "loginLink": {
+     "title": "Sign In",
+     "action": {
+      "type": "weblink",
+      "requiresAuthentication": true,
+      "payload": {
+       "url": "https://playriftbound.com/"
+      }
+     }
+    },
+    "productAttribution": "riftbound"
+   },
+   "type": "riotbar"
+  },
+  {
+   "banner": {
+    "type": "image",
+    "provider": "sanity",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/040df0f1115ed94d03e2b4b4ad1ac4b521b3fcda-1920x1080.jpg?accountingTag=RB",
+    "dimensions": {
+     "width": 1920,
+     "height": 1080,
+     "aspectRatio": 1.7777777777777777
+    },
+    "colors": {
+     "primary": "#354221",
+     "secondary": "#F7F9DC",
+     "label": "#0F1606"
+    },
+    "mimeType": "image/jpeg"
+   },
+   "title": "Radiance Ban List Updates (Effective November 23, 2026)",
+   "description": {
+    "type": "html",
+    "body": "We’re announcing the latest cards added to the Standard and Constructed 2v2 ban list."
+   },
+   "publishDate": "2026-11-13T16:00:00.000Z",
+   "category": {
+    "machineName": "announcements",
+    "title": "Announcements",
+    "action": {
+     "type": "weblink",
+     "payload": {
+      "url": "/en-us/news/announcements"
+     }
+    }
+   },
+   "socialLinks": [],
+   "tags": [],
+   "authors": [],
+   "type": "articleMasthead"
+  },
+  {
+   "richText": {
+    "type": "html",
+    "body": "<p><strong>Effective</strong>: November 23, 2026</p><p>Eight cards and two battlefields are being added to the Standard and 2v2 Constructed ban list:</p><h4>Cards</h4><ul><li>Riven, Broken Blade</li><li>Zhonya's Hourglass</li><li>Stellacorn Herder</li><li>Nocturne, Horrifying</li><li>Rhasa the Sunderer</li><li>Brynhir Thundersong</li><li>Dazzling Aurora</li><li>Baited Hook</li></ul><h4>Battlefields</h4><ul><li>Emperor's Dais</li><li>Star Spring</li></ul>"
+   },
+   "type": "articleRichText"
+  },
+  {
+   "separatorType": "simple",
+   "size": "small",
+   "type": "separator"
+  },
+  {
+   "richText": {
+    "type": "html",
+    "body": "<p>Hi everyone, Dave Guskin here. Before we jump in, I wanted to mention that these bans are a sort of a transition from all of our sets designed before the launch of the game to an age of Riftbound where our design, playtesting, and metagame are informed by all of you: All of the player data, deck builds, and card obscure interactions you've uncovered have helped inform stronger design of <i>Legacy </i>and onwards. Today we're taking some pretty dramatic steps to improve the health of the Riftbound metagame, and we want to walk you through our reasoning. We understand it's not ideal timing for some of you. There are many tournaments all around the world coming up soon. However, based on what we observed at the European Regional Championship last weekend and our own internal discussions and playtesting, we believe decisive action is needed now.</p><p>As we've previously discussed, there are three questions we ask when considering whether to ban a card:</p><ul><li>Is this card overrepresented in an unhealthy way?</li><li>Are the problems with this card likely to get better or worse over time?</li><li>Does this card promote unhealthy play patterns?</li></ul><h2><strong>Riven</strong></h2><p>There's a lot to be concerned about with the Riven deck:</p><ul><li>Accounted for 43% of the European Regional Championship registered decks.</li><li>Occupied 3 of the top 4 slots, and 8 out of the top 16.</li><li>It has a ~60%+ win rate versus the field in high level competitions excluding the mirror, even against other top decks.</li></ul><p>Even though it didn't win the Regional Championship, the play rate coupled with the win rate is itself cause for concern.</p><h3>Riven, Broken Blade</h3><p><img src=\"https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/01867cc0e2618cf3d90570c5aca302b476f9f65e-1848x1063.jpg\" width=\"1848\" height=\"1063\"></p><p>Riven's 4 cost chosen champion is an incredible guaranteed turn two play. Due to her ability to spend her buff to ready herself, she has a self-enabling conquer-and-risk-nothing play pattern. This is further compounded when she can enter ready and gain her buff the same turn she enters play. Additionally, Riven's ability to spend the buff to stun can punish opponents who attempt to hold battlefields.</p><p>We've seen very strong 4 energy no power champion units become the de facto turn-two play for many decks. They become problematic when there is no risk in playing it without the proper tools or investment to protect it, causing situations with very little counterplay.</p><p>We've learned a lot about designing chosen champions this year, and we're keeping a closer eye on champion units for future sets.</p><h3>Zhonya's Hourglass</h3><p><img src=\"https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/cecd70e934273aa7ae228228d2b75123d737ba40-1848x1063.jpg\" width=\"1848\" height=\"1063\"></p><p>Zhonya's Hourglass seems somewhat innocuous, but it provides powerful effects when combined with other cards. It protects your strongest units against removal, and its ability to be hidden allows it to dodge a lot of gear removal. It is also specifically very powerful in combination with Astral Heron, since it provides the first card played (when played from Hidden) all while also protecting the Heron.</p><h3>Stellacorn Herder</h3><p><img src=\"https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/d261eec847680f9fd0a859bcf2f05ab41ae3bdb9-1848x1063.jpg\" width=\"1848\" height=\"1063\"></p><p>Stellacorn Herder is a very powerful reward for movement effects, and it has no restriction on the number of times you can get that payoff - we wouldn't print it this way today. In the Riven deck specifically, Stellacorn Herder immediately replaces itself with very little counterplay possible when played to a battlefield.</p><p>Similar to the ban of Stacked Deck in <i>Vendetta</i>, we understand that Stella is a staple card in many Calm decks and provides them with much-needed draw power. However, it shores up the weaknesses of the Calm domain too well and is likely to become more and more of a problem as time goes on, so we're taking action now to both weaken Riven and to promote the long-term health of Riftbound.</p><h3>Star Spring and Emperor's Dais</h3><p><img src=\"https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/7ec4ad233f50446d7f9d5cd90f076421e2b673d8-1848x1063.jpg\" width=\"1848\" height=\"1063\"></p><p>These two battlefields are particularly powerful with Riven, since they provide a way to negate the risk of conquering. You can protect an exhausted unit that was used to conquer and still have a ready unit to return to base . This sort of gameplay is very similar to Reaver's Row, which we banned for similar reasons: it promotes non-interaction, allows for no-risk conquers, and it's disproportionately strong in some decks that abuse it.</p><h2><strong>Kennen</strong></h2><p>Despite Riven's apparent dominance, Kennen has retained its position at the top of the metagame:</p><ul><li>About 15% of RC players registered Kennen, and occupied 3 out of 8 slots in the Top 8.</li><li>Kennen won the whole event despite the prevalence of Riven.</li></ul><p>One additional thing to note about Kennen is that the high rolls (finding multiple Nocturnes or Rhasas) are VERY high, and due to its signature spell and Legend ability, these high rolls are more frequent and provide a huge amount of pressure toward battlefields.</p><h3>Nocturne, Horrifying</h3><p><img src=\"https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/a3954f49177c957a82b2e67f6bb74d75a24932d0-1848x1063.jpg\" width=\"1848\" height=\"1063\"></p><p>Nocturne is a very exciting card that we wouldn't make in the same way today - specifically, it's an early game zero energy play that doesn't cost you a card when found and played off of a reveal. This problem is likely to get worse over time as we print more and more relatively innocuous \"look at the top of your deck\" cards into the environment. When a Kennen player hits two or even three Nocturnes in the early game, it's a pretty unhealthy pattern and can be incredibly frustrating for the opponent to deal with, especially due to the vast cost reduction.</p><h3>Rhasa the Sunderer</h3><p><img src=\"https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/8a6f7e75a1b74fb490ee2479120a99a2c40f2567-1848x1063.jpg\" width=\"1848\" height=\"1063\"></p><p>Rhasa is a very powerful payoff for filling up your Trash, something that Kennen does incredibly well. Like Nocturne, we would not make this card with the knowledge we have now. This problem is likely to get worse over time as we print more and more relatively innocuous \"fill up your trash\" cards into the environment. Rhasa in particular is a big unit you can get back again and again using recursion, and because it costs 0 Energy, there's very little opportunity cost involved.</p><h2><strong>Kai'Sa</strong></h2><p>Even though the European Regional Championship was primarily a battle between two legends (Riven and Kennen), there was a significant third player - Kai'Sa.</p><h3>Brynhir Thundersong</h3><p><img src=\"https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/40f2194ce6efaaa4d8a1833cef81c8ef7381b929-1848x1063.jpg\" width=\"1848\" height=\"1063\"></p><p>Brynhir is a unique, powerful, and awesome effect. By stopping your opponent from playing cards on your turn, you can move into battlefields with impunity, knowing you'll be able to win combat. What's less awesome is an opponent playing Brynhir and locking you out from playing any cards on your own turn.</p><p>Three factors lead to Brynhir being a problem for Riftbound's long-term health:</p><ul><li>When you can play Brynhir on your opponent's Beginning phase, you can lock them out of a turn. We wouldn't print this card like that today.</li><li>The ways to get a chance to play Brynhir on your opponent's Beginning phase are complex and frustrating to play against.</li><li>Brynhir plus offensive \"blink\" effects (anything that banishes and then asks the player to replay that unit, like Temporal Breach) together are an extremely powerful removal tool, shoring up one of Kai'Sa's big weaknesses (enormous units).</li></ul><h2><strong>Dazzling Aurora</strong></h2><p><strong><img src=\"https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/583cbda288ef88e8d9afb1f8d38a9e2e4567ff7e-1848x1063.jpg\" width=\"1848\" height=\"1063\"></strong></p><p>For a long time, Dazzling Aurora has been one of the \"boogeymen\" of Riftbound. If you aren't playing it, you need a plan to defeat it, or you're in for a bad time. We think this first year of Riftbound was a great time to let players try powerful things, and it definitely feels like you're getting away with something when you Aurora into an Elder Dragon.</p><p>However, the pressure this puts on the Riftbound metagame is not something that we want long-term. The problems caused by this card will only get worse as we print more and more large game-ending threats that you can repeatedly fetch for free in a deck that isn't otherwise playing normal Riftbound. It homogenizes all energy-ramping decks into one form: Aurora deck and its existence pushes all Body domain decks toward this path to win best-ofs, which is unhealthy for Riftbound competitive. We think ramp and big monsters are healthy for Riftbound, but Aurora has too many dangerous things all in one card.</p><h2><strong>Baited Hook</strong></h2><p><strong><img src=\"https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/087b3ca5f2ed648c9c5738036ec468e7789819a1-1848x1063.jpg\" width=\"1848\" height=\"1063\"></strong></p><p>Baited Hook isn't a card that currently sees much (competitive) play right now, but these bans may create space for it to take over. Similar to Dazzling Aurora, it does something fundamentally dangerous: cheating out free units of high cost, with limited search alongside it. That's because it checks Might, not Energy cost, and if we were to make the card today, we would not have done that.</p><p>Looking ahead to early next year, after playtesting we've found that cards we are releasing in upcoming sets, including in <i>Legacy</i>, will have a high risk of being problematic when paired with Baited Hook. With the World Showcase in January, we're banning Baited Hook now rather than take the risk that the metagame for that event and for other events early next year are unhealthy in such a way that may require an emergency ban.</p><h1><strong>Timing and Effective Date</strong></h1><p>Here are some of the upcoming events we are aware of and which we discussed in our internal conversations:</p><ul><li>Nov 13-15: CCS 50K in Houston</li><li>Nov 20-22: Ningbo Minor, GenG Showdown in Los Angeles</li><li>Dec 5-6: Qingdao Minor</li><li>Dec 11-13: North America Regional Championship in Las Vegas</li><li>Jan 2-3: China Regional Championship in Guangzhou</li></ul><p>We try to avoid making bans within 2 weeks of major (premier-level) tournaments, because players need time to prepare without fear that the format will shift due to our intervention. For that reason, the bans will become effective on Monday, November 23.</p><h2><strong>Region Specific Bans</strong></h2><p>Previously, we've kept a global ban list but starting with this ban we will have separate ban lists depending on your competitive circuit. Starting November 23, we will be changing the way we do ban lists for regions that are not in parity with the global metagame. We are going to apply the most recent banned list as of a set's release - whatever ended up on the ban list by the end of a set's season will now be on the ban list at the start of that season. The bans we are announcing today (above) <strong>will not</strong> affect competitive events in Korea and Traditional Chinese regions until <i>Radiance</i> is released in those regions.</p><p>This also means that even though these cards won't be banned in those regions on November 23, their meta will still be shaken up, and many cards will be unbanned until the release of <i>Spiritforged, Vendetta, </i>and <i>Radiance</i> in those regions. Due to specific events in each region, the effective date for those regions may be varied.</p><h1><strong>Impact of Bans</strong></h1><p>The upside of banning cards is that we (hopefully) improve the competitive environment significantly. But there's a really important downside to acknowledge as well, you can't play those cards at official events anymore, even if you're just a fan of the champion and you have a fun deck you bring to Nexus Nights. Many of you have invested a lot of time and effort into acquiring and playing with these cards and decks, and we're making changes that negatively affect you. We've avoided banning some of these Epic cards that are problematic staples since the launch of the game to respect your investment in acquiring them but this opportunity and transition felt like the time to do it. While these cards are too powerful for the current format today, we're working towards supporting a format in the future where you will get a chance to play them in their full glory.</p><h1><strong>Future Bans</strong></h1><p>The first year of Riftbound was a very exciting time, but we also made Riftbound cards and decisions about their interactions with the rules in a vacuum - none of it was live with the actual Riftbound player base before we had to lock it down for manufacturing and shipping on a boat. That's just one of the unfortunate realities with a physical card game.</p><p>The great news is that sets in 2027 and moving into the future <i><strong>were</strong></i> made with player insight, feedback and understanding in mind. The Riftbound community and our players are incredibly talented at finding ways to play and cards to \"break\", even more so than our own team! So we believe we've learned a lot (and will continue to learn) while making this game, together with you.</p><p>Starting next year, we'll approach metagame intervention and bans a bit differently:</p><ul><li>Our goals for a healthy format won't change.</li><li>Our tolerance for how unhealthy specific cards need to be before we'll ban them will be a bit stricter.</li><li>Next year, we will use <i><strong>ban windows</strong></i> - any announcement of bans will happen on the Friday 2 weeks before each Continental, and on the Friday 2 weeks after.</li></ul><h2><strong>2v2</strong></h2><p>I also want to touch briefly on the 2v2 metagame - we've been monitoring it and have noted player sentiment and actual results that indicate Yasuo is quite strong in the format. We're not making additional bans in 2v2 right now but we have been actively exploring and testing changes to improve the 2v2 format experience and will share more early next year.</p><p>---</p><p>Thanks for reading, and we hope this set of changes improves Riftbound for all. I want to take a moment to extend my heartfelt thanks for your patience in building Riftbound with us, acknowledging that it took a whole community together to get the game this far, and the future is brighter than ever!</p><p>Dave Guskin<br>Game Director, Riftbound<br>@davetron</p>"
+   },
+   "type": "articleRichText"
+  },
+  {
+   "layout": "3up",
+   "fragmentId": "related-articles",
+   "palette": "palette1",
+   "header": {
+    "title": "Related Articles"
+   },
+   "items": [
+    {
+     "media": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/764e2893755989d8e984f1e330cfdf0f4c9e0b82-1920x1080.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1920,
+       "height": 1080,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#264B3D",
+       "secondary": "#F9EFDC",
+       "label": "#082118"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "imageMedia": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/764e2893755989d8e984f1e330cfdf0f4c9e0b82-1920x1080.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1920,
+       "height": 1080,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#264B3D",
+       "secondary": "#F9EFDC",
+       "label": "#082118"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "title": "Legacy Preview Season",
+     "action": {
+      "type": "weblink",
+      "payload": {
+       "url": "/en-us/news/announcements/legacy-preview-season"
+      }
+     },
+     "analytics": {
+      "contentId": "53fe46e8-d587-4f95-bc69-0f314c2482b5.en-us",
+      "contentLocale": "en-us",
+      "rev": "IJhiLH4D3Qr6jjmolTFrhJ",
+      "publishDate": "2026-12-18T17:00:00.000Z"
+     },
+     "category": {
+      "machineName": "announcements",
+      "title": "Announcements"
+     },
+     "description": {
+      "type": "html",
+      "body": "Previews kick off December 13 at Convergence Fest, then in full swing on January 4."
+     },
+     "publishedAt": "2026-12-18T17:00:00.000Z",
+     "product": {
+      "title": "Riftbound",
+      "machineName": "riftbound",
+      "id": "product.riftbound.en-us",
+      "media": {
+       "type": "image",
+       "provider": "sanity",
+       "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/riotbar_live/4da88ec91ad2d6d108ce89a62dcd1c05e764f724-24x24.svg?accountingTag=RB",
+       "dimensions": {
+        "width": 24,
+        "height": 24,
+        "aspectRatio": 1
+       },
+       "mimeType": "image/svg+xml"
+      }
+     }
+    },
+    {
+     "media": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/acc0e86f4347f8b728afc9914f0bc76780804cfd-1920x1080.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1920,
+       "height": 1080,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#332850",
+       "secondary": "#F9DCDF",
+       "label": "#110A27"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "imageMedia": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/acc0e86f4347f8b728afc9914f0bc76780804cfd-1920x1080.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1920,
+       "height": 1080,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#332850",
+       "secondary": "#F9DCDF",
+       "label": "#110A27"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "title": "Best-Ofs for the North American Championship",
+     "action": {
+      "type": "weblink",
+      "payload": {
+       "url": "/en-us/news/announcements/best-ofs-for-the-north-american-championship"
+      }
+     },
+     "analytics": {
+      "contentId": "e5edc3f5-6957-4fe9-a8da-a533252b65cd.en-us",
+      "contentLocale": "en-us",
+      "rev": "W76JuX4mzX5fRYenl5pFFt",
+      "publishDate": "2026-12-17T17:00:00.000Z"
+     },
+     "category": {
+      "machineName": "announcements",
+      "title": "Announcements"
+     },
+     "description": {
+      "type": "html",
+      "body": "Kennen comes out victorious in Las Vegas!"
+     },
+     "publishedAt": "2026-12-17T17:00:00.000Z",
+     "product": {
+      "title": "Riftbound",
+      "machineName": "riftbound",
+      "id": "product.riftbound.en-us",
+      "media": {
+       "type": "image",
+       "provider": "sanity",
+       "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/riotbar_live/4da88ec91ad2d6d108ce89a62dcd1c05e764f724-24x24.svg?accountingTag=RB",
+       "dimensions": {
+        "width": 24,
+        "height": 24,
+        "aspectRatio": 1
+       },
+       "mimeType": "image/svg+xml"
+      }
+     }
+    },
+    {
+     "media": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/107f6db3b6e4be9fbaeee114acaa24ad896ac416-1267x713.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1267,
+       "height": 713,
+       "aspectRatio": 1.7769985974754559
+      },
+      "colors": {
+       "primary": "#141C28",
+       "secondary": "#F9EBDC",
+       "label": "#000000"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "imageMedia": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/107f6db3b6e4be9fbaeee114acaa24ad896ac416-1267x713.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1267,
+       "height": 713,
+       "aspectRatio": 1.7769985974754559
+      },
+      "colors": {
+       "primary": "#141C28",
+       "secondary": "#F9EBDC",
+       "label": "#000000"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "title": "January Merch Store Update",
+     "action": {
+      "type": "weblink",
+      "payload": {
+       "url": "/en-us/news/announcements/january-merch-store-update"
+      }
+     },
+     "analytics": {
+      "contentId": "418cff0b-34fe-4c97-abbc-23db9d3e6e02.en-us",
+      "contentLocale": "en-us",
+      "rev": "D4B5a7gK3EvR3EmWNrdcD1",
+      "publishDate": "2026-12-14T17:00:00.000Z"
+     },
+     "category": {
+      "machineName": "announcements",
+      "title": "Announcements"
+     },
+     "description": {
+      "type": "html",
+      "body": "Let’s talk about Legacy’s drawing"
+     },
+     "publishedAt": "2026-12-14T17:00:00.000Z",
+     "product": {
+      "title": "Riftbound",
+      "machineName": "riftbound",
+      "id": "product.riftbound.en-us",
+      "media": {
+       "type": "image",
+       "provider": "sanity",
+       "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/riotbar_live/4da88ec91ad2d6d108ce89a62dcd1c05e764f724-24x24.svg?accountingTag=RB",
+       "dimensions": {
+        "width": 24,
+        "height": 24,
+        "aspectRatio": 1
+       },
+       "mimeType": "image/svg+xml"
+      }
+     }
+    },
+    {
+     "media": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/c0bbde3a4c8fe3a31d62fd132865ce3d2136f6f3-1920x1080.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1920,
+       "height": 1080,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#101320",
+       "secondary": "#DCF0F9",
+       "label": "#000000"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "imageMedia": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/c0bbde3a4c8fe3a31d62fd132865ce3d2136f6f3-1920x1080.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1920,
+       "height": 1080,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#101320",
+       "secondary": "#DCF0F9",
+       "label": "#000000"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "title": "Convergence Fest Side Events and The Encore Details!",
+     "action": {
+      "type": "weblink",
+      "payload": {
+       "url": "http://teamfighttactics.leagueoflegends.com/en-us/news/community/convergence-fest-side-events-and-the-encore-details",
+       "isExternal": true
+      }
+     },
+     "analytics": {
+      "contentId": "b347bf16-ac0a-45a1-b982-c4b1bd937e90.en-us",
+      "contentLocale": "en-us",
+      "rev": "ZkOiR7WRUYpDVtUNIielBB",
+      "publishDate": "2026-11-17T15:00:00.000Z"
+     },
+     "category": {
+      "machineName": "announcements",
+      "title": "Announcements"
+     },
+     "description": {
+      "type": "html",
+      "body": "Take a peek at the weekend’s prismatically radiant lineup."
+     },
+     "publishedAt": "2026-11-17T15:00:00.000Z",
+     "promoCardSize": "small",
+     "product": {
+      "title": "Riftbound",
+      "machineName": "riftbound",
+      "id": "product.riftbound.en-us",
+      "media": {
+       "type": "image",
+       "provider": "sanity",
+       "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/riotbar_live/4da88ec91ad2d6d108ce89a62dcd1c05e764f724-24x24.svg?accountingTag=RB",
+       "dimensions": {
+        "width": 24,
+        "height": 24,
+        "aspectRatio": 1
+       },
+       "mimeType": "image/svg+xml"
+      }
+     }
+    },
+    {
+     "media": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/e5110a21f3633ca90a4a132ac3332230df5d18d0-2500x1407.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 2500,
+       "height": 1407,
+       "aspectRatio": 1.7768301350390903
+      },
+      "colors": {
+       "primary": "#29254A",
+       "secondary": "#F9F7DC",
+       "label": "#0A0820"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "imageMedia": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/e5110a21f3633ca90a4a132ac3332230df5d18d0-2500x1407.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 2500,
+       "height": 1407,
+       "aspectRatio": 1.7768301350390903
+      },
+      "colors": {
+       "primary": "#29254A",
+       "secondary": "#F9F7DC",
+       "label": "#0A0820"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "title": "Celebrate Convergence Fest at Your Local Game Store!",
+     "action": {
+      "type": "weblink",
+      "payload": {
+       "url": "/en-us/news/announcements/celebrate-convergence-fest-at-american-game-stores"
+      }
+     },
+     "analytics": {
+      "contentId": "e9fbf6db-8d61-414c-8f43-583daf0e321f.en-us",
+      "contentLocale": "en-us",
+      "rev": "5rcjy3pApxh1q5i6fAxRQI",
+      "publishDate": "2026-11-16T17:00:00.000Z"
+     },
+     "category": {
+      "machineName": "announcements",
+      "title": "Announcements"
+     },
+     "description": {
+      "type": "html",
+      "body": "Learn how players across the US can receive an exclusive Ionic Spark battlefield promo!"
+     },
+     "publishedAt": "2026-11-16T17:00:00.000Z",
+     "promoCardSize": "small",
+     "product": {
+      "title": "Riftbound",
+      "machineName": "riftbound",
+      "id": "product.riftbound.en-us",
+      "media": {
+       "type": "image",
+       "provider": "sanity",
+       "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/riotbar_live/4da88ec91ad2d6d108ce89a62dcd1c05e764f724-24x24.svg?accountingTag=RB",
+       "dimensions": {
+        "width": 24,
+        "height": 24,
+        "aspectRatio": 1
+       },
+       "mimeType": "image/svg+xml"
+      }
+     }
+    },
+    {
+     "media": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/040df0f1115ed94d03e2b4b4ad1ac4b521b3fcda-1920x1080.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1920,
+       "height": 1080,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#354221",
+       "secondary": "#F7F9DC",
+       "label": "#0F1606"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "imageMedia": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/040df0f1115ed94d03e2b4b4ad1ac4b521b3fcda-1920x1080.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1920,
+       "height": 1080,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#354221",
+       "secondary": "#F7F9DC",
+       "label": "#0F1606"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "title": "Radiance Ban List Updates (Effective November 23, 2026)",
+     "action": {
+      "type": "weblink",
+      "payload": {
+       "url": "/en-us/news/announcements/radiance-ban-list-updates-effective-november-23-2026"
+      }
+     },
+     "analytics": {
+      "contentId": "46d1ee50-f451-4d21-9d07-ff658fae9d0b.en-us",
+      "contentLocale": "en-us",
+      "rev": "5q50x86CnJ0y6ua5eFt8Q2",
+      "publishDate": "2026-11-13T16:00:00.000Z"
+     },
+     "category": {
+      "machineName": "announcements",
+      "title": "Announcements"
+     },
+     "description": {
+      "type": "html",
+      "body": "We’re announcing the latest cards added to the Standard and Constructed 2v2 ban list."
+     },
+     "publishedAt": "2026-11-13T16:00:00.000Z",
+     "promoCardSize": "small",
+     "product": {
+      "title": "Riftbound",
+      "machineName": "riftbound",
+      "id": "product.riftbound.en-us",
+      "media": {
+       "type": "image",
+       "provider": "sanity",
+       "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/riotbar_live/4da88ec91ad2d6d108ce89a62dcd1c05e764f724-24x24.svg?accountingTag=RB",
+       "dimensions": {
+        "width": 24,
+        "height": 24,
+        "aspectRatio": 1
+       },
+       "mimeType": "image/svg+xml"
+      }
+     }
+    },
+    {
+     "media": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/consumer_products_live/794ab83f812aea708173d416f0fdc1628f4bd958-2560x1440.png?accountingTag=RB",
+      "dimensions": {
+       "width": 2560,
+       "height": 1440,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#0E0709",
+       "secondary": "#FFF8D6",
+       "label": "#000000"
+      },
+      "mimeType": "image/png"
+     },
+     "imageMedia": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/consumer_products_live/794ab83f812aea708173d416f0fdc1628f4bd958-2560x1440.png?accountingTag=RB",
+      "dimensions": {
+       "width": 2560,
+       "height": 1440,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#0E0709",
+       "secondary": "#FFF8D6",
+       "label": "#000000"
+      },
+      "mimeType": "image/png"
+     },
+     "title": "Riftbound T1 Player Bundle and Worlds 2026 Drawing",
+     "action": {
+      "type": "weblink",
+      "payload": {
+       "url": "/en-us/news/announcements/product-drawing-faq/"
+      }
+     },
+     "analytics": {
+      "contentId": "8497fcb2-ceb4-4826-be44-ce9619857a45.en-us",
+      "contentLocale": "en-us",
+      "rev": "AKnx5JyaEJm60DD8QkCh81",
+      "publishDate": "2026-11-06T17:00:00.000Z"
+     },
+     "category": {
+      "machineName": "announcements",
+      "title": "Announcements"
+     },
+     "description": {
+      "type": "html",
+      "body": "Get the details on the T1 2025 Worlds Champion Player Bundle and Worlds 2026 Edition drawing."
+     },
+     "publishedAt": "2026-11-06T17:00:00.000Z",
+     "promoCardSize": "medium",
+     "product": {
+      "title": "Riftbound",
+      "machineName": "riftbound",
+      "id": "product.riftbound.en-us",
+      "media": {
+       "type": "image",
+       "provider": "sanity",
+       "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/riotbar_live/4da88ec91ad2d6d108ce89a62dcd1c05e764f724-24x24.svg?accountingTag=RB",
+       "dimensions": {
+        "width": 24,
+        "height": 24,
+        "aspectRatio": 1
+       },
+       "mimeType": "image/svg+xml"
+      }
+     }
+    },
+    {
+     "media": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/d75786e267be51162766e6c8380ea6c37d041c26-1920x1080.png?accountingTag=RB",
+      "dimensions": {
+       "width": 1920,
+       "height": 1080,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#211310",
+       "secondary": "#FFE0D6",
+       "label": "#070707"
+      },
+      "mimeType": "image/png"
+     },
+     "imageMedia": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/d75786e267be51162766e6c8380ea6c37d041c26-1920x1080.png?accountingTag=RB",
+      "dimensions": {
+       "width": 1920,
+       "height": 1080,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#211310",
+       "secondary": "#FFE0D6",
+       "label": "#070707"
+      },
+      "mimeType": "image/png"
+     },
+     "title": "Riftbound x K/DA: Behind the Scenes with Fortiche",
+     "action": {
+      "type": "weblink",
+      "payload": {
+       "url": "https://youtu.be/egXq3n8UHfE",
+       "isExternal": true
+      }
+     },
+     "analytics": {
+      "contentId": "2ec4a4f4-1ca7-4a30-937e-9d1048e5733b.en-us",
+      "contentLocale": "en-us",
+      "rev": "6LbxA4c5p2VL183RwhSqcs",
+      "publishDate": "2026-10-27T16:15:00.000Z"
+     },
+     "category": {
+      "machineName": "announcements",
+      "title": "Announcements"
+     },
+     "description": {
+      "type": "html",
+      "body": "Here’s how Fortiche designed Evelynn for the Riftbound x K/DA Couture Collection. Drawing live now!"
+     },
+     "publishedAt": "2026-10-27T16:15:00.000Z",
+     "product": {
+      "title": "Riftbound",
+      "machineName": "riftbound",
+      "id": "product.riftbound.en-us",
+      "media": {
+       "type": "image",
+       "provider": "sanity",
+       "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/riotbar_live/4da88ec91ad2d6d108ce89a62dcd1c05e764f724-24x24.svg?accountingTag=RB",
+       "dimensions": {
+        "width": 24,
+        "height": 24,
+        "aspectRatio": 1
+       },
+       "mimeType": "image/svg+xml"
+      }
+     }
+    },
+    {
+     "media": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/3dca0c33a0b7567ee83b4aa2b3a4d1175f68dda2-2880x1620.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 2880,
+       "height": 1620,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#070306",
+       "secondary": "#FFEAD6",
+       "label": "#000000"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "imageMedia": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/3dca0c33a0b7567ee83b4aa2b3a4d1175f68dda2-2880x1620.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 2880,
+       "height": 1620,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#070306",
+       "secondary": "#FFEAD6",
+       "label": "#000000"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "title": "Riftbound’s 2026 Drawings",
+     "action": {
+      "type": "weblink",
+      "payload": {
+       "url": "/en-us/news/announcements/riftbounds-2026-drawings"
+      }
+     },
+     "analytics": {
+      "contentId": "2c4ad6a6-a651-4c4b-a16b-2af14ba3244f.en-us",
+      "contentLocale": "en-us",
+      "rev": "1GJn7mOQ2hrxgpNWZvF5h6",
+      "publishDate": "2026-10-22T16:00:00.000Z"
+     },
+     "category": {
+      "machineName": "announcements",
+      "title": "Announcements"
+     },
+     "description": {
+      "type": "html",
+      "body": "Everything about the K/DA Collection, T1 Player Bundle, 2026 Worlds Bundle, and Gift of the Rift."
+     },
+     "publishedAt": "2026-10-22T16:00:00.000Z",
+     "product": {
+      "title": "Riftbound",
+      "machineName": "riftbound",
+      "id": "product.riftbound.en-us",
+      "media": {
+       "type": "image",
+       "provider": "sanity",
+       "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/riotbar_live/4da88ec91ad2d6d108ce89a62dcd1c05e764f724-24x24.svg?accountingTag=RB",
+       "dimensions": {
+        "width": 24,
+        "height": 24,
+        "aspectRatio": 1
+       },
+       "mimeType": "image/svg+xml"
+      }
+     }
+    }
+   ],
+   "type": "articleCardCarousel"
+  }
+ ],
+ "keys": [
+  "page",
+  "meta",
+  "environment",
+  "useLegacyBladeRenderer",
+  "showBladeDiagnostics",
+  "riotbarEnvironment",
+  "pollingIntervalMs",
+  "shouldRenderAvailability",
+  "datadogData",
+  "betaMetadata",
+  "pubHubSdkHost",
+  "vwoAccountId"
+ ],
+ "pageKeys": [
+  "id",
+  "translationId",
+  "locale",
+  "url",
+  "theme",
+  "blades",
+  "rsoModal",
+  "description",
+  "metaImage",
+  "analytics",
+  "favicon",
+  "displayedPublishDate",
+  "embargoDate",
+  "title",
+  "type",
+  "baseUrl",
+  "jsonLd",
+  "pcsUrl",
+  "mappersVersion",
+  "gtmContainerId",
+  "osanoPolicyId",
+  "warnings",
+  "hreflangs"
+ ],
+ "meta": {
+  "id": "46d1ee50-f451-4d21-9d07-ff658fae9d0b.en-us",
+  "translationId": "46d1ee50-f451-4d21-9d07-ff658fae9d0b_tm",
+  "locale": "en-us",
+  "url": "https://playriftbound.com/en-us/news/announcements/radiance-ban-list-updates-effective-november-23-2026/",
+  "theme": {
+   "id": "RiotProductRiftboundBaseChroma"
+  },
+  "rsoModal": {
+   "palette": "palette2",
+   "rsoModalTitle": "Get Set Up To Play",
+   "signupPrompt": "I don’t have a Riot Account",
+   "signupLink": {
+    "title": "Create One",
+    "action": {
+     "type": "weblink",
+     "requiresAuthentication": true,
+     "payload": {
+      "url": "https://playriftbound.com/"
+     }
+    }
+   },
+   "loginPrompt": "I have a Riot Account",
+   "loginLink": {
+    "title": "Sign In",
+    "action": {
+     "type": "weblink",
+     "requiresAuthentication": true,
+     "payload": {
+      "url": "https://playriftbound.com/"
+     }
+    }
+   },
+   "productAttribution": "riftbound"
+  },
+  "description": "We’re announcing the latest cards added to the Standard and Constructed 2v2 ban list.",
+  "metaImage": {
+   "type": "image",
+   "provider": "sanity",
+   "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/040df0f1115ed94d03e2b4b4ad1ac4b521b3fcda-1920x1080.jpg?accountingTag=RB",
+   "dimensions": {
+    "width": 1920,
+    "height": 1080,
+    "aspectRatio": 1.7777777777777777
+   },
+   "colors": {
+    "primary": "#354221",
+    "secondary": "#F7F9DC",
+    "label": "#0F1606"
+   },
+   "mimeType": "image/jpeg"
+  },
+  "analytics": {
+   "contentId": "46d1ee50-f451-4d21-9d07-ff658fae9d0b.en-us",
+   "contentLocale": "en-us",
+   "rev": "5q50x86CnJ0y6ua5eFt8Q2",
+   "publishDate": "2026-11-13T16:00:00.000Z"
+  },
+  "favicon": {
+   "icon": [
+    {
+     "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/content_organization/45270aab26c0d3f2f7377cba4147dd2ac01b473a-24x24.svg?accountingTag=RB",
+     "size": "any"
+    }
+   ]
+  },
+  "displayedPublishDate": "2026-11-13T16:00:00.000Z",
+  "embargoDate": "2026-11-13T16:00:00.000Z",
+  "title": "Radiance Ban List Updates (Effective November 23, 2026)",
+  "type": "article",
+  "baseUrl": "https://playriftbound.com",
+  "jsonLd": {
+   "@context": "https://schema.org",
+   "@graph": [
+    {
+     "@type": "Organization",
+     "@id": "https://www.riotgames.com/#organization",
+     "name": "Riot Games",
+     "url": "https://www.riotgames.com",
+     "logo": {
+      "@type": "ImageObject",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/content_organization/45270aab26c0d3f2f7377cba4147dd2ac01b473a-24x24.svg?accountingTag=RB"
+     }
+    },
+    {
+     "@type": "WebSite",
+     "@id": "https://playriftbound.com/#website",
+     "name": "Riftbound",
+     "url": "https://playriftbound.com",
+     "publisher": {
+      "@id": "https://www.riotgames.com/#organization"
+     }
+    },
+    {
+     "@type": "WebPage",
+     "@id": "https://playriftbound.com/en-us/news/announcements/radiance-ban-list-updates-effective-november-23-2026#webpage",
+     "name": "Radiance Ban List Updates (Effective November 23, 2026)",
+     "url": "https://playriftbound.com/en-us/news/announcements/radiance-ban-list-updates-effective-november-23-2026",
+     "inLanguage": "en-us",
+     "isPartOf": {
+      "@id": "https://playriftbound.com/#website"
+     },
+     "publisher": {
+      "@id": "https://www.riotgames.com/#organization"
+     },
+     "description": "We’re announcing the latest cards added to the Standard and Constructed 2v2 ban list.",
+     "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/040df0f1115ed94d03e2b4b4ad1ac4b521b3fcda-1920x1080.jpg?accountingTag=RB&w=1200&h=630&fm=webp&fit=crop&crop=center",
+     "datePublished": "2026-11-13T16:00:00.000Z"
+    },
+    {
+     "@type": "BreadcrumbList",
+     "itemListElement": [
+      {
+       "@type": "ListItem",
+       "position": 1,
+       "name": "Riftbound",
+       "item": "https://playriftbound.com"
+      },
+      {
+       "@type": "ListItem",
+       "position": 2,
+       "name": "Radiance Ban List Updates (Effective November 23, 2026)",
+       "item": "https://playriftbound.com/en-us/news/announcements/radiance-ban-list-updates-effective-november-23-2026"
+      }
+     ]
+    },
+    {
+     "@type": "NewsArticle",
+     "@id": "https://playriftbound.com/en-us/news/announcements/radiance-ban-list-updates-effective-november-23-2026#newsarticle",
+     "headline": "Radiance Ban List Updates (Effective November 23, 2026)",
+     "inLanguage": "en-us",
+     "mainEntityOfPage": {
+      "@id": "https://playriftbound.com/en-us/news/announcements/radiance-ban-list-updates-effective-november-23-2026#webpage"
+     },
+     "author": [
+      {
+       "@type": "Organization",
+       "@id": "https://www.riotgames.com/#organization"
+      }
+     ],
+     "publisher": {
+      "@id": "https://www.riotgames.com/#organization"
+     },
+     "description": "We’re announcing the latest cards added to the Standard and Constructed 2v2 ban list.",
+     "image": [
+      "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/040df0f1115ed94d03e2b4b4ad1ac4b521b3fcda-1920x1080.jpg?accountingTag=RB&w=1200&h=630&fm=webp&fit=crop&crop=center"
+     ],
+     "datePublished": "2026-11-13T16:00:00.000Z",
+     "dateModified": "2026-11-13T16:00:00.000Z",
+     "articleSection": "Announcements"
+    }
+   ]
+  },
+  "pcsUrl": "https://content.publishing.riotgames.com/publishing-content/v2.0/build/channel/riftbound_website/page/%2Fnews%2Fannouncements%2Fradiance-ban-list-updates-effective-november-23-2026%2F?locale=en-us",
+  "mappersVersion": "v1.4.0",
+  "gtmContainerId": "GTM-P3P34PVQ",
+  "osanoPolicyId": "c84de61e-21d7-4a4a-9591-3d3a28fb5b1d",
+  "warnings": [
+   "No hreflangs found in response, adding shim using locales."
+  ],
+  "hreflangs": [
+   {
+    "locale": "en-us",
+    "url": "https://playriftbound.com/en-us/news/announcements/radiance-ban-list-updates-effective-november-23-2026/"
+   },
+   {
+    "locale": "es-es",
+    "url": "https://playriftbound.com/es-es/news/announcements/radiance-ban-list-updates-effective-november-23-2026/"
+   },
+   {
+    "locale": "de-de",
+    "url": "https://playriftbound.com/de-de/news/announcements/radiance-ban-list-updates-effective-november-23-2026/"
+   },
+   {
+    "locale": "fr-fr",
+    "url": "https://playriftbound.com/fr-fr/news/announcements/radiance-ban-list-updates-effective-november-23-2026/"
+   },
+   {
+    "locale": "it-it",
+    "url": "https://playriftbound.com/it-it/news/announcements/radiance-ban-list-updates-effective-november-23-2026/"
+   },
+   {
+    "locale": "ja-jp",
+    "url": "https://playriftbound.com/ja-jp/news/announcements/radiance-ban-list-updates-effective-november-23-2026/"
+   },
+   {
+    "locale": "ko-kr",
+    "url": "https://playriftbound.com/ko-kr/news/announcements/radiance-ban-list-updates-effective-november-23-2026/"
+   },
+   {
+    "locale": "zh-cn",
+    "url": "https://playriftbound.com/zh-cn/news/announcements/radiance-ban-list-updates-effective-november-23-2026/"
+   },
+   {
+    "locale": "zh-tw",
+    "url": "https://playriftbound.com/zh-tw/news/announcements/radiance-ban-list-updates-effective-november-23-2026/"
+   }
+  ]
+ }
+}

@@ -1,0 +1,2497 @@
+{
+ "blades": [
+  {
+   "productId": "rb",
+   "rsoModal": {
+    "palette": "palette2",
+    "rsoModalTitle": "Get Set Up To Play",
+    "signupPrompt": "I don’t have a Riot Account",
+    "signupLink": {
+     "title": "Create One",
+     "action": {
+      "type": "weblink",
+      "requiresAuthentication": true,
+      "payload": {
+       "url": "https://playriftbound.com/"
+      }
+     }
+    },
+    "loginPrompt": "I have a Riot Account",
+    "loginLink": {
+     "title": "Sign In",
+     "action": {
+      "type": "weblink",
+      "requiresAuthentication": true,
+      "payload": {
+       "url": "https://playriftbound.com/"
+      }
+     }
+    },
+    "productAttribution": "riftbound"
+   },
+   "type": "riotbar"
+  },
+  {
+   "palette": "palette2",
+   "header": {
+    "title": "News"
+   },
+   "type": "textMasthead"
+  },
+  {
+   "layout": "2up",
+   "fragmentId": "news",
+   "palette": "palette1",
+   "items": [
+    {
+     "media": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/764e2893755989d8e984f1e330cfdf0f4c9e0b82-1920x1080.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1920,
+       "height": 1080,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#264B3D",
+       "secondary": "#F9EFDC",
+       "label": "#082118"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "imageMedia": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/764e2893755989d8e984f1e330cfdf0f4c9e0b82-1920x1080.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1920,
+       "height": 1080,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#264B3D",
+       "secondary": "#F9EFDC",
+       "label": "#082118"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "title": "Legacy Preview Season",
+     "action": {
+      "type": "weblink",
+      "payload": {
+       "url": "/en-us/news/announcements/legacy-preview-season"
+      }
+     },
+     "analytics": {
+      "contentId": "53fe46e8-d587-4f95-bc69-0f314c2482b5.en-us",
+      "contentLocale": "en-us",
+      "rev": "IJhiLH4D3Qr6jjmolTFrhJ",
+      "publishDate": "2026-12-18T17:00:00.000Z",
+      "placementSourcing": "listed"
+     },
+     "category": {
+      "machineName": "announcements",
+      "title": "Announcements"
+     },
+     "description": {
+      "type": "html",
+      "body": "Previews kick off December 13 at Convergence Fest, then in full swing on January 4."
+     },
+     "publishedAt": "2026-12-18T17:00:00.000Z",
+     "product": {
+      "title": "Riftbound",
+      "machineName": "riftbound",
+      "id": "product.riftbound.en-us",
+      "media": {
+       "type": "image",
+       "provider": "sanity",
+       "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/riotbar_live/4da88ec91ad2d6d108ce89a62dcd1c05e764f724-24x24.svg?accountingTag=RB",
+       "dimensions": {
+        "width": 24,
+        "height": 24,
+        "aspectRatio": 1
+       },
+       "mimeType": "image/svg+xml"
+      }
+     }
+    },
+    {
+     "media": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/acc0e86f4347f8b728afc9914f0bc76780804cfd-1920x1080.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1920,
+       "height": 1080,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#332850",
+       "secondary": "#F9DCDF",
+       "label": "#110A27"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "imageMedia": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/acc0e86f4347f8b728afc9914f0bc76780804cfd-1920x1080.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1920,
+       "height": 1080,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#332850",
+       "secondary": "#F9DCDF",
+       "label": "#110A27"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "title": "Best-Ofs for the North American Championship",
+     "action": {
+      "type": "weblink",
+      "payload": {
+       "url": "/en-us/news/announcements/best-ofs-for-the-north-american-championship"
+      }
+     },
+     "analytics": {
+      "contentId": "e5edc3f5-6957-4fe9-a8da-a533252b65cd.en-us",
+      "contentLocale": "en-us",
+      "rev": "W76JuX4mzX5fRYenl5pFFt",
+      "publishDate": "2026-12-17T17:00:00.000Z",
+      "placementSourcing": "listed"
+     },
+     "category": {
+      "machineName": "announcements",
+      "title": "Announcements"
+     },
+     "description": {
+      "type": "html",
+      "body": "Kennen comes out victorious in Las Vegas!"
+     },
+     "publishedAt": "2026-12-17T17:00:00.000Z",
+     "product": {
+      "title": "Riftbound",
+      "machineName": "riftbound",
+      "id": "product.riftbound.en-us",
+      "media": {
+       "type": "image",
+       "provider": "sanity",
+       "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/riotbar_live/4da88ec91ad2d6d108ce89a62dcd1c05e764f724-24x24.svg?accountingTag=RB",
+       "dimensions": {
+        "width": 24,
+        "height": 24,
+        "aspectRatio": 1
+       },
+       "mimeType": "image/svg+xml"
+      }
+     }
+    },
+    {
+     "media": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/107f6db3b6e4be9fbaeee114acaa24ad896ac416-1267x713.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1267,
+       "height": 713,
+       "aspectRatio": 1.7769985974754559
+      },
+      "colors": {
+       "primary": "#141C28",
+       "secondary": "#F9EBDC",
+       "label": "#000000"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "imageMedia": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/107f6db3b6e4be9fbaeee114acaa24ad896ac416-1267x713.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1267,
+       "height": 713,
+       "aspectRatio": 1.7769985974754559
+      },
+      "colors": {
+       "primary": "#141C28",
+       "secondary": "#F9EBDC",
+       "label": "#000000"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "title": "January Merch Store Update",
+     "action": {
+      "type": "weblink",
+      "payload": {
+       "url": "/en-us/news/announcements/january-merch-store-update"
+      }
+     },
+     "analytics": {
+      "contentId": "418cff0b-34fe-4c97-abbc-23db9d3e6e02.en-us",
+      "contentLocale": "en-us",
+      "rev": "D4B5a7gK3EvR3EmWNrdcD1",
+      "publishDate": "2026-12-14T17:00:00.000Z",
+      "placementSourcing": "listed"
+     },
+     "category": {
+      "machineName": "announcements",
+      "title": "Announcements"
+     },
+     "description": {
+      "type": "html",
+      "body": "Let’s talk about Legacy’s drawing"
+     },
+     "publishedAt": "2026-12-14T17:00:00.000Z",
+     "product": {
+      "title": "Riftbound",
+      "machineName": "riftbound",
+      "id": "product.riftbound.en-us",
+      "media": {
+       "type": "image",
+       "provider": "sanity",
+       "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/riotbar_live/4da88ec91ad2d6d108ce89a62dcd1c05e764f724-24x24.svg?accountingTag=RB",
+       "dimensions": {
+        "width": 24,
+        "height": 24,
+        "aspectRatio": 1
+       },
+       "mimeType": "image/svg+xml"
+      }
+     }
+    },
+    {
+     "media": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/410ded867cac2494179866e7ace1c47cb9f8b447-1920x1080.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1920,
+       "height": 1080,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#2D1627",
+       "secondary": "#F9DCEE",
+       "label": "#000000"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "imageMedia": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/410ded867cac2494179866e7ace1c47cb9f8b447-1920x1080.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1920,
+       "height": 1080,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#2D1627",
+       "secondary": "#F9DCEE",
+       "label": "#000000"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "title": "Convergence Fest: Everything You Need to Know",
+     "action": {
+      "type": "weblink",
+      "payload": {
+       "url": "https://teamfighttactics.leagueoflegends.com/en-us/news/esports/convergence-fest-everything-you-need-to-know",
+       "isExternal": true
+      }
+     },
+     "analytics": {
+      "contentId": "bd412256-cdd1-43e0-a505-36fafadb4b1c.en-us",
+      "contentLocale": "en-us",
+      "rev": "t0yGM0Mace9wRIB3bUhbBB",
+      "publishDate": "2026-12-03T16:00:00.000Z",
+      "placementSourcing": "listed"
+     },
+     "category": {
+      "machineName": "organized_play",
+      "title": "Organized Play"
+     },
+     "description": {
+      "type": "html",
+      "body": "Event Programming, How to Watch, Artist Alley, Drops, and More!"
+     },
+     "publishedAt": "2026-12-03T16:00:00.000Z",
+     "product": {
+      "title": "Riftbound",
+      "machineName": "riftbound",
+      "id": "product.riftbound.en-us",
+      "media": {
+       "type": "image",
+       "provider": "sanity",
+       "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/riotbar_live/4da88ec91ad2d6d108ce89a62dcd1c05e764f724-24x24.svg?accountingTag=RB",
+       "dimensions": {
+        "width": 24,
+        "height": 24,
+        "aspectRatio": 1
+       },
+       "mimeType": "image/svg+xml"
+      }
+     }
+    },
+    {
+     "media": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/09258bd1c9c66f64b19debd3a5a9774c0c232fb6-1920x1080.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1920,
+       "height": 1080,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#36261B",
+       "secondary": "#F9F6DC",
+       "label": "#080402"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "imageMedia": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/09258bd1c9c66f64b19debd3a5a9774c0c232fb6-1920x1080.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1920,
+       "height": 1080,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#36261B",
+       "secondary": "#F9F6DC",
+       "label": "#080402"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "title": "Regional Championship NA Rules Update",
+     "action": {
+      "type": "weblink",
+      "payload": {
+       "url": "/en-us/news/organizedplay/regional-championship-na-rules-update"
+      }
+     },
+     "analytics": {
+      "contentId": "f47d6b7d-11fb-4292-b373-13c5fa46475a.en-us",
+      "contentLocale": "en-us",
+      "rev": "hyh8BhWwNlFZ3H9T1kAaIu",
+      "publishDate": "2026-11-23T17:00:00.000Z",
+      "placementSourcing": "listed"
+     },
+     "category": {
+      "machineName": "organized_play",
+      "title": "Organized Play"
+     },
+     "description": {
+      "type": "html",
+      "body": "Small update on competitive rules for the NA Regional Championship."
+     },
+     "publishedAt": "2026-11-23T17:00:00.000Z",
+     "product": {
+      "title": "Riftbound",
+      "machineName": "riftbound",
+      "id": "product.riftbound.en-us",
+      "media": {
+       "type": "image",
+       "provider": "sanity",
+       "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/riotbar_live/4da88ec91ad2d6d108ce89a62dcd1c05e764f724-24x24.svg?accountingTag=RB",
+       "dimensions": {
+        "width": 24,
+        "height": 24,
+        "aspectRatio": 1
+       },
+       "mimeType": "image/svg+xml"
+      }
+     }
+    },
+    {
+     "media": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/c0bbde3a4c8fe3a31d62fd132865ce3d2136f6f3-1920x1080.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1920,
+       "height": 1080,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#101320",
+       "secondary": "#DCF0F9",
+       "label": "#000000"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "imageMedia": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/c0bbde3a4c8fe3a31d62fd132865ce3d2136f6f3-1920x1080.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1920,
+       "height": 1080,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#101320",
+       "secondary": "#DCF0F9",
+       "label": "#000000"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "title": "Convergence Fest Side Events and The Encore Details!",
+     "action": {
+      "type": "weblink",
+      "payload": {
+       "url": "http://teamfighttactics.leagueoflegends.com/en-us/news/community/convergence-fest-side-events-and-the-encore-details",
+       "isExternal": true
+      }
+     },
+     "analytics": {
+      "contentId": "b347bf16-ac0a-45a1-b982-c4b1bd937e90.en-us",
+      "contentLocale": "en-us",
+      "rev": "ZkOiR7WRUYpDVtUNIielBB",
+      "publishDate": "2026-11-17T15:00:00.000Z",
+      "placementSourcing": "listed"
+     },
+     "category": {
+      "machineName": "announcements",
+      "title": "Announcements"
+     },
+     "description": {
+      "type": "html",
+      "body": "Take a peek at the weekend’s prismatically radiant lineup."
+     },
+     "publishedAt": "2026-11-17T15:00:00.000Z",
+     "promoCardSize": "small",
+     "product": {
+      "title": "Riftbound",
+      "machineName": "riftbound",
+      "id": "product.riftbound.en-us",
+      "media": {
+       "type": "image",
+       "provider": "sanity",
+       "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/riotbar_live/4da88ec91ad2d6d108ce89a62dcd1c05e764f724-24x24.svg?accountingTag=RB",
+       "dimensions": {
+        "width": 24,
+        "height": 24,
+        "aspectRatio": 1
+       },
+       "mimeType": "image/svg+xml"
+      }
+     }
+    },
+    {
+     "media": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/e5110a21f3633ca90a4a132ac3332230df5d18d0-2500x1407.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 2500,
+       "height": 1407,
+       "aspectRatio": 1.7768301350390903
+      },
+      "colors": {
+       "primary": "#29254A",
+       "secondary": "#F9F7DC",
+       "label": "#0A0820"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "imageMedia": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/e5110a21f3633ca90a4a132ac3332230df5d18d0-2500x1407.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 2500,
+       "height": 1407,
+       "aspectRatio": 1.7768301350390903
+      },
+      "colors": {
+       "primary": "#29254A",
+       "secondary": "#F9F7DC",
+       "label": "#0A0820"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "title": "Celebrate Convergence Fest at Your Local Game Store!",
+     "action": {
+      "type": "weblink",
+      "payload": {
+       "url": "/en-us/news/announcements/celebrate-convergence-fest-at-american-game-stores"
+      }
+     },
+     "analytics": {
+      "contentId": "e9fbf6db-8d61-414c-8f43-583daf0e321f.en-us",
+      "contentLocale": "en-us",
+      "rev": "5rcjy3pApxh1q5i6fAxRQI",
+      "publishDate": "2026-11-16T17:00:00.000Z",
+      "placementSourcing": "listed"
+     },
+     "category": {
+      "machineName": "announcements",
+      "title": "Announcements"
+     },
+     "description": {
+      "type": "html",
+      "body": "Learn how players across the US can receive an exclusive Ionic Spark battlefield promo!"
+     },
+     "publishedAt": "2026-11-16T17:00:00.000Z",
+     "promoCardSize": "small",
+     "product": {
+      "title": "Riftbound",
+      "machineName": "riftbound",
+      "id": "product.riftbound.en-us",
+      "media": {
+       "type": "image",
+       "provider": "sanity",
+       "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/riotbar_live/4da88ec91ad2d6d108ce89a62dcd1c05e764f724-24x24.svg?accountingTag=RB",
+       "dimensions": {
+        "width": 24,
+        "height": 24,
+        "aspectRatio": 1
+       },
+       "mimeType": "image/svg+xml"
+      }
+     }
+    },
+    {
+     "media": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/040df0f1115ed94d03e2b4b4ad1ac4b521b3fcda-1920x1080.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1920,
+       "height": 1080,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#354221",
+       "secondary": "#F7F9DC",
+       "label": "#0F1606"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "imageMedia": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/040df0f1115ed94d03e2b4b4ad1ac4b521b3fcda-1920x1080.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1920,
+       "height": 1080,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#354221",
+       "secondary": "#F7F9DC",
+       "label": "#0F1606"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "title": "Radiance Ban List Updates (Effective November 23, 2026)",
+     "action": {
+      "type": "weblink",
+      "payload": {
+       "url": "/en-us/news/announcements/radiance-ban-list-updates-effective-november-23-2026"
+      }
+     },
+     "analytics": {
+      "contentId": "46d1ee50-f451-4d21-9d07-ff658fae9d0b.en-us",
+      "contentLocale": "en-us",
+      "rev": "5q50x86CnJ0y6ua5eFt8Q2",
+      "publishDate": "2026-11-13T16:00:00.000Z",
+      "placementSourcing": "listed"
+     },
+     "category": {
+      "machineName": "announcements",
+      "title": "Announcements"
+     },
+     "description": {
+      "type": "html",
+      "body": "We’re announcing the latest cards added to the Standard and Constructed 2v2 ban list."
+     },
+     "publishedAt": "2026-11-13T16:00:00.000Z",
+     "promoCardSize": "small",
+     "product": {
+      "title": "Riftbound",
+      "machineName": "riftbound",
+      "id": "product.riftbound.en-us",
+      "media": {
+       "type": "image",
+       "provider": "sanity",
+       "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/riotbar_live/4da88ec91ad2d6d108ce89a62dcd1c05e764f724-24x24.svg?accountingTag=RB",
+       "dimensions": {
+        "width": 24,
+        "height": 24,
+        "aspectRatio": 1
+       },
+       "mimeType": "image/svg+xml"
+      }
+     }
+    },
+    {
+     "media": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/8147f3cdb9a4737966b8741771c986ecfad95791-1920x1080.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1920,
+       "height": 1080,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#324C63",
+       "secondary": "#DCE9F9",
+       "label": "#0F283E"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "imageMedia": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/8147f3cdb9a4737966b8741771c986ecfad95791-1920x1080.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1920,
+       "height": 1080,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#324C63",
+       "secondary": "#DCE9F9",
+       "label": "#0F283E"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "title": "Best Ofs for the European Championship",
+     "action": {
+      "type": "weblink",
+      "payload": {
+       "url": "/en-us/news/organizedplay/best-ofs-for-the-european-championship"
+      }
+     },
+     "analytics": {
+      "contentId": "47a31564-a4cc-420a-8a9b-045ed218155d.en-us",
+      "contentLocale": "en-us",
+      "rev": "r1icuXcQCf042lfGqjiJCy",
+      "publishDate": "2026-11-11T17:00:00.000Z",
+      "placementSourcing": "listed"
+     },
+     "category": {
+      "machineName": "organized_play",
+      "title": "Organized Play"
+     },
+     "description": {
+      "type": "html",
+      "body": "Here are the Best-Of decks coming out of Stuttgart."
+     },
+     "publishedAt": "2026-11-11T17:00:00.000Z",
+     "product": {
+      "title": "Riftbound",
+      "machineName": "riftbound",
+      "id": "product.riftbound.en-us",
+      "media": {
+       "type": "image",
+       "provider": "sanity",
+       "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/riotbar_live/4da88ec91ad2d6d108ce89a62dcd1c05e764f724-24x24.svg?accountingTag=RB",
+       "dimensions": {
+        "width": 24,
+        "height": 24,
+        "aspectRatio": 1
+       },
+       "mimeType": "image/svg+xml"
+      }
+     }
+    },
+    {
+     "media": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/consumer_products_live/794ab83f812aea708173d416f0fdc1628f4bd958-2560x1440.png?accountingTag=RB",
+      "dimensions": {
+       "width": 2560,
+       "height": 1440,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#0E0709",
+       "secondary": "#FFF8D6",
+       "label": "#000000"
+      },
+      "mimeType": "image/png"
+     },
+     "imageMedia": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/consumer_products_live/794ab83f812aea708173d416f0fdc1628f4bd958-2560x1440.png?accountingTag=RB",
+      "dimensions": {
+       "width": 2560,
+       "height": 1440,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#0E0709",
+       "secondary": "#FFF8D6",
+       "label": "#000000"
+      },
+      "mimeType": "image/png"
+     },
+     "title": "Riftbound T1 Player Bundle and Worlds 2026 Drawing",
+     "action": {
+      "type": "weblink",
+      "payload": {
+       "url": "/en-us/news/announcements/product-drawing-faq/"
+      }
+     },
+     "analytics": {
+      "contentId": "8497fcb2-ceb4-4826-be44-ce9619857a45.en-us",
+      "contentLocale": "en-us",
+      "rev": "AKnx5JyaEJm60DD8QkCh81",
+      "publishDate": "2026-11-06T17:00:00.000Z",
+      "placementSourcing": "listed"
+     },
+     "category": {
+      "machineName": "announcements",
+      "title": "Announcements"
+     },
+     "description": {
+      "type": "html",
+      "body": "Get the details on the T1 2025 Worlds Champion Player Bundle and Worlds 2026 Edition drawing."
+     },
+     "publishedAt": "2026-11-06T17:00:00.000Z",
+     "promoCardSize": "medium",
+     "product": {
+      "title": "Riftbound",
+      "machineName": "riftbound",
+      "id": "product.riftbound.en-us",
+      "media": {
+       "type": "image",
+       "provider": "sanity",
+       "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/riotbar_live/4da88ec91ad2d6d108ce89a62dcd1c05e764f724-24x24.svg?accountingTag=RB",
+       "dimensions": {
+        "width": 24,
+        "height": 24,
+        "aspectRatio": 1
+       },
+       "mimeType": "image/svg+xml"
+      }
+     }
+    },
+    {
+     "media": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/1fadd760f522f5052ee25ef991f49fc96b5f3217-1920x1080.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1920,
+       "height": 1080,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#B88665",
+       "secondary": "#33292A",
+       "label": "#3B2B20"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "imageMedia": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/1fadd760f522f5052ee25ef991f49fc96b5f3217-1920x1080.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1920,
+       "height": 1080,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#B88665",
+       "secondary": "#33292A",
+       "label": "#3B2B20"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "title": "Riftbound World Showcase",
+     "action": {
+      "type": "weblink",
+      "payload": {
+       "url": "/en-us/news/organizedplay/riftbound-world-showcase"
+      }
+     },
+     "analytics": {
+      "contentId": "e6b382f1-0928-4c67-96c8-91ef7d5d305a.en-us",
+      "contentLocale": "en-us",
+      "rev": "T1NdwHz1DYVrbtbmQqqAc1",
+      "publishDate": "2026-11-05T17:00:00.000Z",
+      "placementSourcing": "listed"
+     },
+     "category": {
+      "machineName": "organized_play",
+      "title": "Organized Play"
+     },
+     "description": {
+      "type": "html",
+      "body": "We’re announcing the format and prizing for the Riftbound World Showcase."
+     },
+     "publishedAt": "2026-11-05T17:00:00.000Z",
+     "product": {
+      "title": "Riftbound",
+      "machineName": "riftbound",
+      "id": "product.riftbound.en-us",
+      "media": {
+       "type": "image",
+       "provider": "sanity",
+       "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/riotbar_live/4da88ec91ad2d6d108ce89a62dcd1c05e764f724-24x24.svg?accountingTag=RB",
+       "dimensions": {
+        "width": 24,
+        "height": 24,
+        "aspectRatio": 1
+       },
+       "mimeType": "image/svg+xml"
+      }
+     }
+    },
+    {
+     "media": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/d75786e267be51162766e6c8380ea6c37d041c26-1920x1080.png?accountingTag=RB",
+      "dimensions": {
+       "width": 1920,
+       "height": 1080,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#211310",
+       "secondary": "#FFE0D6",
+       "label": "#070707"
+      },
+      "mimeType": "image/png"
+     },
+     "imageMedia": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/d75786e267be51162766e6c8380ea6c37d041c26-1920x1080.png?accountingTag=RB",
+      "dimensions": {
+       "width": 1920,
+       "height": 1080,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#211310",
+       "secondary": "#FFE0D6",
+       "label": "#070707"
+      },
+      "mimeType": "image/png"
+     },
+     "title": "Riftbound x K/DA: Behind the Scenes with Fortiche",
+     "action": {
+      "type": "weblink",
+      "payload": {
+       "url": "https://youtu.be/egXq3n8UHfE",
+       "isExternal": true
+      }
+     },
+     "analytics": {
+      "contentId": "2ec4a4f4-1ca7-4a30-937e-9d1048e5733b.en-us",
+      "contentLocale": "en-us",
+      "rev": "6LbxA4c5p2VL183RwhSqcs",
+      "publishDate": "2026-10-27T16:15:00.000Z",
+      "placementSourcing": "listed"
+     },
+     "category": {
+      "machineName": "announcements",
+      "title": "Announcements"
+     },
+     "description": {
+      "type": "html",
+      "body": "Here’s how Fortiche designed Evelynn for the Riftbound x K/DA Couture Collection. Drawing live now!"
+     },
+     "publishedAt": "2026-10-27T16:15:00.000Z",
+     "product": {
+      "title": "Riftbound",
+      "machineName": "riftbound",
+      "id": "product.riftbound.en-us",
+      "media": {
+       "type": "image",
+       "provider": "sanity",
+       "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/riotbar_live/4da88ec91ad2d6d108ce89a62dcd1c05e764f724-24x24.svg?accountingTag=RB",
+       "dimensions": {
+        "width": 24,
+        "height": 24,
+        "aspectRatio": 1
+       },
+       "mimeType": "image/svg+xml"
+      }
+     }
+    },
+    {
+     "media": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/d363cfb52a58a9dc3b8ee99ca5d083e289c853b5-1920x1080.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1920,
+       "height": 1080,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#17272E",
+       "secondary": "#F9EADC",
+       "label": "#000000"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "imageMedia": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/d363cfb52a58a9dc3b8ee99ca5d083e289c853b5-1920x1080.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1920,
+       "height": 1080,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#17272E",
+       "secondary": "#F9EADC",
+       "label": "#000000"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "title": "All Eyes on RC Europe",
+     "action": {
+      "type": "weblink",
+      "payload": {
+       "url": "/en-us/news/organizedplay/all-eyes-on-rc-europe"
+      }
+     },
+     "analytics": {
+      "contentId": "af10c27d-8a49-441b-853c-628da50f9c72.en-us",
+      "contentLocale": "en-us",
+      "rev": "pNjRlwpL36ngfYzMoL5tyd",
+      "publishDate": "2026-10-27T16:00:00.000Z",
+      "placementSourcing": "listed"
+     },
+     "category": {
+      "machineName": "organized_play",
+      "title": "Organized Play"
+     },
+     "description": {
+      "type": "html",
+      "body": "The best of Riftbound gather in Stuttgart, Germany!"
+     },
+     "publishedAt": "2026-10-27T16:00:00.000Z",
+     "product": {
+      "title": "Riftbound",
+      "machineName": "riftbound",
+      "id": "product.riftbound.en-us",
+      "media": {
+       "type": "image",
+       "provider": "sanity",
+       "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/riotbar_live/4da88ec91ad2d6d108ce89a62dcd1c05e764f724-24x24.svg?accountingTag=RB",
+       "dimensions": {
+        "width": 24,
+        "height": 24,
+        "aspectRatio": 1
+       },
+       "mimeType": "image/svg+xml"
+      }
+     }
+    },
+    {
+     "media": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/c9d8e61d4e03b044336bb3f14fad969f801de4a9-2496x1404.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 2496,
+       "height": 1404,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#2B1C39",
+       "secondary": "#DCE3F9",
+       "label": "#07030B"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "imageMedia": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/c9d8e61d4e03b044336bb3f14fad969f801de4a9-2496x1404.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 2496,
+       "height": 1404,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#2B1C39",
+       "secondary": "#DCE3F9",
+       "label": "#07030B"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "title": "Radiance Rules FAQ and Clarifications",
+     "action": {
+      "type": "weblink",
+      "payload": {
+       "url": "/en-us/news/organizedplay/radiance-rules-faq-and-clarifications"
+      }
+     },
+     "analytics": {
+      "contentId": "c4ae9d5a-9133-4b64-9266-7f80d73927ec.en-us",
+      "contentLocale": "en-us",
+      "rev": "6LbxA4c5p2VL183RwYVb7m",
+      "publishDate": "2026-10-26T16:00:00.000Z",
+      "placementSourcing": "listed"
+     },
+     "category": {
+      "machineName": "organized_play",
+      "title": "Organized Play"
+     },
+     "description": {
+      "type": "html",
+      "body": "Answers for some frequent questions about Radiance interactions."
+     },
+     "publishedAt": "2026-10-26T16:00:00.000Z",
+     "promoCardSize": "small",
+     "product": {
+      "title": "Riftbound",
+      "machineName": "riftbound",
+      "id": "product.riftbound.en-us",
+      "media": {
+       "type": "image",
+       "provider": "sanity",
+       "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/riotbar_live/4da88ec91ad2d6d108ce89a62dcd1c05e764f724-24x24.svg?accountingTag=RB",
+       "dimensions": {
+        "width": 24,
+        "height": 24,
+        "aspectRatio": 1
+       },
+       "mimeType": "image/svg+xml"
+      }
+     }
+    },
+    {
+     "media": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/f8f32b6066d80db7842a09d24b266ad062ca6f51-1920x1080.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1920,
+       "height": 1080,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#B87941",
+       "secondary": "#332E29",
+       "label": "#2C2118"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "imageMedia": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/f8f32b6066d80db7842a09d24b266ad062ca6f51-1920x1080.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1920,
+       "height": 1080,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#B87941",
+       "secondary": "#332E29",
+       "label": "#2C2118"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "title": "Riftbound 2027 Premier Play",
+     "action": {
+      "type": "weblink",
+      "payload": {
+       "url": "/en-us/news/organizedplay/riftbound-2027-premier-play"
+      }
+     },
+     "analytics": {
+      "contentId": "c884cd39-60da-421f-8411-b3a19675deea.en-us",
+      "contentLocale": "en-us",
+      "rev": "0mxUKb6vyYa7su8137tTsF",
+      "publishDate": "2026-10-26T16:00:00.000Z",
+      "placementSourcing": "listed"
+     },
+     "category": {
+      "machineName": "organized_play",
+      "title": "Organized Play"
+     },
+     "description": {
+      "type": "html",
+      "body": "An overview of the revamped Premier Play program for 2027."
+     },
+     "publishedAt": "2026-10-26T16:00:00.000Z",
+     "product": {
+      "title": "Riftbound",
+      "machineName": "riftbound",
+      "id": "product.riftbound.en-us",
+      "media": {
+       "type": "image",
+       "provider": "sanity",
+       "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/riotbar_live/4da88ec91ad2d6d108ce89a62dcd1c05e764f724-24x24.svg?accountingTag=RB",
+       "dimensions": {
+        "width": 24,
+        "height": 24,
+        "aspectRatio": 1
+       },
+       "mimeType": "image/svg+xml"
+      }
+     }
+    },
+    {
+     "media": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/55c63fe9ff5029974df542d54cbf085367e1b5bc-1920x1080.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1920,
+       "height": 1080,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#524429",
+       "secondary": "#F9EBDC",
+       "label": "#291F0A"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "imageMedia": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/55c63fe9ff5029974df542d54cbf085367e1b5bc-1920x1080.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1920,
+       "height": 1080,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#524429",
+       "secondary": "#F9EBDC",
+       "label": "#291F0A"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "title": "Riftbound 2027 Local Play",
+     "action": {
+      "type": "weblink",
+      "payload": {
+       "url": "/en-us/news/organizedplay/riftbound-2027-local-play"
+      }
+     },
+     "analytics": {
+      "contentId": "ec51a6ec-36c7-43e5-8388-64f59d643060.en-us",
+      "contentLocale": "en-us",
+      "rev": "sdF3RqhuOsemY4WOprdJBm",
+      "publishDate": "2026-10-26T16:00:00.000Z",
+      "placementSourcing": "listed"
+     },
+     "category": {
+      "machineName": "organized_play",
+      "title": "Organized Play"
+     },
+     "description": {
+      "type": "html",
+      "body": "The revamped 2027 Local Play program, including Nexus Cups, Challenge Series, and unused Byes."
+     },
+     "publishedAt": "2026-10-26T16:00:00.000Z",
+     "promoCardSize": "small",
+     "product": {
+      "title": "Riftbound",
+      "machineName": "riftbound",
+      "id": "product.riftbound.en-us",
+      "media": {
+       "type": "image",
+       "provider": "sanity",
+       "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/riotbar_live/4da88ec91ad2d6d108ce89a62dcd1c05e764f724-24x24.svg?accountingTag=RB",
+       "dimensions": {
+        "width": 24,
+        "height": 24,
+        "aspectRatio": 1
+       },
+       "mimeType": "image/svg+xml"
+      }
+     }
+    },
+    {
+     "media": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/3dca0c33a0b7567ee83b4aa2b3a4d1175f68dda2-2880x1620.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 2880,
+       "height": 1620,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#070306",
+       "secondary": "#FFEAD6",
+       "label": "#000000"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "imageMedia": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/3dca0c33a0b7567ee83b4aa2b3a4d1175f68dda2-2880x1620.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 2880,
+       "height": 1620,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#070306",
+       "secondary": "#FFEAD6",
+       "label": "#000000"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "title": "Riftbound’s 2026 Drawings",
+     "action": {
+      "type": "weblink",
+      "payload": {
+       "url": "/en-us/news/announcements/riftbounds-2026-drawings"
+      }
+     },
+     "analytics": {
+      "contentId": "2c4ad6a6-a651-4c4b-a16b-2af14ba3244f.en-us",
+      "contentLocale": "en-us",
+      "rev": "1GJn7mOQ2hrxgpNWZvF5h6",
+      "publishDate": "2026-10-22T16:00:00.000Z",
+      "placementSourcing": "listed"
+     },
+     "category": {
+      "machineName": "announcements",
+      "title": "Announcements"
+     },
+     "description": {
+      "type": "html",
+      "body": "Everything about the K/DA Collection, T1 Player Bundle, 2026 Worlds Bundle, and Gift of the Rift."
+     },
+     "publishedAt": "2026-10-22T16:00:00.000Z",
+     "product": {
+      "title": "Riftbound",
+      "machineName": "riftbound",
+      "id": "product.riftbound.en-us",
+      "media": {
+       "type": "image",
+       "provider": "sanity",
+       "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/riotbar_live/4da88ec91ad2d6d108ce89a62dcd1c05e764f724-24x24.svg?accountingTag=RB",
+       "dimensions": {
+        "width": 24,
+        "height": 24,
+        "aspectRatio": 1
+       },
+       "mimeType": "image/svg+xml"
+      }
+     }
+    },
+    {
+     "media": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/f357e0b4a5545bf27e5303f049ce7a61293f3e7f-1920x1080.png?accountingTag=RB",
+      "dimensions": {
+       "width": 1920,
+       "height": 1080,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#221113",
+       "secondary": "#FFF3D6",
+       "label": "#070707"
+      },
+      "mimeType": "image/png"
+     },
+     "imageMedia": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/f357e0b4a5545bf27e5303f049ce7a61293f3e7f-1920x1080.png?accountingTag=RB",
+      "dimensions": {
+       "width": 1920,
+       "height": 1080,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#221113",
+       "secondary": "#FFF3D6",
+       "label": "#070707"
+      },
+      "mimeType": "image/png"
+     },
+     "title": "Riftbound x K/DA Couture Collection",
+     "action": {
+      "type": "youtube_video",
+      "payload": {
+       "url": "https://www.youtube.com/watch?v=n-53EjaNrdU",
+       "youtubeId": "n-53EjaNrdU",
+       "videoLengthInSeconds": 0
+      }
+     },
+     "analytics": {
+      "contentId": "3065568c-0a6d-4abe-8001-abf9f146f584.en-us",
+      "contentLocale": "en-us",
+      "rev": "stOwewlOxOGOXbl0vqnq2e",
+      "publishDate": "2026-10-21T16:00:00.000Z",
+      "placementSourcing": "listed"
+     },
+     "category": {
+      "machineName": "announcements",
+      "title": "Announcements"
+     },
+     "description": {
+      "type": "html",
+      "body": "Bring the heat. Enter drawing for the Riftbound x K/DA Couture Collection starting October 27."
+     },
+     "publishedAt": "2026-10-21T16:00:00.000Z",
+     "product": {
+      "title": "Riftbound",
+      "machineName": "riftbound",
+      "id": "product.riftbound.en-us",
+      "media": {
+       "type": "image",
+       "provider": "sanity",
+       "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/riotbar_live/4da88ec91ad2d6d108ce89a62dcd1c05e764f724-24x24.svg?accountingTag=RB",
+       "dimensions": {
+        "width": 24,
+        "height": 24,
+        "aspectRatio": 1
+       },
+       "mimeType": "image/svg+xml"
+      }
+     }
+    },
+    {
+     "media": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/f398ed1a226a75696974cfffbd4632858c181d7a-1920x1080.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1920,
+       "height": 1080,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#453223",
+       "secondary": "#F9EDDC",
+       "label": "#1A0F06"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "imageMedia": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/f398ed1a226a75696974cfffbd4632858c181d7a-1920x1080.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1920,
+       "height": 1080,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#453223",
+       "secondary": "#F9EDDC",
+       "label": "#1A0F06"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "title": "Testing Start of Game Rules",
+     "action": {
+      "type": "weblink",
+      "payload": {
+       "url": "/en-us/news/organizedplay/testing-start-of-game-rules"
+      }
+     },
+     "analytics": {
+      "contentId": "dc372485-e45a-475e-aa13-996f3502bcd8.en-us",
+      "contentLocale": "en-us",
+      "rev": "vv0EZTrqlpzRGR2hqbYiyN",
+      "publishDate": "2026-10-15T17:00:00.000Z",
+      "placementSourcing": "listed"
+     },
+     "category": {
+      "machineName": "organized_play",
+      "title": "Organized Play"
+     },
+     "description": {
+      "type": "html",
+      "body": "We’re testing out some rule adjustments to equalize win rates between going first and second."
+     },
+     "publishedAt": "2026-10-15T17:00:00.000Z",
+     "promoCardSize": "small",
+     "product": {
+      "title": "Riftbound",
+      "machineName": "riftbound",
+      "id": "product.riftbound.en-us",
+      "media": {
+       "type": "image",
+       "provider": "sanity",
+       "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/riotbar_live/4da88ec91ad2d6d108ce89a62dcd1c05e764f724-24x24.svg?accountingTag=RB",
+       "dimensions": {
+        "width": 24,
+        "height": 24,
+        "aspectRatio": 1
+       },
+       "mimeType": "image/svg+xml"
+      }
+     }
+    },
+    {
+     "media": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/ed61dca80c612ac0ae561f3a71a582f2842002cc-1920x1080.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1920,
+       "height": 1080,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#233045",
+       "secondary": "#F9EDDC",
+       "label": "#060E1A"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "imageMedia": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/ed61dca80c612ac0ae561f3a71a582f2842002cc-1920x1080.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1920,
+       "height": 1080,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#233045",
+       "secondary": "#F9EDDC",
+       "label": "#060E1A"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "title": "Regional Championships: Competitive Integrity & Prizing",
+     "action": {
+      "type": "weblink",
+      "payload": {
+       "url": "/en-us/news/organizedplay/regional-championships-competitive-integrity-prizing"
+      }
+     },
+     "analytics": {
+      "contentId": "c94adf18-72f2-4f50-88ac-5c4aa3c6d86e.en-us",
+      "contentLocale": "en-us",
+      "rev": "4YaxgFXRXaInuhxZNvUuTX",
+      "publishDate": "2026-10-15T15:00:00.000Z",
+      "placementSourcing": "listed"
+     },
+     "category": {
+      "machineName": "organized_play",
+      "title": "Organized Play"
+     },
+     "description": {
+      "type": "html",
+      "body": "Adjustments to Regional Championship prizing and policy."
+     },
+     "publishedAt": "2026-10-15T15:00:00.000Z",
+     "product": {
+      "title": "Riftbound",
+      "machineName": "riftbound",
+      "id": "product.riftbound.en-us",
+      "media": {
+       "type": "image",
+       "provider": "sanity",
+       "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/riotbar_live/4da88ec91ad2d6d108ce89a62dcd1c05e764f724-24x24.svg?accountingTag=RB",
+       "dimensions": {
+        "width": 24,
+        "height": 24,
+        "aspectRatio": 1
+       },
+       "mimeType": "image/svg+xml"
+      }
+     }
+    },
+    {
+     "media": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/06f598de7c6f88948da3d5144d40c966f2609931-3166x1781.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 3166,
+       "height": 1781,
+       "aspectRatio": 1.7776530039303762
+      },
+      "colors": {
+       "primary": "#9081B8",
+       "secondary": "#2F2933",
+       "label": "#32284B"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "imageMedia": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/06f598de7c6f88948da3d5144d40c966f2609931-3166x1781.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 3166,
+       "height": 1781,
+       "aspectRatio": 1.7776530039303762
+      },
+      "colors": {
+       "primary": "#9081B8",
+       "secondary": "#2F2933",
+       "label": "#32284B"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "title": "Preparing for the Radiance Pre-Rift",
+     "action": {
+      "type": "weblink",
+      "payload": {
+       "url": "/en-us/news/announcements/preparing-for-the-radiance-pre-rift"
+      }
+     },
+     "analytics": {
+      "contentId": "aae7c735-129a-47bb-9f02-fee72729a6d8.en-us",
+      "contentLocale": "en-us",
+      "rev": "ry10dByU7EEFU2qpX4Iyd0",
+      "publishDate": "2026-10-12T16:00:00.000Z",
+      "placementSourcing": "listed"
+     },
+     "category": {
+      "machineName": "announcements",
+      "title": "Announcements",
+      "description": "Looking for need-to-know game info? You'll find it here."
+     },
+     "description": {
+      "type": "html",
+      "body": "Get ready to play Riftbound’s newest set at your local Pre-Rift."
+     },
+     "publishedAt": "2026-10-12T16:00:00.000Z",
+     "product": {
+      "title": "Riftbound",
+      "machineName": "riftbound",
+      "id": "product.riftbound.en-us",
+      "media": {
+       "type": "image",
+       "provider": "sanity",
+       "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/riotbar_live/4da88ec91ad2d6d108ce89a62dcd1c05e764f724-24x24.svg?accountingTag=RB",
+       "dimensions": {
+        "width": 24,
+        "height": 24,
+        "aspectRatio": 1
+       },
+       "mimeType": "image/svg+xml"
+      }
+     }
+    },
+    {
+     "media": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/5572a598fed29243ba51d9419326155a7a8fa3e9-1920x1080.png?accountingTag=RB",
+      "dimensions": {
+       "width": 1920,
+       "height": 1080,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#1D170E",
+       "secondary": "#F9F3DC",
+       "label": "#000000"
+      },
+      "mimeType": "image/png"
+     },
+     "imageMedia": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/5572a598fed29243ba51d9419326155a7a8fa3e9-1920x1080.png?accountingTag=RB",
+      "dimensions": {
+       "width": 1920,
+       "height": 1080,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#1D170E",
+       "secondary": "#F9F3DC",
+       "label": "#000000"
+      },
+      "mimeType": "image/png"
+     },
+     "title": "A festival of brilliance begins in Radiance!",
+     "action": {
+      "type": "weblink",
+      "payload": {
+       "url": "https://youtu.be/c3CqvmA2uuA",
+       "isExternal": true
+      }
+     },
+     "analytics": {
+      "contentId": "58aa248f-842d-4c0f-878b-57a0dd50a644.en-us",
+      "contentLocale": "en-us",
+      "rev": "xazD1NydBvxtmIxXWIWkV2",
+      "publishDate": "2026-10-09T20:00:00.000Z",
+      "placementSourcing": "listed"
+     },
+     "category": {
+      "machineName": "announcements",
+      "title": "Announcements"
+     },
+     "description": {
+      "type": "html",
+      "body": "Take a look at some of the cards that are lighting up Radiance, dropping October 23."
+     },
+     "publishedAt": "2026-10-09T20:00:00.000Z",
+     "product": {
+      "title": "Riftbound",
+      "machineName": "riftbound",
+      "id": "product.riftbound.en-us",
+      "media": {
+       "type": "image",
+       "provider": "sanity",
+       "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/riotbar_live/4da88ec91ad2d6d108ce89a62dcd1c05e764f724-24x24.svg?accountingTag=RB",
+       "dimensions": {
+        "width": 24,
+        "height": 24,
+        "aspectRatio": 1
+       },
+       "mimeType": "image/svg+xml"
+      }
+     }
+    },
+    {
+     "media": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/11ee42308081f6d83c4fba8f72c83c73e00eb2b7-2923x1644.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 2923,
+       "height": 1644,
+       "aspectRatio": 1.7779805352798053
+      },
+      "colors": {
+       "primary": "#213842",
+       "secondary": "#DCEDF9",
+       "label": "#061116"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "imageMedia": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/11ee42308081f6d83c4fba8f72c83c73e00eb2b7-2923x1644.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 2923,
+       "height": 1644,
+       "aspectRatio": 1.7779805352798053
+      },
+      "colors": {
+       "primary": "#213842",
+       "secondary": "#DCEDF9",
+       "label": "#061116"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "title": "October 2026 Tournament Rules Changelog",
+     "action": {
+      "type": "weblink",
+      "payload": {
+       "url": "/en-us/news/announcements/october-2026-tournament-rules-changelog"
+      }
+     },
+     "analytics": {
+      "contentId": "ad2c752a-591c-4e8d-a543-6b84eefbb5b2.en-us",
+      "contentLocale": "en-us",
+      "rev": "aIne9AgEfAXBycQYLghncw",
+      "publishDate": "2026-10-09T16:00:00.000Z",
+      "placementSourcing": "listed"
+     },
+     "category": {
+      "machineName": "announcements",
+      "title": "Announcements"
+     },
+     "publishedAt": "2026-10-09T16:00:00.000Z",
+     "promoCardSize": "small",
+     "product": {
+      "title": "Riftbound",
+      "machineName": "riftbound",
+      "id": "product.riftbound.en-us",
+      "media": {
+       "type": "image",
+       "provider": "sanity",
+       "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/riotbar_live/4da88ec91ad2d6d108ce89a62dcd1c05e764f724-24x24.svg?accountingTag=RB",
+       "dimensions": {
+        "width": 24,
+        "height": 24,
+        "aspectRatio": 1
+       },
+       "mimeType": "image/svg+xml"
+      }
+     }
+    },
+    {
+     "media": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/7f5a41cf1c09f7a807b34b195c9f4002c9400101-1820x1024.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1820,
+       "height": 1024,
+       "aspectRatio": 1.77734375
+      },
+      "colors": {
+       "primary": "#B89399",
+       "secondary": "#33292F",
+       "label": "#5F333A"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "imageMedia": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/7f5a41cf1c09f7a807b34b195c9f4002c9400101-1820x1024.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1820,
+       "height": 1024,
+       "aspectRatio": 1.77734375
+      },
+      "colors": {
+       "primary": "#B89399",
+       "secondary": "#33292F",
+       "label": "#5F333A"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "title": "Radiance Errata Updates",
+     "action": {
+      "type": "weblink",
+      "payload": {
+       "url": "/en-us/news/announcements/radiance-errata-updates"
+      }
+     },
+     "analytics": {
+      "contentId": "187c4e97-e326-4216-810f-b4c3bc92ba15.en-us",
+      "contentLocale": "en-us",
+      "rev": "xazD1NydBvxtmIxXWIWiO4",
+      "publishDate": "2026-10-09T16:00:00.000Z",
+      "placementSourcing": "listed"
+     },
+     "category": {
+      "machineName": "announcements",
+      "title": "Announcements"
+     },
+     "description": {
+      "type": "html",
+      "body": "Updates to the text of cards introduced with the release of Radiance."
+     },
+     "publishedAt": "2026-10-09T16:00:00.000Z",
+     "product": {
+      "title": "Riftbound",
+      "machineName": "riftbound",
+      "id": "product.riftbound.en-us",
+      "media": {
+       "type": "image",
+       "provider": "sanity",
+       "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/riotbar_live/4da88ec91ad2d6d108ce89a62dcd1c05e764f724-24x24.svg?accountingTag=RB",
+       "dimensions": {
+        "width": 24,
+        "height": 24,
+        "aspectRatio": 1
+       },
+       "mimeType": "image/svg+xml"
+      }
+     }
+    },
+    {
+     "media": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/4e6e7f9bc37b5a1913eee9e3b3aa79c906d42235-3780x2127.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 3780,
+       "height": 2127,
+       "aspectRatio": 1.777150916784203
+      },
+      "colors": {
+       "primary": "#201428",
+       "secondary": "#DCF1F9",
+       "label": "#000000"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "imageMedia": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/4e6e7f9bc37b5a1913eee9e3b3aa79c906d42235-3780x2127.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 3780,
+       "height": 2127,
+       "aspectRatio": 1.777150916784203
+      },
+      "colors": {
+       "primary": "#201428",
+       "secondary": "#DCF1F9",
+       "label": "#000000"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "title": "Core Rules: Radiance Patch Notes (Effective October 16, 2026)",
+     "action": {
+      "type": "weblink",
+      "payload": {
+       "url": "/en-us/news/announcements/core-rules-radiance-patch-notes-effective-october-16-2026"
+      }
+     },
+     "analytics": {
+      "contentId": "ad61782c-f418-4c06-af12-22c37111884c.en-us",
+      "contentLocale": "en-us",
+      "rev": "ry10dByU7EEFU2qpX6EE6c",
+      "publishDate": "2026-10-09T16:00:00.000Z",
+      "placementSourcing": "listed"
+     },
+     "category": {
+      "machineName": "announcements",
+      "title": "Announcements"
+     },
+     "description": {
+      "type": "html",
+      "body": "Read about the latest changes to core rules, along with some fun new interactions."
+     },
+     "publishedAt": "2026-10-09T16:00:00.000Z",
+     "promoCardSize": "small",
+     "product": {
+      "title": "Riftbound",
+      "machineName": "riftbound",
+      "id": "product.riftbound.en-us",
+      "media": {
+       "type": "image",
+       "provider": "sanity",
+       "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/riotbar_live/4da88ec91ad2d6d108ce89a62dcd1c05e764f724-24x24.svg?accountingTag=RB",
+       "dimensions": {
+        "width": 24,
+        "height": 24,
+        "aspectRatio": 1
+       },
+       "mimeType": "image/svg+xml"
+      }
+     }
+    },
+    {
+     "media": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/72d96271ea9c25f0436ee174b4c1a5be44899931-1920x1080.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1920,
+       "height": 1080,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#2C1E16",
+       "secondary": "#EBDCF9",
+       "label": "#000000"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "imageMedia": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/72d96271ea9c25f0436ee174b4c1a5be44899931-1920x1080.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1920,
+       "height": 1080,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#2C1E16",
+       "secondary": "#EBDCF9",
+       "label": "#000000"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "title": "Los Angeles’ Top Decks",
+     "action": {
+      "type": "weblink",
+      "payload": {
+       "url": "/en-us/news/organizedplay/los-angeles-top-decks"
+      }
+     },
+     "analytics": {
+      "contentId": "d4ed6520-1789-4da2-9b3e-5295733528c7.en-us",
+      "contentLocale": "en-us",
+      "rev": "VE1IjOJBJ5y5KR7AEVE7P4",
+      "publishDate": "2026-09-30T16:00:00.000Z",
+      "placementSourcing": "listed"
+     },
+     "category": {
+      "machineName": "organized_play",
+      "title": "Organized Play"
+     },
+     "description": {
+      "type": "html",
+      "body": "DSG Prismaticism gets his second RQ victory at 2026’s final Regional Qualifier."
+     },
+     "publishedAt": "2026-09-30T16:00:00.000Z",
+     "promoCardSize": "medium",
+     "product": {
+      "title": "Riftbound",
+      "machineName": "riftbound",
+      "id": "product.riftbound.en-us",
+      "media": {
+       "type": "image",
+       "provider": "sanity",
+       "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/riotbar_live/4da88ec91ad2d6d108ce89a62dcd1c05e764f724-24x24.svg?accountingTag=RB",
+       "dimensions": {
+        "width": 24,
+        "height": 24,
+        "aspectRatio": 1
+       },
+       "mimeType": "image/svg+xml"
+      }
+     }
+    },
+    {
+     "media": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/87a9d9de0214a20362f1ae89396e01369ed09758-1920x1080.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1920,
+       "height": 1080,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#201610",
+       "secondary": "#D6DEFF",
+       "label": "#060606"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "imageMedia": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/87a9d9de0214a20362f1ae89396e01369ed09758-1920x1080.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1920,
+       "height": 1080,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#201610",
+       "secondary": "#D6DEFF",
+       "label": "#060606"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "title": "The boys are back. Find them in Radiance!",
+     "action": {
+      "type": "youtube_video",
+      "payload": {
+       "url": "https://www.youtube.com/watch?v=tZ9JALmlzJY",
+       "youtubeId": "tZ9JALmlzJY",
+       "videoLengthInSeconds": 67
+      }
+     },
+     "analytics": {
+      "contentId": "cc08a7e7-2e75-48e5-9de2-a0f9542314fc.en-us",
+      "contentLocale": "en-us",
+      "rev": "VE1IjOJBJ5y5KR7AETiZ3E",
+      "publishDate": "2026-09-28T19:00:00.000Z",
+      "placementSourcing": "listed"
+     },
+     "category": {
+      "machineName": "announcements",
+      "title": "Announcements"
+     },
+     "description": {
+      "type": "html",
+      "body": "Heartsteel OVN and OVN signature cards drop October 23rd in Riftound’s 5th Set: Radiance"
+     },
+     "publishedAt": "2026-09-28T19:00:00.000Z",
+     "product": {
+      "title": "Riftbound",
+      "machineName": "riftbound",
+      "id": "product.riftbound.en-us",
+      "media": {
+       "type": "image",
+       "provider": "sanity",
+       "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/riotbar_live/4da88ec91ad2d6d108ce89a62dcd1c05e764f724-24x24.svg?accountingTag=RB",
+       "dimensions": {
+        "width": 24,
+        "height": 24,
+        "aspectRatio": 1
+       },
+       "mimeType": "image/svg+xml"
+      }
+     }
+    },
+    {
+     "media": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/144ab9429ce67dd42a8755cef9b577e70d27a91e-2048x1152.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 2048,
+       "height": 1152,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#180E1D",
+       "secondary": "#FFEBD6",
+       "label": "#040404"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "imageMedia": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/144ab9429ce67dd42a8755cef9b577e70d27a91e-2048x1152.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 2048,
+       "height": 1152,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#180E1D",
+       "secondary": "#FFEBD6",
+       "label": "#040404"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "title": "Watch the Dev Drop for Radiance!",
+     "action": {
+      "type": "youtube_video",
+      "payload": {
+       "url": "https://www.youtube.com/watch?v=rGkvxY7RvgI",
+       "youtubeId": "rGkvxY7RvgI",
+       "videoLengthInSeconds": 187
+      }
+     },
+     "analytics": {
+      "contentId": "4d34d33b-5a0a-41d0-808b-321c9a834c7f.en-us",
+      "contentLocale": "en-us",
+      "rev": "y8AQXQ6xlFoQGGP3ws4pkB",
+      "publishDate": "2026-09-25T22:30:00.000Z",
+      "placementSourcing": "listed"
+     },
+     "category": {
+      "machineName": "announcements",
+      "title": "Announcements"
+     },
+     "description": {
+      "type": "html",
+      "body": "Get ready to make show-stopping plays! Riftbound’s fifth set, Radiance, launches worldwide on October 23, 2026. Learn all about the new Legends, mechanics, and cards in this Dev Drop."
+     },
+     "publishedAt": "2026-09-25T22:30:00.000Z",
+     "product": {
+      "title": "Riftbound",
+      "machineName": "riftbound",
+      "id": "product.riftbound.en-us",
+      "media": {
+       "type": "image",
+       "provider": "sanity",
+       "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/riotbar_live/4da88ec91ad2d6d108ce89a62dcd1c05e764f724-24x24.svg?accountingTag=RB",
+       "dimensions": {
+        "width": 24,
+        "height": 24,
+        "aspectRatio": 1
+       },
+       "mimeType": "image/svg+xml"
+      }
+     }
+    },
+    {
+     "media": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/0d895d9d1ec8446fd14649933ff8d7efe1972cc4-1920x1080.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1920,
+       "height": 1080,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#9BABB8",
+       "secondary": "#292F33",
+       "label": "#43637C"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "imageMedia": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/0d895d9d1ec8446fd14649933ff8d7efe1972cc4-1920x1080.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 1920,
+       "height": 1080,
+       "aspectRatio": 1.7777777777777777
+      },
+      "colors": {
+       "primary": "#9BABB8",
+       "secondary": "#292F33",
+       "label": "#43637C"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "title": "The Radiance Overview",
+     "action": {
+      "type": "weblink",
+      "payload": {
+       "url": "/en-us/news/announcements/the-radiance-overview"
+      }
+     },
+     "analytics": {
+      "contentId": "5ca2a34d-2024-41d3-b7de-0a2a4d4cfe47.en-us",
+      "contentLocale": "en-us",
+      "rev": "jEv0005Ep2TWjU1CaqHdrO",
+      "publishDate": "2026-09-25T22:30:00.000Z",
+      "placementSourcing": "listed"
+     },
+     "category": {
+      "machineName": "announcements",
+      "title": "Announcements"
+     },
+     "description": {
+      "type": "html",
+      "body": "Everything you want to know about Radiance."
+     },
+     "publishedAt": "2026-09-25T22:30:00.000Z",
+     "product": {
+      "title": "Riftbound",
+      "machineName": "riftbound",
+      "id": "product.riftbound.en-us",
+      "media": {
+       "type": "image",
+       "provider": "sanity",
+       "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/riotbar_live/4da88ec91ad2d6d108ce89a62dcd1c05e764f724-24x24.svg?accountingTag=RB",
+       "dimensions": {
+        "width": 24,
+        "height": 24,
+        "aspectRatio": 1
+       },
+       "mimeType": "image/svg+xml"
+      }
+     }
+    },
+    {
+     "media": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/e8dbd183e817393047defac2a5b13403c95024f7-3931x2211.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 3931,
+       "height": 2211,
+       "aspectRatio": 1.777928539122569
+      },
+      "colors": {
+       "primary": "#221115",
+       "secondary": "#F9F0DC",
+       "label": "#000000"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "imageMedia": {
+      "type": "image",
+      "provider": "sanity",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/e8dbd183e817393047defac2a5b13403c95024f7-3931x2211.jpg?accountingTag=RB",
+      "dimensions": {
+       "width": 3931,
+       "height": 2211,
+       "aspectRatio": 1.777928539122569
+      },
+      "colors": {
+       "primary": "#221115",
+       "secondary": "#F9F0DC",
+       "label": "#000000"
+      },
+      "mimeType": "image/jpeg"
+     },
+     "title": "Riftbound Premier Play: Early 2027 Events",
+     "action": {
+      "type": "weblink",
+      "payload": {
+       "url": "/en-us/news/organizedplay/riftbound-premier-play-early-2027-events"
+      }
+     },
+     "analytics": {
+      "contentId": "80a2065c-b01a-4477-ac51-25ece604ed52.en-us",
+      "contentLocale": "en-us",
+      "rev": "REppEmDEi4joBhqPuOQFVg",
+      "publishDate": "2026-09-23T16:00:00.000Z",
+      "placementSourcing": "listed"
+     },
+     "category": {
+      "machineName": "organized_play",
+      "title": "Organized Play"
+     },
+     "description": {
+      "type": "html",
+      "body": "The first locations and dates for the 2027 Riftbound Regionals and Riftbound Continental are here!"
+     },
+     "publishedAt": "2026-09-23T16:00:00.000Z",
+     "product": {
+      "title": "Riftbound",
+      "machineName": "riftbound",
+      "id": "product.riftbound.en-us",
+      "media": {
+       "type": "image",
+       "provider": "sanity",
+       "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/riotbar_live/4da88ec91ad2d6d108ce89a62dcd1c05e764f724-24x24.svg?accountingTag=RB",
+       "dimensions": {
+        "width": 24,
+        "height": 24,
+        "aspectRatio": 1
+       },
+       "mimeType": "image/svg+xml"
+      }
+     }
+    }
+   ],
+   "async": {
+    "linkdata": {
+     "self": "/publishing-content/v2.0/public/channel/riftbound_website/list/riftbound_news_page_list?locale=en_US&from=0&limit=200",
+     "first": "/publishing-content/v2.0/public/channel/riftbound_website/list/riftbound_news_page_list?locale=en_US&from=0&limit=200",
+     "last": "/publishing-content/v2.0/public/channel/riftbound_website/list/riftbound_news_page_list?locale=en_US&from=0&limit=200"
+    },
+    "metadata": {
+     "channelHostname": "playriftbound.com",
+     "channelMachineName": "riftbound_website",
+     "overrideSize": 0,
+     "resultsUpdatedAt": "2027-01-01T10:21:18.056576731Z",
+     "smartListMachineName": "riftbound_news_page_list",
+     "from": 0,
+     "limit": 200,
+     "totalItems": 144,
+     "totalPages": 1,
+     "locale": "en-us"
+    }
+   },
+   "type": "articleCardGrid",
+   "pager": {
+    "more": {
+     "action": {
+      "type": "weblink",
+      "url": "#"
+     },
+     "text": "SHOW MORE"
+    }
+   }
+  }
+ ],
+ "keys": [
+  "page",
+  "meta",
+  "environment",
+  "useLegacyBladeRenderer",
+  "showBladeDiagnostics",
+  "riotbarEnvironment",
+  "pollingIntervalMs",
+  "shouldRenderAvailability",
+  "datadogData",
+  "betaMetadata",
+  "pubHubSdkHost",
+  "vwoAccountId"
+ ],
+ "pageKeys": [
+  "id",
+  "translationId",
+  "locale",
+  "url",
+  "theme",
+  "blades",
+  "rsoModal",
+  "description",
+  "metaImage",
+  "analytics",
+  "favicon",
+  "displayedPublishDate",
+  "title",
+  "type",
+  "baseUrl",
+  "jsonLd",
+  "pcsUrl",
+  "mappersVersion",
+  "gtmContainerId",
+  "osanoPolicyId",
+  "warnings",
+  "hreflangs"
+ ],
+ "meta": {
+  "id": "e1328094-1dd3-4ff3-88ed-4847295c9767.en-us",
+  "translationId": "e1328094-1dd3-4ff3-88ed-4847295c9767_tm",
+  "locale": "en-us",
+  "url": "https://playriftbound.com/en-us/news/",
+  "theme": {
+   "id": "RiotProductRiftboundBaseChroma"
+  },
+  "rsoModal": {
+   "palette": "palette2",
+   "rsoModalTitle": "Get Set Up To Play",
+   "signupPrompt": "I don’t have a Riot Account",
+   "signupLink": {
+    "title": "Create One",
+    "action": {
+     "type": "weblink",
+     "requiresAuthentication": true,
+     "payload": {
+      "url": "https://playriftbound.com/"
+     }
+    }
+   },
+   "loginPrompt": "I have a Riot Account",
+   "loginLink": {
+    "title": "Sign In",
+    "action": {
+     "type": "weblink",
+     "requiresAuthentication": true,
+     "payload": {
+      "url": "https://playriftbound.com/"
+     }
+    }
+   },
+   "productAttribution": "riftbound"
+  },
+  "description": "Riftbound is a new collectable trading card game featuring a vast array of characters and locales from League of Legends. Learn more here!",
+  "metaImage": {
+   "type": "image",
+   "provider": "sanity",
+   "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/6cf5ae382207a6569b542e215d49d0e4266fc617-1200x630.png?accountingTag=RB",
+   "dimensions": {
+    "width": 1200,
+    "height": 630,
+    "aspectRatio": 1.9047619047619047
+   },
+   "colors": {
+    "primary": "#29141F",
+    "secondary": "#F9DCDD",
+    "label": "#000000"
+   },
+   "mimeType": "image/png"
+  },
+  "analytics": {
+   "contentId": "e1328094-1dd3-4ff3-88ed-4847295c9767.en-us",
+   "contentLocale": "en-us",
+   "rev": "I6kxhdTbzMjOE4Y1tQo53N",
+   "publishDate": "2026-01-12T19:06:49Z"
+  },
+  "favicon": {
+   "icon": [
+    {
+     "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/content_organization/45270aab26c0d3f2f7377cba4147dd2ac01b473a-24x24.svg?accountingTag=RB",
+     "size": "any"
+    }
+   ]
+  },
+  "displayedPublishDate": "2026-01-12T19:06:49Z",
+  "title": "News",
+  "type": "page",
+  "baseUrl": "https://playriftbound.com",
+  "jsonLd": {
+   "@context": "https://schema.org",
+   "@graph": [
+    {
+     "@type": "Organization",
+     "@id": "https://www.riotgames.com/#organization",
+     "name": "Riot Games",
+     "url": "https://www.riotgames.com",
+     "logo": {
+      "@type": "ImageObject",
+      "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/content_organization/45270aab26c0d3f2f7377cba4147dd2ac01b473a-24x24.svg?accountingTag=RB"
+     }
+    },
+    {
+     "@type": "WebSite",
+     "@id": "https://playriftbound.com/#website",
+     "name": "Riftbound",
+     "url": "https://playriftbound.com",
+     "publisher": {
+      "@id": "https://www.riotgames.com/#organization"
+     }
+    },
+    {
+     "@type": "WebPage",
+     "@id": "https://playriftbound.com/en-us/news/#webpage",
+     "name": "News",
+     "url": "https://playriftbound.com/en-us/news/",
+     "inLanguage": "en-us",
+     "isPartOf": {
+      "@id": "https://playriftbound.com/#website"
+     },
+     "publisher": {
+      "@id": "https://www.riotgames.com/#organization"
+     },
+     "description": "Riftbound is a new collectable trading card game featuring a vast array of characters and locales from League of Legends. Learn more here!",
+     "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/6cf5ae382207a6569b542e215d49d0e4266fc617-1200x630.png?accountingTag=RB&w=1200&h=630&fm=webp&fit=crop&crop=center",
+     "datePublished": "2026-01-12T19:06:49Z"
+    },
+    {
+     "@type": "BreadcrumbList",
+     "itemListElement": [
+      {
+       "@type": "ListItem",
+       "position": 1,
+       "name": "Riftbound",
+       "item": "https://playriftbound.com"
+      },
+      {
+       "@type": "ListItem",
+       "position": 2,
+       "name": "News",
+       "item": "https://playriftbound.com/en-us/news/"
+      }
+     ]
+    }
+   ]
+  },
+  "pcsUrl": "https://content.publishing.riotgames.com/publishing-content/v2.0/build/channel/riftbound_website/page/%2Fnews%2F?locale=en-us",
+  "mappersVersion": "v1.4.0",
+  "gtmContainerId": "GTM-P3P34PVQ",
+  "osanoPolicyId": "c84de61e-21d7-4a4a-9591-3d3a28fb5b1d",
+  "warnings": [
+   "No hreflangs found in response, adding shim using locales.",
+   "pager.more.text missing in articleCardCarousel, using ad-hoc translations."
+  ],
+  "hreflangs": [
+   {
+    "locale": "en-us",
+    "url": "https://playriftbound.com/en-us/news/"
+   },
+   {
+    "locale": "es-es",
+    "url": "https://playriftbound.com/es-es/news/"
+   },
+   {
+    "locale": "de-de",
+    "url": "https://playriftbound.com/de-de/news/"
+   },
+   {
+    "locale": "fr-fr",
+    "url": "https://playriftbound.com/fr-fr/news/"
+   },
+   {
+    "locale": "it-it",
+    "url": "https://playriftbound.com/it-it/news/"
+   },
+   {
+    "locale": "ja-jp",
+    "url": "https://playriftbound.com/ja-jp/news/"
+   },
+   {
+    "locale": "ko-kr",
+    "url": "https://playriftbound.com/ko-kr/news/"
+   },
+   {
+    "locale": "zh-cn",
+    "url": "https://playriftbound.com/zh-cn/news/"
+   },
+   {
+    "locale": "zh-tw",
+    "url": "https://playriftbound.com/zh-tw/news/"
+   }
+  ]
+ }
+}
