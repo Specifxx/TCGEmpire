@@ -35,12 +35,12 @@ test("it shows only where the rails do not, is TCGplayer only, labelled, sponsor
 });
 
 // 30 Dec 2026 (owner: "Why are the TCGPlayer ads listings at the bottom of every page. They should be higher up or on the sides").
-test("the listings lead the page: side rails on computers, one strip under the title everywhere else", async () => {
+test("the listings lead the page: one strip under the title at every width, no side rails", async () => {
   const { PHONE_TOP_ON, phoneTcgHide } = await import("../src/components/InlineAds");
   const { GUTTER_ADS_ON } = await import("../src/lib/gutter-switch");
-  assert.equal(GUTTER_ADS_ON, true);
+  assert.equal(GUTTER_ADS_ON, false, "no side rails (owner, 2027-01-01: \"if not we can get rid of them\")");
   assert.equal(PHONE_TOP_ON, true);
-  assert.equal(phoneTcgHide(), "min-[1440px]:hidden ", "the strip and the rails meet at one width");
+  assert.equal(phoneTcgHide(), "", "so the strip shows at every width");
   const s = code("src/components/InlineAds.tsx");
   const top = s.slice(s.indexOf("function PhoneTopStrip"));
   assert.match(top, />Ad<\/span>/);

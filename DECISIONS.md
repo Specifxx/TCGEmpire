@@ -31479,3 +31479,13 @@ opener had no price row at all, only a link to another page far down.
 - **Pack opener:** right under the box, for the set being opened. The rows come with `/api/games/pack-pool`, so a visit is still one read. A
   market with no open box keeps the plain link.
 - Surfaces `gallery_box_rows` and `pack_sim_box_rows`; read on 14 January beside `legacy_guide_rows`. `tests/legacy-box-line.test.ts`.
+
+## 2027-01-01 — The side ads are off; the listings lead from under the title (owner)
+
+Owner: "are the ads on the sides doing anything? if not we can get rid of them".
+- They were not. From their return on 30 December to 1 January (under two days, over New Year) the side rails took 4 of about 720 computer buy
+  clicks on DexCompare, MTG Compare, RiftCompare, OP Compare and TCG Prices together. In two weeks of December they made A$128 on five orders, A$117
+  of it one order.
+- `GUTTER_ADS_ON` is false on every card site (`lib/gutter-switch.ts`). The strip under a page's title (`<InlineAds at="top">`), eBay and TCGplayer taking
+  turns, now shows at every width, where wide windows used to hide it. Home pages keep their hero and browse ads.
+- The rail's code stays, unused, so the switch can go back. `tests/phone-tcg-ads.test.ts` pins it off.
