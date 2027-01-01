@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
-  DIAMOND_PRICE, GOLD_PRICE, PASS_LINE, RANK, TIERS, TIER_NAME, TOOL_COMPARE, TRIAL_DAYS, perMonth, savingPct, usd, yearSaving,
+  DIAMOND_PRICE, GOLD_PRICE, passLine, RANK, TIERS, TIER_NAME, TOOL_COMPARE, TRIAL_DAYS, perMonth, savingPct, usd, yearSaving,
   type CompareCell, type Tier, type TierPrice,
 } from "@/lib/plans";
 import { PLAN_SITE } from "@/lib/plan-config";
@@ -243,7 +243,7 @@ export function PlanPage({
           <div className="pv-cta" data-trial={trial || undefined}>
             <button type="button" className="pl-btn is-solid" disabled={!!busy} onClick={() => run("hero", () => startPlan("silver", "month", state))}>{busy === "hero" ? "Opening…" : trial ? `Start your ${TRIAL_DAYS}-day free trial` : "Get Silver"}</button>
             <p>{trial ? <><b>$0 today</b>, then {sale && <><s>{usd(silver.month)}</s>{" "}</>}{usd(sale ? salePrice(silver.month) : silver.month)} a month. Cancel in the {TRIAL_DAYS} days and pay nothing.</> : <>{sale && <><s>{usd(silver.month)}</s>{" "}</>}{usd(sale ? salePrice(silver.month) : silver.month)} a month. Cancel any time.</>}</p>
-            <p><a href="#top-pricing">See all plans</a>{passes ? <>{" "}or a <a href="#passes">one-off pass from {usd(PASS_LINE[0].price)}</a></> : null}</p>
+            <p><a href="#top-pricing">See all plans</a>{passes ? <>{" "}or a <a href="#passes">one-off pass from {usd(passLine()[0].price)}</a></> : null}</p>
           </div>
         )}
         {sale && <p className="pl-note" data-premium-sale=""><strong>{SALE.name}: {SALE.pct}% off your first year</strong> of Silver or Gold, paid monthly or yearly. Ends {SALE.endsText}.</p>}
@@ -268,7 +268,7 @@ export function PlanPage({
                 <h3 id="pl-passes-h">One-off pass</h3>
                 <p>Opens everything in Silver. Pay once, it ends by itself.</p>
               </div>
-              {PASS_LINE.map((p) => (
+              {passLine().map((p) => (
                 <button key={p.id} type="button" disabled={!!busy} onClick={() => run(`pass-${p.id}`, () => buyPass(p.id, state))}>
                   <b>{usd(p.price)}</b>
                   <span>{busy === `pass-${p.id}` ? "Opening…" : `${p.name} pass`}</span>

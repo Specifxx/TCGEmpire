@@ -87,12 +87,13 @@ export function plusAnnualEnabled(): boolean {
 // price if the annual one isn't configured, same fallback checkout already
 // does for Premium. Called after the caller has already confirmed the tier is
 // enabled; an unconfigured tier returns "" (checkout's own gate stops it there).
-// From 1 Jan 2027 00:00 Sydney, NEW subscribers are sold the US$5.99 / US$49.99
-// Prices created on 2026-12-08 (scripts/premium-rise-prices.ts). Hard-coded, not an
-// env var, so the switch happens at the cutover without a Vercel edit. Existing
-// subscribers stay on their own Price; nothing here re-prices a subscription.
-export const PREMIUM_RISE_PRICE_ID = "price_1UkCJFIw3OkCigu5CZS0oouZ";
-export const PREMIUM_RISE_ANNUAL_PRICE_ID = "price_1UkCJFIw3OkCigu51jx25qdX";
+// What NEW subscribers are sold: the US$5.99 / US$49.99 Prices since 1 Jan 2027 00:00 Sydney, and the US$6.99 / US$59.99 ones from
+// 1 March 2027 00:00 Sydney (both made by scripts/premium-rise-prices.ts). Hard-coded, not env vars, so the switch happens at the
+// cutover without a Vercel edit. Existing subscribers stay on their own Price; nothing here re-prices a subscription.
+export const PREMIUM_NOW_PRICE_ID = "price_1UkCJFIw3OkCigu5CZS0oouZ";
+export const PREMIUM_NOW_ANNUAL_PRICE_ID = "price_1UkCJFIw3OkCigu51jx25qdX";
+export const PREMIUM_RISE_PRICE_ID = "price_MARCHMONTH";
+export const PREMIUM_RISE_ANNUAL_PRICE_ID = "price_MARCHYEAR";
 export function priceIdFor(tier: PremiumTier, plan: "monthly" | "annual"): string {
   if (tier === "plus") {
     return plan === "annual" && PLUS_ANNUAL_PRICE_ID ? PLUS_ANNUAL_PRICE_ID : PLUS_PRICE_ID;
@@ -100,7 +101,7 @@ export function priceIdFor(tier: PremiumTier, plan: "monthly" | "annual"): strin
   if (Date.now() >= PREMIUM_RISE_CUTOVER_MS) {
     return plan === "annual" ? PREMIUM_RISE_ANNUAL_PRICE_ID : PREMIUM_RISE_PRICE_ID;
   }
-  return plan === "annual" && PREMIUM_ANNUAL_PRICE_ID ? PREMIUM_ANNUAL_PRICE_ID : PREMIUM_PRICE_ID;
+  return plan === "annual" ? PREMIUM_NOW_ANNUAL_PRICE_ID : PREMIUM_NOW_PRICE_ID;
 }
 // Retired Stripe Price ids, comma-separated (2026-09-26). The price cut
 // repointed STRIPE_PLUS_PRICE_ID / STRIPE_PLUS_ANNUAL_PRICE_ID at NEW Prices,
