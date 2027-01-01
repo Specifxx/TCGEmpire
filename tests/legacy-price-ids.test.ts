@@ -44,9 +44,17 @@ test("plan changes target the NEW prices, whatever old price the subscriber is o
   const m = await import("../src/lib/premium");
   assert.equal(m.priceIdFor("plus", "monthly"), "price_plus_new_month");
   assert.equal(m.priceIdFor("plus", "annual"), "price_plus_new_year");
-  // Since 1 January 2027 a new Premium member is sold the rise's own Prices, hard-coded in lib/premium.ts.
-  assert.equal(m.priceIdFor("premium", "monthly"), m.PREMIUM_RISE_PRICE_ID);
-  assert.equal(m.priceIdFor("premium", "annual"), m.PREMIUM_RISE_ANNUAL_PRICE_ID);
+  // Hard-coded in lib/premium.ts: January's Prices until the rise of 1 March 2027, its own from then. The clock is set on both sides.
+  const { PREMIUM_RISE_CUTOVER_MS: cut } = await import("../src/lib/site");
+  const now = Date.now;
+  try {
+    Date.now = () => cut - 1;
+    assert.deepEqual([m.priceIdFor("premium", "monthly"), m.priceIdFor("premium", "annual")], [m.PREMIUM_NOW_PRICE_ID, m.PREMIUM_NOW_ANNUAL_PRICE_ID]);
+    Date.now = () => cut;
+    assert.deepEqual([m.priceIdFor("premium", "monthly"), m.priceIdFor("premium", "annual")], [m.PREMIUM_RISE_PRICE_ID, m.PREMIUM_RISE_ANNUAL_PRICE_ID]);
+  } finally {
+    Date.now = now;
+  }
   // A legacy annual subscriber is "already annual" — never re-billed onto the
   // new yearly Price by switch-to-annual's always_invoice update.
   const route = read("src/app/api/premium/switch-to-annual/route.ts") + read("src/lib/premium-switch-annual.ts");

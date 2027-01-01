@@ -52,3 +52,11 @@ test("Rift and Wargame product routes yield their homepage keys", async () => {
   assert.deepEqual(keys("rc"), [["name-id", 3], ["legacy", 4]]);
   assert.deepEqual(keys("wgc"), [["42", 1]]);
 });
+
+test("FabCompare and SWUCompare answer with their own demand (2027-01-01)", () => {
+  // Both asked for it from their first day, got a 404 and kept ranking by another site's shoppers.
+  for (const key of ["fab", "swu"]) {
+    assert.ok(isDemandSite(key), key);
+    assert.deepEqual(DEMAND_ROUTES[key], ["/card/[slug]"]);
+  }
+});

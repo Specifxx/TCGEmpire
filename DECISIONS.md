@@ -31630,3 +31630,52 @@ The offer he answered: a bigger "alert me" sign-up before the 29 January launche
 - Same alert, same promise: one email after release, once a store has it at or under MSRP. The rows go on release day; the two first pages keep theirs.
 - `source` on `msrp_alert_submit` and on the saved row says which spot earned it (`home`, `gallery`, `pack_sim`, `article_top`). Read 15 and
   29 January; a spot with none goes. `tests/launch-fortnight.test.ts`.
+
+## 2027-01-01: Silver's next price rise is 1 March 2027, and product pages say what Premium does (owner)
+
+Owner: "lets get more people to pay for premium. Also the prices should have increased by now. Can we schedule the next price increase for
+March 2027 please?" He set the month; the figures and the day are ours, and the 1 January rise (to US$5.99 / 49.99) did happen on time.
+
+- From 1 March 2027, 00:00 Sydney, a NEW Silver member pays US$6.99 a month or US$59.99 a year, and a Month Pass is US$7.99 (it must cost more
+  than a month of the plan). Gold, Diamond and the other passes stay. Nobody already paying is re-priced.
+- It happens by the clock, with no release that day: `lib/plans.ts` (the same file on every site), `lib/premium.ts` (the Stripe Prices, by the clock).
+- The note about it shows from 1 to 28 February only. Two months of "going up soon" is noise, and January already has the New Year offer.
+- Why so few paid: the plan page sells, but hardly anyone saw it (RiftCompare 42, MTG Compare 33, DexCompare 28 visitors in two weeks). Most
+  visitors only see a product page, so one quiet line sits under its price rows (`PremiumLine at="item"`). Never above a price, no pop-up, gone
+  for a member.
+- Read two weeks after it goes live: presses, visits to /premium, checkouts. No presses on the line, and it goes. `tests/premium-item-line.test.ts`.
+
+## 2027-01-01: The March rise is 30%, and it is said now with what waiting costs (owner)
+
+Owner: "we should make this price rise quite significant as well. We should make it like a 30% price rise. ... it's called cost of delay. So people are
+more incentivized to pay for something now if there is a cost for the delay", and "maybe we should say like, we'll be increasing the price every 3 months,
+every quarter". This replaces the figures and the February start in the entry above.
+
+- From 1 March 2027, 00:00 Sydney, a NEW Silver member pays US$7.79 a month or US$64.99 a year (30% more on both), and a Month Pass is US$8.99 (it must
+  cost more than a month of the plan). Gold, Diamond and the other passes stay. Nobody already paying is re-priced.
+- The note on the plan page shows from now until that day: today's price, the March price and day, and what waiting costs over a year (US$21.60 on the
+  monthly plan). One quiet line, no countdown, no pop-up. Its figures are worked out from the prices (`RISE_HEADLINE`, `RISE_LINE`).
+- It says the price for new members goes up every three months. That must stay true: the next rises are due 1 June, 1 September and 1 December 2027, and each
+  is set before the one ahead of it happens. If a rise is ever skipped, take the sentence out the same day.
+- Stripe: `premium_monthly_779_2027_03` / `premium_annual_6499_2027_03`. The US$6.99 / 59.99 Prices made earlier the same day were never sold. The dashboard, watchlist and
+  collection pages carry the same line for a free account.
+
+## 2027-01-01: FabCompare and SWUCompare get their own demand file
+
+- `/api/demand/fab` and `/api/demand/swu` answered 404: the two sites of 18 December were never added to `DEMAND_ROUTES`. Both ranked their home
+  page, lists and ads by TCG Prices' few shoppers of those games (FabCompare by two pages), not by their own visitors.
+- Both are in the list now. Each site pulls its file in its daily price job (`scripts/pull-demand.sh` there) and keeps the borrowed one until it
+  has 20 product page views of its own in 28 days.
+- A new site needs a line here on its first day. `tests/item-demand.test.ts`.
+
+## 2027-01-01: Google's AI answers are counted weekly, and two small openings
+
+Owner, 1 Jan: "im sure there are better SEO and AEO things we should be doing that we are not using".
+- Search Console's API gives AI Overviews and AI Mode apart from ordinary search since 9 December (`scope: "generativeAi"`): clicks,
+  showings and pages, never the searches. `scripts/gsc-ai-answers.ts` adds all sites to the weekly AEO report. First read, 2 to 29 Dec:
+  MTG shown 7,745, 204 clicks; Rift 6,923 and 157; Dex 1,210 and 22.
+- The audit now marks a page that spells "noindex" in its `<head>` for another crawler. Brave, one of the indexes Claude answers from, drops such a page
+  whoever the word is addressed to. Eleven sister sites now write `none` for Google instead. This site's quiet card pages keep the old tag:
+  Google is the one that pays here, and they are second copies of a card.
+- Articles end with a plain link to add RiftCompare to Google's favorites (`GoogleFavorite`), which Google shows more often in Top Stories,
+  Discover, AI Overviews and AI Mode. Clicks are `share {medium: "google_favorite"}`. Under 20 clicks by 1 March 2027: take it out.

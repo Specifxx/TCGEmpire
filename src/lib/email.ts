@@ -18,6 +18,7 @@ import {
   tierMonthlyAmount,
   type PremiumTierKey,
 } from "./site";
+import { RISE_DAY } from "./plans";
 import { premiumStartHref } from "./premium-start";
 import { DIAMOND_PRICE, GOLD_TOOLS, TIER_NAME, usd } from "./plans";
 import { PLAN_SITE } from "./plan-config";
@@ -1898,7 +1899,7 @@ export function buildPremiumOfferEmail(opts: PremiumOfferEmailOpts): BuiltEmail 
   ];
   // The decided rise (lib/site.ts), said once as a fact; it disappears by itself on the day the new price starts.
   const riseLine = premiumPriceIncreaseAnnounced()
-    ? `${TIER_NAME.silver} goes up to ${PREMIUM_NEXT_PRICE_AMOUNT} a month or ${PREMIUM_NEXT_ANNUAL_AMOUNT} a year for new members on 1 January 2027. If you join at today's price, you keep it for as long as you stay subscribed.`
+    ? `${TIER_NAME.silver} goes up to ${PREMIUM_NEXT_PRICE_AMOUNT} a month or ${PREMIUM_NEXT_ANNUAL_AMOUNT} a year for new members on ${RISE_DAY}. If you join at today's price, you keep it for as long as you stay subscribed.`
     : "";
   const moneyBack = `${MONEY_BACK_LINE} on your first monthly or yearly payment.`;
   const storeLine = `Run a game store? ${TIER_NAME.diamond} (${usd(DIAMOND_PRICE.month)} a month) ranks your prices against every rival and shows what they stock that you don't.`;
