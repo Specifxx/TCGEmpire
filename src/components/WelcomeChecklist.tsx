@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useMe, invalidateMe } from "@/lib/use-me";
 import { useCountry } from "./CountryProvider";
 import { useWatchlist } from "@/lib/use-watchlist";
+import { useRecentCards } from "@/lib/recently-viewed";
 import { CardSearch, type SearchCard } from "./CardSearch";
 import { COUNTRY_LIST, type Country } from "@/lib/country";
 import { trackEvent } from "@/lib/analytics";
@@ -44,6 +45,12 @@ export function WelcomeChecklist({ picks = [] }: { picks?: WelcomePick[] } = {})
   const [eligible, setEligible] = useState(false);
   const [hasCollectionItem, setHasCollectionItem] = useState<boolean | null>(null);
   const fetchedCollection = useRef(false);
+  // What they were just looking at comes first (2027-01-01): a new member had to search again for the card they signed up over.
+  const seen: WelcomePick[] = useRecentCards()
+    .filter((c) => c.id && c.name)
+    .slice(0, 3)
+    .map((c) => ({ id: c.id, name: c.name, image: c.imageSrc }));
+  const watchPicks = seen.length > 0 ? seen : picks;
 
   useEffect(() => {
     try {
@@ -76,6 +83,21 @@ export function WelcomeChecklist({ picks = [] }: { picks?: WelcomePick[] } = {})
   const offerPremium = !premium && premiumCheckout && watchDone;
   const trialOffer = trialEligible && trialDays > 0;
   if (doneCount === 3 && !offerPremium) return null;
+
+  function own(cardId: string) {
+    fetch("/api/collection", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ cardId }),
+    })
+      .then((r) => {
+        if (r.ok) {
+          setHasCollectionItem(true);
+          trackEvent("collection_add", { card_id: cardId });
+        }
+      })
+      .catch(() => {});
+  }
 
   function dismiss() {
     try {
@@ -207,31 +229,15 @@ export function WelcomeChecklist({ picks = [] }: { picks?: WelcomePick[] } = {})
             {!watchDone && (
               <div className="mt-2 max-w-sm">
                 <CardSearch placeholder="Search a card to watch…" onPick={(c: SearchCard) => void watch(c.id, country)} />
-                {picks.length > 0 && (
-                  <div className="mt-2">
-                    <p className="text-xs text-slate-500">Or one tap: the most searched cards this week</p>
-                    <ul className="mt-1 flex flex-wrap gap-2">
-                      {picks.map((p) => (
-                        <li key={p.id}>
-                          <button
-                            type="button"
-                            className="btn-ghost flex items-center gap-2 text-xs"
-                            onClick={() => {
-                              trackEvent("welcome_pick_watch", { card_id: p.id });
-                              void watch(p.id, country);
-                            }}
-                          >
-                            {p.image ? (
-                              // eslint-disable-next-line @next/next/no-img-element
-                              <img src={p.image} alt="" aria-hidden="true" width={20} height={28} loading="lazy" className="h-7 w-5 rounded-sm object-cover" />
-                            ) : null}
-                            <span>Watch {p.name}</span>
-                          </button>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
+                <OneTapPicks
+                  label={seen.length > 0 ? "Or one tap: what you were just looking at" : "Or one tap: the most searched cards this week"}
+                  verb="Watch"
+                  picks={watchPicks}
+                  onPick={(id) => {
+                    trackEvent("welcome_pick_watch", { card_id: id });
+                    void watch(id, country);
+                  }}
+                />
               </div>
             )}
           </div>
@@ -246,21 +252,9 @@ export function WelcomeChecklist({ picks = [] }: { picks?: WelcomePick[] } = {})
               <div className="mt-2 max-w-sm">
                 <CardSearch
                   placeholder="Search a card you own…"
-                  onPick={(c: SearchCard) => {
-                    fetch("/api/collection", {
-                      method: "POST",
-                      headers: { "Content-Type": "application/json" },
-                      body: JSON.stringify({ cardId: c.id }),
-                    })
-                      .then((r) => {
-                        if (r.ok) {
-                          setHasCollectionItem(true);
-                          trackEvent("collection_add", { card_id: c.id });
-                        }
-                      })
-                      .catch(() => {});
-                  }}
+                  onPick={(c: SearchCard) => own(c.id)}
                 />
+                <OneTapPicks label="Or one tap: what you were just looking at" verb="I own" picks={seen} onPick={own} />
               </div>
             )}
           </div>
@@ -285,6 +279,28 @@ export function WelcomeChecklist({ picks = [] }: { picks?: WelcomePick[] } = {})
         )}
       </ul>
     </section>
+  );
+}
+
+function OneTapPicks({ label, verb, picks, onPick }: { label: string; verb: string; picks: WelcomePick[]; onPick: (id: string) => void }) {
+  if (picks.length === 0) return null;
+  return (
+    <div className="mt-2">
+      <p className="text-xs text-slate-500">{label}</p>
+      <ul className="mt-1 flex flex-wrap gap-2">
+        {picks.map((p) => (
+          <li key={p.id}>
+            <button type="button" className="btn-ghost flex items-center gap-2 text-xs" onClick={() => onPick(p.id)}>
+              {p.image ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={p.image} alt="" aria-hidden="true" width={20} height={28} loading="lazy" className="h-7 w-5 rounded-sm object-cover" />
+              ) : null}
+              <span>{verb} {p.name}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 

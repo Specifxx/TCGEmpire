@@ -20,6 +20,8 @@ export async function POST(req: Request) {
   // The straight-to-checkout test: a click whose link opened a checkout, counted
   // beside its network (never instead of it). Only a store link can be one.
   if (group === "store" && new URL(req.url).searchParams.get("t") === "checkout") await countClick("checkout").catch(() => {});
+  // A click by someone signed in, as the page already knew it (?m=1, components/OutboundLink.tsx): one count a day, never whose.
+  if (group && q.get("m") === "1") await countClick("member").catch(() => {});
   // The click mix (lib/click-mix.ts): market, paid or not, page, list position and
   // price gap vs the cheapest, as closed-set buckets in one more Counter row.
   if (group) {

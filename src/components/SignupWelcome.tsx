@@ -8,6 +8,8 @@ import { trackSignupComplete } from "@/lib/growth-events";
 import { useMe } from "@/lib/use-me";
 import { freeWeekOpen } from "@/lib/premium-free-week";
 import { useWatchlist } from "@/lib/use-watchlist";
+import { readRecentCards } from "@/lib/recently-viewed";
+import { useCountry } from "./CountryProvider";
 import type { Country } from "@/lib/country";
 import { PENDING_WATCH_KEY } from "@/lib/signup-source-shared";
 import { markSignupSession } from "@/lib/signup-session";
@@ -44,11 +46,14 @@ function SignupWelcomeInner() {
   const { user, loaded, premium } = useMe();
   const welcomed = useRef(false);
   const { watch } = useWatchlist();
+  const { country } = useCountry();
   const claimed = useRef(false);
   const [toast, setToast] = useState<string | null>(null);
   // Only the welcome toast carries an action ("Get set up →"); the watch
   // toasts below clear it when they take over.
   const [toastAction, setToastAction] = useState<{ href: string; label: string } | null>(null);
+  // The card they were just looking at, offered as one tap: an account that saves something comes back (2027-01-01).
+  const [oneTap, setOneTap] = useState<{ id: string; name: string } | null>(null);
   // Kept around through the toast's own timeout so Toast's exit fade has
   // something to render for its last ~120ms instead of going blank.
   const lastToastRef = useRef<string | null>(null);
@@ -78,10 +83,12 @@ function SignupWelcomeInner() {
       } else {
         setToast(WELCOME_FREE);
         setToastAction({ href: "/dashboard", label: "Get set up →" });
+        const seen = pathname?.startsWith("/premium") ? undefined : readRecentCards()[0];
+        if (seen?.id && seen.name) setOneTap({ id: seen.id, name: seen.name });
       }
       setTimeout(() => {
         setToast((t) => (t === WELCOME_FREE || t === WELCOME_FREE_WEEK || t === WELCOME_PASS ? null : t));
-      }, p4 === "b" ? 12000 : 8000);
+      }, 12000);
     }
     // ?welcome= is set by the OAuth callback for a NEW account only, so this
     // is first-login-only by construction.
@@ -143,6 +150,7 @@ function SignupWelcomeInner() {
     void (async () => {
       let added = 0;
       let limitHit: number | null = null;
+      setOneTap(null);
       for (const id of ids) {
         const ok = await watch(id, market, { onLimit: (l: { limit: number }) => (limitHit = l.limit) });
         if (ok) added++;
@@ -161,12 +169,28 @@ function SignupWelcomeInner() {
     })();
   }, [loaded, user, watch]);
 
+  async function watchSeen(card: { id: string; name: string }) {
+    setOneTap(null);
+    setToastAction(null);
+    let limit: number | null = null;
+    const ok = await watch(card.id, country, { onLimit: (l: { limit: number }) => (limit = l.limit) });
+    if (ok) trackEvent("welcome_pick_watch", { card_id: card.id });
+    setToast(ok ? `Watching ${card.name} ✓ We'll email you when it hits a new low.` : limit !== null ? `Not added: your watchlist is at the free limit of ${limit} cards.` : "That didn't work. Try the heart on the card.");
+    if (ok) setToastAction({ href: "/watching", label: "See it →" });
+    setTimeout(() => setToast(null), 6000);
+  }
+  const offer = oneTap && toast === WELCOME_FREE ? oneTap : null;
+
   return (
     <Toast
       open={!!toast}
-      message={lastToastRef.current}
+      message={offer ? `Your free account is ready. Get an email when ${offer.name} hits a new low?` : lastToastRef.current}
       action={
-        toastAction ? (
+        offer ? (
+          <button type="button" onClick={() => void watchSeen(offer)} className="btn-ghost shrink-0 whitespace-nowrap text-sm">
+            Watch this price
+          </button>
+        ) : toastAction ? (
           <Link
             href={toastAction.href}
             onClick={() => setToast(null)}
