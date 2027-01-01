@@ -3,12 +3,13 @@ on:
   push:
     branches: [claude/project-thread-ssvkjh]
 permissions:
-  contents: read
+  contents: write
 jobs:
   probe:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      - uses: actions/checkout@v4
       - run: |
           cat > p.mjs <<'J'
           import { mkdirSync, writeFileSync } from "node:fs";
@@ -21,10 +22,15 @@ jobs:
             const r = await fetch(u, { headers: { "user-agent": "RiftCompareBot/1.0 (+https://riftcompare.com/about)" } });
             const t = await r.text();
             console.log(k, r.status, r.url, t.length, /__NEXT_DATA__/.test(t));
-            writeFileSync(`out/${k}.html`, t);
+            const m = t.match(/<script id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/);
+            if (k === "robots") writeFileSync("out/robots.txt", t);
+            else if (m) { const p = JSON.parse(m[1]).props.pageProps; const cut = (o, d = 0) => Array.isArray(o) ? o.slice(0, 30).map((x) => cut(x, d + 1)) : o && typeof o === "object" ? Object.fromEntries(Object.entries(o).map(([a, b]) => [a, cut(b, d + 1)])) : o;
+              writeFileSync(`out/${k}.json`, JSON.stringify(cut({ blades: p.page?.blades, keys: Object.keys(p), pageKeys: Object.keys(p.page ?? {}), meta: Object.fromEntries(Object.entries(p.page ?? {}).filter(([a]) => a !== "blades")) }), null, 1)); }
             await new Promise((s) => setTimeout(s, 1500));
           }
           J
           node p.mjs
-      - uses: actions/upload-artifact@v4
-        with: { name: probe, path: out, retention-days: 1 }
+      - run: |
+          mkdir -p scratch-probe && cp out/* scratch-probe/
+          git config user.name "github-actions[bot]"; git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add -f scratch-probe && git commit -qm "probe output (temporary)" && git push
