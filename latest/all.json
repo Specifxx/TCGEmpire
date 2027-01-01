@@ -1,7 +1,7 @@
 [
   {
     "origin": "https://riftcompare.com",
-    "at": "2027-01-01T23:18:45.317Z",
+    "at": "2027-01-01T23:44:56.559Z",
     "home": {
       "status": 200,
       "final": "https://riftcompare.com/",
@@ -1752,7 +1752,7 @@
   },
   {
     "origin": "https://dexcompare.io",
-    "at": "2027-01-01T23:19:02.878Z",
+    "at": "2027-01-01T23:45:10.573Z",
     "home": {
       "status": 200,
       "final": "https://dexcompare.io/",
@@ -3114,7 +3114,7 @@
   },
   {
     "origin": "https://mtgcompare.app",
-    "at": "2027-01-01T23:19:16.653Z",
+    "at": "2027-01-01T23:45:21.965Z",
     "home": {
       "status": 200,
       "final": "https://mtgcompare.app/",
@@ -4780,7 +4780,7 @@
   },
   {
     "origin": "https://opcompare.app",
-    "at": "2027-01-01T23:19:31.843Z",
+    "at": "2027-01-01T23:45:35.679Z",
     "home": {
       "status": 200,
       "final": "https://opcompare.app/",
@@ -5976,7 +5976,7 @@
         "braveDrops": false,
         "h1": 1,
         "h1Text": "Yamato OP16-079",
-        "kb": 266,
+        "kb": 265,
         "mainStartsAtKb": 32,
         "textChars": 3341,
         "priceInHtml": true,
@@ -6494,7 +6494,7 @@
   },
   {
     "origin": "https://tcgprices.app",
-    "at": "2027-01-01T23:19:51.249Z",
+    "at": "2027-01-01T23:45:51.350Z",
     "home": {
       "status": 200,
       "final": "https://tcgprices.app/",
@@ -7992,7 +7992,7 @@
   },
   {
     "origin": "https://lorcanacompare.com",
-    "at": "2027-01-01T23:20:35.260Z",
+    "at": "2027-01-01T23:46:05.616Z",
     "home": {
       "status": 200,
       "final": "https://lorcanacompare.com/",
@@ -9210,7 +9210,7 @@
   },
   {
     "origin": "https://gundamcompare.com",
-    "at": "2027-01-01T23:20:46.587Z",
+    "at": "2027-01-01T23:46:16.201Z",
     "home": {
       "status": 200,
       "final": "https://gundamcompare.com/",
@@ -10232,7 +10232,7 @@
   },
   {
     "origin": "https://cyberpunkcompare.com",
-    "at": "2027-01-01T23:20:56.802Z",
+    "at": "2027-01-01T23:46:25.964Z",
     "home": {
       "status": 200,
       "final": "https://cyberpunkcompare.com/",
@@ -11384,7 +11384,7 @@
   },
   {
     "origin": "https://ygocompare.com",
-    "at": "2027-01-01T23:21:07.737Z",
+    "at": "2027-01-01T23:46:36.263Z",
     "home": {
       "status": 200,
       "final": "https://ygocompare.com/",
@@ -12634,7 +12634,7 @@
   },
   {
     "origin": "https://swucompare.com",
-    "at": "2027-01-01T23:21:20.622Z",
+    "at": "2027-01-01T23:46:47.368Z",
     "home": {
       "status": 200,
       "final": "https://swucompare.com/",
@@ -13780,7 +13780,7 @@
   },
   {
     "origin": "https://www.fabcompare.app",
-    "at": "2027-01-01T23:21:31.783Z",
+    "at": "2027-01-01T23:46:57.720Z",
     "home": {
       "status": 200,
       "final": "https://www.fabcompare.app/",
@@ -14931,7 +14931,7 @@
   },
   {
     "origin": "https://wargamecompare.com",
-    "at": "2027-01-01T23:21:42.712Z",
+    "at": "2027-01-01T23:47:08.047Z",
     "home": {
       "status": 200,
       "final": "https://wargamecompare.com/",
@@ -16101,7 +16101,7 @@
   },
   {
     "origin": "https://brickcompare.app",
-    "at": "2027-01-01T23:21:55.803Z",
+    "at": "2027-01-01T23:47:19.174Z",
     "home": {
       "status": 200,
       "final": "https://brickcompare.app/",
@@ -17385,7 +17385,7 @@
   },
   {
     "origin": "https://ripthebox.com",
-    "at": "2027-01-01T23:22:09.461Z",
+    "at": "2027-01-01T23:47:30.709Z",
     "home": {
       "status": 200,
       "final": "https://ripthebox.com/",
@@ -18038,7 +18038,7 @@
   },
   {
     "origin": "https://tcgreleasedates.com",
-    "at": "2027-01-01T23:22:17.068Z",
+    "at": "2027-01-01T23:47:37.836Z",
     "home": {
       "status": 200,
       "final": "https://tcgreleasedates.com/",
@@ -19481,7 +19481,7 @@
   },
   {
     "origin": "https://compareempire.com",
-    "at": "2027-01-01T23:22:31.367Z",
+    "at": "2027-01-01T23:47:50.434Z",
     "home": {
       "status": 200,
       "final": "https://compareempire.com/",
@@ -21089,7 +21089,7 @@
   },
   {
     "origin": "https://kaeyoung.com",
-    "at": "2027-01-01T23:22:46.060Z",
+    "at": "2027-01-01T23:48:04.390Z",
     "home": {
       "status": 503,
       "final": "https://kaeyoung.com/",
@@ -21112,7 +21112,7 @@
   },
   {
     "origin": "https://scentcompare.app",
-    "at": "2027-01-01T23:22:46.402Z",
+    "at": "2027-01-01T23:48:04.762Z",
     "home": {
       "status": 200,
       "final": "https://scentcompare.app/",
@@ -22192,7 +22192,7 @@
   },
   {
     "origin": "https://www.camcompare.app",
-    "at": "2027-01-01T23:22:57.592Z",
+    "at": "2027-01-01T23:48:15.423Z",
     "home": {
       "status": 200,
       "final": "https://www.camcompare.app/",

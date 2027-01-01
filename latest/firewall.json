@@ -5,7 +5,7 @@
       "www.applynofurther.com->applynofurther.com",
       "applynofurther.vercel.app"
     ],
-    "lastProd": "2027-01-01T23:14:51.047Z e0cccba Job board for $100,000+ jobs, application packs and the Prem",
+    "lastProd": "2027-01-01T23:41:29.959Z 7ad5df5 Testers: one task, three questions, a free month of Premium ",
     "project": "applynofurther",
     "id": "prj_ETjiKpoHmYYu0ctuOXM7sFXkwfTw",
     "firewallStatus": 404,
@@ -17,11 +17,27 @@
   },
   {
     "domains": [
+      "www.gamebuddyapp.com->gamebuddyapp.com",
+      "gamebuddyapp.com",
       "game-buddy-app.vercel.app"
     ],
-    "lastProd": "2027-01-01T23:12:43.624Z a6ef169 Fix the Windows smoke test and keep its output on a branch",
+    "lastProd": "2027-01-01T23:39:06.458Z 7511d16 Move to gamebuddyapp.com and bump to 0.1.1",
     "project": "game-buddy-app",
     "id": "prj_stSx3gO5P9XVq6BgYQK5ulIZmjaZ",
+    "firewallStatus": 404,
+    "aiBots": "-",
+    "botProtection": "-",
+    "botFilter": "-",
+    "attackMode": false,
+    "uaRules": []
+  },
+  {
+    "domains": [
+      "tea-break-ai.vercel.app"
+    ],
+    "lastProd": "2027-01-01T23:32:10.615Z 6e774cc Add Google Search Console verification file",
+    "project": "tea-break-ai",
+    "id": "prj_5ulFkbEttMLRNXxCjepHHDgsyqQf",
     "firewallStatus": 404,
     "aiBots": "-",
     "botProtection": "-",

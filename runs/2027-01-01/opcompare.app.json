@@ -1,6 +1,6 @@
 {
   "origin": "https://opcompare.app",
-  "at": "2027-01-01T23:19:31.843Z",
+  "at": "2027-01-01T23:45:35.679Z",
   "home": {
     "status": 200,
     "final": "https://opcompare.app/",
@@ -1196,7 +1196,7 @@
       "braveDrops": false,
       "h1": 1,
       "h1Text": "Yamato OP16-079",
-      "kb": 266,
+      "kb": 265,
       "mainStartsAtKb": 32,
       "textChars": 3341,
       "priceInHtml": true,
