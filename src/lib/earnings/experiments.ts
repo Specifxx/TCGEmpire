@@ -346,6 +346,11 @@ export const EXPERIMENTS: readonly Experiment[] = [
   // websites just as a test"; mtgcompare components/GuideSetBox.tsx): the set's case, then its booster box, on TCGplayer, labelled Ad
   // (on), against none (off). Ported from DexCompare's guides. Exposure: a set guide whose set has a case or box on TCGplayer.
   { id: "gb1", area: "revenue", what: 'MTG set guides: "Open the set" box, the set\'s case then box on TCGplayer (on) vs none (off)', sites: ["mtg"], event: "xp", kit: true, arms: ["off", "on"], seen: "seen", goals: ["paid", "tcg", "buy"], guard: "buy", from: "2026-12-22", to: "2027-01-04", sequential: true },
+  // nv1, one pop-up per new visitor on MTG Compare (owner, 2027-01-01: "give them incentive to click a link and open a tab ... like shop on
+  // TCG Player. If they click that, it closes the ads"; mtgcompare components/WelcomeTcg.tsx): three sealed products at TCGplayer's price and
+  // one button, once ever per browser (on), against none (off). Both arms are counted at the moment it would open. Paid decides, buy guards:
+  // a click it only takes from the price rows is no gain.
+  { id: "nv1", area: "revenue", what: 'one pop-up per new visitor, "Shop on TCGplayer" with three priced products (on) vs none (off)', sites: ["mtg"], event: "xp", kit: true, arms: ["off", "on"], seen: "seen", goals: ["paid", "tcg", "buy"], guard: "buy", from: "2027-01-02", to: "2027-01-15", sequential: true },
   { id: "popup-adv", area: "revenue", what: "corner pop-up: TCGplayer card vs live eBay listings", sites: ["dex", "mtg"], event: "popup_ab", kit: false, arms: ["tcg", "ebay"], seen: "shown", goals: ["click"], from: "2026-12-03", to: "2026-12-09" },
 ];
 

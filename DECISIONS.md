@@ -31568,3 +31568,11 @@ Owner: "I need to rank higher on google".
   sorts cheapest first. Newest is still one pick away.
 - The line names the Legend, never a member's own deck title, and no store. Same address, no new page. Read the places again about
   1 February. `tests/public-decks.test.ts`.
+
+## 2027-01-01: Test nv1 reads a "Shop on TCGplayer" pop-up for new visitors on MTG Compare
+
+Owner, on a pop-up with a clear TCGplayer button in place of a click anywhere opening a tab: "Sure, let's just do that."
+
+- MTG Compare only, 2 to 15 January, half of new visitors. The card and its rules are in mtgcompare (DECISIONS.md, same date); this repo only
+  reads it (`lib/earnings/experiments.ts`), on paid clicks per visitor with all buy clicks as the guard.
+- It stays, and is offered to the sister sites, only if paid clicks rise and buy clicks hold.
