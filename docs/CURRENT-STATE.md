@@ -674,7 +674,8 @@ longer lands on its entry.
   Discord stock bot may be faster"): the 07:00 and 19:00 paid runs read
   `getSealedGroups` directly (busted first, `?fresh=1`, when the page purge was
   skipped), and the schedule-only `sealed-refresh.yml` (01:00 and 13:00 UTC,
-  stores-only import, NO revalidate step and no CONTENT_TAG bust) calls
+  every shop and TCGplayer but never eBay, then a snapshot and a release
+  since 2027-01-01, NO revalidate step and no CONTENT_TAG bust) calls
   `/api/cron/price-alerts/sealed`, which runs only the sealed pass on an
   uncached read (`lib/sealed-alert-read.ts`). Every sealed email states the
   listing's checked time in bold. **Deck price watch**

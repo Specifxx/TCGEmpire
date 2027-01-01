@@ -31591,6 +31591,20 @@ Owner, on a pop-up with a clear TCGplayer button in place of a click anywhere op
   reads it (`lib/earnings/experiments.ts`), on paid clicks per visitor with all buy clicks as the guard.
 - It stays, and is offered to the sister sites, only if paid clicks rise and buy clicks hold.
 
+## 2027-01-01: Shop and TCGplayer prices reach the site four times a day, not two
+
+Owner: "can we update our price that are not ebay prices twice as frequently as currently pls? expecially tcgplayer".
+
+- `sealed-refresh.yml` (01:00 and 13:00 UTC) read sealed products for the alerts only, and its prices never reached a page. It now runs
+  `scripts/import-between.ts`: every card shop, TCGplayer, Cardmarket, CardTrader and every sealed shop, then publishes the snapshot and
+  starts one release. Two more builds a day.
+- No eBay call: `EBAY_REFRESH` is false in the workflow and in the script, and no eBay key is passed. No card, deck or digest email either;
+  the sealed alert pass runs as before.
+- Cost to watch: Neon's transfer. The last reading was about 0.15 GB a day against the 0.16 that a 5 GB month allows, and each added
+  run reads more (the export alone about 15 MB). The ops check on the main database's transfer says when it is running short.
+- The pages still say "twice a day" until a week of runs shows what GitHub's late scheduler really delivers.
+- Undo: the header of `sealed-refresh.yml` says how. `tests/sealed-cadence.test.ts`.
+
 ## Signature and alternate-art card titles keep "Price", and sealed pages answer "MSRP" — 2027-01-01
 
 Owner: "I want like the individual card pages and the individual product pages to rank in the highest positions as well on Google". 28 days of Search
