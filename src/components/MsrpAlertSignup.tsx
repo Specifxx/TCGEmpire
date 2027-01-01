@@ -21,6 +21,7 @@ export function MsrpAlertSignup({
   source,
   boxMsrp,
   released = false,
+  slim = false,
   className = "",
 }: {
   setCode: string;
@@ -30,6 +31,8 @@ export function MsrpAlertSignup({
   boxMsrp: Partial<Record<Country, number>>;
   /** After the street date the copy says "back in stock" rather than "at launch". */
   released?: boolean;
+  /** One slim row with a one-line promise, for pages whose reader came for something else (2027-01-01). */
+  slim?: boolean;
   className?: string;
 }) {
   const { country } = useCountry();
@@ -76,6 +79,43 @@ export function MsrpAlertSignup({
     } catch {
       setState({ kind: "error", msg: "Network error — please try again." });
     }
+  }
+
+  if (slim) {
+    const line =
+      msrp != null
+        ? `One email${from}, when a store in ${place} has a booster box in stock at or under ${formatMoney(msrp, COUNTRIES[country].currency)}.`
+        : `One email${from}, when a store in ${place} has a booster box in stock.`;
+    return (
+      <div data-msrp-alert={source} className={`card-surface border border-brand-500/30 p-4 ${className}`}>
+        {state.kind === "ok" ? (
+          <p role="status" className="text-sm text-brand-300">
+            You&apos;re on the list. {line}
+          </p>
+        ) : (
+          <form onSubmit={submit} className="flex flex-wrap items-center gap-x-6 gap-y-3">
+            <div className="min-w-0 flex-[1_1_18rem]">
+              <p className="font-bold text-white">Get an email when {setName} {msrp != null ? "is in stock at MSRP" : "boxes are in stock"}</p>
+              <p className="mt-1 text-sm leading-relaxed text-slate-300">{line} Free, no account. Unsubscribe anytime.</p>
+            </div>
+            <div className="min-w-0 flex-[1_1_18rem]">
+              <div className="flex gap-2">
+                <input type="email" required autoComplete="email" aria-label="Email address" placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} className="input min-w-0 flex-1" />
+                <input type="text" name="website" value={website} onChange={(e) => setWebsite(e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
+                <button type="submit" disabled={state.kind === "busy"} className="btn-primary shrink-0">
+                  {state.kind === "busy" ? "Signing up…" : "Email me"}
+                </button>
+              </div>
+              {state.kind === "error" && (
+                <p role="alert" className="mt-2 text-sm text-red-400">
+                  {state.msg}
+                </p>
+              )}
+            </div>
+          </form>
+        )}
+      </div>
+    );
   }
 
   return (

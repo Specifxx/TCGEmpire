@@ -43,6 +43,7 @@ import { ScrollDepthTracker } from "./ScrollDepthTracker";
 import { ArticleSignupCta } from "./ArticleSignupCta";
 import { carriesRadiancePreorderCta, isBeforeRadianceRelease, RADIANCE_CALLOUT_SLUGS } from "@/lib/sets/radiance";
 import { RadiancePreorderCta } from "./RadiancePreorderCta";
+import { LegacyAlertRow } from "./LegacyAlertRow";
 import { LegacyPreorderCta } from "./LegacyPreorderCta";
 import { LEGACY_SET_CODE, carriesLegacyPreorderCta, isBeforeLegacyRelease } from "@/lib/sets/legacy";
 import { BanListTable } from "./BanListTable";
@@ -647,7 +648,10 @@ export async function ArticleView({ article }: { article: Article }) {
               <Fragment key={i}>
                 {intro.trim() ? <Markdown content={intro} cards={cards} /> : null}
                 {legacyCta && <LegacyPreorderCta placement="intro" page={isGuide ? "/guides" : "/blog"} />}
-                {chaseCards.length ? (
+                {/* A Legacy post asks for one email, the one its reader has a use for; the weekly one is asked for at the end (2027-01-01). */}
+                {legacyCta ? (
+                  <LegacyAlertRow source="article_top" className="not-prose my-6" />
+                ) : chaseCards.length ? (
                   <ChaseWatchCta cards={chaseCards} released={!radianceSeason} className="my-6" />
                 ) : (
                   <ArticleSignupCta placement="article_intro" radianceSeason={radianceSeason} legacySeason={legacySeason} />

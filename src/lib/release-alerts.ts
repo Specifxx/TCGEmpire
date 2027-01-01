@@ -39,8 +39,8 @@ import { formatMoney } from "./format";
 
 export const RELEASE_ALERT_SEND_CAP = 40;
 
-export type ReleaseAlertSource = "article" | "preorders" | "card" | "card_unlisted" | "set" | "launch_board";
-export const RELEASE_ALERT_SOURCES: readonly ReleaseAlertSource[] = ["article", "preorders", "card", "card_unlisted", "set", "launch_board"];
+export type ReleaseAlertSource = "article" | "preorders" | "card" | "card_unlisted" | "set" | "launch_board" | "home" | "gallery" | "pack_sim" | "article_top";
+export const RELEASE_ALERT_SOURCES: readonly ReleaseAlertSource[] = ["article", "preorders", "card", "card_unlisted", "set", "launch_board", "home", "gallery", "pack_sim", "article_top"];
 
 /** The scope of a "tell me when it's in stock under MSRP" row. */
 export const MSRP_SCOPE = "msrp";

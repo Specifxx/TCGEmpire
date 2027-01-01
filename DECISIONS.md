@@ -31618,3 +31618,15 @@ Bill took the offer of "fast news pages for ban lists and card reveals" with "do
   and never gets a page of its own here.
 - The ops check "Fast news from Riot" reads Riot's pages itself and compares, so it notices a stopped job, a refused post and a changed page alike. The
   job never goes red for news it cannot read, because GitHub would email the owner.
+
+## 2027-01-01: Legacy's stock alert stands where Legacy's readers land (owner: "yep lets do all of these then")
+
+The offer he answered: a bigger "alert me" sign-up before the 29 January launches, so visitors come back.
+
+- "Tell me when Legacy is in stock under MSRP" stood on /legacy-preorders and the set hub only: no sign-up from 18 December to 1 January,
+  while most Legacy readers land on the Legends guide, the card gallery, the pack opener and the spoiler posts.
+- It is now also one slim row (`LegacyAlertRow`) on those pages and on the home page under "See what's moving". Never above the prices, never
+  floating, never a pop-up. In a Legacy post it takes the place of the weekly email's form near the top; that form is still at the end.
+- Same alert, same promise: one email after release, once a store has it at or under MSRP. The rows go on release day; the two first pages keep theirs.
+- `source` on `msrp_alert_submit` and on the saved row says which spot earned it (`home`, `gallery`, `pack_sim`, `article_top`). Read 15 and
+  29 January; a spot with none goes. `tests/launch-fortnight.test.ts`.

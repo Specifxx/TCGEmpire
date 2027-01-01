@@ -3,6 +3,7 @@ import Link from "next/link";
 import { setByCode } from "@/lib/constants";
 import { SITE_URL } from "@/lib/site";
 import { pageAlternates, pageOpenGraph } from "@/lib/seo";
+import { LegacyAlertRow } from "@/components/LegacyAlertRow";
 import { LegacyPreorderShelf } from "@/components/LegacyPreorderShelf";
 import { PackSim } from "@/components/games/PackSim";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -189,6 +190,7 @@ export default async function PackSimPage() {
       {/* People come here for Legacy before its packs can be opened (2027-01-01). */}
       <div className="mx-auto mt-4 max-w-2xl">
         <LegacyPreorderShelf page="/games/pack-sim" pageType="pack_sim" />
+        <LegacyAlertRow source="pack_sim" className="mt-4" />
       </div>
 
       {/* ── The content half of the page ────────────────────────────────────

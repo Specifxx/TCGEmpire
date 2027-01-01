@@ -65,7 +65,7 @@ test("a Legacy article opens with the box's own price rows: eBay, TCGplayer, the
 
 test("the card gallery and the pack opener draw the same rows, each counted on its own (2027-01-01)", () => {
   const gallery = read("src/components/sets/LegacyGalleryPage.tsx");
-  assert.match(gallery, /inset=\{isBeforeLegacyRelease\(\) \? <LegacyPreorderCta placement="top" page=\{LEGACY_GALLERY_PATH\} pageType="gallery" surface="gallery_box_rows"/);
+  assert.match(gallery, /inset=\{isBeforeLegacyRelease\(\) \? \(\s*<>\s*<LegacyPreorderCta placement="top" page=\{LEGACY_GALLERY_PATH\} pageType="gallery" surface="gallery_box_rows"/);
   // The pictures lead: the rows come after the first cards, and go while a filter is on.
   assert.match(read("src/components/launch-gallery/LaunchGallery.tsx"), /inset && !filtered && n === insetAfter/);
   // The opener reads the rows with the set it deals, one answer for everyone, and keeps the plain link where a market has none.
