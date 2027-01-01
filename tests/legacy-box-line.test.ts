@@ -15,7 +15,7 @@ test("the Legacy line gives a price and opens the comparison; it names and links
   assert.match(read("src/lib/radiance-cta.ts"), /headlineOffer\(box\.listings\)/, "never a sold-out or stale offer");
 });
 
-test("/sets/legacy shows the line above the reveal gallery", () => {
+test("/sets/legacy shows its pre-orders above the reveal gallery", () => {
   const page = read("src/app/sets/[set]/page.tsx");
   const line = page.indexOf('<LegacyPreorderCta placement="top" page="/sets/legacy"');
   assert.ok(line > 0 && line < page.indexOf("<LegacyRevealGallery"));
@@ -36,11 +36,11 @@ test("a Legacy post never opens with another set's box", () => {
 test("the spoilers post keeps the cards first and links down to the box prices from its first lines", () => {
   const lead = read("src/components/sets/LegacyRevealLead.tsx");
   assert.ok(lead.indexOf('href="#legacy-box-prices"') < lead.indexOf("open.map("));
-  assert.match(read("src/components/LegacyPreorderCtaView.tsx"), /id=\{placement === "top" \? "legacy-box-prices" : undefined\}/);
+  assert.match(read("src/components/LegacyPreorderCtaView.tsx"), /id="legacy-box-prices"/);
 });
 
 test("a Legacy article opens with the box's own price rows: eBay, TCGplayer, then stores, and every other offer one link away", async () => {
-  assert.match(read("src/components/LegacyPreorderCta.tsx"), /pageType !== "set_hub" && placement === "top" \? await getSetBoxRows/);
+  assert.match(read("src/components/LegacyPreorderCta.tsx"), /const rows = await getSetBoxRows/);
   const { LegacyPreorderCtaView } = await import("../src/components/LegacyPreorderCtaView");
   const { CountryProvider } = await import("../src/components/CountryProvider");
   const { AppRouterContext } = await import("next/dist/shared/lib/app-router-context.shared-runtime");
@@ -49,7 +49,7 @@ test("a Legacy article opens with the box's own price rows: eBay, TCGplayer, the
   const row = (retailer: string, retailerName: string, priceCents: number, paid = false) => ({ retailer, retailerName, priceCents, href: `https://${retailer}.example/x`, paid });
   const draw = (rows: ReturnType<typeof row>[], offers: number) => {
     const each = Object.fromEntries(["AU", "US", "UK", "CA", "EU", "SG", "NZ"].map((c) => [c, { rows, offers }]));
-    const view = h(LegacyPreorderCtaView, { offers: {}, rows: each, placement: "top", pageType: "article" });
+    const view = h(LegacyPreorderCtaView, { offers: {}, rows: each, pageType: "article" });
     const router = { refresh() {}, push() {}, replace() {}, prefetch() {}, back() {}, forward() {} };
     return renderToStaticMarkup(h(AppRouterContext.Provider, { value: router }, h(CountryProvider, { initial: "US", children: view })));
   };
@@ -90,4 +90,37 @@ test("a released set's rows say Buy, a coming one's Pre-order, and none is calle
   assert.match(out, /See all 9 box prices/);
   assert.match(draw("29 January"), />Pre-order<\/a>/);
   assert.doesNotMatch(out, /cheapest|best price|Pre-order/i);
+});
+
+test("every Legacy page a reader lands on has the shelf: case, box, bundle, decks, eBay then TCGplayer (owner, 2027-01-01)", async () => {
+  for (const f of ["src/components/LegacyPreorderCta.tsx", "src/components/sets/LegacyGalleryPage.tsx", "src/app/games/pack-sim/page.tsx", "src/app/legacy-preorders/page.tsx", "src/app/card/[id]/page.tsx"])
+    assert.match(read(f), /<LegacyPreorderShelf /, f);
+  assert.match(read("src/components/LegacyPreorderShelf.tsx"), /if \(!isBeforeLegacyRelease\(\)\) return null/);
+
+  const { shelfFor } = await import("../src/lib/preorder-shelf");
+  const now = Date.parse("2027-01-01T00:00:00Z");
+  const row = (retailer: string, priceCents: number, inStock = true) => ({ retailer, retailerName: retailer, priceCents, url: retailer.startsWith("ebay") ? "https://www.ebay.com/itm/1" : "https://www.tcgplayer.com/product/1", inStock, lastSeen: new Date(now).toISOString() });
+  const g = (productType: string, listings: ReturnType<typeof row>[], setCode = "LGC") => ({ groupKey: `${setCode}|${productType}`, name: `Legacy ${productType}`, setCode, productType, imageUrl: null, listings });
+  const markets = {
+    US: [g("Booster Box", [row("tcgplayer", 12048), row("shop", 11900)]), g("Booster Case", [row("tcgplayer", 82688)]), g("Champion Deck Display", [row("tcgplayer", 14695)]), g("Booster Box", [row("tcgplayer", 1)], "RAD")],
+    AU: [g("Booster Box", [row("ebay", 22099)]), g("Bundle", [row("shop", 5000, false)])],
+  } as unknown as Parameters<typeof shelfFor>[0];
+  const au = shelfFor(markets, "AU", "LGC", now);
+  assert.deepEqual(au.map((i) => i.productType), ["Booster Case", "Booster Box", "Champion Deck Display"], "a product nobody sells is not advertised");
+  assert.equal(au[1].ebay?.priceCents, 22099);
+  assert.equal(au[1].tcg?.priceCents, 12048);
+  assert.equal(shelfFor(markets, "US", "LGC", now)[0].ebay, null, "no listing: eBay is a search with no price");
+
+  const { PreorderShelf } = await import("../src/components/PreorderShelf");
+  const { CountryProvider } = await import("../src/components/CountryProvider");
+  const { AppRouterContext } = await import("next/dist/shared/lib/app-router-context.shared-runtime");
+  const { createElement: h } = await import("react");
+  const { renderToStaticMarkup } = await import("react-dom/server");
+  const router = { refresh() {}, push() {}, replace() {}, prefetch() {}, back() {}, forward() {} };
+  const html = renderToStaticMarkup(h(AppRouterContext.Provider, { value: router }, h(CountryProvider, { initial: "US", children: h(PreorderShelf, { shelves: { US: shelfFor(markets, "US", "LGC", now) }, setName: "Legacy", outOn: "29 January 2027", moreHref: "/legacy-preorders", page: "/blog", pageType: "article" }) })));
+  assert.equal((html.match(/>eBay<\/span>/g) ?? []).length, 3);
+  assert.ok(html.indexOf(">eBay</span>") < html.indexOf(">TCGplayer</span>"));
+  assert.match(html, /US\$826\.88|\$826\.88/);
+  assert.match(html, />Ad</);
+  assert.doesNotMatch(html, /cheapest|best price|amazon\./i);
 });

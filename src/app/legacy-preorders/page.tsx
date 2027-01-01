@@ -22,6 +22,7 @@ import { LEGACY_FROM_RIOT_FAQ, LEGACY_MERCH_DRAW, legacyDrawState } from "@/lib/
 import { SITE_URL } from "@/lib/site";
 import { FamilyDeals } from "@/components/FamilyDeals";
 import { MsrpAlertSignup } from "@/components/MsrpAlertSignup";
+import { LegacyPreorderShelf } from "@/components/LegacyPreorderShelf";
 import { LaunchBoard } from "@/components/LaunchBoard";
 import { msrpCents } from "@/lib/msrp";
 import { msrpSignupOpen } from "@/lib/release-alerts";
@@ -360,6 +361,9 @@ export default async function LegacyPreordersPage() {
         </div>
       )}
 
+      {/* Every product again with its eBay and TCGplayer buttons side by side: outside the US the table holds no TCGplayer row. */}
+      <LegacyPreorderShelf page="/legacy-preorders" pageType="legacy_preorders" className="mt-6" />
+
       {/* "Also on eBay": under the comparison, never in it (2026-09-26 rule). */}
       <EbaySearchPanel
         heading="Also on eBay"
@@ -368,14 +372,19 @@ export default async function LegacyPreordersPage() {
         pageType="legacy_preorders"
         className="mt-6"
         links={[
-          {
-            label: `Search ${ebay} for Legacy booster boxes`,
-            href: ebaySearchUrl(country, ebaySealedQuery("Legacy Booster Box", "Booster Box"), "legacy-preorders-box"),
-          },
-          {
-            label: `Search ${ebay} for Legacy Vault Bundles and Champion Decks`,
-            href: ebaySearchUrl(country, "Riftbound Legacy (vault,bundle,champion deck)", "legacy-preorders-bundle"),
-          },
+          // Until release the block above has these two.
+          ...(stillUpcoming
+            ? []
+            : [
+                {
+                  label: `Search ${ebay} for Legacy booster boxes`,
+                  href: ebaySearchUrl(country, ebaySealedQuery("Legacy Booster Box", "Booster Box"), "legacy-preorders-box"),
+                },
+                {
+                  label: `Search ${ebay} for Legacy Vault Bundles and Champion Decks`,
+                  href: ebaySearchUrl(country, "Riftbound Legacy (vault,bundle,champion deck)", "legacy-preorders-bundle"),
+                },
+              ]),
           {
             label: `Search ${ebay} for booster boxes from released sets`,
             href: ebaySearchUrl(country, "Riftbound booster (box,display) -Legacy", "legacy-preorders-released-sealed"),

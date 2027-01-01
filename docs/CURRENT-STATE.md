@@ -829,7 +829,8 @@ longer lands on its entry.
   homepage off its empty gallery until previews start (`hasSetGallery`).
   Every legacy-tagged post carries `LegacyPreorderCta` until release, naming no store (2026-12-30); on an
   article its top block is the box's first price rows (2026-12-31), and so do the Legacy card gallery and, for
-  the set being opened, the pack opener ([2027-01-01](../DECISIONS.md#2027-01-01-booster-box-rows-on-the-legacy-gallery-and-the-pack-opener-owner)). /sets/legacy keeps the one line. Proving
+  the set being opened, the pack opener ([2027-01-01](../DECISIONS.md#2027-01-01-booster-box-rows-on-the-legacy-gallery-and-the-pack-opener-owner)). Every Legacy page also
+  has the case, box, Vault Bundle and decks with eBay and TCGplayer buttons (`PreorderShelf`, [2027-01-01](../DECISIONS.md#2027-01-01-legacys-pre-orders-on-ebay-and-tcgplayer-on-every-legacy-page-owner)). Proving
   Grounds 2nd Edition files under LGC as its own type, never OGS. In a store title "legacy"
   names the set only beside "Riftbound"/"League of Legends", or as the bare code
   LGC. `/legacy-preorders` holds its pre-orders. Release alerts take the
