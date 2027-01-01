@@ -1,0 +1,28 @@
+name: Vercel deployments prune (one-off, A48)
+on:
+  workflow_dispatch:
+    inputs:
+      projects:
+        description: "Comma-separated Vercel project names"
+        required: true
+        default: "figurecompare,scentcompare,motorcompare,riftcompare"
+      delete:
+        description: "true to delete; anything else lists only"
+        required: false
+        default: "false"
+permissions:
+  contents: read
+jobs:
+  prune:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          VERCEL_API_TOKEN: ${{ secrets.VERCEL_API_TOKEN }}
+          VERCEL_TEAM_ID: ${{ secrets.VERCEL_TEAM_ID }}
+          PROJECTS: ${{ github.event.inputs.projects }}
+          DELETE: ${{ github.event.inputs.delete }}
+        run: |
+          F=""; [ "$DELETE" = "true" ] && F="--delete"
+          node scripts/vercel-deployments-prune.mjs --projects="$PROJECTS" $F
