@@ -4,11 +4,11 @@ _Reader fixed 28 Dec 2026: text in a `<header>` inside `<main>` is now read. Sco
 
 | Site | AEO score | Sitemap URLs | llms.txt | Schema types (sample) | Findings |
 |---|---|---|---|---|---|
-| riftcompare.com | 0 | - | - |  | home returned 0 |
-| dexcompare.io | 95 | 173 | 200 | FAQPage, Question, Answer, Organization, ContactPoint, WebSite, SearchAction, EntryPoint | 2 pages show an answer date older than 3 days<br>duplicate titles: DexCompare — Pokémon sealed prices & stock from 960 stores |
+| riftcompare.com | 84 | 2276 | 200 | Organization, Person, Country, ContactPoint, WebSite, SearchAction, EntryPoint, ItemList | robots blocks sampled pages for meta-externalagent (3)<br>8 pages show an answer date older than 3 days |
+| dexcompare.io | 95 | 175 | 200 | FAQPage, Question, Answer, Organization, ContactPoint, WebSite, SearchAction, EntryPoint | 2 pages show an answer date older than 3 days<br>duplicate titles: DexCompare — Pokémon sealed prices & stock from 960 stores |
 | mtgcompare.app | 88 | 2676 | 200 | BreadcrumbList, ListItem, Organization, ContactPoint, WebSite, SearchAction, EntryPoint, Product | 5 of 24 pages carry no Product/ItemList/Article/FAQ schema<br>2 pages show an answer date older than 3 days |
-| opcompare.app | 68 | 282 | 200 | Organization, Country, ContactPoint, WebSite, SearchAction, EntryPoint, ItemList, ListItem | robots blocks sampled pages for meta-externalagent (3)<br>7 of 24 pages carry no Product/ItemList/Article/FAQ schema<br>schema problems: Product without image<br>7 pages show an answer date older than 3 days |
-| tcgprices.app | 69 | 398 | 200 | Organization, WebSite, ItemList, ListItem, FAQPage, Question, Answer, Product | robots blocks sampled pages for meta-externalagent (2)<br>8 of 24 pages carry no Product/ItemList/Article/FAQ schema<br>4 of 7 product pages lack a dated price sentence under the h1 |
+| opcompare.app | 68 | 283 | 200 | Organization, Country, ContactPoint, WebSite, SearchAction, EntryPoint, ItemList, ListItem | robots blocks sampled pages for meta-externalagent (3)<br>7 of 24 pages carry no Product/ItemList/Article/FAQ schema<br>schema problems: Product without image<br>7 pages show an answer date older than 3 days |
+| tcgprices.app | 69 | 397 | 200 | Organization, WebSite, ItemList, ListItem, FAQPage, Question, Answer, Product | robots blocks sampled pages for meta-externalagent (2)<br>8 of 24 pages carry no Product/ItemList/Article/FAQ schema<br>4 of 7 product pages lack a dated price sentence under the h1 |
 | lorcanacompare.com | 85 | 226 | 200 | Organization, WebSite, SearchAction, ItemList, ListItem, FAQPage, Question, Answer | home schema has no sameAs<br>5 of 19 pages carry no Product/ItemList/Article/FAQ schema<br>1 pages show an answer date older than 3 days<br>duplicate titles: Lorcana Booster Box Prices — 617 Stores | Lorcana Compare |
 | gundamcompare.com | 85 | 260 | 200 | Organization, WebSite, SearchAction, ItemList, ListItem, FAQPage, Question, Answer | home schema has no sameAs<br>10 of 16 pages carry no Product/ItemList/Article/FAQ schema<br>2 pages show an answer date older than 3 days<br>duplicate titles: Gundam Booster Box Prices — 393 Stores | Gundam Compare |
 | cyberpunkcompare.com | 85 | 55 | 200 | Organization, WebSite, SearchAction, ItemList, ListItem, FAQPage, Question, Answer | home schema has no sameAs<br>8 of 18 pages carry no Product/ItemList/Article/FAQ schema<br>4 pages show an answer date older than 3 days<br>duplicate titles: Cyberpunk TCG Booster Box Prices | Cyberpunk Compare |
@@ -16,7 +16,7 @@ _Reader fixed 28 Dec 2026: text in a `<header>` inside `<main>` is now read. Sco
 | swucompare.com | 86 | 103 | 200 | Organization, WebSite, ItemList, ListItem, FAQPage, Question, Answer, Product | 4 of 18 pages carry no Product/ItemList/Article/FAQ schema<br>2 pages show an answer date older than 3 days<br>duplicate titles: Star Wars Unlimited Booster Box Prices | SWUCompare |
 | www.fabcompare.app | 87 | 165 | 200 | Organization, WebSite, ItemList, ListItem, FAQPage, Question, Answer, Product | 4 of 18 pages carry no Product/ItemList/Article/FAQ schema<br>2 pages show an answer date older than 3 days<br>duplicate titles: Flesh and Blood Booster Box Prices — 281 Stores | FabCompare |
 | wargamecompare.com | 85 | 116 | 200 | FAQPage, Question, Answer, WebSite, Organization, BreadcrumbList, ListItem, Product | home schema has no sameAs<br>12 of 18 pages carry no Product/ItemList/Article/FAQ schema<br>1 pages show an answer date older than 3 days<br>duplicate titles: Warhammer Price Comparison: Discount Stores | WargameCompare |
-| brickcompare.app | 82 | 652 | 200 | Organization, ContactPoint, WebSite, SearchAction, Product, Brand, AggregateOffer, FAQPage | home schema has no sameAs<br>13 of 21 pages carry no Product/ItemList/Article/FAQ schema<br>schema problems: Article without author |
+| brickcompare.app | 82 | 653 | 200 | Organization, ContactPoint, WebSite, SearchAction, Product, Brand, AggregateOffer, FAQPage | home schema has no sameAs<br>13 of 21 pages carry no Product/ItemList/Article/FAQ schema<br>schema problems: Article without author |
 | ripthebox.com | 88 | 21 | 200 | Organization, ContactPoint, WebSite, Article, FAQPage, Question, Answer | home schema has no sameAs<br>7 of 9 pages carry no Product/ItemList/Article/FAQ schema |
 | tcgreleasedates.com | 85 | 109 | 200 | WebSite, Organization, BreadcrumbList, ListItem | home schema has no sameAs<br>24 of 24 pages carry no Product/ItemList/Article/FAQ schema<br>11 pages show an answer date older than 3 days |
 | compareempire.com | 89 | 578 | 200 | Organization, ContactPoint, WebSite, BreadcrumbList, ListItem, FAQPage, Question, Answer | home schema has no sameAs<br>9 of 24 pages carry no Product/ItemList/Article/FAQ schema |
@@ -28,7 +28,7 @@ _Reader fixed 28 Dec 2026: text in a `<header>` inside `<main>` is now read. Sco
 
 | Site | GEO score | GEO findings |
 |---|---|---|
-| riftcompare.com | 0 | site down |
+| riftcompare.com | 90 | 6 of 6 product answer lines don't name the store ("$X at Store") |
 | dexcompare.io | 90 | 3 of 3 product answer lines don't name the store ("$X at Store") |
 | mtgcompare.app | 75 | 13 of 24 pages have no question heading or FAQ to quote<br>6 of 6 product answer lines don't name the store ("$X at Store") |
 | opcompare.app | 80 | 2 of 6 product pages carry no fresh date (schema dateModified/priceValidUntil or a visible date within 3 days)<br>6 of 6 product answer lines don't name the store ("$X at Store") |
@@ -52,10 +52,10 @@ _Reader fixed 28 Dec 2026: text in a `<header>` inside `<main>` is now read. Sco
 
 | Site | Buy links agents see | Tagged | eBay | TCGplayer | Amazon | Untagged example |
 |---|---|---|---|---|---|---|
-| riftcompare.com | 0 | - | - | - | - |  |
-| dexcompare.io | 264 | 57% | 71/71 | 76/190 | 3/3 | `https://tcgplayer-cdn.tcgplayer.com/product/735498_in_1000x1000.jpg` |
+| riftcompare.com | 63 | 100% | 33/33 | 30/30 | - |  |
+| dexcompare.io | 266 | 57% | 73/73 | 76/190 | 3/3 | `https://tcgplayer-cdn.tcgplayer.com/product/735498_in_1000x1000.jpg` |
 | mtgcompare.app | 188 | 100% | 85/85 | 100/100 | 3/3 |  |
-| opcompare.app | 224 | 100% | 135/135 | 89/89 | - |  |
+| opcompare.app | 238 | 100% | 148/148 | 90/90 | - |  |
 | tcgprices.app | 0 | - | - | - | - |  |
 | lorcanacompare.com | 0 | - | - | - | - |  |
 | gundamcompare.com | 0 | - | - | - | - |  |

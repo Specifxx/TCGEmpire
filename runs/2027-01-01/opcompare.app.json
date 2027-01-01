@@ -1,6 +1,6 @@
 {
   "origin": "https://opcompare.app",
-  "at": "2027-01-01T21:44:09.462Z",
+  "at": "2027-01-01T23:19:31.843Z",
   "home": {
     "status": 200,
     "final": "https://opcompare.app/",
@@ -50,12 +50,12 @@
     "vsPages": 2
   },
   "sitemap": {
-    "urls": 282,
+    "urls": 283,
     "files": 2,
     "status": {},
     "groups": {
       "/sealed": 62,
-      "/card": 42,
+      "/card": 43,
       "/sets": 38,
       "/blog": 33,
       "/guides": 29,
@@ -111,9 +111,9 @@
       "braveDrops": false,
       "h1": 1,
       "h1Text": "Compare One Piece booster box & card prices",
-      "kb": 582,
+      "kb": 574,
       "mainStartsAtKb": 34,
-      "textChars": 17744,
+      "textChars": 17502,
       "priceInHtml": true,
       "answer": " Every store’s price on boxes, cases and decks Cheapest EB05 One Piece Heroines Edition Vol.2 Booster Box in US stores on 1 Jan 2027: US$174.99.",
       "answerAge": 1,
@@ -154,7 +154,7 @@
         "untaggedSample": []
       },
       "geo": {
-        "qHeads": 9,
+        "qHeads": 8,
         "faq": true,
         "freshLd": false,
         "metaDesc": true,
@@ -228,87 +228,22 @@
       }
     },
     {
-      "url": "https://opcompare.app/sealed/set-sail-deck-set",
-      "final": "https://opcompare.app/sealed/set-sail-deck-set",
-      "title": "SD01 Set Sail Deck Set Price & Where to Buy",
-      "description": "One Piece SD-01 Set Sail Deck Set: from US$14.99 in stock, compared across stores in the US, Australia, the UK, Singapore, Canada and the EU. TCGplayer market price US$17.75.",
-      "canonical": "https://opcompare.app/sealed/set-sail-deck-set",
+      "url": "https://opcompare.app/sealed/premium-booster-vol-2-booster-box",
+      "final": "https://opcompare.app/sealed/premium-booster-vol-2-booster-box",
+      "title": "PRB02 Premium Booster Vol. 2 - Booster Box Price",
+      "description": "One Piece PRB-02 Premium Booster Vol. 2 - Booster Box: from US$283.00 in stock, compared across stores in the US, Australia, the UK, Singapore, Canada and the EU. TCGplayer market price US$305.03.",
+      "canonical": "https://opcompare.app/sealed/premium-booster-vol-2-booster-box",
       "selfCanonical": true,
       "noindex": false,
       "braveDrops": false,
       "h1": 1,
-      "h1Text": "SD01 Set Sail Deck Set",
-      "kb": 557,
+      "h1Text": "PRB02 Premium Booster Vol. 2 - Booster Box",
+      "kb": 412,
       "mainStartsAtKb": 31,
-      "textChars": 8823,
+      "textChars": 8015,
       "priceInHtml": true,
-      "answer": " released 18 September 2026 As of 1 January 2027: US$14.99 is the cheapest price in US stores (US$12.00 on TCGplayer) for SD01 Set Sail Deck Set (SD-01 Set Sail Deck Set), in stock at 33 stores OP Compare tracks.",
-      "answerAge": 106,
-      "ldTypes": [
-        "Organization",
-        "Country",
-        "ContactPoint",
-        "WebSite",
-        "SearchAction",
-        "EntryPoint",
-        "Product",
-        "Brand",
-        "AggregateOffer",
-        "BreadcrumbList",
-        "ListItem",
-        "FAQPage",
-        "Question",
-        "Answer"
-      ],
-      "ldErrors": 0,
-      "schemaProblems": [],
-      "sameAs": true,
-      "buyLinks": {
-        "total": 9,
-        "tagged": 9,
-        "ebay": [
-          2,
-          2
-        ],
-        "tcgplayer": [
-          7,
-          7
-        ],
-        "amazon": [
-          0,
-          0
-        ],
-        "untaggedSample": []
-      },
-      "geo": {
-        "qHeads": 0,
-        "faq": true,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "OP Compare",
-        "orgName": "OP Compare",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
-    },
-    {
-      "url": "https://opcompare.app/sealed/the-dominance-of-god-booster-box-case",
-      "final": "https://opcompare.app/sealed/the-dominance-of-god-booster-box-case",
-      "title": "OP18 The Dominance of God Booster Box Case Price",
-      "description": "One Piece OP-18 The Dominance of God Booster Box Case: from US$1,814 in stock, compared across stores in the US, Australia, the UK, Singapore, Canada and the EU. TCGplayer market price US$1,823.",
-      "canonical": "https://opcompare.app/sealed/the-dominance-of-god-booster-box-case",
-      "selfCanonical": true,
-      "noindex": false,
-      "braveDrops": false,
-      "h1": 1,
-      "h1Text": "OP18 The Dominance of God Booster Box Case",
-      "kb": 353,
-      "mainStartsAtKb": 31,
-      "textChars": 6809,
-      "priceInHtml": true,
-      "answer": " released 20 November 2026 As of 1 January 2027: US$1,814 is the cheapest price in US stores (US$1,760 on TCGplayer) for OP18 The Dominance of God Booster Box Case (OP-18 The Dominance of God), in stock at 3 stores OP Co",
-      "answerAge": 43,
+      "answer": " released 3 October 2025 As of 1 January 2027: US$283.00 is the cheapest price in US stores for PRB02 Premium Booster Vol.",
+      "answerAge": 456,
       "ldTypes": [
         "Organization",
         "Country",
@@ -333,15 +268,15 @@
       "schemaProblems": [],
       "sameAs": true,
       "buyLinks": {
-        "total": 15,
-        "tagged": 15,
+        "total": 20,
+        "tagged": 20,
         "ebay": [
-          8,
-          8
+          12,
+          12
         ],
         "tcgplayer": [
-          7,
-          7
+          8,
+          8
         ],
         "amazon": [
           0,
@@ -362,10 +297,79 @@
       }
     },
     {
+      "url": "https://opcompare.app/sealed/starter-deck-37-the-desert-princess-and-the-pirates",
+      "final": "https://opcompare.app/sealed/starter-deck-37-the-desert-princess-and-the-pirates",
+      "title": "ST37 Starter Deck 37: The Desert Princess and the Pira Price",
+      "description": "One Piece ST-37 Starter Deck 37: The Desert Princess and the Pirates: from US$13.99 in stock, compared across stores in the US, Australia, the UK, Singapore, Canada and the EU. TCGplayer market price US$19.39.",
+      "canonical": "https://opcompare.app/sealed/starter-deck-37-the-desert-princess-and-the-pirates",
+      "selfCanonical": true,
+      "noindex": false,
+      "braveDrops": false,
+      "h1": 1,
+      "h1Text": "ST37 Starter Deck 37: The Desert Princess and the Pirates",
+      "kb": 497,
+      "mainStartsAtKb": 32,
+      "textChars": 8731,
+      "priceInHtml": true,
+      "answer": " released 18 December 2026 As of 1 January 2027: US$13.99 is the cheapest price in US stores for ST37 Starter Deck 37: The Desert Princess and the Pirates (ST-37 Starter Deck 37: The Desert Princess and the Pirates), in ",
+      "answerAge": 15,
+      "ldTypes": [
+        "Organization",
+        "Country",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint",
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "Offer",
+        "OfferShippingDetails",
+        "MonetaryAmount",
+        "DefinedRegion",
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 18,
+        "tagged": 18,
+        "ebay": [
+          11,
+          11
+        ],
+        "tcgplayer": [
+          7,
+          7
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "OP Compare",
+        "orgName": "OP Compare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
       "url": "https://opcompare.app/card/nico-robin-op18-031-manga",
       "final": "https://opcompare.app/card/nico-robin-op18-031-manga",
       "title": "Nico Robin (Manga) OP18-031 Price — OP18 | OP Compare",
-      "description": "Nico Robin (Manga) OP18-031: the Manga printing of a green character super rare (OP18-031, The Dominance of God). [Opponent's Turn] If your Character would be removed from the field by your opponent's effect, you may rest th TCGplayer market price US$1,026, cheapest US listing US$899.00. Live prices compared across sto",
+      "description": "Nico Robin (Manga) OP18-031: the Manga printing of a green character super rare (OP18-031, The Dominance of God). [Opponent's Turn] If your Character would be removed from the field by your opponent's effect, you may rest th TCGplayer market price US$1,021, cheapest US listing US$899.00. Live prices compared across sto",
       "canonical": "https://opcompare.app/card/nico-robin-op18-031-manga",
       "selfCanonical": true,
       "noindex": false,
@@ -374,7 +378,7 @@
       "h1Text": "Nico Robin Manga",
       "kb": 452,
       "mainStartsAtKb": 32,
-      "textChars": 12062,
+      "textChars": 12088,
       "priceInHtml": true,
       "answer": " OP18-031 As of 1 Jan 2027: US$899.00 is the cheapest in-stock price in US stores for Nico Robin (Manga) OP18-031.",
       "answerAge": 1,
@@ -577,7 +581,7 @@
       "h1Text": "One Piece sets — card lists & prices",
       "kb": 418,
       "mainStartsAtKb": 32,
-      "textChars": 13194,
+      "textChars": 13195,
       "priceInHtml": true,
       "answer": "Its booster box is US$159.99, the lowest of 14 US stores on 1 Jan 2027.",
       "answerAge": 43,
@@ -638,7 +642,7 @@
       "mainStartsAtKb": 32,
       "textChars": 9591,
       "priceInHtml": true,
-      "answer": " As of 1 Jan 2027, its deck is US$13.60 on TCGplayer and US$13.99, the lowest of 20 US stores.",
+      "answer": " As of 1 Jan 2027, its deck is US$13.50 on TCGplayer and US$13.99, the lowest of 20 US stores.",
       "answerAge": 1,
       "ldTypes": [
         "Organization",
@@ -696,7 +700,7 @@
       "h1Text": "A Fist of Divine Speed card list & prices",
       "kb": 554,
       "mainStartsAtKb": 32,
-      "textChars": 18473,
+      "textChars": 18476,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 1 Jan 2027",
       "answerAge": 1,
@@ -877,7 +881,7 @@
       "braveDrops": false,
       "h1": 1,
       "h1Text": "EB05 Card List: All Heroines Vol. 2 Cards & Prices",
-      "kb": 577,
+      "kb": 578,
       "mainStartsAtKb": 32,
       "textChars": 12319,
       "priceInHtml": true,
@@ -1071,7 +1075,7 @@
       "h1Text": "One Piece TCG Crews & Factions: Which Types Cost the Most?",
       "kb": 394,
       "mainStartsAtKb": 32,
-      "textChars": 11499,
+      "textChars": 11517,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 1 November 2026",
       "answerAge": 62,
@@ -1192,9 +1196,9 @@
       "braveDrops": false,
       "h1": 1,
       "h1Text": "Yamato OP16-079",
-      "kb": 265,
+      "kb": 266,
       "mainStartsAtKb": 32,
-      "textChars": 3324,
+      "textChars": 3341,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -1314,7 +1318,7 @@
       "mainStartsAtKb": 32,
       "textChars": 3349,
       "priceInHtml": true,
-      "answer": " The median One Piece card costs US$0.13 as a standard print, US$10.34 as a parallel, US$102.34 as an SP and US$985.04 as a Manga rare (TCGplayer market prices, 1 Jan 2027).",
+      "answer": " The median One Piece card costs US$0.13 as a standard print, US$10.23 as a parallel, US$101.35 as an SP and US$985.04 as a Manga rare (TCGplayer market prices, 1 Jan 2027).",
       "answerAge": 1,
       "ldTypes": [
         "Organization",
@@ -1371,7 +1375,7 @@
       "h1Text": "Supernovas One Piece cards",
       "kb": 339,
       "mainStartsAtKb": 32,
-      "textChars": 4237,
+      "textChars": 4251,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -1433,7 +1437,7 @@
       "h1Text": "One Piece rare cards",
       "kb": 336,
       "mainStartsAtKb": 32,
-      "textChars": 4653,
+      "textChars": 4652,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -1703,8 +1707,8 @@
     "6 of 6 product answer lines don't name the store (\"$X at Store\")"
   ],
   "agentLinks": {
-    "total": 224,
-    "tagged": 224,
+    "total": 238,
+    "tagged": 238,
     "pct": 100
   }
 }
