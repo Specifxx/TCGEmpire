@@ -31582,3 +31582,11 @@ Owner: "lets give a new year discount for premium".
   checkout fails with a message: it never opens at full price for someone who was shown the offer. A session holds one discount, so a creator
   code worth 20% or more wins over it. The trial emails, the welcome page and the account page quote the first year's price, then the normal one.
 - This checkout serves every sister site, so it must be live before a sister shows the offer. `tests/checkout-params.test.ts`.
+
+## 2027-01-01: Test nv1 reads a "Shop on TCGplayer" pop-up for new visitors on MTG Compare
+
+Owner, on a pop-up with a clear TCGplayer button in place of a click anywhere opening a tab: "Sure, let's just do that."
+
+- MTG Compare only, 2 to 15 January, half of new visitors. The card and its rules are in mtgcompare (DECISIONS.md, same date); this repo only
+  reads it (`lib/earnings/experiments.ts`), on paid clicks per visitor with all buy clicks as the guard.
+- It stays, and is offered to the sister sites, only if paid clicks rise and buy clicks hold.
