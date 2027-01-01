@@ -31548,3 +31548,12 @@ purchases. So keep that in mind."
 - TCGplayer stays at A$0.28. Every sale it pays us carries its tag, so a sale its app loses never reaches us at all: a floor, not a total.
 - Ads are judged on clicks for the whole visit, which count the same on a phone, never on a placement's tagged sales alone.
   `tests/experiments.test.ts`.
+
+## 2027-01-01: A 7-day TikTok test for DexCompare (owner)
+
+Owner: "I want to try tiktok ads for 7 days please", then "actually lets do it for dexcompare".
+
+- One US-only campaign, 2 to 9 January, A$490 of ads (A$539 with GST, logged under Costs). It sends people to dexcompare.io/us with
+  `utm_medium=paid` and `utm_campaign=dex-tiktok-2027-01`; their sales carry the `paidad` mark.
+- The Ad tests panel shows it (`lib/earnings/ad-tests.ts`) and names TikTok. Its spend is TikTok's figure, before GST.
+- November's Meta clicks cost more than they earned, so this is a test with a fixed end, not a standing campaign. `tests/paid-visit.test.ts`.

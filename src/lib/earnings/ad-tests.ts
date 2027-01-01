@@ -25,7 +25,7 @@ export interface AdTest {
   /** Affiliate tag group (tagGroup key): rc, dex, cyberpunk … */
   site: string;
   siteLabel: string;
-  network: "Meta" | "Reddit" | "Google" | "Microsoft Ads";
+  network: "Meta" | "Reddit" | "Google" | "Microsoft Ads" | "TikTok";
   /** The sub-id marker paid-visit.ts adds for this network. */
   mark: string;
   utmCampaign: string;
@@ -45,6 +45,7 @@ export const AD_TESTS: readonly AdTest[] = [
   { id: "cyberpunk-test-2026-11", name: "Cyberpunk Compare 7-day Meta test", site: "cyberpunk", siteLabel: "Cyberpunk Compare", network: "Meta", mark: "fbad", utmCampaign: "cyberpunk-test-2026-11", countries: "US, CA, UK", start: "2026-11-14", end: "2026-11-21", budgetCents: 3500, currency: "AUD" },
   { id: "dex-bing-2026-12", name: "DexCompare 9-day Bing search test", site: "dex", siteLabel: "DexCompare", network: "Microsoft Ads", mark: "msad", utmCampaign: "dex-bing-2026-12", countries: "US", start: "2026-11-30", end: "2026-12-08", budgetCents: 14850, currency: "AUD" },
   { id: "mtg-bing-2026-12", name: "MTG Compare 8-day Bing search test", site: "mtg", siteLabel: "MTG Compare", network: "Microsoft Ads", mark: "msad", utmCampaign: "mtg-bing-2026-12", countries: "US", start: "2026-12-01", end: "2026-12-08", budgetCents: 15000, currency: "AUD" },
+  { id: "dex-tiktok-2027-01", name: "DexCompare 7-day TikTok test", site: "dex", siteLabel: "DexCompare", network: "TikTok", mark: "paidad", utmCampaign: "dex-tiktok-2027-01", countries: "US", start: "2027-01-02", end: "2027-01-09", budgetCents: 49000, currency: "AUD" },
 ];
 
 /** The ad network's and Vercel's figures for one test, as last posted. */
