@@ -6,7 +6,7 @@ import { AMAZON_STORES, amazonCoverageOf, amazonGapLine } from "../src/lib/earni
 import { earningsBoard } from "../src/lib/earnings/board";
 import { SOURCE_LABELS, addDays, type SourceResult } from "../src/lib/earnings/core";
 import { CLICK_NETWORKS } from "../src/lib/earnings/network-clicks";
-import { checkpointView, earningsFlags, headline, isViewKey, parseTargets, pctChange, sourceLines } from "../src/lib/earnings/overview";
+import { checkpointView, earningsFlags, ebayWaiting, headline, isViewKey, parseTargets, pctChange, sourceLines } from "../src/lib/earnings/overview";
 
 // The phone-first earnings dashboard (2026-12-22). Every figure here is made up: the repository is public.
 const today = "2030-06-30";
@@ -115,4 +115,12 @@ test("the page's header is drawn before any figure is read, and a range is picke
   for (const groups of [SITE_GROUPS, SOURCE_GROUPS, NETWORK_GROUPS]) assert.equal(new Set(groups.map((g) => g.color)).size, groups.length);
   assert.equal(NETWORK_GROUPS.length, CLICK_NETWORKS.length);
   assert.deepEqual(SOURCE_GROUPS.map((g) => g.key).sort(), Object.keys(SOURCE_LABELS).sort());
+});
+
+test("a day eBay has not reported is called unfinished, and stops being so once its sales arrive", () => {
+  const yesterday = addDays(today, -1);
+  const upTo = (last: string) => [source("ebay", { days: steady(4000, 5, last) }), source("tcgplayer", { days: steady(30, 5) })];
+  assert.deepEqual(ebayWaiting(upTo(addDays(today, -2)), today, "AUD"), { days: [yesterday, today], newest: { day: addDays(today, -2), cents: 4000 } });
+  assert.equal(ebayWaiting(upTo(yesterday), today, "AUD"), null, "yesterday has its sales: today reads low every morning and says so itself");
+  assert.equal(ebayWaiting([source("ebay", { status: "error" })], today, "AUD"), null, "a failed read has its own flag");
 });
