@@ -19,15 +19,16 @@ export const GOLD_PRICE: TierPrice = { month: 9.99, year: 79.99 };
 export const DIAMOND_PRICE: TierPrice = { month: 79.99, year: 799.99 };
 /** Free days on a first Silver or Gold plan (owner, 2026-12-30: "7-day trial ... $0 today"). Stripe is told by TCGEmpire src/lib/trial-config.ts. */
 export const TRIAL_DAYS = 7;
-/** SILVER'S NEXT RISE (owner, 1 January 2027: "schedule the next price increase for March 2027"): US$5.99 / 49.99 to US$6.99 / 59.99, and the
- *  Month Pass US$6.99 to US$7.99, for new members from 1 March 2027, 00:00 in Sydney. Members keep the price they joined at. The switch is by
- *  the clock, here and at the checkout (RiftCompare lib/premium.ts, OP Compare lib/plans.ts): change both or neither. */
+/** SILVER'S NEXT RISE (owner, 1 January 2027: "We should make it like a 30% price rise", "increasing the price every 3 months"): US$5.99 / 49.99
+ *  to US$7.79 / 64.99, and the Month Pass US$6.99 to US$8.99, for new members from 1 March 2027, 00:00 in Sydney. Members keep the price they
+ *  joined at. The switch is by the clock, here and at the checkout (RiftCompare lib/premium.ts, OP Compare lib/plans.ts): change both or neither.
+ *  The page promises a rise every three months, so the next one (1 June 2027) must be set here before 1 March. */
 export const SILVER_NOW: TierPrice = { month: 5.99, year: 49.99 };
-export const SILVER_NEXT: TierPrice = { month: 6.99, year: 59.99 };
+export const SILVER_NEXT: TierPrice = { month: 7.79, year: 64.99 };
 export const RISE_AT = Date.UTC(2027, 1, 28, 13);
 export const RISE_DAY = "1 March 2027";
-/** The note about it shows from 1 February, Sydney, once the New Year offer is well over. */
-export const RISE_NOTE_FROM = Date.UTC(2027, 0, 31, 13);
+/** The note about it shows from the day it was decided: what waiting costs is the reason to join now. */
+export const RISE_NOTE_FROM = Date.UTC(2026, 11, 31, 13);
 export const silverRisen = (now = Date.now()) => now >= RISE_AT;
 export const riseNoteOn = (now = Date.now()) => now >= RISE_NOTE_FROM && !silverRisen(now);
 /** What a new member pays for Silver now. */
@@ -35,12 +36,16 @@ export const silverPrice = (now = Date.now()): TierPrice => (silverRisen(now) ? 
 export const passLine = (now = Date.now()) => [
   { id: "day", name: "Day", price: 0.99, days: 1 },
   { id: "week", name: "Week", price: 2.99, days: 7 },
-  { id: "month", name: "Month", price: silverRisen(now) ? 7.99 : 6.99, days: 30 },
+  { id: "month", name: "Month", price: silverRisen(now) ? 8.99 : 6.99, days: 30 },
 ];
 
 /** The anchor of a feature on the Premium dashboard; the header's list leads a visitor to it. */
 export const featureId = (name: string) => `pf-${name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
 export const usd = (n: number) => `$${n.toFixed(2)}`;
+
+/** The rise, in the same words everywhere it is said. Every figure is worked out from the two prices above. */
+export const RISE_HEADLINE = `Silver goes up ${Math.round((SILVER_NEXT.month / SILVER_NOW.month - 1) * 100)}% on ${RISE_DAY}.`;
+export const RISE_LINE = `It goes from US${usd(SILVER_NOW.month)} to US${usd(SILVER_NEXT.month)} a month, or US${usd(SILVER_NOW.year)} to US${usd(SILVER_NEXT.year)} a year. Paid monthly, waiting costs you US${usd((SILVER_NEXT.month - SILVER_NOW.month) * 12)} more a year. The price rises every three months, but never for members who stay.`;
 export const perMonth = (p: TierPrice) => Math.floor((p.year / 12) * 100) / 100;
 export const yearSaving = (p: TierPrice) => Math.round((p.month * 12 - p.year) * 100) / 100;
 export const savingPct = (p: TierPrice) => Math.round((yearSaving(p) / (p.month * 12)) * 100);
