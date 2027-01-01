@@ -31602,6 +31602,23 @@ Console: 712 card pages shown, 239 of them at places 4 to 10, the best for a pri
 - No page was added and no hidden page was opened. Most other sites are out of Google as whole sites, so more card pages there would add to the pattern
   that took them out. Read again about 1 February.
 
+## 2027-01-01: Riot's ban posts and official Legacy reveals publish themselves (owner)
+
+Bill took the offer of "fast news pages for ban lists and card reveals" with "do it all automated with little to no effort from me". Every step is in
+`docs/fast-news.md`.
+
+- `fast-news-watch.yml` reads Riot's news list and card gallery every ten minutes while Riot posts (14:00 to 02:00 UTC), half-hourly otherwise, and commits what is new to `src/lib/fast-news/data/`. Pages read those
+  files from `main` (as the reveal log since 2026-12-22), so a ban is in the ban table, the ban guide and its own post about 20 minutes after Riot posts
+  it, with no release and no merge. The database gallery import (`set-reveals.yml`) stays: it makes the card pages, a day later.
+- **A run stays; it does not trust the cron.** The three-hourly ops monitor really started six to nine hours apart from 28 December to 1 January, so
+  a job that read once per start would have been half a day late. Minutes are free on a public repository; it holds one runner all day.
+- **Code, not a model.** The parser copies names, dates and Riot's own short reasons, and refuses a post it does not fully understand; it reads all four
+  posts of 2026 into exactly the 23 bans we had written by hand. An unban or a restricted list is always a person's to write.
+- **One page per announcement, none per card.** Google takes out sites with many thin pages, so an official reveal joins the gallery and the spoilers post
+  and never gets a page of its own here.
+- The ops check "Fast news from Riot" reads Riot's pages itself and compares, so it notices a stopped job, a refused post and a changed page alike. The
+  job never goes red for news it cannot read, because GitHub would email the owner.
+
 ## 2027-01-01: Legacy's stock alert stands where Legacy's readers land (owner: "yep lets do all of these then")
 
 The offer he answered: a bigger "alert me" sign-up before the 29 January launches, so visitors come back.

@@ -24,7 +24,7 @@ const anchorOf = (i: RevealItem) => `card-${i.key.toLowerCase().replace(/\*/g, "
 
 function imageOf(i: RevealItem): string {
   if (i.entry.image.startsWith("/legacy-spoilers/")) return revealImageSrc(i.entry, "thumb");
-  return (i.tile && cardImageSrc(i.tile)) || i.entry.image;
+  return (i.tile && cardImageSrc(i.tile)) || revealImageSrc(i.entry, "thumb");
 }
 
 /** The card's own page, or, for a card newer than this release, its text on the spoilers post (`textPage` from any other page). */

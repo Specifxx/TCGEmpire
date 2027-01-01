@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { BANNED_CARDS, BANLIST_UPDATED, BANLIST_SLUG, banDate } from "../src/lib/banlist";
+import { BANNED_CARDS, BANLIST_UPDATED, BANLIST_SLUG, HAND_BANNED_CARDS, banDate } from "../src/lib/banlist";
 import { mostExpensiveTitle } from "../src/lib/most-expensive-title";
 import { getArticle } from "../src/lib/articles";
 import { NAV_GROUPS } from "../src/components/nav-groups";
@@ -15,15 +15,15 @@ const read = (p: string) => readFileSync(join(process.cwd(), p), "utf8");
 test("ban list: title, count, date and ItemList all come from lib/banlist.ts", () => {
   const a = getArticle(BANLIST_SLUG)!;
   assert.equal(a.updated, BANLIST_UPDATED, "dateModified is the last wave's date");
-  assert.equal(a.title, `Riftbound Ban List (Nov 2026): ${BANNED_CARDS.length} Banned Cards`);
+  assert.equal(a.title, `Riftbound Ban List (${new Date(`${BANLIST_UPDATED}T00:00:00Z`).toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" })}): ${BANNED_CARDS.length} Banned Cards`);
   assert.ok(`${a.title} — RiftCompare`.length <= 60);
   assert.equal(a.itemList?.items.length, BANNED_CARDS.length);
-  assert.equal(BANNED_CARDS.length, 23);
-  assert.equal(BANNED_CARDS.filter((b) => b.formats.includes("Standard")).length, 22);
-  assert.deepEqual(BANNED_CARDS.filter((b) => !b.formats.includes("Standard")).map((b) => b.name), ["Master Yi, Wuju Bladesman"]);
+  assert.equal(HAND_BANNED_CARDS.length, 23);
+  assert.equal(HAND_BANNED_CARDS.filter((b) => b.formats.includes("Standard")).length, 22);
+  assert.deepEqual(HAND_BANNED_CARDS.filter((b) => !b.formats.includes("Standard")).map((b) => b.name), ["Master Yi, Wuju Bladesman"]);
   // Every table row is also an embed on the page, so it resolves to a real card.
   const embedded = new Set((a.embeds ?? []).flatMap((e) => e.slugs));
-  for (const b of BANNED_CARDS) assert.ok(embedded.has(b.slug), b.slug);
+  for (const b of HAND_BANNED_CARDS) assert.ok(embedded.has(b.slug), b.slug);
   assert.match(banDate("2026-09-15"), /^15 Sept? 2026$/, "ICU spells the month Sep or Sept");
 });
 
@@ -37,7 +37,7 @@ test("ban list: the table is the first thing under the H1, and the nav links it"
   }
   const db = NAV_GROUPS.find((g) => g.title === "The card database")!;
   assert.ok(db.links.some((l) => l.href === `/guides/${BANLIST_SLUG}` && l.label === "Ban list"));
-  assert.match(read("src/components/BanListTable.tsx"), /Updated \{banDate\(BANLIST_UPDATED\)\} · \{BANNED_CARDS\.length\} cards banned/);
+  assert.match(read("src/components/BanListTable.tsx"), /Updated \{banDate\(updated\)\} · \{cards\.length\} cards banned/);
 });
 
 test("most expensive: month, #1 card and price in the title, under 60 characters", () => {

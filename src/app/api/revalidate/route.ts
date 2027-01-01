@@ -2,6 +2,9 @@ import { revalidatePath, revalidateTag } from "next/cache";
 import { NextResponse } from "next/server";
 import { LEGACY_SIGNATURES_SLUG, LEGACY_SPOILERS_SLUG } from "@/lib/reveals/legacy-items";
 import { LEGACY_REVEALS_TAG } from "@/lib/reveals/legacy-live";
+import { BANLIST_SLUG } from "@/lib/banlist";
+import { FAST_NEWS_TAG } from "@/lib/fast-news/live";
+import { WAVE_SLUG } from "@/lib/fast-news/waves";
 import { importPurgeIsNoop, revalidateContent } from "@/lib/revalidate-content";
 
 // On-demand ISR revalidation, called by the price-import job (GitHub Actions
@@ -35,6 +38,24 @@ async function handle(req: Request) {
   if (new URL(req.url).searchParams.get("scope") === LEGACY_REVEALS_TAG) {
     const paths = [`/blog/${LEGACY_SPOILERS_SLUG}`, `/blog/${LEGACY_SIGNATURES_SLUG}`, "/sets/legacy/gallery", "/feeds/legacy-reveals.xml"];
     revalidateTag(LEGACY_REVEALS_TAG);
+    for (const p of paths) revalidatePath(p);
+    return NextResponse.json({ ok: true, revalidated: paths, at: new Date().toISOString() });
+  }
+  // Riot announced bans and the watcher committed them (fast-news-watch.yml, docs/fast-news.md): the post, the ban guide and the
+  // lists that name posts read them from main, and nothing else changes. `slug` is the new post.
+  if (new URL(req.url).searchParams.get("scope") === FAST_NEWS_TAG) {
+    const slug = new URL(req.url).searchParams.get("slug") ?? "";
+    const paths = [
+      ...(WAVE_SLUG.test(slug) ? [`/blog/${slug}`, `/blog/${slug}/opengraph-image`, `/llm/blog/${slug}`] : []),
+      `/guides/${BANLIST_SLUG}`,
+      `/llm/guides/${BANLIST_SLUG}`,
+      "/blog",
+      "/feed.xml",
+      "/feed.json",
+      "/news-sitemap.xml",
+      "/sitemaps/content.xml",
+    ];
+    revalidateTag(FAST_NEWS_TAG);
     for (const p of paths) revalidatePath(p);
     return NextResponse.json({ ok: true, revalidated: paths, at: new Date().toISOString() });
   }

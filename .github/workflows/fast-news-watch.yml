@@ -1,0 +1,55 @@
+name: Fast news watch
+
+# Riot's ban posts and its official Legacy reveals, on the site about 20 minutes after Riot posts them and with nobody involved (1 Jan
+# 2027, docs/fast-news.md). Reads Riot's public news list and card gallery every ten minutes (half-hourly at night), writes src/lib/fast-news/data, commits
+# it to main when it changed (never a [deploy] subject: nothing builds), then clears the pages that read those files from main.
+#
+# GitHub starts scheduled runs here hours late, so a run stays for five and a half hours and the next one waits in the queue to take
+# over (scripts/fast-news-watch.sh).
+#
+# It warns and never fails for news it cannot read: the ops check "Fast news from Riot" says so.
+on:
+  schedule:
+    - cron: "19 * * * *"
+  workflow_dispatch:
+    inputs:
+      replay:
+        description: "Dry run over every ban post in Riot's list (writes nothing)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  # A replay never waits for the watch.
+  group: fast-news-watch${{ inputs.replay && '-replay' || '' }}
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: |
+            /src/lib/
+            /scripts/fast-news-watch.*
+            /data/public/cards.json
+            /tsconfig.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Replay Riot's ban posts
+        if: inputs.replay
+        env:
+          REPLAY: "1"
+        run: npx --yes tsx@4 scripts/fast-news-watch.ts
+      - name: Watch Riot's news and gallery
+        if: ${{ !inputs.replay }}
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: bash scripts/fast-news-watch.sh
