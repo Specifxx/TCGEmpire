@@ -1,6 +1,6 @@
 {
   "origin": "https://brickcompare.app",
-  "at": "2027-01-01T00:04:59.579Z",
+  "at": "2027-01-01T01:26:32.345Z",
   "home": {
     "status": 200,
     "final": "https://brickcompare.app/",
@@ -87,9 +87,9 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Find the cheapest LEGO sets in the US",
-      "kb": 392,
+      "kb": 393,
       "mainStartsAtKb": 15,
-      "textChars": 15296,
+      "textChars": 15344,
       "priceInHtml": true,
       "answer": " Cheapest LEGO Pikachu and Poké Ball (72152) in the US on December 30, 2026: US$159.99, 20% under RRP.",
       "answerAge": 2,

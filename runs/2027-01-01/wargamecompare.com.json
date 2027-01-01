@@ -1,6 +1,6 @@
 {
   "origin": "https://wargamecompare.com",
-  "at": "2027-01-01T00:04:44.660Z",
+  "at": "2027-01-01T01:26:17.500Z",
   "home": {
     "status": 200,
     "final": "https://wargamecompare.com/",
@@ -30,8 +30,8 @@
   "llms": {
     "status": 200,
     "type": "text/plain; charset=utf-8",
-    "kb": 34,
-    "links": 329
+    "kb": 35,
+    "links": 334
   },
   "llmsFull": 308,
   "alias": {
@@ -46,33 +46,33 @@
   "geoSite": {
     "methodology": 200,
     "pricesJson": 404,
-    "vsPages": 4
+    "vsPages": 1
   },
   "sitemap": {
-    "urls": 2423,
+    "urls": 116,
     "files": 7,
     "status": {},
     "groups": {
-      "/*/p": 1800,
-      "/*/faction": 230,
-      "/*/stores": 220,
-      "/*/game": 56,
-      "/*/type": 42,
-      "/*/guides": 25,
-      "/*/deals": 5,
-      "/*/pre-orders": 5,
-      "/*/new-releases": 5,
-      "/*/boxing-day": 5,
-      "/*/january-sales": 5,
-      "/*/compare-warhammer-prices": 5,
-      "/*/compare-warhammer-40000-prices": 5,
-      "/*/compare-age-of-sigmar-prices": 5,
+      "/*/faction": 50,
+      "/*/p": 18,
+      "/*/game": 13,
+      "/*/type": 9,
+      "/*/guides": 7,
       "/": 1,
       "/about": 1,
       "/price-report": 1,
       "/is-this-a-good-price": 1,
       "/how-we-pick-stores": 1,
       "/us": 1,
+      "/*/deals": 1,
+      "/*/pre-orders": 1,
+      "/*/new-releases": 1,
+      "/*/boxing-day": 1,
+      "/*/january-sales": 1,
+      "/*/stores": 1,
+      "/*/compare-warhammer-prices": 1,
+      "/*/compare-warhammer-40000-prices": 1,
+      "/*/compare-age-of-sigmar-prices": 1,
       "/uk": 1,
       "/au": 1,
       "/ca": 1,
@@ -91,12 +91,12 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Compare Warhammer prices across the discount stores",
-      "kb": 650,
+      "kb": 653,
       "mainStartsAtKb": 31,
-      "textChars": 16563,
+      "textChars": 16961,
       "priceInHtml": true,
-      "answer": " Cheapest Warhammer 40,000: Armageddon in US stores on 31 December 2026: US$213.14 (RRP US$295.00).",
-      "answerAge": 1,
+      "answer": " Cheapest Warhammer 40,000: Armageddon in US stores on 1 January 2027: US$213.14 (RRP US$295.00).",
+      "answerAge": 0,
       "ldTypes": [
         "FAQPage",
         "Question",
@@ -137,177 +137,6 @@
       }
     },
     {
-      "url": "https://wargamecompare.com/us/p/adepta-sororitas-battle-sisters-squad",
-      "final": "https://wargamecompare.com/us/p/adepta-sororitas-battle-sisters-squad",
-      "title": "Adepta Sororitas: Battle Sisters Squad: US$46.00 at 109 stores in the",
-      "description": "Compare Adepta Sororitas: Battle Sisters Squad prices in the US: 75 of 109 stores have it in stock, from US$46.00 (RRP US$67.50). Prices checked daily.",
-      "canonical": "https://wargamecompare.com/us/p/adepta-sororitas-battle-sisters-squad",
-      "selfCanonical": true,
-      "noindex": false,
-      "h1": 1,
-      "h1Text": "Adepta Sororitas: Battle Sisters Squad",
-      "kb": 476,
-      "mainStartsAtKb": 32,
-      "textChars": 14083,
-      "priceInHtml": true,
-      "answer": " Warhammer 40,000 Adepta Sororitas Miniatures Box code 52-20 As of 31 December 2026: US$46.00 is the cheapest in-stock price in US stores for Adepta Sororitas: Battle Sisters Squad, in stock at 75 of 109 stores (RRP US$6",
-      "answerAge": 1,
-      "ldTypes": [
-        "BreadcrumbList",
-        "ListItem",
-        "Product",
-        "Brand",
-        "AggregateOffer",
-        "WebSite",
-        "Organization"
-      ],
-      "ldErrors": 0,
-      "schemaProblems": [],
-      "sameAs": false,
-      "buyLinks": {
-        "total": 12,
-        "tagged": 12,
-        "ebay": [
-          11,
-          11
-        ],
-        "tcgplayer": [
-          0,
-          0
-        ],
-        "amazon": [
-          1,
-          1
-        ],
-        "untaggedSample": []
-      },
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": true,
-        "metaDesc": true,
-        "siteName": "WargameCompare",
-        "orgName": "WargameCompare",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
-    },
-    {
-      "url": "https://wargamecompare.com/uk/p/space-marines-bladeguard-veterans",
-      "final": "https://wargamecompare.com/uk/p/space-marines-bladeguard-veterans",
-      "title": "Space Marines: Bladeguard Veterans: £29.00 at 36 stores in the UK",
-      "description": "Compare Space Marines: Bladeguard Veterans prices in the UK: 23 of 36 stores have it in stock, from £29.00 (RRP £39.50). Prices checked daily.",
-      "canonical": "https://wargamecompare.com/uk/p/space-marines-bladeguard-veterans",
-      "selfCanonical": true,
-      "noindex": false,
-      "h1": 1,
-      "h1Text": "Space Marines: Bladeguard Veterans",
-      "kb": 335,
-      "mainStartsAtKb": 32,
-      "textChars": 8351,
-      "priceInHtml": true,
-      "answer": " Warhammer 40,000 Space Marines Miniatures Box code 48-44 As of 31 December 2026: £29.00 is the cheapest in-stock price in UK stores for Space Marines: Bladeguard Veterans, in stock at 23 of 36 stores (RRP £39.50).",
-      "answerAge": 1,
-      "ldTypes": [
-        "BreadcrumbList",
-        "ListItem",
-        "Product",
-        "Brand",
-        "AggregateOffer",
-        "WebSite",
-        "Organization"
-      ],
-      "ldErrors": 0,
-      "schemaProblems": [],
-      "sameAs": false,
-      "buyLinks": {
-        "total": 12,
-        "tagged": 12,
-        "ebay": [
-          11,
-          11
-        ],
-        "tcgplayer": [
-          0,
-          0
-        ],
-        "amazon": [
-          1,
-          1
-        ],
-        "untaggedSample": []
-      },
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": true,
-        "metaDesc": true,
-        "siteName": "WargameCompare",
-        "orgName": "WargameCompare",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
-    },
-    {
-      "url": "https://wargamecompare.com/au/p/world-eaters-khorne-berzerkers",
-      "final": "https://wargamecompare.com/au/p/world-eaters-khorne-berzerkers",
-      "title": "World Eaters: Khorne Berzerkers: A$81.90 at 16 stores in Australia",
-      "description": "Compare World Eaters: Khorne Berzerkers prices in Australia: 16 of 16 stores have it in stock, from A$81.90 (RRP A$117.00). Prices checked daily.",
-      "canonical": "https://wargamecompare.com/au/p/world-eaters-khorne-berzerkers",
-      "selfCanonical": true,
-      "noindex": false,
-      "h1": 1,
-      "h1Text": "World Eaters: Khorne Berzerkers",
-      "kb": 291,
-      "mainStartsAtKb": 32,
-      "textChars": 6751,
-      "priceInHtml": true,
-      "answer": " Warhammer 40,000 World Eaters Miniatures Box code 43-10 As of 31 December 2026: A$81.90 is the cheapest in-stock price in Australian stores for World Eaters: Khorne Berzerkers, in stock at 16 of 16 stores (RRP A$117.00)",
-      "answerAge": 1,
-      "ldTypes": [
-        "BreadcrumbList",
-        "ListItem",
-        "Product",
-        "Brand",
-        "AggregateOffer",
-        "WebSite",
-        "Organization"
-      ],
-      "ldErrors": 0,
-      "schemaProblems": [],
-      "sameAs": false,
-      "buyLinks": {
-        "total": 12,
-        "tagged": 12,
-        "ebay": [
-          11,
-          11
-        ],
-        "tcgplayer": [
-          0,
-          0
-        ],
-        "amazon": [
-          1,
-          1
-        ],
-        "untaggedSample": []
-      },
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": true,
-        "metaDesc": true,
-        "siteName": "WargameCompare",
-        "orgName": "WargameCompare",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
-    },
-    {
       "url": "https://wargamecompare.com/us/faction/blood-angels",
       "final": "https://wargamecompare.com/us/faction/blood-angels",
       "title": "Blood Angels prices in the US: compare stores",
@@ -319,10 +148,10 @@
       "h1Text": "Blood Angels prices in the US",
       "kb": 226,
       "mainStartsAtKb": 32,
-      "textChars": 3010,
+      "textChars": 3008,
       "priceInHtml": true,
-      "answer": " Cheapest prices for Blood Angels in the US, checked by WargameCompare on 31 December 2026: Warhammer 40,000: Armageddon US$213.14 (RRP US$295.00), Blood Angels: Angelus Assault Force US$178.50 (RRP US$210.00).",
-      "answerAge": 1,
+      "answer": " Cheapest prices for Blood Angels in the US, checked by WargameCompare on 1 January 2027: Warhammer 40,000: Armageddon US$213.14 (RRP US$295.00), Blood Angels: Angelus Assault Force US$178.50 (RRP US$210.00).",
+      "answerAge": 0,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem",
@@ -362,75 +191,21 @@
       }
     },
     {
-      "url": "https://wargamecompare.com/uk/faction/leagues-of-votann",
-      "final": "https://wargamecompare.com/uk/faction/leagues-of-votann",
-      "title": "Leagues of Votann prices in the UK: compare stores",
-      "description": "Compare 30 Leagues of Votann kits, Combat Patrols, books and dice across independent stores in the UK, cheapest in stock first.",
-      "canonical": "https://wargamecompare.com/uk/faction/leagues-of-votann",
+      "url": "https://wargamecompare.com/us/faction/chaos-knights",
+      "final": "https://wargamecompare.com/us/faction/chaos-knights",
+      "title": "Chaos Knights prices in the US: compare stores",
+      "description": "Compare 8 Chaos Knights kits, Combat Patrols, books and dice across independent stores in the US, cheapest in stock first.",
+      "canonical": "https://wargamecompare.com/us/faction/chaos-knights",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
-      "h1Text": "Leagues of Votann prices in the UK",
-      "kb": 253,
-      "mainStartsAtKb": 33,
-      "textChars": 4080,
-      "priceInHtml": true,
-      "answer": " Cheapest prices for Leagues of Votann in the UK, checked by WargameCompare on 31 December 2026: Kill Team: Hernkyn Yaegirs £32.99 (RRP £44.00), Leagues of Votann: Einhyr Hearthguard £30.00 (RRP £41.00).",
-      "answerAge": 1,
-      "ldTypes": [
-        "BreadcrumbList",
-        "ListItem",
-        "WebSite",
-        "Organization"
-      ],
-      "ldErrors": 0,
-      "schemaProblems": [],
-      "sameAs": false,
-      "buyLinks": {
-        "total": 1,
-        "tagged": 1,
-        "ebay": [
-          1,
-          1
-        ],
-        "tcgplayer": [
-          0,
-          0
-        ],
-        "amazon": [
-          0,
-          0
-        ],
-        "untaggedSample": []
-      },
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "WargameCompare",
-        "orgName": "WargameCompare",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
-    },
-    {
-      "url": "https://wargamecompare.com/ca/faction/space-wolves",
-      "final": "https://wargamecompare.com/ca/faction/space-wolves",
-      "title": "Space Wolves prices in Canada: compare stores",
-      "description": "Compare 27 Space Wolves kits, Combat Patrols, books and dice across independent stores in Canada, cheapest in stock first.",
-      "canonical": "https://wargamecompare.com/ca/faction/space-wolves",
-      "selfCanonical": true,
-      "noindex": false,
-      "h1": 1,
-      "h1Text": "Space Wolves prices in Canada",
-      "kb": 242,
+      "h1Text": "Chaos Knights prices in the US",
+      "kb": 195,
       "mainStartsAtKb": 32,
-      "textChars": 3592,
+      "textChars": 1494,
       "priceInHtml": true,
-      "answer": " Cheapest prices for Space Wolves in Canada, checked by WargameCompare on 31 December 2026: Space Wolves Battleforce: Champions Of Fenris C$224.36 (RRP C$310.00), Space Wolves: Blood Claws C$63.75 (RRP C$81.00).",
-      "answerAge": 1,
+      "answer": " Cheapest prices for Chaos Knights in the US, checked by WargameCompare on 1 January 2027: Chaos Knights: Chaos Knight Ruinator US$170.00 (RRP US$200.00), Codex: Chaos Knights US$32.95 (RRP US$62.00).",
+      "answerAge": 0,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem",
@@ -470,73 +245,21 @@
       }
     },
     {
-      "url": "https://wargamecompare.com/us/stores",
-      "final": "https://wargamecompare.com/us/stores",
-      "title": "Where to buy Warhammer in the US: 164 discount stores compared",
-      "description": "The 164 independent Warhammer stockists in the US whose prices WargameCompare compares every day, with how much of each range they have in stock.",
-      "canonical": "https://wargamecompare.com/us/stores",
+      "url": "https://wargamecompare.com/us/faction/daughters-of-khaine",
+      "final": "https://wargamecompare.com/us/faction/daughters-of-khaine",
+      "title": "Daughters of Khaine prices in the US: compare stores",
+      "description": "Compare 21 Daughters of Khaine kits, Combat Patrols, books and dice across independent stores in the US, cheapest in stock first.",
+      "canonical": "https://wargamecompare.com/us/faction/daughters-of-khaine",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
-      "h1Text": "Where to buy Warhammer in the US",
-      "kb": 368,
+      "h1Text": "Daughters of Khaine prices in the US",
+      "kb": 227,
       "mainStartsAtKb": 32,
-      "textChars": 9470,
-      "priceInHtml": false,
-      "answer": null,
-      "answerAge": null,
-      "ldTypes": [
-        "WebSite",
-        "Organization"
-      ],
-      "ldErrors": 0,
-      "schemaProblems": [],
-      "sameAs": false,
-      "buyLinks": {
-        "total": 1,
-        "tagged": 1,
-        "ebay": [
-          1,
-          1
-        ],
-        "tcgplayer": [
-          0,
-          0
-        ],
-        "amazon": [
-          0,
-          0
-        ],
-        "untaggedSample": []
-      },
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "WargameCompare",
-        "orgName": "WargameCompare",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
-    },
-    {
-      "url": "https://wargamecompare.com/us/stores/wulfgaming",
-      "final": "https://wargamecompare.com/us/stores/wulfgaming",
-      "title": "Wulf Gaming Warhammer prices compared",
-      "description": "Where Wulf Gaming is the cheapest Warhammer stockist in the US today, compared with the other stores we track.",
-      "canonical": "https://wargamecompare.com/us/stores/wulfgaming",
-      "selfCanonical": true,
-      "noindex": false,
-      "h1": 1,
-      "h1Text": "Wulf Gaming",
-      "kb": 258,
-      "mainStartsAtKb": 31,
-      "textChars": 5786,
+      "textChars": 3026,
       "priceInHtml": true,
-      "answer": "(price and date near the top, not in one sentence) 31 Dec 2026",
-      "answerAge": 1,
+      "answer": " Cheapest prices for Daughters of Khaine in the US, checked by WargameCompare on 1 January 2027: Daughters Of Khaine: Blood Hags US$45.00 (RRP US$60.00), Battletome: Daughters Of Khaine US$29.95 (RRP US$60.00).",
+      "answerAge": 0,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem",
@@ -576,24 +299,27 @@
       }
     },
     {
-      "url": "https://wargamecompare.com/au/stores/thedragonsbeard",
-      "final": "https://wargamecompare.com/au/stores/thedragonsbeard",
-      "title": "The Dragon's Beard Warhammer prices compared",
-      "description": "Where The Dragon's Beard is the cheapest Warhammer stockist in Australia today, compared with the other stores we track.",
-      "canonical": "https://wargamecompare.com/au/stores/thedragonsbeard",
+      "url": "https://wargamecompare.com/us/p/space-wolves-b-frce-champions-of-fenris",
+      "final": "https://wargamecompare.com/us/p/space-wolves-b-frce-champions-of-fenris",
+      "title": "Space Wolves Battleforce: Champions Of Fenris: US$216.75 at 61 stores",
+      "description": "Compare Space Wolves Battleforce: Champions Of Fenris prices in the US: 48 of 61 stores have it in stock, from US$216.75 (RRP US$255.00). Prices checked daily.",
+      "canonical": "https://wargamecompare.com/us/p/space-wolves-b-frce-champions-of-fenris",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
-      "h1Text": "The Dragon's Beard",
-      "kb": 200,
-      "mainStartsAtKb": 31,
-      "textChars": 2585,
+      "h1Text": "Space Wolves Battleforce: Champions Of Fenris",
+      "kb": 382,
+      "mainStartsAtKb": 32,
+      "textChars": 11048,
       "priceInHtml": true,
-      "answer": "(price and date near the top, not in one sentence) 31 Dec 2026",
-      "answerAge": 1,
+      "answer": " Warhammer 40,000 Space Wolves Army sets & battleforces Box code 53-34 As of 1 January 2027: US$216.75 is the cheapest in-stock price in US stores for Space Wolves Battleforce: Champions Of Fenris, in stock at 48 of 61 s",
+      "answerAge": 0,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem",
+        "Product",
+        "Brand",
+        "AggregateOffer",
         "WebSite",
         "Organization"
       ],
@@ -601,11 +327,11 @@
       "schemaProblems": [],
       "sameAs": false,
       "buyLinks": {
-        "total": 1,
-        "tagged": 1,
+        "total": 11,
+        "tagged": 11,
         "ebay": [
-          1,
-          1
+          11,
+          11
         ],
         "tcgplayer": [
           0,
@@ -620,7 +346,121 @@
       "geo": {
         "qHeads": 0,
         "faq": false,
-        "freshLd": false,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "WargameCompare",
+        "orgName": "WargameCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://wargamecompare.com/us/p/combat-patrol-astra-militarum-75-3",
+      "final": "https://wargamecompare.com/us/p/combat-patrol-astra-militarum-75-3",
+      "title": "Combat Patrol: Astra Militarum: US$136.00 at 51 stores in the US",
+      "description": "Compare Combat Patrol: Astra Militarum prices in the US: 40 of 51 stores have it in stock, from US$136.00 (RRP US$177.00). Prices checked daily.",
+      "canonical": "https://wargamecompare.com/us/p/combat-patrol-astra-militarum-75-3",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Combat Patrol: Astra Militarum",
+      "kb": 362,
+      "mainStartsAtKb": 32,
+      "textChars": 10078,
+      "priceInHtml": true,
+      "answer": " Warhammer 40,000 Astra Militarum Combat Patrols & Spearheads Box code 73-473 As of 1 January 2027: US$136.00 is the cheapest in-stock price in US stores for Combat Patrol: Astra Militarum, in stock at 40 of 51 stores (R",
+      "answerAge": 0,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "WebSite",
+        "Organization"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 11,
+        "tagged": 11,
+        "ebay": [
+          11,
+          11
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "WargameCompare",
+        "orgName": "WargameCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://wargamecompare.com/us/p/warhammer-40k-introductory-set-40-4",
+      "final": "https://wargamecompare.com/us/p/warhammer-40k-introductory-set-40-4",
+      "title": "Warhammer 40,000 Introductory Set: US$53.99 at 50 stores in the US",
+      "description": "Compare Warhammer 40,000 Introductory Set prices in the US: 38 of 50 stores have it in stock, from US$53.99 (RRP US$81.00). Prices checked daily.",
+      "canonical": "https://wargamecompare.com/us/p/warhammer-40k-introductory-set-40-4",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Warhammer 40,000 Introductory Set",
+      "kb": 358,
+      "mainStartsAtKb": 32,
+      "textChars": 9565,
+      "priceInHtml": true,
+      "answer": " Warhammer 40,000 Space Marines Starter sets Box code 40-4 As of 1 January 2027: US$53.99 is the cheapest in-stock price in US stores for Warhammer 40,000 Introductory Set, in stock at 38 of 50 stores (RRP US$81.00).",
+      "answerAge": 0,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "WebSite",
+        "Organization"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 11,
+        "tagged": 11,
+        "ebay": [
+          11,
+          11
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": true,
         "metaDesc": true,
         "siteName": "WargameCompare",
         "orgName": "WargameCompare",
@@ -639,12 +479,12 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Kill Team prices in the US",
-      "kb": 442,
+      "kb": 441,
       "mainStartsAtKb": 32,
-      "textChars": 12927,
+      "textChars": 12925,
       "priceInHtml": true,
-      "answer": " Cheapest prices for Kill Team in the US, checked by WargameCompare on 31 December 2026: Kill Team: Sanctifiers US$48.74 (RRP US$72.00), Kill Team: Starter Set US$94.95 (RRP US$118.00).",
-      "answerAge": 1,
+      "answer": " Cheapest prices for Kill Team in the US, checked by WargameCompare on 1 January 2027: Kill Team: Sanctifiers US$48.74 (RRP US$72.00), Kill Team: Starter Set US$94.95 (RRP US$118.00).",
+      "answerAge": 0,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem",
@@ -684,21 +524,21 @@
       }
     },
     {
-      "url": "https://wargamecompare.com/uk/game/underworlds",
-      "final": "https://wargamecompare.com/uk/game/underworlds",
-      "title": "Warhammer Underworlds prices in the UK: compare stores",
-      "description": "47 Warhammer Underworlds products compared across independent stores in the UK, each with its cheapest in-stock price and the saving on RRP.",
-      "canonical": "https://wargamecompare.com/uk/game/underworlds",
+      "url": "https://wargamecompare.com/us/game/blood-bowl",
+      "final": "https://wargamecompare.com/us/game/blood-bowl",
+      "title": "Blood Bowl prices in the US: compare stores",
+      "description": "89 Blood Bowl products compared across independent stores in the US, each with its cheapest in-stock price and the saving on RRP.",
+      "canonical": "https://wargamecompare.com/us/game/blood-bowl",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
-      "h1Text": "Warhammer Underworlds prices in the UK",
-      "kb": 290,
+      "h1Text": "Blood Bowl prices in the US",
+      "kb": 388,
       "mainStartsAtKb": 32,
-      "textChars": 6179,
+      "textChars": 10429,
       "priceInHtml": true,
-      "answer": " Cheapest prices for Warhammer Underworlds in the UK, checked by WargameCompare on 31 December 2026: Warhammer Underworlds: Embergard £55.60 (RRP £67.50), Warhammer Underworlds: Kamandora's Blades £23.20 (RRP £27.50).",
-      "answerAge": 1,
+      "answer": " Cheapest prices for Blood Bowl in the US, checked by WargameCompare on 1 January 2027: Blood Bowl: Third Season Edition US$116.00 (RRP US$151.00), Blood Bowl: The Official Rulebook – Third Season Edition!",
+      "answerAge": 0,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem",
@@ -738,21 +578,21 @@
       }
     },
     {
-      "url": "https://wargamecompare.com/au/game/citadel",
-      "final": "https://wargamecompare.com/au/game/citadel",
-      "title": "Citadel paints and tools prices in Australia: compare stores",
-      "description": "613 Citadel paints and tools products compared across independent stores in Australia, each with its cheapest in-stock price and the saving on RRP.",
-      "canonical": "https://wargamecompare.com/au/game/citadel",
+      "url": "https://wargamecompare.com/us/game/middle-earth",
+      "final": "https://wargamecompare.com/us/game/middle-earth",
+      "title": "Middle-earth Strategy Battle Game prices in the US: compare stores",
+      "description": "66 Middle-earth Strategy Battle Game products compared across independent stores in the US, each with its cheapest in-stock price and the saving on RRP.",
+      "canonical": "https://wargamecompare.com/us/game/middle-earth",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
-      "h1Text": "Citadel paints and tools prices in Australia",
-      "kb": 495,
+      "h1Text": "Middle-earth Strategy Battle Game prices in the US",
+      "kb": 321,
       "mainStartsAtKb": 32,
-      "textChars": 14320,
+      "textChars": 7390,
       "priceInHtml": true,
-      "answer": " Cheapest prices for Citadel paints and tools in Australia, checked by WargameCompare on 31 December 2026: Base: Caledor Sky A$4.48 (RRP A$6.60), Base: Waaagh!",
-      "answerAge": 1,
+      "answer": " Cheapest prices for Middle-earth Strategy Battle Game in the US, checked by WargameCompare on 1 January 2027: War Of The Rohirrim: Battle Of Edoras US$176.00 (RRP US$220.00), Middle-Earth Sbg: Dol Guldur Battlehost US$8",
+      "answerAge": 0,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem",
@@ -801,12 +641,12 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Starter sets: prices in the US",
-      "kb": 209,
+      "kb": 208,
       "mainStartsAtKb": 32,
-      "textChars": 3068,
+      "textChars": 3066,
       "priceInHtml": true,
-      "answer": " Cheapest prices for Warhammer starter sets in the US, checked by WargameCompare on 31 December 2026: Kill Team: Starter Set US$94.95 (RRP US$118.00), Warhammer 40,000 Introductory Set US$49.95 (RRP US$81.00).",
-      "answerAge": 1,
+      "answer": " Cheapest prices for Warhammer starter sets in the US, checked by WargameCompare on 1 January 2027: Kill Team: Starter Set US$94.95 (RRP US$118.00), Warhammer 40,000 Introductory Set US$53.99 (RRP US$81.00).",
+      "answerAge": 0,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem",
@@ -846,21 +686,21 @@
       }
     },
     {
-      "url": "https://wargamecompare.com/uk/type/tools",
-      "final": "https://wargamecompare.com/uk/type/tools",
-      "title": "Warhammer brushes, tools & hobby: prices in the UK",
-      "description": "98 brushes, tools & hobby compared across independent stores in the UK, each with its cheapest in-stock price.",
-      "canonical": "https://wargamecompare.com/uk/type/tools",
+      "url": "https://wargamecompare.com/us/type/books",
+      "final": "https://wargamecompare.com/us/type/books",
+      "title": "Warhammer codexes, battletomes & books: prices in the US",
+      "description": "316 codexes, battletomes & books compared across independent stores in the US, each with its cheapest in-stock price.",
+      "canonical": "https://wargamecompare.com/us/type/books",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
-      "h1Text": "Brushes, tools & hobby: prices in the UK",
-      "kb": 403,
+      "h1Text": "Codexes, battletomes & books: prices in the US",
+      "kb": 519,
       "mainStartsAtKb": 32,
-      "textChars": 10229,
+      "textChars": 16551,
       "priceInHtml": true,
-      "answer": " Cheapest prices for Warhammer brushes, tools & hobby in the UK, checked by WargameCompare on 31 December 2026: Citadel Tools: Mouldline Remover £12.75 (RRP £16.00), Citadel Colour Painting Handle £6.00 (RRP £8.00).",
-      "answerAge": 1,
+      "answer": " Cheapest prices for Warhammer codexes, battletomes & books in the US, checked by WargameCompare on 1 January 2027: Warhammer 40,000: Combat Patrol Companion US$25.00 (RRP US$35.00), Dominatus – Narrative Campaign Deck U",
+      "answerAge": 0,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem",
@@ -900,21 +740,21 @@
       }
     },
     {
-      "url": "https://wargamecompare.com/ca/type/combat-patrols",
-      "final": "https://wargamecompare.com/ca/type/combat-patrols",
-      "title": "Warhammer combat patrols & spearheads: prices in Canada",
-      "description": "103 combat patrols & spearheads compared across independent stores in Canada, each with its cheapest in-stock price.",
-      "canonical": "https://wargamecompare.com/ca/type/combat-patrols",
+      "url": "https://wargamecompare.com/us/type/terrain",
+      "final": "https://wargamecompare.com/us/type/terrain",
+      "title": "Warhammer terrain & boards: prices in the US",
+      "description": "23 terrain & boards compared across independent stores in the US, each with its cheapest in-stock price.",
+      "canonical": "https://wargamecompare.com/us/type/terrain",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
-      "h1Text": "Combat Patrols & Spearheads: prices in Canada",
-      "kb": 426,
-      "mainStartsAtKb": 33,
-      "textChars": 12865,
+      "h1Text": "Terrain & boards: prices in the US",
+      "kb": 233,
+      "mainStartsAtKb": 32,
+      "textChars": 4013,
       "priceInHtml": true,
-      "answer": " Cheapest prices for Warhammer combat patrols & spearheads in Canada, checked by WargameCompare on 31 December 2026: Spearhead: Snarlpack huntaz C$144.00 (RRP C$190.00), Combat Patrol: Battlezone C$174.25 (RRP C$212.00).",
-      "answerAge": 1,
+      "answer": " Cheapest prices for Warhammer terrain & boards in the US, checked by WargameCompare on 1 January 2027: Killzone: Tomb World US$130.00 (RRP US$170.00), Warhammer 40,000: Battlefield Trophies US$30.40 (RRP US$42.00).",
+      "answerAge": 0,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem",
@@ -963,9 +803,9 @@
       "noindex": false,
       "h1": 1,
       "h1Text": "Buying guides for the US",
-      "kb": 165,
+      "kb": 168,
       "mainStartsAtKb": 31,
-      "textChars": 1106,
+      "textChars": 1320,
       "priceInHtml": false,
       "answer": null,
       "answerAge": null,
@@ -1006,18 +846,73 @@
       }
     },
     {
-      "url": "https://wargamecompare.com/uk/guides/cheapest-way-to-start",
-      "final": "https://wargamecompare.com/uk/guides/cheapest-way-to-start",
-      "title": "Cheapest way to start Warhammer in the UK: starter sets and Combat Patrols priced",
-      "description": "Starter sets, Combat Patrols, Spearheads and paint sets at today's lowest in-stock prices in the UK, and which one to buy first.",
-      "canonical": "https://wargamecompare.com/uk/guides/cheapest-way-to-start",
+      "url": "https://wargamecompare.com/us/guides/warhammer-black-friday-2026",
+      "final": "https://wargamecompare.com/us/guides/warhammer-black-friday-2026",
+      "title": "Warhammer Black Friday 2026 the US: the prices to beat",
+      "description": "Warhammer Black Friday and Cyber Monday 2026 in the US: how far under RRP each store sells today, the cheapest starter boxes, and five checks.",
+      "canonical": "https://wargamecompare.com/us/guides/warhammer-black-friday-2026",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
-      "h1Text": "The cheapest way to start Warhammer in the UK",
-      "kb": 233,
+      "h1Text": "Warhammer Black Friday 2026 in the US: the prices to beat",
+      "kb": 200,
       "mainStartsAtKb": 32,
-      "textChars": 4627,
+      "textChars": 3429,
+      "priceInHtml": true,
+      "answer": "(price and date near the top, not in one sentence) 27 November 2026",
+      "answerAge": 35,
+      "ldTypes": [
+        "Article",
+        "Organization",
+        "BreadcrumbList",
+        "ListItem",
+        "WebSite"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 1,
+        "tagged": 1,
+        "ebay": [
+          1,
+          1
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "WargameCompare",
+        "orgName": "WargameCompare",
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://wargamecompare.com/us/guides/discount-stores-vs-rrp",
+      "final": "https://wargamecompare.com/us/guides/discount-stores-vs-rrp",
+      "title": "How much do Warhammer discount stores save in the US? Every store vs RRP",
+      "description": "Each independent store in the US measured against RRP today: the typical saving, how many kits it beats RRP on, and the biggest savings.",
+      "canonical": "https://wargamecompare.com/us/guides/discount-stores-vs-rrp",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "How much Warhammer discount stores save in the US",
+      "kb": 273,
+      "mainStartsAtKb": 32,
+      "textChars": 6459,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -1061,77 +956,77 @@
       }
     },
     {
-      "url": "https://wargamecompare.com/au/guides/warhammer-prices-where-they-are-heading",
-      "final": "https://wargamecompare.com/au/guides/warhammer-prices-where-they-are-heading",
-      "title": "Warhammer prices in Australia: GW's rises, the discount gap and what comes next",
-      "description": "GW's price rises since 2022, how far under RRP stores in Australia sell today, how other countries compare, and our read on the next rise.",
-      "canonical": "https://wargamecompare.com/au/guides/warhammer-prices-where-they-are-heading",
+      "url": "https://wargamecompare.com",
+      "final": "https://wargamecompare.com",
+      "title": "Warhammer Price Comparison: Discount Stores | WargameCompare",
+      "description": "Compare Warhammer and Games Workshop prices at independent discount stores in the UK, Australia, New Zealand, Canada and the US: live stock, savings on RRP.",
+      "canonical": "https://wargamecompare.com",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
-      "h1Text": "Warhammer prices in Australia: GW's rises, the discount gap and where it goes next",
-      "kb": 183,
-      "mainStartsAtKb": 32,
-      "textChars": 4405,
+      "h1Text": "Compare Warhammer prices across the discount stores",
+      "kb": 653,
+      "mainStartsAtKb": 31,
+      "textChars": 16961,
+      "priceInHtml": true,
+      "answer": " Cheapest Warhammer 40,000: Armageddon in US stores on 1 January 2027: US$213.14 (RRP US$295.00).",
+      "answerAge": 0,
+      "ldTypes": [
+        "FAQPage",
+        "Question",
+        "Answer",
+        "WebSite",
+        "Organization"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 1,
+        "tagged": 1,
+        "ebay": [
+          1,
+          1
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 5,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "WargameCompare",
+        "orgName": "WargameCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://wargamecompare.com/about",
+      "final": "https://wargamecompare.com/about",
+      "title": "About WargameCompare: who runs it and how prices work | WargameCompare",
+      "description": "WargameCompare is run by two people, Bill and George. How we read store prices, how the site is paid for and what it costs to run.",
+      "canonical": "https://wargamecompare.com/about",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "About WargameCompare: who runs it and how prices work",
+      "kb": 241,
+      "mainStartsAtKb": 31,
+      "textChars": 2527,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
       "ldTypes": [
-        "Article",
-        "Organization",
-        "BreadcrumbList",
-        "ListItem",
-        "WebSite"
-      ],
-      "ldErrors": 0,
-      "schemaProblems": [],
-      "sameAs": false,
-      "buyLinks": {
-        "total": 1,
-        "tagged": 1,
-        "ebay": [
-          1,
-          1
-        ],
-        "tcgplayer": [
-          0,
-          0
-        ],
-        "amazon": [
-          0,
-          0
-        ],
-        "untaggedSample": []
-      },
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": true,
-        "metaDesc": true,
-        "siteName": "WargameCompare",
-        "orgName": "WargameCompare",
-        "orgLogo": false,
-        "dataset": false,
-        "answerNamesStore": false
-      }
-    },
-    {
-      "url": "https://wargamecompare.com/us/deals",
-      "final": "https://wargamecompare.com/us/deals",
-      "title": "Warhammer deals in the US today: biggest savings on RRP",
-      "description": "Warhammer kits, Combat Patrols and paints at least 10% under RRP (or under the median store price) in the US today, from the stores we compare.",
-      "canonical": "https://wargamecompare.com/us/deals",
-      "selfCanonical": true,
-      "noindex": false,
-      "h1": 1,
-      "h1Text": "Warhammer deals in the US today",
-      "kb": 403,
-      "mainStartsAtKb": 32,
-      "textChars": 12142,
-      "priceInHtml": true,
-      "answer": " Biggest Warhammer savings in the US, checked by WargameCompare on 31 December 2026: Orruk Warclans: Marshcrawla Sloggoth US$30.00 (50% under the RRP of US$60.00), Arks of Omen: Vashtorr US$30.00 (50% under the RRP of US",
-      "answerAge": 1,
-      "ldTypes": [
         "WebSite",
         "Organization"
       ],
@@ -1160,7 +1055,7 @@
         "faq": false,
         "freshLd": false,
         "metaDesc": true,
-        "siteName": "WargameCompare",
+        "siteName": null,
         "orgName": "WargameCompare",
         "orgLogo": true,
         "dataset": false,
@@ -1168,229 +1063,21 @@
       }
     },
     {
-      "url": "https://wargamecompare.com/uk/deals",
-      "final": "https://wargamecompare.com/uk/deals",
-      "title": "Warhammer deals in the UK today: biggest savings on RRP",
-      "description": "Warhammer kits, Combat Patrols and paints at least 10% under RRP (or under the median store price) in the UK today, from the stores we compare.",
-      "canonical": "https://wargamecompare.com/uk/deals",
+      "url": "https://wargamecompare.com/price-report",
+      "final": "https://wargamecompare.com/price-report",
+      "title": "Tabletop Price Report, January 2027: Store Discounts vs RRP | WargameCompare",
+      "description": "How far independent stores in the UK, Australia, New Zealand, Canada and the US sell miniatures, paints and books under RRP this month, region by region. Free to cite.",
+      "canonical": "https://wargamecompare.com/price-report",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
-      "h1Text": "Warhammer deals in the UK today",
-      "kb": 404,
-      "mainStartsAtKb": 32,
-      "textChars": 11943,
+      "h1Text": "Tabletop price report, January 2027",
+      "kb": 285,
+      "mainStartsAtKb": 31,
+      "textChars": 3653,
       "priceInHtml": true,
-      "answer": " Biggest Warhammer savings in the UK, checked by WargameCompare on 31 December 2026: Legio Custodes: Coronus Grav-Carrier £39.99 (49% under the RRP of £78.00), Legions Imperialis: Solar Auxilia Support £16.25 (50% under ",
-      "answerAge": 1,
-      "ldTypes": [
-        "WebSite",
-        "Organization"
-      ],
-      "ldErrors": 0,
-      "schemaProblems": [],
-      "sameAs": false,
-      "buyLinks": {
-        "total": 1,
-        "tagged": 1,
-        "ebay": [
-          1,
-          1
-        ],
-        "tcgplayer": [
-          0,
-          0
-        ],
-        "amazon": [
-          0,
-          0
-        ],
-        "untaggedSample": []
-      },
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "WargameCompare",
-        "orgName": "WargameCompare",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
-    },
-    {
-      "url": "https://wargamecompare.com/au/deals",
-      "final": "https://wargamecompare.com/au/deals",
-      "title": "Warhammer deals in Australia today: biggest savings on RRP",
-      "description": "Warhammer kits, Combat Patrols and paints at least 10% under RRP (or under the median store price) in Australia today, from the stores we compare.",
-      "canonical": "https://wargamecompare.com/au/deals",
-      "selfCanonical": true,
-      "noindex": false,
-      "h1": 1,
-      "h1Text": "Warhammer deals in Australia today",
-      "kb": 402,
-      "mainStartsAtKb": 32,
-      "textChars": 11582,
-      "priceInHtml": true,
-      "answer": " Biggest Warhammer savings in Australia, checked by WargameCompare on 31 December 2026: Warhammer 40,000 Introductory Set A$71.10 (48% under the RRP of A$138.00), Crusade Mission Pack: Amidst the Ashes A$49.00 (50% under",
-      "answerAge": 1,
-      "ldTypes": [
-        "WebSite",
-        "Organization"
-      ],
-      "ldErrors": 0,
-      "schemaProblems": [],
-      "sameAs": false,
-      "buyLinks": {
-        "total": 1,
-        "tagged": 1,
-        "ebay": [
-          1,
-          1
-        ],
-        "tcgplayer": [
-          0,
-          0
-        ],
-        "amazon": [
-          0,
-          0
-        ],
-        "untaggedSample": []
-      },
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "WargameCompare",
-        "orgName": "WargameCompare",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
-    },
-    {
-      "url": "https://wargamecompare.com/us/pre-orders",
-      "final": "https://wargamecompare.com/us/pre-orders",
-      "title": "This Saturday's Warhammer pre-orders in the US: prices compared",
-      "description": "Games Workshop's new pre-orders this week in the US, with every shop's price for each kit, from the stores we compare. Store prices in USD, checked daily.",
-      "canonical": "https://wargamecompare.com/us/pre-orders",
-      "selfCanonical": true,
-      "noindex": false,
-      "h1": 1,
-      "h1Text": "This Saturday’s Warhammer pre-orders in the US",
-      "kb": 171,
-      "mainStartsAtKb": 32,
-      "textChars": 1643,
-      "priceInHtml": true,
-      "answer": " Lowest prices for this Saturday's Warhammer pre-orders in the US, checked by WargameCompare on 31 December 2026: Journal Tactica: Battle of Tallarn Pt: 2 US$25.50, Legiones Astartes: Seeker Elite US$64.60.",
-      "answerAge": 1,
-      "ldTypes": [
-        "WebSite",
-        "Organization"
-      ],
-      "ldErrors": 0,
-      "schemaProblems": [],
-      "sameAs": false,
-      "buyLinks": {
-        "total": 1,
-        "tagged": 1,
-        "ebay": [
-          1,
-          1
-        ],
-        "tcgplayer": [
-          0,
-          0
-        ],
-        "amazon": [
-          0,
-          0
-        ],
-        "untaggedSample": []
-      },
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "WargameCompare",
-        "orgName": "WargameCompare",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
-    },
-    {
-      "url": "https://wargamecompare.com/uk/pre-orders",
-      "final": "https://wargamecompare.com/uk/pre-orders",
-      "title": "This Saturday's Warhammer pre-orders in the UK: prices compared",
-      "description": "Games Workshop's new pre-orders this week in the UK, with every shop's price for each kit, from the stores we compare. Store prices in GBP, checked daily.",
-      "canonical": "https://wargamecompare.com/uk/pre-orders",
-      "selfCanonical": true,
-      "noindex": false,
-      "h1": 1,
-      "h1Text": "This Saturday’s Warhammer pre-orders in the UK",
-      "kb": 152,
-      "mainStartsAtKb": 32,
-      "textChars": 862,
-      "priceInHtml": true,
-      "answer": " Lowest prices for Warhammer kits still on pre-order in the UK, checked by WargameCompare on 31 December 2026: Minas Tirith Battlehost £46.40 (out 16 January 2027).",
-      "answerAge": 1,
-      "ldTypes": [
-        "WebSite",
-        "Organization"
-      ],
-      "ldErrors": 0,
-      "schemaProblems": [],
-      "sameAs": false,
-      "buyLinks": {
-        "total": 1,
-        "tagged": 1,
-        "ebay": [
-          1,
-          1
-        ],
-        "tcgplayer": [
-          0,
-          0
-        ],
-        "amazon": [
-          0,
-          0
-        ],
-        "untaggedSample": []
-      },
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "WargameCompare",
-        "orgName": "WargameCompare",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
-    },
-    {
-      "url": "https://wargamecompare.com/au/pre-orders",
-      "final": "https://wargamecompare.com/au/pre-orders",
-      "title": "This Saturday's Warhammer pre-orders in Australia: prices compared",
-      "description": "Games Workshop's new pre-orders this week in Australia, with every shop's price for each kit, from the stores we compare. Store prices in AUD, checked daily.",
-      "canonical": "https://wargamecompare.com/au/pre-orders",
-      "selfCanonical": true,
-      "noindex": false,
-      "h1": 1,
-      "h1Text": "This Saturday’s Warhammer pre-orders in Australia",
-      "kb": 151,
-      "mainStartsAtKb": 32,
-      "textChars": 663,
-      "priceInHtml": false,
-      "answer": null,
-      "answerAge": null,
+      "answer": "(price and date near the top, not in one sentence) 1 January 2027",
+      "answerAge": 0,
       "ldTypes": [
         "WebSite",
         "Organization"
@@ -1428,7 +1115,9 @@
       }
     }
   ],
-  "dupTitles": [],
+  "dupTitles": [
+    "Warhammer Price Comparison: Discount Stores | WargameCompare"
+  ],
   "homeSchema": {
     "types": [
       "FAQPage",
@@ -1439,22 +1128,24 @@
     ],
     "sameAs": false
   },
-  "score": 89,
+  "score": 84,
   "notes": [
     "home schema has no sameAs",
-    "19 of 24 pages carry no Product/ItemList/Article/FAQ schema"
+    "12 of 18 pages carry no Product/ItemList/Article/FAQ schema",
+    "1 pages show an answer date older than 3 days",
+    "duplicate titles: Warhammer Price Comparison: Discount Stores | WargameCompare"
   ],
   "geoScore": 53,
   "geoNotes": [
-    "24 of 24 pages have no question heading or FAQ to quote",
+    "17 of 18 pages have no question heading or FAQ to quote",
     "3 of 3 product pages have no FAQPage",
     "3 of 3 product answer lines don't name the store (\"$X at Store\")",
     "home Organization has no sameAs (needs real profiles: Instagram, Reddit, X, Discord)",
     "no open data (/prices.json or Dataset schema)"
   ],
   "agentLinks": {
-    "total": 58,
-    "tagged": 58,
+    "total": 49,
+    "tagged": 49,
     "pct": 100
   }
 }

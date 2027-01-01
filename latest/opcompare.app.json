@@ -1,6 +1,6 @@
 {
   "origin": "https://opcompare.app",
-  "at": "2027-01-01T00:02:59.855Z",
+  "at": "2027-01-01T01:24:17.198Z",
   "home": {
     "status": 200,
     "final": "https://opcompare.app/",
@@ -54,8 +54,8 @@
     "files": 2,
     "status": {},
     "groups": {
-      "/stores": 398,
-      "/card": 309,
+      "/stores": 397,
+      "/card": 310,
       "/leaders": 154,
       "/sealed": 148,
       "/sets": 93,
@@ -99,27 +99,27 @@
   "robotsBlocked": {
     "meta-externalagent": [
       "/card/mamaragan-op15-078",
-      "/card/boa-hancock-op01-078-sp",
-      "/card/sanji-st01-004-online-regional-2023-finalist"
+      "/card/marshall-d-teach-op09-093-sp-silver",
+      "/card/monkey-d-luffy-st31-004-sp"
     ]
   },
   "pages": [
     {
       "url": "https://opcompare.app/",
       "final": "https://opcompare.app/",
-      "title": "One Piece Card Prices: Live Price Guide, 470 Stores + eBay",
-      "description": "Compare One Piece Card Game prices for 7,671 cards across 470 stores in six markets + eBay, cheapest first, in your currency. Updated twice a day.",
+      "title": "One Piece Card Prices: Live Price Guide, 471 Stores + eBay",
+      "description": "Compare One Piece Card Game prices for 7,671 cards across 471 stores in six markets + eBay, cheapest first, in your currency. Updated twice a day.",
       "canonical": "https://opcompare.app",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
       "h1Text": "Compare One Piece booster box & card prices",
-      "kb": 570,
+      "kb": 563,
       "mainStartsAtKb": 34,
-      "textChars": 17329,
+      "textChars": 17157,
       "priceInHtml": true,
-      "answer": " Every store’s price on boxes, cases and decks Cheapest EB05 One Piece Heroines Edition Vol.2 Booster Box in US stores on 31 Dec 2026: US$174.99.",
-      "answerAge": 1,
+      "answer": " Every store’s price on boxes, cases and decks Cheapest EB05 One Piece Heroines Edition Vol.2 Booster Box in US stores on 1 Jan 2027: US$174.99.",
+      "answerAge": 0,
       "ldTypes": [
         "Organization",
         "Country",
@@ -157,7 +157,7 @@
         "untaggedSample": []
       },
       "geo": {
-        "qHeads": 8,
+        "qHeads": 9,
         "faq": true,
         "freshLd": false,
         "metaDesc": true,
@@ -180,7 +180,7 @@
       "h1Text": "Stores we track",
       "kb": 654,
       "mainStartsAtKb": 32,
-      "textChars": 24038,
+      "textChars": 24036,
       "priceInHtml": false,
       "answer": null,
       "answerAge": null,
@@ -227,18 +227,18 @@
       }
     },
     {
-      "url": "https://opcompare.app/stores/progressccg",
-      "final": "https://opcompare.app/stores/progressccg",
-      "title": "Progress CCG — One Piece Prices (US) | OP Compare",
-      "description": "Compare 72 One Piece listings at Progress CCG in the United States, including Kouzuki Oden (SP). 2 at the lowest tracked price before postage.",
-      "canonical": "https://opcompare.app/stores/progressccg",
+      "url": "https://opcompare.app/stores/smokeandmirrorshobby",
+      "final": "https://opcompare.app/stores/smokeandmirrorshobby",
+      "title": "Smoke and Mirrors Hobby — One Piece Prices (US) | OP Compare",
+      "description": "Compare 268 One Piece listings at Smoke and Mirrors Hobby in the United States, including Boa Hancock (SP). 0 at the lowest tracked price before postage.",
+      "canonical": "https://opcompare.app/stores/smokeandmirrorshobby",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
-      "h1Text": "Progress CCG",
-      "kb": 321,
+      "h1Text": "Smoke and Mirrors Hobby",
+      "kb": 319,
       "mainStartsAtKb": 32,
-      "textChars": 3518,
+      "textChars": 3623,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -286,18 +286,18 @@
       }
     },
     {
-      "url": "https://opcompare.app/stores/cardboardhero",
-      "final": "https://opcompare.app/stores/cardboardhero",
-      "title": "Cardboard Hero — One Piece Prices (CA) | OP Compare",
-      "description": "Compare 481 One Piece listings at Cardboard Hero in Canada, including Ms. All Sunday (SP). 242 at the lowest tracked price before postage.",
-      "canonical": "https://opcompare.app/stores/cardboardhero",
+      "url": "https://opcompare.app/stores/cardboardherofredericton",
+      "final": "https://opcompare.app/stores/cardboardherofredericton",
+      "title": "Cardboard Hero Fredericton — One Piece Prices (CA) | OP Compare",
+      "description": "Compare 15 One Piece listings at Cardboard Hero Fredericton in Canada, including The Azure Sea's Seven Booster Box. 1 at the lowest tracked price before postage.",
+      "canonical": "https://opcompare.app/stores/cardboardherofredericton",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
-      "h1Text": "Cardboard Hero",
-      "kb": 372,
+      "h1Text": "Cardboard Hero Fredericton",
+      "kb": 271,
       "mainStartsAtKb": 32,
-      "textChars": 4835,
+      "textChars": 2949,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -348,18 +348,18 @@
       "url": "https://opcompare.app/card/mamaragan-op15-078",
       "final": "https://opcompare.app/card/mamaragan-op15-078",
       "title": "Mamaragan OP15-078 Price — OP15-EB04 | OP Compare",
-      "description": "Mamaragan OP15-078: Purple Event Super Rare (OP15-078, OP15-EB04: Adventure on Kami's Island). [Main] DON!! 2: Draw 1 card. Then, rest up to 1 of your opponent's Characters with 5000 power or less. TCGplayer market price US$32.68, cheapest US listing US$29.00. Live prices compared across stores in the US, Australia, th",
+      "description": "Mamaragan OP15-078: Purple Event Super Rare (OP15-078, OP15-EB04: Adventure on Kami's Island). [Main] DON!! 2: Draw 1 card. Then, rest up to 1 of your opponent's Characters with 5000 power or less. TCGplayer market price US$33.68, cheapest US listing US$29.00. Live prices compared across stores in the US, Australia, th",
       "canonical": "https://opcompare.app/card/mamaragan-op15-078",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
       "h1Text": "Mamaragan",
-      "kb": 563,
+      "kb": 566,
       "mainStartsAtKb": 32,
-      "textChars": 14293,
+      "textChars": 14394,
       "priceInHtml": true,
-      "answer": " OP15-078 As of 31 Dec 2026: US$29.00 is the cheapest in-stock price in US stores for Mamaragan OP15-078.",
-      "answerAge": 1,
+      "answer": " OP15-078 As of 1 Jan 2027: US$29.00 is the cheapest in-stock price in US stores for Mamaragan OP15-078.",
+      "answerAge": 0,
       "ldTypes": [
         "Organization",
         "Country",
@@ -413,89 +413,21 @@
       }
     },
     {
-      "url": "https://opcompare.app/card/boa-hancock-op01-078-sp",
-      "final": "https://opcompare.app/card/boa-hancock-op01-078-sp",
-      "title": "Boa Hancock (SP) OP01-078 Price — OP04 | OP Compare",
-      "description": "Boa Hancock (SP) OP01-078: the SP printing of a blue character super rare (OP01-078, Kingdoms of Intrigue). [Blocker] (After your opponent declares an attack, you may rest this card to make it the new target of the att TCGplayer market price US$1,133, cheapest US listing US$850.00. Live prices compared across stores in",
-      "canonical": "https://opcompare.app/card/boa-hancock-op01-078-sp",
+      "url": "https://opcompare.app/card/marshall-d-teach-op09-093-sp-silver",
+      "final": "https://opcompare.app/card/marshall-d-teach-op09-093-sp-silver",
+      "title": "Marshall.D.Teach (SP · Silver) OP09-093 Price | OP Compare",
+      "description": "Marshall.D.Teach (SP · Silver) OP09-093: the SP printing of a black character super rare (OP09-093, Legacy of the Master). [Blocker] TCGplayer market price US$1,136, cheapest US listing US$950.00. Live prices compared across stores in the US, Australia, the UK, Singapore, Canada and the EU.",
+      "canonical": "https://opcompare.app/card/marshall-d-teach-op09-093-sp-silver",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
-      "h1Text": "Boa Hancock SP",
-      "kb": 441,
+      "h1Text": "Marshall.D.Teach SP · Silver",
+      "kb": 447,
       "mainStartsAtKb": 32,
-      "textChars": 11522,
+      "textChars": 12281,
       "priceInHtml": true,
-      "answer": " OP01-078 As of 31 Dec 2026: US$850.00 is the cheapest in-stock price in US stores for Boa Hancock (SP) OP01-078.",
-      "answerAge": 1,
-      "ldTypes": [
-        "Organization",
-        "Country",
-        "ContactPoint",
-        "WebSite",
-        "SearchAction",
-        "EntryPoint",
-        "Product",
-        "Brand",
-        "AggregateOffer",
-        "Offer",
-        "OfferShippingDetails",
-        "MonetaryAmount",
-        "DefinedRegion",
-        "FAQPage",
-        "Question",
-        "Answer",
-        "BreadcrumbList",
-        "ListItem"
-      ],
-      "ldErrors": 0,
-      "schemaProblems": [],
-      "sameAs": true,
-      "buyLinks": {
-        "total": 14,
-        "tagged": 14,
-        "ebay": [
-          7,
-          7
-        ],
-        "tcgplayer": [
-          7,
-          7
-        ],
-        "amazon": [
-          0,
-          0
-        ],
-        "untaggedSample": []
-      },
-      "geo": {
-        "qHeads": 6,
-        "faq": true,
-        "freshLd": true,
-        "metaDesc": true,
-        "siteName": "OP Compare",
-        "orgName": "OP Compare",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
-    },
-    {
-      "url": "https://opcompare.app/card/sanji-st01-004-online-regional-2023-finalist",
-      "final": "https://opcompare.app/card/sanji-st01-004-online-regional-2023-finalist",
-      "title": "Sanji · Finalist ST01-004 Price | OP Compare",
-      "description": "Sanji (Online Regional 2023 · Finalist) ST01-004: the promo printing of a red character promo (ST01-004, One Piece Promotion Cards). [DON!! x2] This Character gains [Rush]. (This card can attack on the turn in which it is played. TCGplayer market price US$329.45, cheapest US listing US$299.92. Live prices compared acro",
-      "canonical": "https://opcompare.app/card/sanji-st01-004-online-regional-2023-finalist",
-      "selfCanonical": true,
-      "noindex": false,
-      "h1": 1,
-      "h1Text": "Sanji Online Regional 2023 · Finalist",
-      "kb": 444,
-      "mainStartsAtKb": 32,
-      "textChars": 11739,
-      "priceInHtml": true,
-      "answer": " ST01-004 As of 31 Dec 2026: US$299.92 is the cheapest in-stock price in US stores for Sanji (Online Regional 2023 ",
-      "answerAge": 1,
+      "answer": " OP09-093 As of 1 Jan 2027: US$950.00 is the cheapest in-stock price in US stores for Marshall.D.Teach (SP ",
+      "answerAge": 0,
       "ldTypes": [
         "Organization",
         "Country",
@@ -521,6 +453,74 @@
         "ebay": [
           4,
           4
+        ],
+        "tcgplayer": [
+          7,
+          7
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 6,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "OP Compare",
+        "orgName": "OP Compare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://opcompare.app/card/monkey-d-luffy-st31-004-sp",
+      "final": "https://opcompare.app/card/monkey-d-luffy-st31-004-sp",
+      "title": "Monkey.D.Luffy (SP) ST31-004 Price — OP17 | OP Compare",
+      "description": "Monkey.D.Luffy (SP) ST31-004: the SP printing of a red character super rare (ST31-004, The World's Strongest Warriors). If you have a total of 3 or more given DON!! cards, this Character gains [Rush]. (This card can attack on the TCGplayer market price US$329.72, cheapest US listing US$280.00. Live prices compared acro",
+      "canonical": "https://opcompare.app/card/monkey-d-luffy-st31-004-sp",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "Monkey.D.Luffy SP",
+      "kb": 483,
+      "mainStartsAtKb": 32,
+      "textChars": 12848,
+      "priceInHtml": true,
+      "answer": " ST31-004 As of 1 Jan 2027: US$280.00 is the cheapest in-stock price in US stores for Monkey.D.Luffy (SP) ST31-004.",
+      "answerAge": 0,
+      "ldTypes": [
+        "Organization",
+        "Country",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint",
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "Offer",
+        "OfferShippingDetails",
+        "MonetaryAmount",
+        "DefinedRegion",
+        "FAQPage",
+        "Question",
+        "Answer",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 16,
+        "tagged": 16,
+        "ebay": [
+          9,
+          9
         ],
         "tcgplayer": [
           7,
@@ -730,10 +730,10 @@
       "h1Text": "Compare One Piece sealed prices in the US",
       "kb": 666,
       "mainStartsAtKb": 32,
-      "textChars": 12406,
+      "textChars": 12404,
       "priceInHtml": true,
-      "answer": " 301 products in stock at US stores on 31 December 2026 , booster boxes from US$129.95 .",
-      "answerAge": 1,
+      "answer": " 301 products in stock at US stores on 1 January 2027 , booster boxes from US$129.95 .",
+      "answerAge": 0,
       "ldTypes": [
         "Organization",
         "Country",
@@ -780,89 +780,21 @@
       }
     },
     {
-      "url": "https://opcompare.app/sealed/the-worlds-strongest-warriors-booster-box-case",
-      "final": "https://opcompare.app/sealed/the-worlds-strongest-warriors-booster-box-case",
-      "title": "OP17 The World's Strongest Warriors Booster Box Case Price",
-      "description": "One Piece OP-17 The World's Strongest Warriors Booster Box Case: from US$4,000 in stock, compared across stores in the US, Australia, the UK, Singapore, Canada and the EU. TCGplayer market price US$2,547.",
-      "canonical": "https://opcompare.app/sealed/the-worlds-strongest-warriors-booster-box-case",
+      "url": "https://opcompare.app/sealed/the-azure-seas-seven-sleeved-booster-pack",
+      "final": "https://opcompare.app/sealed/the-azure-seas-seven-sleeved-booster-pack",
+      "title": "The Azure Sea's Seven Sleeved Booster Pack Price",
+      "description": "The Azure Sea's Seven Sleeved Booster Pack: from US$12.99 in stock, compared across stores in the US, Australia, the UK, Singapore, Canada and the EU. TCGplayer market price US$13.39.",
+      "canonical": "https://opcompare.app/sealed/the-azure-seas-seven-sleeved-booster-pack",
       "selfCanonical": true,
       "noindex": false,
       "h1": 1,
-      "h1Text": "OP17 The World's Strongest Warriors Booster Box Case",
-      "kb": 333,
+      "h1Text": "The Azure Sea's Seven Sleeved Booster Pack",
+      "kb": 326,
       "mainStartsAtKb": 32,
-      "textChars": 6294,
+      "textChars": 5746,
       "priceInHtml": true,
-      "answer": " released 28 August 2026 As of 31 December 2026: US$4,000 is the cheapest price in US stores (US$2,400 on TCGplayer) for OP17 The World's Strongest Warriors Booster Box Case (OP-17 The World's Strongest Warriors), in sto",
-      "answerAge": 126,
-      "ldTypes": [
-        "Organization",
-        "Country",
-        "ContactPoint",
-        "WebSite",
-        "SearchAction",
-        "EntryPoint",
-        "Product",
-        "Brand",
-        "AggregateOffer",
-        "Offer",
-        "OfferShippingDetails",
-        "MonetaryAmount",
-        "DefinedRegion",
-        "BreadcrumbList",
-        "ListItem",
-        "FAQPage",
-        "Question",
-        "Answer"
-      ],
-      "ldErrors": 0,
-      "schemaProblems": [],
-      "sameAs": true,
-      "buyLinks": {
-        "total": 12,
-        "tagged": 12,
-        "ebay": [
-          5,
-          5
-        ],
-        "tcgplayer": [
-          7,
-          7
-        ],
-        "amazon": [
-          0,
-          0
-        ],
-        "untaggedSample": []
-      },
-      "geo": {
-        "qHeads": 1,
-        "faq": true,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "OP Compare",
-        "orgName": "OP Compare",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
-    },
-    {
-      "url": "https://opcompare.app/sealed/the-time-of-battle-booster-pack",
-      "final": "https://opcompare.app/sealed/the-time-of-battle-booster-pack",
-      "title": "OP16 The Time of Battle Booster Pack Price & Where to Buy",
-      "description": "One Piece OP-16 The Time of Battle Booster Pack: from US$6.92 in stock, compared across stores in the US, Australia, the UK, Singapore, Canada and the EU. TCGplayer market price US$6.92.",
-      "canonical": "https://opcompare.app/sealed/the-time-of-battle-booster-pack",
-      "selfCanonical": true,
-      "noindex": false,
-      "h1": 1,
-      "h1Text": "OP16 The Time of Battle Booster Pack",
-      "kb": 442,
-      "mainStartsAtKb": 31,
-      "textChars": 7416,
-      "priceInHtml": true,
-      "answer": " released 12 June 2026 As of 31 December 2026: US$6.92 is the cheapest price in US stores (US$6.00 on TCGplayer) for OP16 The Time of Battle Booster Pack (OP-16 The Time of Battle), in stock at 14 stores OP Compare track",
-      "answerAge": 203,
+      "answer": " released 16 January 2026 As of 1 January 2027: US$12.99 is the cheapest price in US stores (US$10.00 on TCGplayer) for The Azure Sea's Seven Sleeved Booster Pack, in stock at 1 store OP Compare tracks.",
+      "answerAge": 350,
       "ldTypes": [
         "Organization",
         "Country",
@@ -888,6 +820,74 @@
         "ebay": [
           2,
           2
+        ],
+        "tcgplayer": [
+          7,
+          7
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "OP Compare",
+        "orgName": "OP Compare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://opcompare.app/sealed/starter-deck-5-film-edition",
+      "final": "https://opcompare.app/sealed/starter-deck-5-film-edition",
+      "title": "ST05 Starter Deck 5: Film Edition Price & Where to Buy",
+      "description": "One Piece ST-05 Starter Deck 5: Film Edition: live prices, compared across stores in the US, Australia, the UK, Singapore, Canada and the EU. TCGplayer market price US$24.76.",
+      "canonical": "https://opcompare.app/sealed/starter-deck-5-film-edition",
+      "selfCanonical": true,
+      "noindex": false,
+      "h1": 1,
+      "h1Text": "ST05 Starter Deck 5: Film Edition",
+      "kb": 340,
+      "mainStartsAtKb": 31,
+      "textChars": 5989,
+      "priceInHtml": true,
+      "answer": " released 3 February 2023 As of 1 January 2027: US$14.00 on TCGplayer for ST05 Starter Deck 5: Film Edition (ST-05 Starter Deck 5: Film Edition).",
+      "answerAge": 1428,
+      "ldTypes": [
+        "Organization",
+        "Country",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint",
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "Offer",
+        "OfferShippingDetails",
+        "MonetaryAmount",
+        "DefinedRegion",
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 14,
+        "tagged": 14,
+        "ebay": [
+          7,
+          7
         ],
         "tcgplayer": [
           7,
@@ -981,10 +981,10 @@
       "h1Text": "Premium Booster -The Best- Vol. 2 card list & prices",
       "kb": 682,
       "mainStartsAtKb": 32,
-      "textChars": 29751,
+      "textChars": 29750,
       "priceInHtml": true,
-      "answer": " As of 31 Dec 2026, its most valuable card is Sanji (Manga) OP06-119, US$1,877 at TCGplayer's market price.",
-      "answerAge": 1,
+      "answer": " As of 1 Jan 2027, its most valuable card is Sanji (Manga) OP06-119, US$1,877 at TCGplayer's market price.",
+      "answerAge": 0,
       "ldTypes": [
         "Organization",
         "Country",
@@ -1040,10 +1040,10 @@
       "h1Text": "Extra Booster Memorial Collection card list & prices",
       "kb": 495,
       "mainStartsAtKb": 32,
-      "textChars": 15135,
+      "textChars": 15134,
       "priceInHtml": true,
-      "answer": " As of 31 Dec 2026, its most valuable card is Tony Tony.Chopper (Alternate Art) EB01-006, US$80.97 at TCGplayer's market price.",
-      "answerAge": 1,
+      "answer": " As of 1 Jan 2027, its most valuable card is Tony Tony.Chopper (Alternate Art) EB01-006, US$80.97 at TCGplayer's market price.",
+      "answerAge": 0,
       "ldTypes": [
         "Organization",
         "Country",
@@ -1668,8 +1668,8 @@
     "6 of 6 product answer lines don't name the store (\"$X at Store\")"
   ],
   "agentLinks": {
-    "total": 243,
-    "tagged": 243,
+    "total": 247,
+    "tagged": 247,
     "pct": 100
   }
 }
