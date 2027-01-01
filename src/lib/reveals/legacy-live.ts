@@ -25,7 +25,7 @@ export const LEGACY_REVEALS_TAG = "legacy-reveals";
 const MAIN = "https://raw.githubusercontent.com/Specifxx/TCGEmpire/main";
 const LOG_PATH = "src/lib/reveals/legacy-reveals.json";
 const ROWS_PATH = "prisma/manual-cards.json";
-// Riot's own gallery, read every 15 minutes by scripts/fast-news-watch.ts (2027-01-01, docs/fast-news.md).
+// Riot's own gallery, read every ten minutes by scripts/fast-news-watch.ts (2027-01-01, docs/fast-news.md).
 const GALLERY_PATH = "src/lib/fast-news/data/legacy-gallery.json";
 const DAY = 86_400;
 

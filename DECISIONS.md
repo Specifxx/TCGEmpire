@@ -31607,9 +31607,11 @@ Console: 712 card pages shown, 239 of them at places 4 to 10, the best for a pri
 Bill took the offer of "fast news pages for ban lists and card reveals" with "do it all automated with little to no effort from me". Every step is in
 `docs/fast-news.md`.
 
-- `fast-news-watch.yml` reads Riot's news list and card gallery every 15 minutes and commits what is new to `src/lib/fast-news/data/`. Pages read those
+- `fast-news-watch.yml` reads Riot's news list and card gallery every ten minutes while Riot posts (14:00 to 02:00 UTC), half-hourly otherwise, and commits what is new to `src/lib/fast-news/data/`. Pages read those
   files from `main` (as the reveal log since 2026-12-22), so a ban is in the ban table, the ban guide and its own post about 20 minutes after Riot posts
   it, with no release and no merge. The database gallery import (`set-reveals.yml`) stays: it makes the card pages, a day later.
+- **A run stays; it does not trust the cron.** The three-hourly ops monitor really started six to nine hours apart from 28 December to 1 January, so
+  a job that read once per start would have been half a day late. Minutes are free on a public repository; it holds one runner all day.
 - **Code, not a model.** The parser copies names, dates and Riot's own short reasons, and refuses a post it does not fully understand; it reads all four
   posts of 2026 into exactly the 23 bans we had written by hand. An unban or a restricted list is always a person's to write.
 - **One page per announcement, none per card.** Google takes out sites with many thin pages, so an official reveal joins the gallery and the spoilers post

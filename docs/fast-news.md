@@ -5,7 +5,8 @@ nobody involved (Bill, 1 Jan 2027: "do it all automated with little to no effort
 
 ## What happens
 
-1. `.github/workflows/fast-news-watch.yml` runs every 15 minutes: `scripts/fast-news-watch.ts` reads Riot's news list, any ban post
+1. `.github/workflows/fast-news-watch.yml` (`scripts/fast-news-watch.sh`) is always running: every ten minutes from
+   14:00 to 02:00 UTC, when Riot posts, and every half hour otherwise, `scripts/fast-news-watch.ts` reads Riot's news list, any ban post
    in it we do not hold, and (until Legacy's release) Riot's card gallery.
 2. What is new goes into `src/lib/fast-news/data/` and is committed to `main` by the job. The subject never carries `[deploy]`.
 3. Five and a half minutes later (GitHub's raw files are cached for five) it purges `/api/revalidate?scope=fast-news` or
@@ -22,6 +23,9 @@ nobody involved (Bill, 1 Jan 2027: "do it all automated with little to no effort
 A wave gets one post (`/blog/riftbound-<month>-<year>-bans`), a section in the ban guide, and its rows in the ban table. The cards'
 own pages get the ban notice with the next daily release. An official Legacy card joins `/sets/legacy/gallery`, the spoilers post and
 its feed, unless we captured it first: then our entry stays.
+
+GitHub starts our scheduled runs six to nine hours apart whatever the cron says, which is why a run stays and the next one queues behind
+it.
 
 ## Rules
 

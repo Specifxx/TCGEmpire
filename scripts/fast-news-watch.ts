@@ -1,6 +1,6 @@
 /**
- * Reads Riot's news list and card gallery and writes what is new into src/lib/fast-news/data (docs/fast-news.md). Run every 15
- * minutes by .github/workflows/fast-news-watch.yml, which commits the files and refreshes the pages that read them.
+ * Reads Riot's news list and card gallery and writes what is new into src/lib/fast-news/data (docs/fast-news.md). Run every
+ * ten minutes by scripts/fast-news-watch.sh (fast-news-watch.yml), which commits the files and refreshes the pages that read them.
  *
  *   npx tsx scripts/fast-news-watch.ts            # write
  *   DRY_RUN=1 npx tsx scripts/fast-news-watch.ts  # print only
@@ -135,7 +135,7 @@ async function main() {
   output("slug", ban.slug);
   output("reveals", String(gallery));
   for (const f of failures) console.log(`::warning::${f}`);
-  // A read that fails is tried again in 15 minutes; the ops check compares Riot's pages with ours on its own. Only a replay, run by
+  // A read that fails is tried again in ten minutes; the ops check compares Riot's pages with ours on its own. Only a replay, run by
   // hand, goes red.
   if (REPLAY && failures.length) process.exitCode = 1;
 }

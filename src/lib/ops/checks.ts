@@ -564,7 +564,7 @@ export const JOBS: { file: string; title: string; staleH: number; scheduledSince
   // Weekly (2026-11-18): every priced TCGplayer single has a card page, prices fresh, pages fast (scripts/coverage-audit.ts).
   // Every two days (2026-11-18): a set's revealed cards from Riot's gallery, a no-op outside reveal season.
   { file: "set-reveals.yml", title: "New-set reveals job", staleH: 60, scheduledSince: "2026-11-19T05:37:00Z" },
-  { file: "fast-news-watch.yml", title: "Fast news watch (every 15 minutes)", staleH: 6, scheduledSince: "2027-01-02T00:00:00Z" },
+  { file: "fast-news-watch.yml", title: "Fast news watch (Riot bans and reveals)", staleH: 30, scheduledSince: "2027-01-02T00:00:00Z" },
   { file: "coverage-audit.yml", title: "Riftbound coverage audit (weekly)", staleH: 200, scheduledSince: "2026-11-24T09:23:00Z" },
   // Weekly (2026-12-22): the public Hot 40 link Monday's Reddit post needs (/api/cron/hot-40, the hot-40 branch).
   { file: "hot-40.yml", title: "Hot 40 link job (weekly)", staleH: 200, scheduledSince: "2026-12-27T19:10:00Z" },
@@ -1771,7 +1771,7 @@ export async function bingSubmitCheck(d: OpsDeps): Promise<CheckResult> {
 /**
  * Riot's ban news and official Legacy reveals, compared with what our watcher published (fast-news-watch.yml, docs/fast-news.md).
  * It reads Riot's pages itself, so it notices a watcher that stopped, a post it refused and a page whose shape changed alike. Two
- * hours' grace: the watcher runs every 15 minutes, and GitHub can start a scheduled run late.
+ * hours' grace, for the watcher reads at least every half hour (scripts/fast-news-watch.sh).
  */
 export async function fastNewsCheck(d: OpsDeps): Promise<CheckResult> {
   const id = "site:fast-news";

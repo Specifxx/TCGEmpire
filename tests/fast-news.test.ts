@@ -136,7 +136,7 @@ test("Riot's pages are read by shape, and only its own addresses are kept", () =
 });
 
 test("the watcher never builds the site and never fails for news it cannot read", () => {
-  const yml = readFileSync(".github/workflows/fast-news-watch.yml", "utf8");
-  assert.doesNotMatch(yml.match(/git commit .*/)![0], /\[/);
+  const sh = readFileSync("scripts/fast-news-watch.sh", "utf8");
+  assert.doesNotMatch(sh.match(/git commit .*/)![0], /\[/);
   assert.match(readFileSync("scripts/fast-news-watch.ts", "utf8"), /if \(REPLAY && failures\.length\) process\.exitCode = 1/);
 });
