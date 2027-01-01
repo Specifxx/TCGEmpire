@@ -1,5 +1,5 @@
 import { PremiumNavLink } from "./PremiumNavLink";
-import { premiumLockInLine, premiumPriceIncreaseAnnounced } from "@/lib/site";
+import { premiumLockInHeadline, premiumLockInLine, premiumPriceIncreaseAnnounced } from "@/lib/site";
 
 /**
  * One plain line for a free account on its own pages (dashboard, watchlist, collection) while the decided price rise is
@@ -10,7 +10,7 @@ export function PremiumRiseLine({ member, className = "mt-4" }: { member: boolea
   if (member || !premiumPriceIncreaseAnnounced()) return null;
   return (
     <p className={`text-sm leading-relaxed text-slate-400 ${className}`}>
-      {premiumLockInLine()}{" "}
+      {premiumLockInHeadline()} {premiumLockInLine()}{" "}
       <PremiumNavLink surface="nudge:price-rise" href="/premium#top-pricing" className="font-semibold text-brand-400 hover:underline">
         See plans
       </PremiumNavLink>

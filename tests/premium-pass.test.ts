@@ -17,11 +17,11 @@ const old = mid - 30 * DAY;
 const base = { createdAt: old, onSubscription: false, lifetime: false, founderSold: 0, now: mid };
 const kinds = (o: Partial<typeof base> & { userId: string }) => passOffersFor({ ...base, ...o }).map((x) => x.kind);
 
-test("the prices are fixed in code: Day US$0.99, Week US$2.99, Month US$6.99 ($7.99 from 1 March 2027), Founder US$99 in its 7-21 Dec test", () => {
+test("the prices are fixed in code: Day US$0.99, Week US$2.99, Month US$6.99 ($8.99 from 1 March 2027), Founder US$99 in its 7-21 Dec test", () => {
   assert.equal(new Date(PASS_TEST.start).toISOString(), "2026-12-07T00:00:00.000Z");
   assert.equal(new Date(PASS_TEST.end).toISOString(), "2026-12-21T00:00:00.000Z");
   assert.equal(passTestOpen(PASS_TEST.end), false);
-  assert.deepEqual([PASSES.day.cents, PASSES.week.cents, PASSES.month.cents, PASSES.founder.cents], [99, 299, silverRisen() ? 799 : 699, 9900]);
+  assert.deepEqual([PASSES.day.cents, PASSES.week.cents, PASSES.month.cents, PASSES.founder.cents], [99, 299, silverRisen() ? 899 : 699, 9900]);
   assert.deepEqual([PASSES.day.days, PASSES.week.days, PASSES.month.days], [1, 7, 30]);
   assert.equal(FOUNDER_SEATS, 100);
   for (const f of ["src/lib/premium-pass.ts", "src/lib/premium-pass-server.ts"]) assert.ok(!readFileSync(f, "utf8").includes("process.env"), f);

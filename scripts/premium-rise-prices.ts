@@ -1,5 +1,5 @@
 // Creates Silver's Prices for each announced rise, on the SAME Stripe product: US$5.99 / US$49.99 (1 Jan 2027, made 8 Dec 2026) and
-// US$6.99 / US$59.99 (1 March 2027; owner, 1 Jan 2027). Idempotent: a Price with the lookup key already present is reused, never
+// US$7.79 / US$64.99 (1 March 2027; owner, 1 Jan 2027). Idempotent: a Price with the lookup key already present is reused, never
 // duplicated. It creates Prices only; it never changes a subscription, and nothing here makes them live. Live checkout switches by
 // date (lib/premium.ts priceIdFor). Run by .github/workflows/premium-rise-prices.yml (dispatch only). Prints Price ids only.
 import Stripe from "stripe";
@@ -14,8 +14,8 @@ const stripe = new Stripe(KEY, { apiVersion: "2025-02-24.acacia" });
 /** Sold today: where the product is read from. */
 const TODAY = ["premium_monthly_599_2027", "premium_annual_4999_2027"];
 const WANT = [
-  { lookup: "premium_monthly_699_2027_03", unit: 699, interval: "month" as const },
-  { lookup: "premium_annual_5999_2027_03", unit: 5999, interval: "year" as const },
+  { lookup: "premium_monthly_779_2027_03", unit: 779, interval: "month" as const },
+  { lookup: "premium_annual_6499_2027_03", unit: 6499, interval: "year" as const },
 ];
 
 async function main() {

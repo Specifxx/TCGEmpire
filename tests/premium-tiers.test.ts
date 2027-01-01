@@ -345,8 +345,8 @@ test("a plan switch quotes the price the route will charge, in the subscriber's 
   // The upgrade/downgrade routes keep the subscription's interval
   // (priceIdFor(target, interval)), so an annual member moving tiers is billed
   // the target tier's YEARLY price.
-  // ($6.99 / $59.99 from 1 March 2027.)
-  const [mo, yr] = silverRisen() ? ["$6.99/month", "$59.99/yr"] : ["$5.99/month", "$49.99/yr"];
+  // ($7.79 / $64.99 from 1 March 2027.)
+  const [mo, yr] = silverRisen() ? ["$7.79/month", "$64.99/yr"] : ["$5.99/month", "$49.99/yr"];
   assert.equal(planSwitchPriceLabel("premium", "year"), yr);
   assert.equal(planSwitchPriceLabel("plus", "year"), "$23.99/yr");
   assert.equal(planSwitchPriceLabel("premium", "month"), mo);
@@ -444,13 +444,13 @@ test("Plus's display prices and helpers are real and match the decided figures",
   assert.equal(premiumFromLine("plus"), "from $2.00/mo billed yearly, or $2.99/month month-to-month");
 });
 
-test("Premium's display prices and helpers match the decided figures ($5.99 / $49.99; $6.99 / $59.99 from 1 March 2027)", () => {
+test("Premium's display prices and helpers match the decided figures ($5.99 / $49.99; $7.79 / $64.99 from 1 March 2027)", () => {
   const risen = silverRisen();
-  const [mo, yr, each] = risen ? ["$6.99", "$59.99", "$5.00"] : ["$5.99", "$49.99", "$4.17"];
+  const [mo, yr, each] = risen ? ["$7.79", "$64.99", "$5.42"] : ["$5.99", "$49.99", "$4.17"];
   assert.equal(PREMIUM_PRICE_AMOUNT, mo);
   assert.equal(PREMIUM_ANNUAL_AMOUNT, yr);
-  // $49.99 against 12 × $5.99 = $71.88 saves 30%; $59.99 against $83.88 saves 28%.
-  assert.equal(annualSavingPct("premium"), risen ? 28 : 30);
+  // $49.99 against 12 × $5.99 = $71.88 saves 30%; $64.99 against $93.48 saves 30%.
+  assert.equal(annualSavingPct("premium"), 30);
   assert.equal(premiumEffectiveMonthly("premium"), each);
   assert.equal(premiumFromLine("premium"), `from ${each}/mo billed yearly, or ${mo}/month month-to-month`);
   // The two tiers must never cost the same: Plus is the cheaper one.

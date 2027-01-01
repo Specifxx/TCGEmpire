@@ -6,7 +6,7 @@
 // subscription may buy, as often as they like:
 //   - Day Pass,   US$0.99: every Premium feature for 24 hours.
 //   - Week Pass,  US$2.99: 7 days.
-//   - Month Pass, US$6.99: 30 days; US$7.99 from 1 March 2027, when Silver goes to US$6.99 (lib/plans.ts RISE_AT).
+//   - Month Pass, US$6.99: 30 days; US$8.99 from 1 March 2027, when Silver goes to US$7.79 (lib/plans.ts RISE_AT).
 // Each is charged once and never renews: there is nothing to cancel. Per day each costs more than the plan on purpose (a
 // day is 20x the yearly plan's day rate, a month pass is US$1 more than a month of the subscription). Buying again adds the
 // time to the end of what is left (extend-only), so a pass never shortens anyone's Premium.
@@ -52,7 +52,7 @@ export interface PassInfo {
 export const PASSES: Record<PassKind, PassInfo> = {
   day: { cents: 99, label: "US$0.99", name: "Premium Day Pass", title: "Day Pass", line: "Every Premium feature for 24 hours. Charged once, never renews.", cta: "Get a Day Pass", days: 1 },
   week: { cents: 299, label: "US$2.99", name: "Premium Week Pass", title: "Week Pass", line: "Every Premium feature for 7 days. Charged once, never renews.", cta: "Get a Week Pass", days: 7 },
-  month: { get cents() { return silverRisen() ? 799 : 699; }, get label() { return silverRisen() ? "US$7.99" : "US$6.99"; }, name: "Premium Month Pass", title: "Month Pass", line: "Every Premium feature for 30 days. Charged once, never renews.", cta: "Get a Month Pass", days: 30 },
+  month: { get cents() { return silverRisen() ? 899 : 699; }, get label() { return silverRisen() ? "US$8.99" : "US$6.99"; }, name: "Premium Month Pass", title: "Month Pass", line: "Every Premium feature for 30 days. Charged once, never renews.", cta: "Get a Month Pass", days: 30 },
   // Lifetime is a date a century away, so every read that compares premiumUntil keeps working unchanged.
   founder: { cents: 9900, label: "US$99", name: "Premium Founder Lifetime", title: "Founder Lifetime", line: "Premium for good, one payment.", cta: "Become a Founder", days: null },
 };

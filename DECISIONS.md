@@ -31644,3 +31644,18 @@ March 2027 please?" He set the month; the figures and the day are ours, and the 
   visitors only see a product page, so one quiet line sits under its price rows (`PremiumLine at="item"`). Never above a price, no pop-up, gone
   for a member.
 - Read two weeks after it goes live: presses, visits to /premium, checkouts. No presses on the line, and it goes. `tests/premium-item-line.test.ts`.
+
+## 2027-01-01: The March rise is 30%, and it is said now with what waiting costs (owner)
+
+Owner: "we should make this price rise quite significant as well. We should make it like a 30% price rise. ... it's called cost of delay. So people are
+more incentivized to pay for something now if there is a cost for the delay", and "maybe we should say like, we'll be increasing the price every 3 months,
+every quarter". This replaces the figures and the February start in the entry above.
+
+- From 1 March 2027, 00:00 Sydney, a NEW Silver member pays US$7.79 a month or US$64.99 a year (30% more on both), and a Month Pass is US$8.99 (it must
+  cost more than a month of the plan). Gold, Diamond and the other passes stay. Nobody already paying is re-priced.
+- The note on the plan page shows from now until that day: today's price, the March price and day, and what waiting costs over a year (US$21.60 on the
+  monthly plan). One quiet line, no countdown, no pop-up. Its figures are worked out from the prices (`RISE_HEADLINE`, `RISE_LINE`).
+- It says the price for new members goes up every three months. That must stay true: the next rises are due 1 June, 1 September and 1 December 2027, and each
+  is set before the one ahead of it happens. If a rise is ever skipped, take the sentence out the same day.
+- Stripe: `premium_monthly_779_2027_03` / `premium_annual_6499_2027_03`. The US$6.99 / 59.99 Prices made earlier the same day were never sold. The dashboard, watchlist and
+  collection pages carry the same line for a free account.

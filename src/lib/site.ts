@@ -1,4 +1,4 @@
-import { RISE_AT, RISE_DAY, riseNoteOn } from "./plans";
+import { RISE_HEADLINE, RISE_LINE, RISE_AT, RISE_DAY, riseNoteOn } from "./plans";
 import { GOLD_AMOUNT, GOLD_ANNUAL_AMOUNT } from "./plan-level";
 
 // Site-wide constants.
@@ -72,13 +72,13 @@ export const SITE_URL = "https://riftcompare.com";
 // $5.99 / $49.99 since 1 Jan 2027. From 1 March 2027 00:00 Sydney (owner, 2027-01-01) the display follows the next price. Built
 // pages pick this up at the next build, so a release must also run after the cutover instant.
 export const PREMIUM_RISE_CUTOVER_MS = RISE_AT; // 2027-03-01 00:00 AEDT (lib/plans.ts)
-export const PREMIUM_PRICE_AMOUNT = process.env.NEXT_PUBLIC_PREMIUM_PRICE_AMOUNT || (Date.now() >= PREMIUM_RISE_CUTOVER_MS ? "$6.99" : "$5.99");
+export const PREMIUM_PRICE_AMOUNT = process.env.NEXT_PUBLIC_PREMIUM_PRICE_AMOUNT || (Date.now() >= PREMIUM_RISE_CUTOVER_MS ? "$7.79" : "$5.99");
 export const PREMIUM_PRICE_PERIOD = process.env.NEXT_PUBLIC_PREMIUM_PRICE_PERIOD || "month";
 export const PREMIUM_PRICE_LABEL = process.env.NEXT_PUBLIC_PREMIUM_PRICE || `${PREMIUM_PRICE_AMOUNT}/mo`;
 
 // Annual plan (display only; the actual charge comes from the Stripe annual price,
 // enabled via STRIPE_PREMIUM_ANNUAL_PRICE_ID — see lib/premium.ts).
-export const PREMIUM_ANNUAL_AMOUNT = process.env.NEXT_PUBLIC_PREMIUM_ANNUAL_AMOUNT || (Date.now() >= PREMIUM_RISE_CUTOVER_MS ? "$59.99" : "$49.99");
+export const PREMIUM_ANNUAL_AMOUNT = process.env.NEXT_PUBLIC_PREMIUM_ANNUAL_AMOUNT || (Date.now() >= PREMIUM_RISE_CUTOVER_MS ? "$64.99" : "$49.99");
 export const PREMIUM_ANNUAL_PERIOD = process.env.NEXT_PUBLIC_PREMIUM_ANNUAL_PERIOD || "year";
 
 // ── Plus: the second, cheaper paid tier (2026-09-11) ────────────────────────
@@ -339,12 +339,12 @@ export function introFromLine(tier: PremiumTierKey = "premium", eligible = true)
 // the Vercel dashboard from the $9.99 era can't dress a price CUT up as a
 // "rise". Same self-retiring shape as release-calendar.ts's countdown: the
 // moment the two amounts match, every surface below retires itself.
-// DECIDED 2027-01-01 (owner: "schedule the next price increase for March 2027"): Silver rises to $6.99/month or $59.99/year for NEW
+// DECIDED 2027-01-01 (owner: "schedule the next price increase for March 2027", "like a 30% price rise"): Silver rises to $7.79/month or $64.99/year for NEW
 // subscribers from 1 March 2027, 00:00 Sydney (AEDT, UTC+11). Existing subscribers keep what they pay; nothing re-prices them. It is
-// announced from 1 February (lib/plans.ts RISE_NOTE_FROM) until the cutover instant; the checkout switches by the same clock
+// announced from the day it was decided (lib/plans.ts RISE_NOTE_FROM) until the cutover instant; the checkout switches by the same clock
 // (lib/premium.ts priceIdFor). The rise before it was 1 January 2027, $4.99 to $5.99.
-export const PREMIUM_NEXT_PRICE_AMOUNT = process.env.NEXT_PUBLIC_PREMIUM_NEXT_PRICE_AMOUNT || "$6.99";
-export const PREMIUM_NEXT_ANNUAL_AMOUNT = process.env.NEXT_PUBLIC_PREMIUM_NEXT_ANNUAL_AMOUNT || "$59.99";
+export const PREMIUM_NEXT_PRICE_AMOUNT = process.env.NEXT_PUBLIC_PREMIUM_NEXT_PRICE_AMOUNT || "$7.79";
+export const PREMIUM_NEXT_ANNUAL_AMOUNT = process.env.NEXT_PUBLIC_PREMIUM_NEXT_ANNUAL_AMOUNT || "$64.99";
 export function premiumPriceIncreaseAnnounced(): boolean {
   return riseNoteOn() && PREMIUM_NEXT_PRICE_AMOUNT !== PREMIUM_PRICE_AMOUNT && premiumMoneyNum(PREMIUM_NEXT_PRICE_AMOUNT) > premiumMoneyNum(PREMIUM_PRICE_AMOUNT);
 }
@@ -375,13 +375,13 @@ export function premiumPriceIncreaseAnnounced(): boolean {
 // invented future figure (tests/premium-price-increase.test.ts).
 export function premiumLockInLine(): string {
   return premiumPriceIncreaseAnnounced()
-    ? `Silver's price rises on ${RISE_DAY}, to ${PREMIUM_NEXT_PRICE_AMOUNT}/${PREMIUM_PRICE_PERIOD} or ${PREMIUM_NEXT_ANNUAL_AMOUNT}/year. Subscribe before then to keep ${PREMIUM_PRICE_AMOUNT}/${PREMIUM_PRICE_PERIOD} for as long as you stay subscribed. Existing subscribers are never re-priced.`
+    ? RISE_LINE
     : `No contract: cancel anytime from your account page, in a couple of clicks.`;
 }
 
 export function premiumLockInHeadline(): string {
   return premiumPriceIncreaseAnnounced()
-    ? `Price going up: lock in ${PREMIUM_PRICE_AMOUNT}/${PREMIUM_PRICE_PERIOD} now.`
+    ? RISE_HEADLINE
     : `Premium is ${PREMIUM_PRICE_AMOUNT}/${PREMIUM_PRICE_PERIOD} — cancel anytime`;
 }
 
