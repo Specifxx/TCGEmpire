@@ -25,7 +25,7 @@ jobs:
           VERCEL_API_TOKEN: ${{ secrets.VERCEL_API_TOKEN }}
           VERCEL_TEAM_ID: ${{ secrets.VERCEL_TEAM_ID }}
           PROJECTS: ${{ github.event.inputs.projects || 'figurecompare,scentcompare,motorcompare,riftcompare' }}
-          DELETE: ${{ github.event.inputs.delete || 'false' }}
+          DELETE: ${{ github.event.inputs.delete || 'true' }}
         run: |
           F=""; [ "$DELETE" = "true" ] && F="--delete"
           node scripts/vercel-deployments-prune.mjs --projects="$PROJECTS" $F
