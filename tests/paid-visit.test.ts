@@ -88,3 +88,10 @@ test("posted stats are validated per known test", () => {
   assert.equal(r.costPerClick, 487 / 12);
   assert.equal(r.verdict.key, "too-early");
 });
+
+test("the TikTok test's landing link gets the tag its dashboard row sums (2027-01-01)", () => {
+  const t = AD_TESTS.find((x) => x.id === "dex-tiktok-2027-01")!;
+  assert.equal(paidMarkFor(`?utm_source=tiktok&utm_medium=paid&utm_campaign=${t.utmCampaign}`), t.mark);
+  const sale = { day: t.start, tag: `dex-us-price-${t.mark}`, currency: "AUD", cents: 400, pendingCents: 0, sales: 1 };
+  assert.equal(earnedBy(t, [[sale, { ...sale, tag: "dex-us-price-fbad" }]], "AUD").cents, 400);
+});

@@ -263,7 +263,7 @@ export async function ClicksView({ ctx, split }: { ctx: EarningsCtx; split: Spli
       <Fold title="Ad tests: spend and what it earned" data-ad-tests="">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
                     <span className="text-xs text-slate-400">
-            Earned = real TCGplayer, eBay and Amazon sales from ad visitors (their links carry the tag &ldquo;fbad&rdquo;), up to {ATTRIBUTION_DAYS} days after the ad ends. Spend, clicks and visits are read from Meta and Vercel each day.
+            Earned = real TCGplayer, eBay and Amazon sales from ad visitors (their links carry the ad network&rsquo;s own tag), up to {ATTRIBUTION_DAYS} days after the ad ends. Spend, clicks and visits are read from the ad network and Vercel while an ad runs.
           </span>
         </div>
         <Scroll className="mt-3">
