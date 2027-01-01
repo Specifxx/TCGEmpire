@@ -15,6 +15,7 @@ import "./show.css";
 const LINES = {
   deals: { icon: "gap", bold: "Price Gaps", text: "lists every product one store sells well under all the others.", href: "price-gaps", go: "See the top 5 free" },
   movers: { icon: "bars", bold: "Movers Board", text: "has every price that moved at the stores, by day, week or month.", href: "movers", go: "See the top 5 free" },
+  item: { icon: "gap", bold: "Price Gaps", text: "shows what one store is selling well under every other store today.", href: "price-gaps", go: "See the top 5 free" },
 } satisfies Record<string, { icon: IconName; bold: string; text: string; href: string; go: string }>;
 
 export function PremiumLine({ at, region }: { at: keyof typeof LINES; region?: string }) {

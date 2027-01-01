@@ -166,6 +166,7 @@ export default async function PokemonProductPage({ params }: { params: Params })
 
       {/* The quick view's order (owner, 2026-12-30; ItemLayout). */}
       <ItemLayout
+        promo={false}
         head={
           <div className="flex items-start gap-4 xl:flex-col">
           {/* The image is out of flow, so its 1000px intrinsic width can never widen the page (tests/hero-image-fit.test.ts). */}

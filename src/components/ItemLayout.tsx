@@ -1,3 +1,4 @@
+import { PremiumLine } from "@/components/plans/PremiumLine";
 import type { ReactNode } from "react";
 
 /**
@@ -6,7 +7,7 @@ import type { ReactNode } from "react";
  * and TCGplayer's listings on the left; eBay's listings, the price history, then the price rows on the right. Narrower, one column:
  * product, eBay, TCGplayer, history, alerts, rows. No best-price box. A block that draws nothing leaves no gap.
  */
-export function ItemLayout({ head, tcg, actions, ebay, history, rows }: { head: ReactNode; tcg?: ReactNode; actions?: ReactNode; ebay?: ReactNode; history?: ReactNode; rows: ReactNode }) {
+export function ItemLayout({ head, tcg, actions, ebay, history, rows, promo = true }: { head: ReactNode; tcg?: ReactNode; actions?: ReactNode; ebay?: ReactNode; history?: ReactNode; rows: ReactNode; /** The Premium line under the rows; off on the Pokémon pages, whose products the paid tools do not cover. */ promo?: boolean }) {
   return (
     <div data-item-page="" className="flex flex-col gap-5 xl:grid xl:grid-cols-[320px_minmax(0,1fr)] xl:items-start xl:gap-8">
       <div className="contents xl:flex xl:min-w-0 xl:flex-col xl:gap-5">
@@ -17,7 +18,10 @@ export function ItemLayout({ head, tcg, actions, ebay, history, rows }: { head: 
       <div className="contents xl:flex xl:min-w-0 xl:flex-col xl:gap-6">
         <div data-item="ebay" className="order-2 min-w-0 empty:hidden xl:order-1">{ebay}</div>
         <div data-item="history" className="order-4 min-w-0 scroll-mt-header empty:hidden xl:order-2">{history}</div>
-        <div data-item="rows" className="order-6 min-w-0">{rows}</div>
+        <div data-item="rows" className="order-6 min-w-0">
+          {rows}
+          {promo && <PremiumLine at="item" />}
+        </div>
       </div>
     </div>
   );

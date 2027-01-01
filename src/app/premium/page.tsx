@@ -1,3 +1,4 @@
+import { silverPrice } from "@/lib/plans";
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -234,7 +235,7 @@ async function PremiumAccount({ searchParams }: { searchParams?: { keep?: string
   const landing = !already && !plusLive;
   // What Silver costs today (the display amounts turn over with the announced rise).
   const amount = (v: string) => Number(v.replace(/[^0-9.]/g, ""));
-  const silverPrice = { month: amount(tierMonthlyAmount("premium")), year: amount(PREMIUM_ANNUAL_AMOUNT) };
+  const silver = silverPrice();
   // One-off passes (lib/premium-pass.ts, 2026-12-11): what this account may buy (none for a subscriber), or the open list
   // for a signed-out visitor; and where a member's Premium comes from, so a pass shows its end and no billing button.
   // An unpaid checkout in the last 14 days (A49): one inline line at the top of this page, never a pop-up.
@@ -387,7 +388,7 @@ async function PremiumAccount({ searchParams }: { searchParams?: { keep?: string
           <PremiumPageView signedIn={!!user} />
           <CtaZone location="pricing">
             <PlanPage
-              silver={silverPrice}
+              silver={silver}
               note={riseNote}
               passes={passOffers.length > 0}
               guarantee={MONEY_BACK_LINE}
@@ -412,7 +413,7 @@ async function PremiumAccount({ searchParams }: { searchParams?: { keep?: string
         <MemberDashboard
           member={memberInfo}
           region={market}
-          silver={silverPrice}
+          silver={silver}
           note={memberRiseNote || null}
           passes={passOffers.length > 0}
           guarantee={MONEY_BACK_LINE}

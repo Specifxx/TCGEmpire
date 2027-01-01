@@ -15,6 +15,7 @@ import {
   shouldAskRating,
   shouldShowPricingNudge,
 } from "../src/lib/rate-prompt";
+import { silverRisen } from "../src/lib/plans";
 import { MIN_RATINGS_TO_SHOW, ratingLine, ratingToShow } from "../src/lib/site-rating";
 import { PREMIUM_ANNUAL_AMOUNT, PREMIUM_PRICE_AMOUNT, annualSavingPct, premiumEffectiveMonthly } from "../src/lib/site";
 
@@ -23,11 +24,9 @@ import { PREMIUM_ANNUAL_AMOUNT, PREMIUM_PRICE_AMOUNT, annualSavingPct, premiumEf
 const read = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
 const T0 = 1_800_000_000_000;
 
-test("Premium is $5.99 a month or $49.99 a year ($4.17 a month) since 1 January 2027", () => {
-  assert.equal(PREMIUM_PRICE_AMOUNT, "$5.99");
-  assert.equal(PREMIUM_ANNUAL_AMOUNT, "$49.99");
-  assert.equal(premiumEffectiveMonthly("premium"), "$4.17");
-  assert.equal(annualSavingPct("premium"), 30, "$49.99 against 12 × $5.99 = $71.88");
+test("Premium is $5.99 a month or $49.99 a year; $6.99 or $59.99 from 1 March 2027", () => {
+  const risen = silverRisen();
+  assert.deepEqual([PREMIUM_PRICE_AMOUNT, PREMIUM_ANNUAL_AMOUNT, premiumEffectiveMonthly("premium"), annualSavingPct("premium")], risen ? ["$6.99", "$59.99", "$5.00", 28] : ["$5.99", "$49.99", "$4.17", 30]);
 });
 
 const V = { pages: 2, otherPromptShown: false };
@@ -164,7 +163,7 @@ test("the rating shown is real and only shown once there are enough", () => {
 
 test("the landing reads its prices from the page, in the site's own theme (owner, 2026-11-02)", () => {
   const page = read("src/app/premium/page.tsx");
-  assert.match(page, /month: amount\(tierMonthlyAmount\("premium"\)\), year: amount\(PREMIUM_ANNUAL_AMOUNT\)/);
+  assert.match(page, /const silver = silverPrice\(\)/);
   const landing = read("src/components/premium/ProLanding.tsx");
   assert.match(landing, /href="#features"[\s\S]{0,200}See all features/);
   assert.match(landing, /id="compare"/, "Free and Premium in one table");
