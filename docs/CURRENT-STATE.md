@@ -844,6 +844,9 @@ longer lands on its entry.
   (`/blog/riftbound-legacy-signature-cards`) reads the same log: a star in the number makes a card a Signature.
   [2026-12-22](../DECISIONS.md#2026-12-22-legacy-previews-the-spoilers-post-opens-with-the-cards-and-a-reveal-is-live-in-minutes) ·
   [2026-12-22](../DECISIONS.md#2026-12-22-legacy-has-its-signature-page-before-the-first-preview-and-the-page-fills-itself)
+- **Riot's bans and official Legacy cards publish themselves (2027-01-01):** `fast-news-watch.yml` reads Riot every 15 minutes, commits
+  `src/lib/fast-news/data/` and refreshes the ban guide, the wave's own post and the Legacy gallery. Bans by hand go in `HAND_BANNED_CARDS`; runbook `docs/fast-news.md`.
+  [2027-01-01](../DECISIONS.md#2027-01-01-riots-ban-posts-and-official-legacy-reveals-publish-themselves-owner)
 - **Radiance is released (2026-10-22):** RAD is no longer `comingSoon` (Legacy
   is, since 10-25); RAD is `recentlyReleased`. Every release check uses `streetDateStartMs()` (midnight
   AEDT on the street date), never midnight UTC. `/radiance-preorders` stays live

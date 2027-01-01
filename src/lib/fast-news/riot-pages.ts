@@ -8,7 +8,6 @@ import { withWaveCards, type BanWave } from "@/lib/fast-news/waves";
 import { cardImageForOg } from "@/lib/card-image-url";
 import { currentSlug } from "@/lib/card-slug-renames";
 
-/* eslint-disable @typescript-eslint/no-explicit-any */
 function blades(html: string): any[] {
   const json = /<script id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/.exec(html)?.[1];
   const list = json ? JSON.parse(json)?.props?.pageProps?.page?.blades : null;
@@ -54,7 +53,6 @@ export function galleryOf(html: string): unknown[] {
   if (!Array.isArray(items)) throw new Error("the gallery page is not in the shape we know");
   return items;
 }
-/* eslint-enable @typescript-eslint/no-explicit-any */
 
 const MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
 

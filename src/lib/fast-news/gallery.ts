@@ -24,7 +24,6 @@ const IMAGE = /^https:\/\/cmsassets\.rgpub\.io\/sanity\/images\/[a-z0-9]+\/game_
 const NUMBER = /^[A-Z]{0,2}\d+[a-z]?\*?(\/\d+)?$/i;
 const str = (v: unknown): string | null => (typeof v === "string" && v.trim() ? v.trim() : null);
 
-/* eslint-disable @typescript-eslint/no-explicit-any */
 function cardOf(o: any, setCode: string, seenAt: string): GalleryCard | null {
   if (String(o?.set?.value?.id ?? "").toUpperCase() !== setCode) return null;
   const code = str(o.publicCode);
@@ -53,7 +52,6 @@ function cardOf(o: any, setCode: string, seenAt: string): GalleryCard | null {
     seenAt,
   };
 }
-/* eslint-enable @typescript-eslint/no-explicit-any */
 
 const keyOf = (c: Pick<GalleryCard, "collectorNumber">) => c.collectorNumber.toUpperCase();
 

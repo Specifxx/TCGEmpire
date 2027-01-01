@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { articleSharePhotos } from "../src/lib/article-photo";
 import { getArticle } from "../src/lib/articles";
 import { BANLIST_SLUG, HAND_BANNED_CARDS, HAND_UPDATED } from "../src/lib/banlist";
 import { SETS } from "../src/lib/constants";
@@ -57,7 +58,7 @@ test("a wave's post: sourced, every card linked, Riot's words quoted plainly, it
   for (const c of coming.cards) assert.ok(a.body.includes(`](/card/${c.slug})`), c.name);
   assert.ok(a.title.length <= 65, a.title);
   assert.ok(a.excerpt.length <= 165, a.excerpt);
-  assert.ok(a.hero, "a real card's picture");
+  assert.ok(articleSharePhotos(a).length, "a real card's picture, for the page and its link preview");
   assert.ok(a.body.includes(`/guides/${BANLIST_SLUG}`) && a.body.includes("](/deck)"));
   assert.deepEqual(a.embeds?.flatMap((e) => e.slugs), coming.cards.map((c) => c.slug));
   assert.equal(plainQuote('See [this](https://x.test) <b>"now"</b> [[embed:0]] .').match(/[[\]<>"]/), null, "Riot's text cannot carry markup of ours");
