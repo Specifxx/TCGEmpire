@@ -119,7 +119,7 @@ export function boxLine(what: string, listings: readonly Listing[] | undefined, 
  * plain <details> and sent as FAQPage JSON-LD. Built only from the answer above: same store rows, same rules (never eBay
  * or Amazon as the cheapest), and a question with no data behind it is left out. Pure.
  */
-export function sealedFaq(name: string, a: SealedAnswer | null, opts: { preorder: boolean }): { q: string; a: string }[] {
+export function sealedFaq(name: string, a: SealedAnswer | null, opts: { preorder: boolean; msrpCents?: number | null }): { q: string; a: string }[] {
   if (!a) return [];
   const place = COUNTRIES[a.market].place;
   const fmt = (c: number) => formatMoney(c, a.currency);
@@ -130,6 +130,13 @@ export function sealedFaq(name: string, a: SealedAnswer | null, opts: { preorder
     out.push({
       q: `How far apart are stores' prices for ${withThe(name)}?`,
       a: `From ${fmt(a.aggregate.lowCents)} to ${fmt(a.aggregate.highCents)} across ${a.aggregate.count} ${opts.preorder ? "pre-order" : "in-stock"} offers at the stores we track in ${place}.`,
+    });
+  }
+  // Only a list price somebody published for this product in this market (lib/msrp.ts); none, no question.
+  if (opts.msrpCents != null) {
+    out.push({
+      q: `What is the MSRP of ${withThe(name)}?`,
+      a: `${fmt(opts.msrpCents)} is the published list price in ${place}.${a.aggregate ? ` Stores we track ask from ${fmt(a.aggregate.lowCents)} today.` : ""} Stores set their own prices.`,
     });
   }
   out.push({

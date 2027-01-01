@@ -211,8 +211,11 @@ export function cardTitle(input: CardTitleInput): string {
   // sizes against a suffix the page stopped rendering on 2026-10-23. The searcher's own phrase
   // (short name + "Overnumbered") then "Price" fits 60 on its own, and the collector number keeps
   // it unique (an overnumbered number belongs to one printing).
-  if (hasPrice && kind === "overnumbered" && !chosen.includes(" Price")) {
-    const P = input.printingWord ?? PRINTING_DISPLAY[kind];
+  // Signature and alternate-art printings too (owner, 2027-01-01: card pages "in the highest positions"). "kayn signature" and
+  // "ezreal signature" sit at places 2 to 4, and a longer name lost "Price" to the same old suffix. Their numbers are theirs alone
+  // (182*, 113a). NOT promos: two promos of one card can share a number. Alternate art is "Alt Art" here, as people type it.
+  if (hasPrice && (kind === "overnumbered" || kind === "signature" || kind === "alternate-art") && !chosen.includes(" Price")) {
+    const P = input.printingWord ?? (kind === "alternate-art" ? "Alt Art" : PRINTING_DISPLAY[kind]);
     const pricedShort = `${short} ${P} Price — Riftbound ${identCode}`;
     if (pricedShort.length <= TITLE_MAX) return pricedShort;
   }
