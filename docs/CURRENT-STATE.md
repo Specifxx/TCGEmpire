@@ -847,9 +847,9 @@ longer lands on its entry.
   cheapest first, same URL, no redirect ([2026-10-24](../DECISIONS.md#L19340)). All 219 official printings plus 16
   Signatures are in the catalogue; all nine Legends are named everywhere
   (`RADIANCE_LEGENDS_CONFIRMED`). [2026-10-22](../DECISIONS.md#L18959)
-- **"Suggested for you" (owner, 2026-12-27 and 28):** one floating ad for every visitor who isn't Premium, TCGplayer and eBay taking turns: no timer, opens
-  itself once a visit from the second page, never over a buy button, minimises to a tab on the right edge. The test sg1 ended 28 Dec
-  ([2026-12-28](../DECISIONS.md#2026-12-28--ads-right-under-the-hero-falling-cards-a-small-giveaway-sign-and-suggested-for-you-for-everyone-owner)).
+- **"Last looked at" bar (owner, 2027-01-01; in place of "Suggested for you", 8 clicks in 1,349 showings):** one slim bar at the foot of the screen for
+  visitors who aren't Premium: the product they just opened, with its eBay and TCGplayer price. Nothing opened, nothing shown; never on a product page, over a
+  prompt or on a buy button (`lib/last-looked.ts`; [2027-01-01](../DECISIONS.md#L31453)).
 - **No-click ad placements off (owner, 2026-12-03; the rails are on again since 2026-12-30):** `InlineAds`, `PhoneDockAds` and Journey (`MEDIAVINE_ON`) are
   switched off: about 1 click per 1,000 visitors, under the pop-up bar ([2026-12-03](../DECISIONS.md#2026-12-03-ad-placements-that-get-no-clicks-are-switched-off-owner)).
 - **AdSense off; Journey on articles only (owner, 2026-11-03; Journey off since 2026-12-03):**
