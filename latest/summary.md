@@ -12,7 +12,7 @@ _Reader fixed 28 Dec 2026: text in a `<header>` inside `<main>` is now read. Sco
 | lorcanacompare.com | 85 | 226 | 200 | Organization, WebSite, SearchAction, ItemList, ListItem, FAQPage, Question, Answer | home schema has no sameAs<br>5 of 19 pages carry no Product/ItemList/Article/FAQ schema<br>1 pages show an answer date older than 3 days<br>duplicate titles: Lorcana Booster Box Prices — 617 Stores | Lorcana Compare |
 | gundamcompare.com | 85 | 260 | 200 | Organization, WebSite, SearchAction, ItemList, ListItem, FAQPage, Question, Answer | home schema has no sameAs<br>10 of 16 pages carry no Product/ItemList/Article/FAQ schema<br>2 pages show an answer date older than 3 days<br>duplicate titles: Gundam Booster Box Prices — 393 Stores | Gundam Compare |
 | cyberpunkcompare.com | 85 | 55 | 200 | Organization, WebSite, SearchAction, ItemList, ListItem, FAQPage, Question, Answer | home schema has no sameAs<br>8 of 18 pages carry no Product/ItemList/Article/FAQ schema<br>4 pages show an answer date older than 3 days<br>duplicate titles: Cyberpunk TCG Booster Box Prices | Cyberpunk Compare |
-| ygocompare.com | 81 | 921 | 200 | Organization, WebSite, ItemList, ListItem, FAQPage, Question, Answer, BreadcrumbList | home schema has no sameAs<br>20 pages spell "noindex" in the <head> for another crawler: Brave (Claude's search) drops them; write googlebot "none"<br>6 of 20 pages carry no Product/ItemList/Article/FAQ schema<br>4 pages show an answer date older than 3 days<br>duplicate titles: Yu-Gi-Oh! Booster Box Prices — 613 Stores | YGO Compare |
+| ygocompare.com | 85 | 921 | 200 | Organization, WebSite, ItemList, ListItem, FAQPage, Question, Answer, BreadcrumbList | home schema has no sameAs<br>6 of 20 pages carry no Product/ItemList/Article/FAQ schema<br>4 pages show an answer date older than 3 days<br>duplicate titles: Yu-Gi-Oh! Booster Box Prices — 613 Stores | YGO Compare |
 | swucompare.com | 86 | 103 | 200 | Organization, WebSite, ItemList, ListItem, FAQPage, Question, Answer, Product | 4 of 18 pages carry no Product/ItemList/Article/FAQ schema<br>2 pages show an answer date older than 3 days<br>duplicate titles: Star Wars Unlimited Booster Box Prices | SWUCompare |
 | www.fabcompare.app | 87 | 165 | 200 | Organization, WebSite, ItemList, ListItem, FAQPage, Question, Answer, Product | 4 of 18 pages carry no Product/ItemList/Article/FAQ schema<br>2 pages show an answer date older than 3 days<br>duplicate titles: Flesh and Blood Booster Box Prices — 281 Stores | FabCompare |
 | wargamecompare.com | 85 | 116 | 200 | FAQPage, Question, Answer, WebSite, Organization, BreadcrumbList, ListItem, Product | home schema has no sameAs<br>12 of 18 pages carry no Product/ItemList/Article/FAQ schema<br>1 pages show an answer date older than 3 days<br>duplicate titles: Warhammer Price Comparison: Discount Stores | WargameCompare |
@@ -55,7 +55,7 @@ _Reader fixed 28 Dec 2026: text in a `<header>` inside `<main>` is now read. Sco
 | riftcompare.com | 65 | 100% | 34/34 | 31/31 | - |  |
 | dexcompare.io | 264 | 57% | 71/71 | 76/190 | 3/3 | `https://tcgplayer-cdn.tcgplayer.com/product/735498_in_1000x1000.jpg` |
 | mtgcompare.app | 188 | 100% | 85/85 | 100/100 | 3/3 |  |
-| opcompare.app | 239 | 100% | 148/148 | 91/91 | - |  |
+| opcompare.app | 223 | 100% | 134/134 | 89/89 | - |  |
 | tcgprices.app | 0 | - | - | - | - |  |
 | lorcanacompare.com | 0 | - | - | - | - |  |
 | gundamcompare.com | 0 | - | - | - | - |  |

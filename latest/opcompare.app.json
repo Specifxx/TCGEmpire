@@ -1,6 +1,6 @@
 {
   "origin": "https://opcompare.app",
-  "at": "2027-01-01T13:28:34.851Z",
+  "at": "2027-01-01T17:40:48.459Z",
   "home": {
     "status": 200,
     "final": "https://opcompare.app/",
@@ -113,7 +113,7 @@
       "h1Text": "Compare One Piece booster box & card prices",
       "kb": 582,
       "mainStartsAtKb": 34,
-      "textChars": 17719,
+      "textChars": 17744,
       "priceInHtml": true,
       "answer": " Every store’s price on boxes, cases and decks Cheapest EB05 One Piece Heroines Edition Vol.2 Booster Box in US stores on 1 Jan 2027: US$174.99.",
       "answerAge": 1,
@@ -228,22 +228,22 @@
       }
     },
     {
-      "url": "https://opcompare.app/sealed/adventure-on-kamis-island-booster-box",
-      "final": "https://opcompare.app/sealed/adventure-on-kamis-island-booster-box",
-      "title": "Adventure on Kami's Island Booster Box Price & Where to Buy",
-      "description": "Adventure on Kami's Island Booster Box: from US$225.00 in stock, compared across stores in the US, Australia, the UK, Singapore, Canada and the EU. TCGplayer market price US$244.25.",
-      "canonical": "https://opcompare.app/sealed/adventure-on-kamis-island-booster-box",
+      "url": "https://opcompare.app/sealed/set-sail-deck-set",
+      "final": "https://opcompare.app/sealed/set-sail-deck-set",
+      "title": "SD01 Set Sail Deck Set Price & Where to Buy",
+      "description": "One Piece SD-01 Set Sail Deck Set: from US$14.99 in stock, compared across stores in the US, Australia, the UK, Singapore, Canada and the EU. TCGplayer market price US$17.75.",
+      "canonical": "https://opcompare.app/sealed/set-sail-deck-set",
       "selfCanonical": true,
       "noindex": false,
       "braveDrops": false,
       "h1": 1,
-      "h1Text": "Adventure on Kami's Island Booster Box",
-      "kb": 410,
-      "mainStartsAtKb": 32,
-      "textChars": 8354,
+      "h1Text": "SD01 Set Sail Deck Set",
+      "kb": 557,
+      "mainStartsAtKb": 31,
+      "textChars": 8823,
       "priceInHtml": true,
-      "answer": " released 3 April 2026 As of 1 January 2027: US$225.00 is the cheapest price in US stores for Adventure on Kami's Island Booster Box, in stock at 5 stores OP Compare tracks.",
-      "answerAge": 274,
+      "answer": " released 18 September 2026 As of 1 January 2027: US$14.99 is the cheapest price in US stores (US$12.00 on TCGplayer) for SD01 Set Sail Deck Set (SD-01 Set Sail Deck Set), in stock at 33 stores OP Compare tracks.",
+      "answerAge": 106,
       "ldTypes": [
         "Organization",
         "Country",
@@ -254,10 +254,6 @@
         "Product",
         "Brand",
         "AggregateOffer",
-        "Offer",
-        "OfferShippingDetails",
-        "MonetaryAmount",
-        "DefinedRegion",
         "BreadcrumbList",
         "ListItem",
         "FAQPage",
@@ -268,15 +264,15 @@
       "schemaProblems": [],
       "sameAs": true,
       "buyLinks": {
-        "total": 20,
-        "tagged": 20,
+        "total": 9,
+        "tagged": 9,
         "ebay": [
-          12,
-          12
+          2,
+          2
         ],
         "tcgplayer": [
-          8,
-          8
+          7,
+          7
         ],
         "amazon": [
           0,
@@ -285,7 +281,7 @@
         "untaggedSample": []
       },
       "geo": {
-        "qHeads": 1,
+        "qHeads": 0,
         "faq": true,
         "freshLd": false,
         "metaDesc": true,
@@ -297,22 +293,22 @@
       }
     },
     {
-      "url": "https://opcompare.app/sealed/the-time-of-battle-booster-box",
-      "final": "https://opcompare.app/sealed/the-time-of-battle-booster-box",
-      "title": "OP16 The Time of Battle Booster Box Price & Where to Buy",
-      "description": "One Piece OP-16 The Time of Battle Booster Box: from US$174.84 in stock, compared across stores in the US, Australia, the UK, Singapore, Canada and the EU. TCGplayer market price US$175.14.",
-      "canonical": "https://opcompare.app/sealed/the-time-of-battle-booster-box",
+      "url": "https://opcompare.app/sealed/the-dominance-of-god-booster-box-case",
+      "final": "https://opcompare.app/sealed/the-dominance-of-god-booster-box-case",
+      "title": "OP18 The Dominance of God Booster Box Case Price",
+      "description": "One Piece OP-18 The Dominance of God Booster Box Case: from US$1,814 in stock, compared across stores in the US, Australia, the UK, Singapore, Canada and the EU. TCGplayer market price US$1,823.",
+      "canonical": "https://opcompare.app/sealed/the-dominance-of-god-booster-box-case",
       "selfCanonical": true,
       "noindex": false,
       "braveDrops": false,
       "h1": 1,
-      "h1Text": "OP16 The Time of Battle Booster Box",
-      "kb": 521,
+      "h1Text": "OP18 The Dominance of God Booster Box Case",
+      "kb": 353,
       "mainStartsAtKb": 31,
-      "textChars": 9755,
+      "textChars": 6811,
       "priceInHtml": true,
-      "answer": " released 12 June 2026 As of 1 January 2027: US$174.84 is the cheapest price in US stores (US$160.00 on TCGplayer) for OP16 The Time of Battle Booster Box (OP-16 The Time of Battle), in stock at 13 stores OP Compare trac",
-      "answerAge": 204,
+      "answer": " released 20 November 2026 As of 1 January 2027: US$1,814 is the cheapest price in US stores (US$1,760 on TCGplayer) for OP18 The Dominance of God Booster Box Case (OP-18 The Dominance of God), in stock at 3 stores OP Co",
+      "answerAge": 43,
       "ldTypes": [
         "Organization",
         "Country",
@@ -337,15 +333,15 @@
       "schemaProblems": [],
       "sameAs": true,
       "buyLinks": {
-        "total": 20,
-        "tagged": 20,
+        "total": 15,
+        "tagged": 15,
         "ebay": [
-          12,
-          12
-        ],
-        "tcgplayer": [
           8,
           8
+        ],
+        "tcgplayer": [
+          7,
+          7
         ],
         "amazon": [
           0,
@@ -378,7 +374,7 @@
       "h1Text": "Nico Robin Manga",
       "kb": 449,
       "mainStartsAtKb": 32,
-      "textChars": 11951,
+      "textChars": 11947,
       "priceInHtml": true,
       "answer": " OP18-031 As of 1 Jan 2027: US$899.00 is the cheapest in-stock price in US stores for Nico Robin (Manga) OP18-031.",
       "answerAge": 1,
@@ -447,7 +443,7 @@
       "h1Text": "Kaya & Merry",
       "kb": 302,
       "mainStartsAtKb": 32,
-      "textChars": 5930,
+      "textChars": 5921,
       "priceInHtml": true,
       "answer": " EB06-033 As of 1 Jan 2027: US$2.99 is the cheapest in-stock price in US stores for Kaya & Merry EB06-033.",
       "answerAge": 1,
@@ -514,7 +510,7 @@
       "h1Text": "Crocus",
       "kb": 312,
       "mainStartsAtKb": 32,
-      "textChars": 6319,
+      "textChars": 6310,
       "priceInHtml": true,
       "answer": " EB06-034 As of 1 Jan 2027: US$2.99 is the cheapest in-stock price in US stores for Crocus EB06-034.",
       "answerAge": 1,
@@ -1437,7 +1433,7 @@
       "h1Text": "One Piece rare cards",
       "kb": 336,
       "mainStartsAtKb": 32,
-      "textChars": 4652,
+      "textChars": 4653,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -1707,8 +1703,8 @@
     "6 of 6 product answer lines don't name the store (\"$X at Store\")"
   ],
   "agentLinks": {
-    "total": 239,
-    "tagged": 239,
+    "total": 223,
+    "tagged": 223,
     "pct": 100
   }
 }
