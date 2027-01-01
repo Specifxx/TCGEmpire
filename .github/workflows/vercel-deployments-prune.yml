@@ -1,5 +1,8 @@
 name: Vercel deployments prune (one-off, A48)
 on:
+  push:
+    branches: [claude/vercel-storage-cut-2027-01-01]
+    paths: [".github/workflows/vercel-deployments-prune.yml"]
   workflow_dispatch:
     inputs:
       projects:
@@ -21,8 +24,8 @@ jobs:
       - env:
           VERCEL_API_TOKEN: ${{ secrets.VERCEL_API_TOKEN }}
           VERCEL_TEAM_ID: ${{ secrets.VERCEL_TEAM_ID }}
-          PROJECTS: ${{ github.event.inputs.projects }}
-          DELETE: ${{ github.event.inputs.delete }}
+          PROJECTS: ${{ github.event.inputs.projects || 'figurecompare,scentcompare,motorcompare,riftcompare' }}
+          DELETE: ${{ github.event.inputs.delete || 'false' }}
         run: |
           F=""; [ "$DELETE" = "true" ] && F="--delete"
           node scripts/vercel-deployments-prune.mjs --projects="$PROJECTS" $F
