@@ -168,7 +168,7 @@ export default function PrivacyPage() {
           <h2 className="text-lg font-bold text-white">Advertising &amp; third-party vendors</h2>
           <p>
             <strong className="text-white">
-              We use third-party advertising on this Site, including Google AdSense.
+              We use third-party advertising on this Site, including Google AdSense and, on blog and guide pages, Mediavine.
             </strong>{" "}
             RiftCompare is funded by advertising, affiliate commissions (see below),{" "}
             {TIER_NAMES.plus} and {TIER_NAMES.premium} subscriptions.

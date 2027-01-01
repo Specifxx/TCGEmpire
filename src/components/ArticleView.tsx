@@ -623,7 +623,8 @@ export async function ArticleView({ article }: { article: Article }) {
 
       <AdSlot className="mt-6" height={120} />
 
-      <div className="mt-6 border-t border-ink-800 pt-4">
+      {/* `mv-article-body` is the container Mediavine may place ads in (MediavineLoader.tsx): never rename it without telling them. */}
+      <div className="mv-article-body mt-6 border-t border-ink-800 pt-4">
         {/* Body chunks interleaved with their [[embed:N]] galleries / [[closeup:N]]
             figures / [[shop]] strip — each sits under its own section heading
             instead of piling up at the end. Split stride is 3: text, marker kind,
