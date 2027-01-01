@@ -1324,6 +1324,35 @@ export function uniqueGoaffpro(sales: readonly GoaffproSale[]): GoaffproSale[] {
   return [...m.values()];
 }
 
+/** Most stored orders one portal read may remove: two, or a tenth of what is stored. More looks like a broken read. */
+export const goaffproDropLimit = (stored: number) => Math.max(2, Math.floor(stored / 10));
+
+/**
+ * A portal read merged into the stored orders. Stored orders the portal no longer lists (cancelled or refunded) go, but only
+ * when the read proves itself whole: it says which day its totals start (`from`), and its rows match the portal's own order
+ * count and earnings. Orders before `from` always stay. Any doubt keeps everything, and `why` says so.
+ */
+export function mergeGoaffproRead(
+  before: readonly GoaffproSale[],
+  fresh: readonly GoaffproSale[],
+  read: { from?: unknown; orders: number | null; earnings: number | null },
+): { sales: GoaffproSale[]; dropped: string[]; why: string | null } {
+  const merged = uniqueGoaffpro([...before, ...fresh]);
+  const keep = (why: string) => ({ sales: merged, dropped: [], why });
+  const from = typeof read.from === "string" && /^\d{4}-\d{2}-\d{2}$/.test(read.from) ? Date.parse(`${read.from}T00:00:00Z`) : NaN;
+  if (!Number.isFinite(from)) return keep("the read did not say which day its totals start");
+  const listed = new Set(fresh.map((s) => String(s.order_id)));
+  const since = (s: GoaffproSale) => Date.parse(String(s.order_date ?? "")) >= from;
+  const inRange = fresh.filter(since);
+  if (!inRange.length || read.orders !== inRange.length) return keep(`the read has ${inRange.length} orders, the portal says ${read.orders ?? "nothing"}`);
+  // The portal adds unrounded commissions, so its total drifts up to half a cent an order from the rows.
+  const sum = inRange.reduce((a, s) => a + Number(s.affiliate_commission ?? 0), 0);
+  if (read.earnings == null || Math.abs(sum - read.earnings) > 0.01 + inRange.length * 0.005) return keep("the read's commissions do not add up to the portal's earnings");
+  const gone = merged.filter((s) => since(s) && !listed.has(String(s.order_id)));
+  if (gone.length > goaffproDropLimit(before.length)) return keep(`${gone.length} orders missing at once is too many to trust`);
+  return { sales: merged.filter((s) => !gone.includes(s)), dropped: gone.map((s) => String(s.order_id)), why: null };
+}
+
 // Allow two full days for late network transactions, in addition to today.
 export function weeklyComparison(sources: readonly Pick<SourceResult, "key" | "days">[], today: string, display: string) {
   const end = addDays(today, -3);

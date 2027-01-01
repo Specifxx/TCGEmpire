@@ -31726,3 +31726,14 @@ The weekly leak audit had said "0 of 40 clicks tracked" for CamCompare since 19 
 - The audit now knows that address (`TRACK`, `ANALYTICS`, `lib/affiliate-gaps.ts`, `tests/affiliate-gaps.test.ts`).
 - It also holds its own test clicks back there. Until now they went through, so each audit run added test clicks to CamCompare's stats (Scent and
   the other sites are on the older address). Nothing on CamCompare changed.
+
+## 2027-01-02: The dashboard drops Cardboard Hero orders the portal no longer lists
+
+Reads were only ever added together, so an order of CA$5.70 that left the portal (probably cancelled or refunded) kept counting: 30 orders on
+the dashboard, 29 on the portal.
+
+- A read now sends `from`, the first day of the portal's summary range. A stored order since then that the portal no longer lists is removed
+  (`mergeGoaffproRead`, `lib/earnings/core.ts`); older ones stay.
+- Nothing is removed unless the rows match the portal's own order count and earnings for that range, nor when more than two orders (or a tenth)
+  would go at once. A signed-out or empty read was already refused. The answer says what was dropped, or why nothing was.
+  `tests/earnings-goaffpro.test.ts`.
