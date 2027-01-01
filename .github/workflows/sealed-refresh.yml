@@ -1,46 +1,28 @@
-name: Refresh sealed (stores only)
+name: Refresh prices between (stores and TCGplayer, no eBay)
 
-# Two extra sealed-product refreshes a day, so a sealed watch is checked about
-# every six hours instead of twice a day: 01:00 and 13:00 UTC, between
-# refresh-prices.yml's 07:00 and 19:00 (DECISIONS.md, "Sealed watches are
-# checked about every six hours", 2026-09-29). "About" is the honest word: the
-# GitHub scheduler starts a run minutes, sometimes an hour, late.
+# The two price runs between refresh-prices.yml's 07:00 and 19:00 UTC: 01:00 and 13:00, so shop and TCGplayer prices reach the site FOUR
+# times a day (owner, 2027-01-01: "update our price that are not ebay prices twice as frequently ... especially tcgplayer"; DECISIONS.md).
+# "About" is the honest word: GitHub starts a scheduled run late, sometimes by hours. Until 2027-01-01 this read sealed products only, for
+# the sealed watches' alerts, and its prices never reached a page. The file keeps its old name: the ops monitor and its history know it.
 #
-# SCHEDULE-ONLY ON PURPOSE. There is NO push trigger: a push must never start a
-# sealed import from here (refresh-prices.yml already re-imports on the price
-# and sealed importer paths), and adding one would tie this workflow to every
-# commit. Manual runs come from the "Run workflow" button.
+# SCHEDULE-ONLY ON PURPOSE. There is NO push trigger: refresh-prices.yml already re-imports on the importer paths.
 #
-# WHAT IT RUNS. scripts/import-sealed-only.ts, the existing importer: every
-# AU/US/UK/SG/CA/EU sealed store (Shopify, WooCommerce, product pages) is read
-# and its rows replaced, TCGplayer's US catalogue refreshed and stale rows
-# cleaned (importSealed), and nothing else. Deliberately NOT run here:
-#   - the eBay pass. EBAY_REFRESH=false, and no eBay secret is passed at all, so
-#     the once-a-day Browse budget (tests/affiliate-priority.test.ts) is
-#     untouched; an eBay listing never counts as a restock anyway.
-#   - the weekly SealedPriceHistory write and the Cardmarket EU catalogue,
-#     which live in scripts/import-sealed.ts (the twice-daily job's step).
-#   - the schema sync, the card import, the free alert digest.
+# WHAT IT RUNS. scripts/import-between.ts: importPrices(), which reads every card shop, TCGplayer, Cardmarket and CardTrader, recomputes
+# the lowest prices and then reads every sealed shop. Deliberately NOT run here:
+#   - the eBay pass. EBAY_REFRESH=false, and no eBay secret is passed at all, so the daily Browse budget is untouched and the stored eBay
+#     prices stay as they are.
+#   - the schema sync, the demand pull, and every card, deck and digest alert: those emails stay on the two main runs.
 #
-# NO CACHE BUST, NO "Revalidate site pages" STEP. That step POSTs
-# /api/revalidate, which clears CONTENT_TAG: every cached sealed, price and
-# market loader on the site. Twice more a day is the same class of burn as the
-# deploy cadence (CLAUDE.md "Deploys are gated"; DECISIONS.md "Network transfer:
-# the deploy cadence was the burn"). The public /sealed page stays on its
-# 07:00 / 19:00 rhythm; the alert pass below reads the listings itself,
-# uncached (src/lib/sealed-alert-read.ts). tests/sealed-cadence.test.ts pins
-# this: no push trigger, no revalidate step, no CONTENT_TAG.
+# THEN THE PRICES GO OUT as in refresh-prices.yml: the day's history files, the public snapshot (a diff read, about 15 MB of transfer),
+# and one release, because in files mode the pages change only with a release. Two more builds a day than before.
 #
-# THEN THE ALERT PASS. GET /api/cron/price-alerts/sealed runs ONLY the sealed
-# watches (lib/sealed-watch.ts): not the card, deck or set passes, which stay on
-# the two daily price imports. Same Authorization: Bearer CRON_SECRET, the same
-# shared ALERT_DAILY_BUDGET and PAID_SEND_CAP. The path 404s until the daily
-# 08:00 UTC release that adds it (curl || true), which is harmless.
+# THEN THE SEALED ALERT PASS, as before. GET /api/cron/price-alerts/sealed runs ONLY the sealed watches (lib/sealed-watch.ts), on an
+# uncached read (src/lib/sealed-alert-read.ts), under the same shared ALERT_DAILY_BUDGET and PAID_SEND_CAP.
 #
-# SAME CONCURRENCY GROUP AS refresh-prices.yml: two importers never write
-# SealedListing at once (a queued run waits; it does not cancel the running one).
-# A run is ~20 minutes, so a 07:00 import that overruns delays the 13:00 one at
-# most a little.
+# NO CACHE BUST HERE: nothing in this file clears the site's content tag (tests/sealed-cadence.test.ts); the release brings its own pages.
+#
+# SAME CONCURRENCY GROUP AS refresh-prices.yml: two importers never write the price tables at once. A run is about 70 minutes.
+# ROLL BACK: put scripts/import-sealed-only.ts back in the import step and delete the two publish steps and the release.
 
 on:
   schedule:
@@ -52,10 +34,15 @@ concurrency:
   group: refresh-prices
   cancel-in-progress: false
 
+# The publish steps commit to main and start the release.
+permissions:
+  contents: write
+  actions: write
+
 jobs:
   sealed:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -64,7 +51,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx prisma generate
-      - name: Import sealed products (stores only)
+      - name: Import prices (stores and TCGplayer, no eBay)
         id: import
         env:
           DATABASE_URL: ${{ secrets.RM11 || vars.RM11 }}
@@ -74,12 +61,46 @@ jobs:
           DB_SOURCE_NAME: ${{ (secrets.RM11 || vars.RM11) && 'RM11' || 'UNSET' }}
           # Never eBay from here (see the header). No EBAY_* secret is named.
           EBAY_REFRESH: "false"
+          # CardTrader and Cardmarket, as refresh-prices.yml passes them.
+          CARDTRADER_API_TOKEN: ${{ secrets.CARDTRADER_API_TOKEN }}
+          CARDMARKET_DISABLED: ${{ vars.CARDMARKET_DISABLED }}
+          CARDMARKET_PRODUCTLIST_URL: ${{ vars.CARDMARKET_PRODUCTLIST_URL }}
+          CARDMARKET_PRODUCTLIST_NONSINGLES_URL: ${{ vars.CARDMARKET_PRODUCTLIST_NONSINGLES_URL }}
+          CARDMARKET_PRICEGUIDE_URL: ${{ vars.CARDMARKET_PRICEGUIDE_URL }}
+          CARDMARKET_EUR_TO_GBP: ${{ vars.CARDMARKET_EUR_TO_GBP }}
         run: |
           if [ -z "${DATABASE_URL:-}" ]; then
             echo "::error::No database URL configured, cannot import."
             exit 1
           fi
-          npx tsx scripts/import-sealed-only.ts
+          npx tsx scripts/import-between.ts
+
+      - name: Publish the day's price-history files
+        if: ${{ !cancelled() && steps.import.outcome == 'success' }}
+        continue-on-error: true
+        run: bash scripts/publish-price-history.sh "sealed-refresh.yml (${{ github.event_name }}, run ${{ github.run_id }})"
+
+      - name: Export and publish the public data snapshot
+        id: export
+        if: ${{ !cancelled() && steps.import.outcome == 'success' }}
+        continue-on-error: true
+        env:
+          DATABASE_URL: ${{ secrets.RM11 || vars.RM11 }}
+          DB_SOURCE_NAME: ${{ (secrets.RM11 || vars.RM11) && 'RM11' || 'UNSET' }}
+        run: |
+          npx tsx scripts/export-public-data.ts
+          npx tsx scripts/family-feed.ts || true
+          npx tsx scripts/build-insights.ts || true
+          npx tsx scripts/build-gold.ts || true
+          bash scripts/publish-public-data.sh "sealed-refresh.yml (${{ github.event_name }}, run ${{ github.run_id }})"
+
+      # The reason starts like refresh-prices.yml's, so the build gate reads it as a price release (owner, 2026-12-04: those always build).
+      - name: Release the snapshot
+        if: ${{ !cancelled() && steps.export.outcome == 'success' }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run production-deploy.yml --ref main -f reason="today's public data snapshot (sealed-refresh run ${{ github.run_id }})"
 
       - name: Sealed watch alerts (about every six hours)
         # After a SUCCESSFUL import only: a half-written sealed table would read

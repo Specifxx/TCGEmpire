@@ -225,7 +225,7 @@ test("GET /api/cron/price-alerts/sealed runs ONLY the sealed pass, behind the sa
 
 // ── The workflow ─────────────────────────────────────────────────────────────
 
-test("sealed-refresh.yml: schedule-only at 01:00 and 13:00 UTC, the stores-only importer, no eBay, no revalidate or tag bust", () => {
+test("sealed-refresh.yml: schedule-only at 01:00 and 13:00 UTC, stores and TCGplayer, no eBay, no tag bust, then one release", () => {
   const wf = yamlCode(".github/workflows/sealed-refresh.yml");
   assert.match(wf, /^on:\n  schedule:\n    - cron: "0 1 \* \* \*"\n    - cron: "0 13 \* \* \*"\n  workflow_dispatch: \{\}/m);
   for (const trigger of ["push:", "pull_request", "pull_request_target", "workflow_run", "repository_dispatch", "branches:", "paths:"]) {
@@ -234,8 +234,8 @@ test("sealed-refresh.yml: schedule-only at 01:00 and 13:00 UTC, the stores-only 
   // The bust: neither the step, nor its endpoint, nor the tag, nor the ?fresh=1 form of the paid route.
   assert.doesNotMatch(wf, /revalidate/i, "no 'Revalidate site pages' step and no /api/revalidate call");
   assert.doesNotMatch(wf, /CONTENT_TAG|fresh=1/);
-  // The existing importer, the stores-only one; not the twice-daily job's (eBay, Cardmarket, weekly history write).
-  assert.match(wf, /npx tsx scripts\/import-sealed-only\.ts/);
+  // Every shop and TCGplayer since 2027-01-01 (owner: prices other than eBay's twice as often); never the main job's scripts.
+  assert.match(wf, /npx tsx scripts\/import-between\.ts/);
   assert.doesNotMatch(wf, /scripts\/import-sealed\.ts|scripts\/import-prices\.ts|refresh-ebay|import-ebay/);
   assert.match(wf, /EBAY_REFRESH: "false"/);
   assert.doesNotMatch(wf, /EBAY_CLIENT|EBAY_FORCE|EBAY_AFFILIATE/, "no eBay credential is even exposed to the step");
@@ -247,7 +247,13 @@ test("sealed-refresh.yml: schedule-only at 01:00 and 13:00 UTC, the stores-only 
   assert.match(wf, /Authorization: Bearer \$CRON_SECRET/);
   // One importer at a time on SealedListing.
   assert.match(wf, /concurrency:\n  group: refresh-prices\n  cancel-in-progress: false/);
-  // The script is the existing one, and it does not write history.
+  // The prices reach the pages: the snapshot first, then the release, and only after a good export.
+  assert.ok(wf.indexOf("scripts/export-public-data.ts") < wf.indexOf("scripts/publish-public-data.sh"));
+  assert.match(wf, /steps\.export\.outcome == 'success' \}\}[\s\S]{0,160}gh workflow run production-deploy\.yml --ref main -f reason="today's public data snapshot/);
+  assert.match(wf, /permissions:\n  contents: write\n  actions: write/);
+  const between = code("scripts/import-between.ts");
+  assert.match(between, /process\.env\.EBAY_REFRESH = "false"[\s\S]*importPrices\(\)/, "eBay is off in the script too");
+  // The stores-only script stays for hand runs, and it does not write history.
   const script = code("scripts/import-sealed-only.ts");
   assert.match(script, /importSealed\(\)/);
   assert.doesNotMatch(script, /writeSealedPriceHistory|refreshCardmarketSealed/);
