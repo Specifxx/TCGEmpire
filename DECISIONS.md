@@ -31536,3 +31536,15 @@ Owner: "On mobile phone we should include the region switcher on the home page t
 
 - The hero's row of six flags was hidden below 640px on 26 November to cut clutter. It is back: one line under the search, all six regions
   in view. The header keeps its own region menu. Nothing changes at 640px and up. `tests/phone-region-row.test.ts`.
+
+## 2027-01-01: Ad tests value an eBay click with its untagged phone sales (owner)
+
+Owner: "the ads might actually be earning a lot of money. It's just that, we can't track the ID on eBay and TCG Player for mobile phone
+purchases. So keep that in mind."
+
+- The whole-visit read priced an eBay click at A$0.16, from tagged sales only. A phone sale finished in eBay's app arrives with no tag,
+  and in 4-10 December that was A$300 of eBay's A$528. All eBay earnings over our eBay clicks, 1-17 December, is about A$0.40 a click
+  (an estimate: some untagged sales may come from links outside the sites). `EPC_AUD.ebay` is now 0.40.
+- TCGplayer stays at A$0.28. Every sale it pays us carries its tag, so a sale its app loses never reaches us at all: a floor, not a total.
+- Ads are judged on clicks for the whole visit, which count the same on a phone, never on a placement's tagged sales alone.
+  `tests/experiments.test.ts`.

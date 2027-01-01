@@ -99,14 +99,17 @@ export const HARM_METRICS = ["paid", "buy"];
 // relatively well. So we got to make sure we factor that in"). A new placement's own clicks prove nothing: they may only be clicks the
 // price rows would have had. The kit already counts `buy`, `paid`, `tcg` and `ebay` for ANY click later in a visit that saw the test,
 // anywhere on the site, and the holdout arm gets none of the new thing, so arm against arm is the whole page's total, cannibalisation
-// included. Two things were missing: paid clicks are not worth the same (a TCGplayer click earns about twice an eBay one), and the rule
+// included. Two things were missing: paid clicks are not worth the same, and the rule
 // shipped a first-goal win without asking whether the whole visit was worth more. So every line also prints the WHOLE VISIT: buy
 // clicks per visit and an estimated A$ per 1,000 visits (tcg x EPC_AUD.tcg + ebay x EPC_AUD.ebay + the rest of paid x EPC_AUD.other;
 // each counted once a visit, so it is a floor, the same floor in both arms). A variant ships only when, on top of the rule below, its
 // estimated A$ per visit is higher AND its buy clicks per visit are not lower at p < NET_BUY_P; otherwise the line says "moved, not
-// added" and the control stays. Earnings per click: 1-17 Dec tagged earnings over tagged clicks (TCGplayer A$0.28, eBay A$0.16) and
-// Amazon's A$0.18 (growth report, 14 Dec). Refresh them when the monthly read moves them by a quarter. DECISIONS.md, 2026-12-21.
-export const EPC_AUD = { tcg: 0.28, ebay: 0.16, other: 0.18 } as const;
+// added" and the control stays. Earnings per click: TCGplayer's 1-17 Dec tagged earnings over its clicks (A$0.28) and
+// Amazon's A$0.18 (growth report, 14 Dec). eBay's is ALL its earnings over its clicks (A$0.40), not the tagged ones alone (A$0.16): a
+// phone sale finished in eBay's app comes back without our tag, and that was over half of eBay's money (owner, 2027-01-01: "the ads might
+// actually be earning a lot of money. It's just that, we can't track the ID"). Never judge a phone ad on tagged sales. Refresh these
+// when the monthly read moves them by a quarter. DECISIONS.md, 2026-12-21 and 2027-01-01.
+export const EPC_AUD = { tcg: 0.28, ebay: 0.4, other: 0.18 } as const;
 export const NET_BUY_P = 0.1;
 
 /** Estimated A$ per 1,000 exposed visits for one arm, from its once-a-visit paid, tcg and ebay counts; null without exposure. Pure. */
