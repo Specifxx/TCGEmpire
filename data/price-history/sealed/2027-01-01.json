@@ -19,16 +19,16 @@
     "LGC|Booster Box": {
       "AU": 19999,
       "CA": 15999,
-      "EU": 11900,
+      "EU": 11404,
       "SG": 18000,
       "UK": 10495,
-      "US": 10858
+      "US": 11999
     },
     "LGC|Booster Case": {
       "CA": 109999,
       "EU": 71400,
       "UK": 71999,
-      "US": 82495
+      "US": 82688
     },
     "LGC|Booster Pack": {
       "AU": 999,
@@ -39,7 +39,7 @@
     "LGC|Bundle": {
       "AU": 5500,
       "CA": 4499,
-      "EU": 3490,
+      "EU": 2966,
       "SG": 6000,
       "UK": 3150,
       "US": 3499
@@ -98,7 +98,7 @@
     "LGC|Pre-Rift Kit": {
       "CA": 3999,
       "EU": 3790,
-      "US": 6984
+      "US": 6983
     },
     "LGC|Proving Grounds 2nd Edition": {
       "CA": 3999,
@@ -112,13 +112,13 @@
       "EU": 16990,
       "SG": 20000,
       "UK": 14630,
-      "US": 13000
+      "US": 13850
     },
     "OGN|Booster Case": {
       "AU": 249995,
       "CA": 139999,
       "EU": 58000,
-      "US": 83498
+      "US": 84498
     },
     "OGN|Booster Pack": {
       "AU": 1900,
@@ -232,7 +232,7 @@
       "EU": 50000,
       "SG": 71638,
       "UK": 44500,
-      "US": 51695
+      "US": 49298
     },
     "RAD|Booster Pack": {
       "AU": 999,
@@ -251,7 +251,7 @@
       "US": 2300
     },
     "RAD|Bundle Case": {
-      "US": 39108
+      "US": 37980
     },
     "RAD|Champion Deck": {
       "EU": 2990
@@ -274,7 +274,7 @@
     },
     "RAD|Showdown Decks": {
       "AU": 4200,
-      "CA": 2274,
+      "CA": 2000,
       "EU": 1999,
       "SG": 2404,
       "UK": 1600,
@@ -290,7 +290,7 @@
       "US": 749
     },
     "RAD|Sleeved Booster (Art Set)": {
-      "US": 2400
+      "US": 2996
     },
     "REC|Booster Box": {
       "CA": 14995,
@@ -343,7 +343,7 @@
       "CA": 129999,
       "EU": 59789,
       "UK": 66750,
-      "US": 99895
+      "US": 98500
     },
     "SFD|Booster Pack": {
       "AU": 1200,
@@ -381,7 +381,7 @@
     },
     "SFD|Champion Deck (Fiora) Display": {
       "AU": 15718,
-      "US": 9133
+      "US": 7999
     },
     "SFD|Champion Deck (Rumble)": {
       "AU": 2795,
@@ -450,7 +450,7 @@
       "CA": 899,
       "EU": 700,
       "UK": 450,
-      "US": 599
+      "US": 600
     },
     "UNL|Bundle": {
       "CA": 5770,
@@ -470,7 +470,7 @@
       "EU": 1890,
       "SG": 3212,
       "UK": 2999,
-      "US": 1999
+      "US": 2499
     },
     "UNL|Champion Deck (Vex) Display": {
       "AU": 15999,
@@ -486,7 +486,7 @@
       "US": 999
     },
     "UNL|Champion Deck (Vi) Display": {
-      "CA": 7590,
+      "CA": 7935,
       "US": 5490
     },
     "UNL|Nexus Night Pack": {
@@ -540,11 +540,11 @@
       "EU": 450,
       "SG": 800,
       "UK": 399,
-      "US": 495
+      "US": 499
     },
     "VEN|Bundle": {
       "AU": 6499,
-      "CA": 3245,
+      "CA": 3392,
       "EU": 2750,
       "SG": 4206,
       "UK": 2000,
@@ -563,7 +563,7 @@
       "CA": 1500,
       "EU": 250,
       "UK": 400,
-      "US": 565
+      "US": 416
     },
     "VEN|Pre-Rift Event Kit": {
       "US": 41500
@@ -657,7 +657,7 @@
     "riftboundleagueoflegendsarcaneboxset": {
       "AU": 117894,
       "CA": 97000,
-      "US": 35000
+      "US": 32500
     },
     "riftboundleagueoflegendsarcaneboxseteng": {
       "EU": 54499
@@ -704,9 +704,6 @@
     "riftboundstarterdeckrumble": {
       "EU": 1995
     },
-    "riftboundt12025worldschampionplayerbundl": {
-      "US": 15499
-    },
     "riftboundtcgboosterpack": {
       "CA": 1199
     },
@@ -740,7 +737,7 @@
     },
     "riftboundxkdacouturecollectionsealedprom": {
       "CA": 34999,
-      "US": 23000
+      "US": 23199
     },
     "riftboundxt12025worldchampionplayerbundl": {
       "US": 17999
@@ -756,7 +753,7 @@
     },
     "secretgardenbox": {
       "EU": 5800,
-      "US": 28500
+      "US": 28000
     },
     "shyvanachampiondeck": {
       "EU": 2699
@@ -766,9 +763,6 @@
       "EU": 10500,
       "UK": 8286,
       "US": 13500
-    },
-    "t1worldschampionplayerbundledamaged": {
-      "US": 15475
     },
     "t1worldschampionsignatureeditionbundle": {
       "US": 598501
