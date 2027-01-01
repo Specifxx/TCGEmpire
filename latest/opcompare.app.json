@@ -1,6 +1,6 @@
 {
   "origin": "https://opcompare.app",
-  "at": "2027-01-01T01:24:17.198Z",
+  "at": "2027-01-01T12:39:33.272Z",
   "home": {
     "status": 200,
     "final": "https://opcompare.app/",
@@ -31,8 +31,8 @@
   "llms": {
     "status": 200,
     "type": "text/plain; charset=utf-8",
-    "kb": 20,
-    "links": 89
+    "kb": 21,
+    "links": 90
   },
   "llmsFull": 200,
   "alias": {
@@ -50,23 +50,21 @@
     "vsPages": 2
   },
   "sitemap": {
-    "urls": 1240,
+    "urls": 282,
     "files": 2,
     "status": {},
     "groups": {
-      "/stores": 397,
-      "/card": 310,
-      "/leaders": 154,
-      "/sealed": 148,
-      "/sets": 93,
+      "/sealed": 62,
+      "/card": 42,
+      "/sets": 38,
       "/blog": 33,
-      "/guides": 28,
-      "/cards": 20,
+      "/guides": 29,
+      "/leaders": 15,
+      "/cards": 14,
       "/tools": 9,
       "/colors": 7,
-      "/*/compare-one-piece-card-prices": 5,
       "/preorders": 4,
-      "/decks": 4,
+      "/stores": 3,
       "/market": 2,
       "/": 1,
       "/browse": 1,
@@ -87,20 +85,18 @@
       "/au": 1,
       "/uk": 1,
       "/ca": 1,
-      "/sg": 1,
-      "/eu": 1,
       "/compare-one-piece-card-prices": 1,
       "/keywords": 1,
       "/gallery": 1,
       "/learn": 1,
-      "/authors": 1
+      "/decks": 1
     }
   },
   "robotsBlocked": {
     "meta-externalagent": [
-      "/card/mamaragan-op15-078",
-      "/card/marshall-d-teach-op09-093-sp-silver",
-      "/card/monkey-d-luffy-st31-004-sp"
+      "/card/nico-robin-op18-031-manga",
+      "/card/kaya-and-merry-eb06-033",
+      "/card/crocus-eb06-034"
     ]
   },
   "pages": [
@@ -112,14 +108,15 @@
       "canonical": "https://opcompare.app",
       "selfCanonical": true,
       "noindex": false,
+      "braveDrops": false,
       "h1": 1,
       "h1Text": "Compare One Piece booster box & card prices",
-      "kb": 563,
+      "kb": 582,
       "mainStartsAtKb": 34,
-      "textChars": 17157,
+      "textChars": 17719,
       "priceInHtml": true,
       "answer": " Every store’s price on boxes, cases and decks Cheapest EB05 One Piece Heroines Edition Vol.2 Booster Box in US stores on 1 Jan 2027: US$174.99.",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "Organization",
         "Country",
@@ -169,556 +166,6 @@
       }
     },
     {
-      "url": "https://opcompare.app/stores",
-      "final": "https://opcompare.app/stores",
-      "title": "One Piece Card Stores We Track — US, AU, UK, SG, CA, EU | OP Compare",
-      "description": "Every store OP Compare reads One Piece Card Game prices from, by market, with how many of their listings we match today.",
-      "canonical": "https://opcompare.app/stores",
-      "selfCanonical": true,
-      "noindex": false,
-      "h1": 1,
-      "h1Text": "Stores we track",
-      "kb": 654,
-      "mainStartsAtKb": 32,
-      "textChars": 24036,
-      "priceInHtml": false,
-      "answer": null,
-      "answerAge": null,
-      "ldTypes": [
-        "Organization",
-        "Country",
-        "ContactPoint",
-        "WebSite",
-        "SearchAction",
-        "EntryPoint",
-        "BreadcrumbList",
-        "ListItem"
-      ],
-      "ldErrors": 0,
-      "schemaProblems": [],
-      "sameAs": true,
-      "buyLinks": {
-        "total": 0,
-        "tagged": 0,
-        "ebay": [
-          0,
-          0
-        ],
-        "tcgplayer": [
-          0,
-          0
-        ],
-        "amazon": [
-          0,
-          0
-        ],
-        "untaggedSample": []
-      },
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "OP Compare",
-        "orgName": "OP Compare",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
-    },
-    {
-      "url": "https://opcompare.app/stores/smokeandmirrorshobby",
-      "final": "https://opcompare.app/stores/smokeandmirrorshobby",
-      "title": "Smoke and Mirrors Hobby — One Piece Prices (US) | OP Compare",
-      "description": "Compare 268 One Piece listings at Smoke and Mirrors Hobby in the United States, including Boa Hancock (SP). 0 at the lowest tracked price before postage.",
-      "canonical": "https://opcompare.app/stores/smokeandmirrorshobby",
-      "selfCanonical": true,
-      "noindex": false,
-      "h1": 1,
-      "h1Text": "Smoke and Mirrors Hobby",
-      "kb": 319,
-      "mainStartsAtKb": 32,
-      "textChars": 3623,
-      "priceInHtml": true,
-      "answer": null,
-      "answerAge": null,
-      "ldTypes": [
-        "Organization",
-        "Country",
-        "ContactPoint",
-        "WebSite",
-        "SearchAction",
-        "EntryPoint",
-        "Store",
-        "BreadcrumbList",
-        "ListItem"
-      ],
-      "ldErrors": 0,
-      "schemaProblems": [],
-      "sameAs": true,
-      "buyLinks": {
-        "total": 0,
-        "tagged": 0,
-        "ebay": [
-          0,
-          0
-        ],
-        "tcgplayer": [
-          0,
-          0
-        ],
-        "amazon": [
-          0,
-          0
-        ],
-        "untaggedSample": []
-      },
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "OP Compare",
-        "orgName": "OP Compare",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
-    },
-    {
-      "url": "https://opcompare.app/stores/cardboardherofredericton",
-      "final": "https://opcompare.app/stores/cardboardherofredericton",
-      "title": "Cardboard Hero Fredericton — One Piece Prices (CA) | OP Compare",
-      "description": "Compare 15 One Piece listings at Cardboard Hero Fredericton in Canada, including The Azure Sea's Seven Booster Box. 1 at the lowest tracked price before postage.",
-      "canonical": "https://opcompare.app/stores/cardboardherofredericton",
-      "selfCanonical": true,
-      "noindex": false,
-      "h1": 1,
-      "h1Text": "Cardboard Hero Fredericton",
-      "kb": 271,
-      "mainStartsAtKb": 32,
-      "textChars": 2949,
-      "priceInHtml": true,
-      "answer": null,
-      "answerAge": null,
-      "ldTypes": [
-        "Organization",
-        "Country",
-        "ContactPoint",
-        "WebSite",
-        "SearchAction",
-        "EntryPoint",
-        "Store",
-        "BreadcrumbList",
-        "ListItem"
-      ],
-      "ldErrors": 0,
-      "schemaProblems": [],
-      "sameAs": true,
-      "buyLinks": {
-        "total": 0,
-        "tagged": 0,
-        "ebay": [
-          0,
-          0
-        ],
-        "tcgplayer": [
-          0,
-          0
-        ],
-        "amazon": [
-          0,
-          0
-        ],
-        "untaggedSample": []
-      },
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "OP Compare",
-        "orgName": "OP Compare",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
-    },
-    {
-      "url": "https://opcompare.app/card/mamaragan-op15-078",
-      "final": "https://opcompare.app/card/mamaragan-op15-078",
-      "title": "Mamaragan OP15-078 Price — OP15-EB04 | OP Compare",
-      "description": "Mamaragan OP15-078: Purple Event Super Rare (OP15-078, OP15-EB04: Adventure on Kami's Island). [Main] DON!! 2: Draw 1 card. Then, rest up to 1 of your opponent's Characters with 5000 power or less. TCGplayer market price US$33.68, cheapest US listing US$29.00. Live prices compared across stores in the US, Australia, th",
-      "canonical": "https://opcompare.app/card/mamaragan-op15-078",
-      "selfCanonical": true,
-      "noindex": false,
-      "h1": 1,
-      "h1Text": "Mamaragan",
-      "kb": 566,
-      "mainStartsAtKb": 32,
-      "textChars": 14394,
-      "priceInHtml": true,
-      "answer": " OP15-078 As of 1 Jan 2027: US$29.00 is the cheapest in-stock price in US stores for Mamaragan OP15-078.",
-      "answerAge": 0,
-      "ldTypes": [
-        "Organization",
-        "Country",
-        "ContactPoint",
-        "WebSite",
-        "SearchAction",
-        "EntryPoint",
-        "Product",
-        "Brand",
-        "AggregateOffer",
-        "Offer",
-        "OfferShippingDetails",
-        "MonetaryAmount",
-        "DefinedRegion",
-        "FAQPage",
-        "Question",
-        "Answer",
-        "BreadcrumbList",
-        "ListItem"
-      ],
-      "ldErrors": 0,
-      "schemaProblems": [],
-      "sameAs": true,
-      "buyLinks": {
-        "total": 20,
-        "tagged": 20,
-        "ebay": [
-          13,
-          13
-        ],
-        "tcgplayer": [
-          7,
-          7
-        ],
-        "amazon": [
-          0,
-          0
-        ],
-        "untaggedSample": []
-      },
-      "geo": {
-        "qHeads": 5,
-        "faq": true,
-        "freshLd": true,
-        "metaDesc": true,
-        "siteName": "OP Compare",
-        "orgName": "OP Compare",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
-    },
-    {
-      "url": "https://opcompare.app/card/marshall-d-teach-op09-093-sp-silver",
-      "final": "https://opcompare.app/card/marshall-d-teach-op09-093-sp-silver",
-      "title": "Marshall.D.Teach (SP · Silver) OP09-093 Price | OP Compare",
-      "description": "Marshall.D.Teach (SP · Silver) OP09-093: the SP printing of a black character super rare (OP09-093, Legacy of the Master). [Blocker] TCGplayer market price US$1,136, cheapest US listing US$950.00. Live prices compared across stores in the US, Australia, the UK, Singapore, Canada and the EU.",
-      "canonical": "https://opcompare.app/card/marshall-d-teach-op09-093-sp-silver",
-      "selfCanonical": true,
-      "noindex": false,
-      "h1": 1,
-      "h1Text": "Marshall.D.Teach SP · Silver",
-      "kb": 447,
-      "mainStartsAtKb": 32,
-      "textChars": 12281,
-      "priceInHtml": true,
-      "answer": " OP09-093 As of 1 Jan 2027: US$950.00 is the cheapest in-stock price in US stores for Marshall.D.Teach (SP ",
-      "answerAge": 0,
-      "ldTypes": [
-        "Organization",
-        "Country",
-        "ContactPoint",
-        "WebSite",
-        "SearchAction",
-        "EntryPoint",
-        "Product",
-        "Brand",
-        "AggregateOffer",
-        "FAQPage",
-        "Question",
-        "Answer",
-        "BreadcrumbList",
-        "ListItem"
-      ],
-      "ldErrors": 0,
-      "schemaProblems": [],
-      "sameAs": true,
-      "buyLinks": {
-        "total": 11,
-        "tagged": 11,
-        "ebay": [
-          4,
-          4
-        ],
-        "tcgplayer": [
-          7,
-          7
-        ],
-        "amazon": [
-          0,
-          0
-        ],
-        "untaggedSample": []
-      },
-      "geo": {
-        "qHeads": 6,
-        "faq": true,
-        "freshLd": true,
-        "metaDesc": true,
-        "siteName": "OP Compare",
-        "orgName": "OP Compare",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
-    },
-    {
-      "url": "https://opcompare.app/card/monkey-d-luffy-st31-004-sp",
-      "final": "https://opcompare.app/card/monkey-d-luffy-st31-004-sp",
-      "title": "Monkey.D.Luffy (SP) ST31-004 Price — OP17 | OP Compare",
-      "description": "Monkey.D.Luffy (SP) ST31-004: the SP printing of a red character super rare (ST31-004, The World's Strongest Warriors). If you have a total of 3 or more given DON!! cards, this Character gains [Rush]. (This card can attack on the TCGplayer market price US$329.72, cheapest US listing US$280.00. Live prices compared acro",
-      "canonical": "https://opcompare.app/card/monkey-d-luffy-st31-004-sp",
-      "selfCanonical": true,
-      "noindex": false,
-      "h1": 1,
-      "h1Text": "Monkey.D.Luffy SP",
-      "kb": 483,
-      "mainStartsAtKb": 32,
-      "textChars": 12848,
-      "priceInHtml": true,
-      "answer": " ST31-004 As of 1 Jan 2027: US$280.00 is the cheapest in-stock price in US stores for Monkey.D.Luffy (SP) ST31-004.",
-      "answerAge": 0,
-      "ldTypes": [
-        "Organization",
-        "Country",
-        "ContactPoint",
-        "WebSite",
-        "SearchAction",
-        "EntryPoint",
-        "Product",
-        "Brand",
-        "AggregateOffer",
-        "Offer",
-        "OfferShippingDetails",
-        "MonetaryAmount",
-        "DefinedRegion",
-        "FAQPage",
-        "Question",
-        "Answer",
-        "BreadcrumbList",
-        "ListItem"
-      ],
-      "ldErrors": 0,
-      "schemaProblems": [],
-      "sameAs": true,
-      "buyLinks": {
-        "total": 16,
-        "tagged": 16,
-        "ebay": [
-          9,
-          9
-        ],
-        "tcgplayer": [
-          7,
-          7
-        ],
-        "amazon": [
-          0,
-          0
-        ],
-        "untaggedSample": []
-      },
-      "geo": {
-        "qHeads": 6,
-        "faq": true,
-        "freshLd": true,
-        "metaDesc": true,
-        "siteName": "OP Compare",
-        "orgName": "OP Compare",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
-    },
-    {
-      "url": "https://opcompare.app/leaders",
-      "final": "https://opcompare.app/leaders",
-      "title": "One Piece Leader Cards — Every Leader, Priced | OP Compare",
-      "description": "Every One Piece Card Game Leader card by colour, with its life, power and the cheapest price for each printing.",
-      "canonical": "https://opcompare.app/leaders",
-      "selfCanonical": true,
-      "noindex": false,
-      "h1": 1,
-      "h1Text": "One Piece Leader cards",
-      "kb": 503,
-      "mainStartsAtKb": 32,
-      "textChars": 10245,
-      "priceInHtml": true,
-      "answer": " Half of the 153 One Piece Leaders in stock in the United States cost US$0.05 or less on 31 Dec 2026.",
-      "answerAge": 1,
-      "ldTypes": [
-        "Organization",
-        "Country",
-        "ContactPoint",
-        "WebSite",
-        "SearchAction",
-        "EntryPoint",
-        "BreadcrumbList",
-        "ListItem"
-      ],
-      "ldErrors": 0,
-      "schemaProblems": [],
-      "sameAs": true,
-      "buyLinks": {
-        "total": 0,
-        "tagged": 0,
-        "ebay": [
-          0,
-          0
-        ],
-        "tcgplayer": [
-          0,
-          0
-        ],
-        "amazon": [
-          0,
-          0
-        ],
-        "untaggedSample": []
-      },
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "OP Compare",
-        "orgName": "OP Compare",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
-    },
-    {
-      "url": "https://opcompare.app/leaders/uta-st11-001",
-      "final": "https://opcompare.app/leaders/uta-st11-001",
-      "title": "Green Uta ST11-001 Leader — Prices, Printings & Cards | OP Compare",
-      "description": "Uta (ST11-001), a Green One Piece Leader: every printing priced across stores, its life and power, and the cards that share its types.",
-      "canonical": "https://opcompare.app/leaders/uta-st11-001",
-      "selfCanonical": true,
-      "noindex": false,
-      "h1": 1,
-      "h1Text": "Uta ST11-001",
-      "kb": 262,
-      "mainStartsAtKb": 32,
-      "textChars": 2929,
-      "priceInHtml": true,
-      "answer": null,
-      "answerAge": null,
-      "ldTypes": [
-        "Organization",
-        "Country",
-        "ContactPoint",
-        "WebSite",
-        "SearchAction",
-        "EntryPoint",
-        "BreadcrumbList",
-        "ListItem"
-      ],
-      "ldErrors": 0,
-      "schemaProblems": [],
-      "sameAs": true,
-      "buyLinks": {
-        "total": 0,
-        "tagged": 0,
-        "ebay": [
-          0,
-          0
-        ],
-        "tcgplayer": [
-          0,
-          0
-        ],
-        "amazon": [
-          0,
-          0
-        ],
-        "untaggedSample": []
-      },
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "OP Compare",
-        "orgName": "OP Compare",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
-    },
-    {
-      "url": "https://opcompare.app/leaders/roronoa-zoro-op12-020",
-      "final": "https://opcompare.app/leaders/roronoa-zoro-op12-020",
-      "title": "Green Roronoa Zoro OP12-020 Leader — Prices, Printings & Cards | OP Compare",
-      "description": "Roronoa Zoro (OP12-020), a Green One Piece Leader: every printing priced across stores, its life and power, and the cards that share its types.",
-      "canonical": "https://opcompare.app/leaders/roronoa-zoro-op12-020",
-      "selfCanonical": true,
-      "noindex": false,
-      "h1": 1,
-      "h1Text": "Roronoa Zoro OP12-020",
-      "kb": 267,
-      "mainStartsAtKb": 32,
-      "textChars": 3388,
-      "priceInHtml": true,
-      "answer": null,
-      "answerAge": null,
-      "ldTypes": [
-        "Organization",
-        "Country",
-        "ContactPoint",
-        "WebSite",
-        "SearchAction",
-        "EntryPoint",
-        "BreadcrumbList",
-        "ListItem"
-      ],
-      "ldErrors": 0,
-      "schemaProblems": [],
-      "sameAs": true,
-      "buyLinks": {
-        "total": 0,
-        "tagged": 0,
-        "ebay": [
-          0,
-          0
-        ],
-        "tcgplayer": [
-          0,
-          0
-        ],
-        "amazon": [
-          0,
-          0
-        ],
-        "untaggedSample": []
-      },
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "OP Compare",
-        "orgName": "OP Compare",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
-    },
-    {
       "url": "https://opcompare.app/sealed",
       "final": "https://opcompare.app/sealed",
       "title": "One Piece Booster Box & Sealed Prices | OP Compare",
@@ -726,14 +173,15 @@
       "canonical": "https://opcompare.app/sealed",
       "selfCanonical": true,
       "noindex": false,
+      "braveDrops": false,
       "h1": 1,
       "h1Text": "Compare One Piece sealed prices in the US",
-      "kb": 666,
+      "kb": 667,
       "mainStartsAtKb": 32,
-      "textChars": 12404,
+      "textChars": 12403,
       "priceInHtml": true,
       "answer": " 301 products in stock at US stores on 1 January 2027 , booster boxes from US$129.95 .",
-      "answerAge": 0,
+      "answerAge": 1,
       "ldTypes": [
         "Organization",
         "Country",
@@ -780,85 +228,22 @@
       }
     },
     {
-      "url": "https://opcompare.app/sealed/the-azure-seas-seven-sleeved-booster-pack",
-      "final": "https://opcompare.app/sealed/the-azure-seas-seven-sleeved-booster-pack",
-      "title": "The Azure Sea's Seven Sleeved Booster Pack Price",
-      "description": "The Azure Sea's Seven Sleeved Booster Pack: from US$12.99 in stock, compared across stores in the US, Australia, the UK, Singapore, Canada and the EU. TCGplayer market price US$13.39.",
-      "canonical": "https://opcompare.app/sealed/the-azure-seas-seven-sleeved-booster-pack",
+      "url": "https://opcompare.app/sealed/adventure-on-kamis-island-booster-box",
+      "final": "https://opcompare.app/sealed/adventure-on-kamis-island-booster-box",
+      "title": "Adventure on Kami's Island Booster Box Price & Where to Buy",
+      "description": "Adventure on Kami's Island Booster Box: from US$225.00 in stock, compared across stores in the US, Australia, the UK, Singapore, Canada and the EU. TCGplayer market price US$244.25.",
+      "canonical": "https://opcompare.app/sealed/adventure-on-kamis-island-booster-box",
       "selfCanonical": true,
       "noindex": false,
+      "braveDrops": false,
       "h1": 1,
-      "h1Text": "The Azure Sea's Seven Sleeved Booster Pack",
-      "kb": 326,
+      "h1Text": "Adventure on Kami's Island Booster Box",
+      "kb": 410,
       "mainStartsAtKb": 32,
-      "textChars": 5746,
+      "textChars": 8354,
       "priceInHtml": true,
-      "answer": " released 16 January 2026 As of 1 January 2027: US$12.99 is the cheapest price in US stores (US$10.00 on TCGplayer) for The Azure Sea's Seven Sleeved Booster Pack, in stock at 1 store OP Compare tracks.",
-      "answerAge": 350,
-      "ldTypes": [
-        "Organization",
-        "Country",
-        "ContactPoint",
-        "WebSite",
-        "SearchAction",
-        "EntryPoint",
-        "Product",
-        "Brand",
-        "AggregateOffer",
-        "BreadcrumbList",
-        "ListItem",
-        "FAQPage",
-        "Question",
-        "Answer"
-      ],
-      "ldErrors": 0,
-      "schemaProblems": [],
-      "sameAs": true,
-      "buyLinks": {
-        "total": 9,
-        "tagged": 9,
-        "ebay": [
-          2,
-          2
-        ],
-        "tcgplayer": [
-          7,
-          7
-        ],
-        "amazon": [
-          0,
-          0
-        ],
-        "untaggedSample": []
-      },
-      "geo": {
-        "qHeads": 0,
-        "faq": true,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "OP Compare",
-        "orgName": "OP Compare",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
-    },
-    {
-      "url": "https://opcompare.app/sealed/starter-deck-5-film-edition",
-      "final": "https://opcompare.app/sealed/starter-deck-5-film-edition",
-      "title": "ST05 Starter Deck 5: Film Edition Price & Where to Buy",
-      "description": "One Piece ST-05 Starter Deck 5: Film Edition: live prices, compared across stores in the US, Australia, the UK, Singapore, Canada and the EU. TCGplayer market price US$24.76.",
-      "canonical": "https://opcompare.app/sealed/starter-deck-5-film-edition",
-      "selfCanonical": true,
-      "noindex": false,
-      "h1": 1,
-      "h1Text": "ST05 Starter Deck 5: Film Edition",
-      "kb": 340,
-      "mainStartsAtKb": 31,
-      "textChars": 5989,
-      "priceInHtml": true,
-      "answer": " released 3 February 2023 As of 1 January 2027: US$14.00 on TCGplayer for ST05 Starter Deck 5: Film Edition (ST-05 Starter Deck 5: Film Edition).",
-      "answerAge": 1428,
+      "answer": " released 3 April 2026 As of 1 January 2027: US$225.00 is the cheapest price in US stores for Adventure on Kami's Island Booster Box, in stock at 5 stores OP Compare tracks.",
+      "answerAge": 274,
       "ldTypes": [
         "Organization",
         "Country",
@@ -883,11 +268,149 @@
       "schemaProblems": [],
       "sameAs": true,
       "buyLinks": {
-        "total": 14,
-        "tagged": 14,
+        "total": 20,
+        "tagged": 20,
         "ebay": [
-          7,
-          7
+          12,
+          12
+        ],
+        "tcgplayer": [
+          8,
+          8
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 1,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "OP Compare",
+        "orgName": "OP Compare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://opcompare.app/sealed/the-time-of-battle-booster-box",
+      "final": "https://opcompare.app/sealed/the-time-of-battle-booster-box",
+      "title": "OP16 The Time of Battle Booster Box Price & Where to Buy",
+      "description": "One Piece OP-16 The Time of Battle Booster Box: from US$174.84 in stock, compared across stores in the US, Australia, the UK, Singapore, Canada and the EU. TCGplayer market price US$175.14.",
+      "canonical": "https://opcompare.app/sealed/the-time-of-battle-booster-box",
+      "selfCanonical": true,
+      "noindex": false,
+      "braveDrops": false,
+      "h1": 1,
+      "h1Text": "OP16 The Time of Battle Booster Box",
+      "kb": 521,
+      "mainStartsAtKb": 31,
+      "textChars": 9755,
+      "priceInHtml": true,
+      "answer": " released 12 June 2026 As of 1 January 2027: US$174.84 is the cheapest price in US stores (US$160.00 on TCGplayer) for OP16 The Time of Battle Booster Box (OP-16 The Time of Battle), in stock at 13 stores OP Compare trac",
+      "answerAge": 204,
+      "ldTypes": [
+        "Organization",
+        "Country",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint",
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "Offer",
+        "OfferShippingDetails",
+        "MonetaryAmount",
+        "DefinedRegion",
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 20,
+        "tagged": 20,
+        "ebay": [
+          12,
+          12
+        ],
+        "tcgplayer": [
+          8,
+          8
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 1,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "OP Compare",
+        "orgName": "OP Compare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://opcompare.app/card/nico-robin-op18-031-manga",
+      "final": "https://opcompare.app/card/nico-robin-op18-031-manga",
+      "title": "Nico Robin (Manga) OP18-031 Price — OP18 | OP Compare",
+      "description": "Nico Robin (Manga) OP18-031: the Manga printing of a green character super rare (OP18-031, The Dominance of God). [Opponent's Turn] If your Character would be removed from the field by your opponent's effect, you may rest th TCGplayer market price US$1,026, cheapest US listing US$899.00. Live prices compared across sto",
+      "canonical": "https://opcompare.app/card/nico-robin-op18-031-manga",
+      "selfCanonical": true,
+      "noindex": false,
+      "braveDrops": false,
+      "h1": 1,
+      "h1Text": "Nico Robin Manga",
+      "kb": 449,
+      "mainStartsAtKb": 32,
+      "textChars": 11951,
+      "priceInHtml": true,
+      "answer": " OP18-031 As of 1 Jan 2027: US$899.00 is the cheapest in-stock price in US stores for Nico Robin (Manga) OP18-031.",
+      "answerAge": 1,
+      "ldTypes": [
+        "Organization",
+        "Country",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint",
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "Offer",
+        "OfferShippingDetails",
+        "MonetaryAmount",
+        "DefinedRegion",
+        "FAQPage",
+        "Question",
+        "Answer",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 17,
+        "tagged": 17,
+        "ebay": [
+          10,
+          10
         ],
         "tcgplayer": [
           7,
@@ -900,9 +423,143 @@
         "untaggedSample": []
       },
       "geo": {
-        "qHeads": 0,
+        "qHeads": 6,
         "faq": true,
-        "freshLd": false,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "OP Compare",
+        "orgName": "OP Compare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://opcompare.app/card/kaya-and-merry-eb06-033",
+      "final": "https://opcompare.app/card/kaya-and-merry-eb06-033",
+      "title": "Kaya & Merry EB06-033 Price — EB06 | OP Compare",
+      "description": "Kaya & Merry EB06-033: Purple Character Common (EB06-033, Extra Booster East Blue). [On Play] Look at 5 cards from the top of your deck; reveal up to 1 Stage card and add it to your hand. Then, Live prices compared across stores in the US, Australia, the UK, Singapore, Canada and the EU.",
+      "canonical": "https://opcompare.app/card/kaya-and-merry-eb06-033",
+      "selfCanonical": true,
+      "noindex": false,
+      "braveDrops": false,
+      "h1": 1,
+      "h1Text": "Kaya & Merry",
+      "kb": 302,
+      "mainStartsAtKb": 32,
+      "textChars": 5930,
+      "priceInHtml": true,
+      "answer": " EB06-033 As of 1 Jan 2027: US$2.99 is the cheapest in-stock price in US stores for Kaya & Merry EB06-033.",
+      "answerAge": 1,
+      "ldTypes": [
+        "Organization",
+        "Country",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint",
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "FAQPage",
+        "Question",
+        "Answer",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [
+        "Product without image"
+      ],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 3,
+        "tagged": 3,
+        "ebay": [
+          2,
+          2
+        ],
+        "tcgplayer": [
+          1,
+          1
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 3,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "OP Compare",
+        "orgName": "OP Compare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://opcompare.app/card/crocus-eb06-034",
+      "final": "https://opcompare.app/card/crocus-eb06-034",
+      "title": "Crocus EB06-034 Price — Extra Booster East Blue | OP Compare",
+      "description": "Crocus EB06-034: Purple Character Common (EB06-034, Extra Booster East Blue). If your Leader's Type includes \"Roger Pirates\", this Character gains [Blocker]. Live prices compared across stores in the US, Australia, the UK, Singapore, Canada and the EU.",
+      "canonical": "https://opcompare.app/card/crocus-eb06-034",
+      "selfCanonical": true,
+      "noindex": false,
+      "braveDrops": false,
+      "h1": 1,
+      "h1Text": "Crocus",
+      "kb": 312,
+      "mainStartsAtKb": 32,
+      "textChars": 6319,
+      "priceInHtml": true,
+      "answer": " EB06-034 As of 1 Jan 2027: US$2.99 is the cheapest in-stock price in US stores for Crocus EB06-034.",
+      "answerAge": 1,
+      "ldTypes": [
+        "Organization",
+        "Country",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint",
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "FAQPage",
+        "Question",
+        "Answer",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [
+        "Product without image"
+      ],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 3,
+        "tagged": 3,
+        "ebay": [
+          2,
+          2
+        ],
+        "tcgplayer": [
+          1,
+          1
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 3,
+        "faq": true,
+        "freshLd": true,
         "metaDesc": true,
         "siteName": "OP Compare",
         "orgName": "OP Compare",
@@ -919,14 +576,15 @@
       "canonical": "https://opcompare.app/sets",
       "selfCanonical": true,
       "noindex": false,
+      "braveDrops": false,
       "h1": 1,
       "h1Text": "One Piece sets — card lists & prices",
       "kb": 418,
       "mainStartsAtKb": 32,
-      "textChars": 13220,
+      "textChars": 13194,
       "priceInHtml": true,
-      "answer": "Its booster box is US$159.99, the lowest of 14 US stores on 31 Dec 2026 (US$159.97 on TCGplayer).",
-      "answerAge": 42,
+      "answer": "Its booster box is US$159.99, the lowest of 14 US stores on 1 Jan 2027.",
+      "answerAge": 43,
       "ldTypes": [
         "Organization",
         "Country",
@@ -970,21 +628,22 @@
       }
     },
     {
-      "url": "https://opcompare.app/sets/prb-02-premium-booster-the-best-vol-2",
-      "final": "https://opcompare.app/sets/prb-02-premium-booster-the-best-vol-2",
-      "title": "PRB02 Premium Booster -The Best- Vol. 2 Card List & Prices",
-      "description": "PRB02 Premium Booster -The Best- Vol. 2 card list with live prices compared across stores in six markets: every card, the chase cards and sealed product.",
-      "canonical": "https://opcompare.app/sets/prb-02-premium-booster-the-best-vol-2",
+      "url": "https://opcompare.app/sets/starter-deck-34-purple-charlotte-katakuri",
+      "final": "https://opcompare.app/sets/starter-deck-34-purple-charlotte-katakuri",
+      "title": "ST-34 Card List: All 10 Cards + Prices",
+      "description": "ST-34 Starter Deck 34: PURPLE Charlotte Katakuri card list with live prices compared across stores in six markets: every card, the chase cards and sealed product.",
+      "canonical": "https://opcompare.app/sets/starter-deck-34-purple-charlotte-katakuri",
       "selfCanonical": true,
       "noindex": false,
+      "braveDrops": false,
       "h1": 1,
-      "h1Text": "Premium Booster -The Best- Vol. 2 card list & prices",
-      "kb": 682,
+      "h1Text": "Starter Deck 34: PURPLE Charlotte Katakuri card list & prices",
+      "kb": 342,
       "mainStartsAtKb": 32,
-      "textChars": 29750,
+      "textChars": 9591,
       "priceInHtml": true,
-      "answer": " As of 1 Jan 2027, its most valuable card is Sanji (Manga) OP06-119, US$1,877 at TCGplayer's market price.",
-      "answerAge": 0,
+      "answer": " As of 1 Jan 2027, its deck is US$13.60 on TCGplayer and US$13.99, the lowest of 20 US stores.",
+      "answerAge": 1,
       "ldTypes": [
         "Organization",
         "Country",
@@ -1000,11 +659,11 @@
       "schemaProblems": [],
       "sameAs": true,
       "buyLinks": {
-        "total": 6,
-        "tagged": 6,
+        "total": 5,
+        "tagged": 5,
         "ebay": [
-          6,
-          6
+          5,
+          5
         ],
         "tcgplayer": [
           0,
@@ -1025,25 +684,26 @@
         "orgName": "OP Compare",
         "orgLogo": true,
         "dataset": false,
-        "answerNamesStore": true
+        "answerNamesStore": false
       }
     },
     {
-      "url": "https://opcompare.app/sets/eb-01-extra-booster-memorial-collection",
-      "final": "https://opcompare.app/sets/eb-01-extra-booster-memorial-collection",
-      "title": "EB01 Extra Booster Memorial Collection Card List & Prices",
-      "description": "EB01 Extra Booster Memorial Collection card list with live prices compared across stores in six markets: every card, the chase cards and sealed product.",
-      "canonical": "https://opcompare.app/sets/eb-01-extra-booster-memorial-collection",
+      "url": "https://opcompare.app/sets/op11-a-fist-of-divine-speed",
+      "final": "https://opcompare.app/sets/op11-a-fist-of-divine-speed",
+      "title": "OP11 A Fist of Divine Speed Card List & Prices",
+      "description": "OP11 A Fist of Divine Speed card list with live prices compared across stores in six markets: every card, the chase cards and sealed product.",
+      "canonical": "https://opcompare.app/sets/op11-a-fist-of-divine-speed",
       "selfCanonical": true,
       "noindex": false,
+      "braveDrops": false,
       "h1": 1,
-      "h1Text": "Extra Booster Memorial Collection card list & prices",
-      "kb": 495,
+      "h1Text": "A Fist of Divine Speed card list & prices",
+      "kb": 554,
       "mainStartsAtKb": 32,
-      "textChars": 15134,
+      "textChars": 18473,
       "priceInHtml": true,
-      "answer": " As of 1 Jan 2027, its most valuable card is Tony Tony.Chopper (Alternate Art) EB01-006, US$80.97 at TCGplayer's market price.",
-      "answerAge": 0,
+      "answer": "(price and date near the top, not in one sentence) 1 Jan 2027",
+      "answerAge": 1,
       "ldTypes": [
         "Organization",
         "Country",
@@ -1084,7 +744,7 @@
         "orgName": "OP Compare",
         "orgLogo": true,
         "dataset": false,
-        "answerNamesStore": true
+        "answerNamesStore": false
       }
     },
     {
@@ -1095,14 +755,15 @@
       "canonical": "https://opcompare.app/blog",
       "selfCanonical": true,
       "noindex": false,
+      "braveDrops": false,
       "h1": 1,
       "h1Text": "Blog",
       "kb": 319,
       "mainStartsAtKb": 33,
-      "textChars": 9298,
+      "textChars": 9296,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 29 Dec 2026",
-      "answerAge": 3,
+      "answerAge": 4,
       "ldTypes": [
         "Organization",
         "Country",
@@ -1153,13 +814,14 @@
       "canonical": "https://opcompare.app/blog/op11-most-valuable-cards",
       "selfCanonical": true,
       "noindex": false,
+      "braveDrops": false,
       "h1": 1,
       "h1Text": "OP11 Most Valuable Cards: Top 20 One Piece Cards by Price",
       "kb": 413,
       "mainStartsAtKb": 33,
-      "textChars": 10903,
+      "textChars": 10929,
       "priceInHtml": true,
-      "answer": "(price and date near the top, not in one sentence) 31 Dec 2026",
+      "answer": "(price and date near the top, not in one sentence) 1 Jan 2027",
       "answerAge": 1,
       "ldTypes": [
         "Organization",
@@ -1216,14 +878,15 @@
       "canonical": "https://opcompare.app/blog/eb05-card-list",
       "selfCanonical": true,
       "noindex": false,
+      "braveDrops": false,
       "h1": 1,
       "h1Text": "EB05 Card List: All Heroines Vol. 2 Cards & Prices",
-      "kb": 577,
+      "kb": 578,
       "mainStartsAtKb": 32,
-      "textChars": 12290,
+      "textChars": 12319,
       "priceInHtml": true,
       "answer": "Out 30 October 2026 (Bandai), US$4.99 a pack.",
-      "answerAge": 69,
+      "answerAge": 70,
       "ldTypes": [
         "Organization",
         "Country",
@@ -1272,21 +935,22 @@
       }
     },
     {
-      "url": "https://opcompare.app/guides/one-piece-boxing-day-sales-2026",
-      "final": "https://opcompare.app/guides/one-piece-boxing-day-sales-2026",
-      "title": "One Piece Card Game Boxing Day Deals 2026",
-      "description": "Booster boxes and starter decks at today's cheapest store against their Black Friday price, in your country, and which ones to buy or leave after Christmas.",
-      "canonical": "https://opcompare.app/guides/one-piece-boxing-day-sales-2026",
+      "url": "https://opcompare.app/guides/east-blue-luffy-leader-guide-eb06",
+      "final": "https://opcompare.app/guides/east-blue-luffy-leader-guide-eb06",
+      "title": "EB06 Luffy Leader (EB06-001): Effect, Deck Plan & Cards",
+      "description": "The Red/Black East Blue Luffy Leader from One Piece EB06 (EB06-001): how five different Straw Hats turn it on, the cards that fit, and prices today.",
+      "canonical": "https://opcompare.app/guides/east-blue-luffy-leader-guide-eb06",
       "selfCanonical": true,
       "noindex": false,
+      "braveDrops": false,
       "h1": 1,
-      "h1Text": "One Piece Card Game Boxing Day Deals 2026: Cheaper Than Black Friday?",
-      "kb": 315,
+      "h1Text": "EB06 Luffy Leader (EB06-001): Effect, Deck Plan & Cards",
+      "kb": 294,
       "mainStartsAtKb": 32,
-      "textChars": 7835,
+      "textChars": 7857,
       "priceInHtml": true,
-      "answer": " How we research this Share: X Reddit Facebook Copy link The short version Best against Black Friday in the United States on 31 Dec 2026 : Starter Deck 31: RED Monkey.D.Luffy at US$15.00 , against US$23.00 .",
-      "answerAge": 7,
+      "answer": "(price and date near the top, not in one sentence) 1 January 2027",
+      "answerAge": 1,
       "ldTypes": [
         "Organization",
         "Country",
@@ -1306,11 +970,11 @@
       "schemaProblems": [],
       "sameAs": true,
       "buyLinks": {
-        "total": 30,
-        "tagged": 30,
+        "total": 27,
+        "tagged": 27,
         "ebay": [
-          17,
-          17
+          14,
+          14
         ],
         "tcgplayer": [
           13,
@@ -1335,21 +999,86 @@
       }
     },
     {
-      "url": "https://opcompare.app/guides/spandam-leader-guide-op18",
-      "final": "https://opcompare.app/guides/spandam-leader-guide-op18",
-      "title": "Spandam Leader OP18-079: Effect, CP Cards & Prices",
-      "description": "The Black/Yellow Spandam Leader (OP18-079): how trashing a CP card adds Life, every Black or Yellow CP card it can use, and what they cost today.",
-      "canonical": "https://opcompare.app/guides/spandam-leader-guide-op18",
+      "url": "https://opcompare.app/guides/ms-all-sunday-leader-guide-op18",
+      "final": "https://opcompare.app/guides/ms-all-sunday-leader-guide-op18",
+      "title": "Ms. All Sunday Leader OP18-041",
+      "description": "The Blue Ms. All Sunday Leader (OP18-041): how a K.O.'d Baroque Works Character draws you a card and makes your opponent discard, and every card it wants, priced.",
+      "canonical": "https://opcompare.app/guides/ms-all-sunday-leader-guide-op18",
       "selfCanonical": true,
       "noindex": false,
+      "braveDrops": false,
       "h1": 1,
-      "h1Text": "Spandam Leader OP18-079: Effect, CP Cards & Prices",
-      "kb": 366,
+      "h1Text": "Ms. All Sunday Leader OP18-041: Effect, Baroque Works & Prices",
+      "kb": 353,
       "mainStartsAtKb": 32,
-      "textChars": 9635,
+      "textChars": 9460,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 20 November 2026",
-      "answerAge": 42,
+      "answerAge": 43,
+      "ldTypes": [
+        "Organization",
+        "Country",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint",
+        "Article",
+        "ImageObject",
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 31,
+        "tagged": 31,
+        "ebay": [
+          18,
+          18
+        ],
+        "tcgplayer": [
+          13,
+          13
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 3,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "OP Compare",
+        "orgName": "OP Compare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://opcompare.app/guides/one-piece-card-game-crews-most-valuable",
+      "final": "https://opcompare.app/guides/one-piece-card-game-crews-most-valuable",
+      "title": "One Piece TCG Crews & Factions: Which Types Cost the Most?",
+      "description": "Straw Hat Crew, Navy, Whitebeard Pirates and every other One Piece Card Game type compared by cards, median price and $10+ printings. Live prices.",
+      "canonical": "https://opcompare.app/guides/one-piece-card-game-crews-most-valuable",
+      "selfCanonical": true,
+      "noindex": false,
+      "braveDrops": false,
+      "h1": 1,
+      "h1Text": "One Piece TCG Crews & Factions: Which Types Cost the Most?",
+      "kb": 394,
+      "mainStartsAtKb": 32,
+      "textChars": 11499,
+      "priceInHtml": true,
+      "answer": "(price and date near the top, not in one sentence) 1 November 2026",
+      "answerAge": 62,
       "ldTypes": [
         "Organization",
         "Country",
@@ -1398,20 +1127,21 @@
       }
     },
     {
-      "url": "https://opcompare.app/guides/op17-booster-box-price",
-      "final": "https://opcompare.app/guides/op17-booster-box-price",
-      "title": "OP17 Booster Box Price Today (December 2026)",
-      "description": "What an OP17 The World's Strongest Warriors booster box costs right now: TCGplayer market price, the cheapest in-stock box in each market, cost per pack, and the cards that drive it.",
-      "canonical": "https://opcompare.app/guides/op17-booster-box-price",
+      "url": "https://opcompare.app/leaders",
+      "final": "https://opcompare.app/leaders",
+      "title": "One Piece Leader Cards — Every Leader, Priced | OP Compare",
+      "description": "Every One Piece Card Game Leader card by colour, with its life, power and the cheapest price for each printing.",
+      "canonical": "https://opcompare.app/leaders",
       "selfCanonical": true,
       "noindex": false,
+      "braveDrops": false,
       "h1": 1,
-      "h1Text": "OP17 Booster Box Price Today (December 2026)",
-      "kb": 311,
+      "h1Text": "One Piece Leader cards",
+      "kb": 503,
       "mainStartsAtKb": 32,
-      "textChars": 6526,
+      "textChars": 10244,
       "priceInHtml": true,
-      "answer": " On 31 Dec 2026 the OP17 booster box costs US$229.34 at TCGplayer's market price , about US$9.56 a pack .",
+      "answer": " Half of the 153 One Piece Leaders in stock in the United States cost US$0.05 or less on 1 Jan 2027.",
       "answerAge": 1,
       "ldTypes": [
         "Organization",
@@ -1420,27 +1150,22 @@
         "WebSite",
         "SearchAction",
         "EntryPoint",
-        "Article",
-        "ImageObject",
         "BreadcrumbList",
-        "ListItem",
-        "FAQPage",
-        "Question",
-        "Answer"
+        "ListItem"
       ],
       "ldErrors": 0,
       "schemaProblems": [],
       "sameAs": true,
       "buyLinks": {
-        "total": 32,
-        "tagged": 32,
+        "total": 0,
+        "tagged": 0,
         "ebay": [
-          19,
-          19
+          0,
+          0
         ],
         "tcgplayer": [
-          13,
-          13
+          0,
+          0
         ],
         "amazon": [
           0,
@@ -1449,15 +1174,133 @@
         "untaggedSample": []
       },
       "geo": {
-        "qHeads": 2,
-        "faq": true,
-        "freshLd": true,
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
         "metaDesc": true,
         "siteName": "OP Compare",
         "orgName": "OP Compare",
         "orgLogo": true,
         "dataset": false,
-        "answerNamesStore": true
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://opcompare.app/leaders/yamato-op16-079",
+      "final": "https://opcompare.app/leaders/yamato-op16-079",
+      "title": "Black Yamato OP16-079 Leader — Prices, Printings & Cards | OP Compare",
+      "description": "Yamato (OP16-079), a Black One Piece Leader: every printing priced across stores, its deck guide, life and power, and the cards that share its types.",
+      "canonical": "https://opcompare.app/leaders/yamato-op16-079",
+      "selfCanonical": true,
+      "noindex": false,
+      "braveDrops": false,
+      "h1": 1,
+      "h1Text": "Yamato OP16-079",
+      "kb": 265,
+      "mainStartsAtKb": 32,
+      "textChars": 3324,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "Organization",
+        "Country",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "OP Compare",
+        "orgName": "OP Compare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://opcompare.app/leaders/karoo-op18-001",
+      "final": "https://opcompare.app/leaders/karoo-op18-001",
+      "title": "Blue/Red Karoo OP18-001 Leader — Prices, Printings & Cards | OP Compare",
+      "description": "Karoo (OP18-001), a Blue/Red One Piece Leader: every printing priced across stores, its deck guide, life and power, and the cards that share its types.",
+      "canonical": "https://opcompare.app/leaders/karoo-op18-001",
+      "selfCanonical": true,
+      "noindex": false,
+      "braveDrops": false,
+      "h1": 1,
+      "h1Text": "Karoo OP18-001",
+      "kb": 265,
+      "mainStartsAtKb": 32,
+      "textChars": 3338,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "Organization",
+        "Country",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "OP Compare",
+        "orgName": "OP Compare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
       }
     },
     {
@@ -1468,13 +1311,14 @@
       "canonical": "https://opcompare.app/cards",
       "selfCanonical": true,
       "noindex": false,
+      "braveDrops": false,
       "h1": 1,
       "h1Text": "One Piece cards by type, rarity & printing",
       "kb": 214,
       "mainStartsAtKb": 32,
-      "textChars": 3350,
+      "textChars": 3349,
       "priceInHtml": true,
-      "answer": " The median One Piece card costs US$0.13 as a standard print, US$10.41 as a parallel, US$102.62 as an SP and US$985.04 as a Manga rare (TCGplayer market prices, 31 Dec 2026).",
+      "answer": " The median One Piece card costs US$0.13 as a standard print, US$10.34 as a parallel, US$102.34 as an SP and US$985.04 as a Manga rare (TCGplayer market prices, 1 Jan 2027).",
       "answerAge": 1,
       "ldTypes": [
         "Organization",
@@ -1519,18 +1363,81 @@
       }
     },
     {
-      "url": "https://opcompare.app/cards/rarity/leader",
-      "final": "https://opcompare.app/cards/rarity/leader",
-      "title": "One Piece Leader cards — Prices & Full List | OP Compare",
-      "description": "Leader rarity: the card every deck is built around, one per deck. Every One Piece Leader printing with live prices compared across stores in six markets.",
-      "canonical": "https://opcompare.app/cards/rarity/leader",
+      "url": "https://opcompare.app/cards/trait/supernovas",
+      "final": "https://opcompare.app/cards/trait/supernovas",
+      "title": "Supernovas One Piece Cards — Prices & Every Card | OP Compare",
+      "description": "All 173 One Piece Card Game cards with the Supernovas type, most valuable first, with live prices compared across stores in six markets.",
+      "canonical": "https://opcompare.app/cards/trait/supernovas",
       "selfCanonical": true,
       "noindex": false,
+      "braveDrops": false,
       "h1": 1,
-      "h1Text": "One Piece leader cards",
-      "kb": 334,
+      "h1Text": "Supernovas One Piece cards",
+      "kb": 339,
       "mainStartsAtKb": 32,
-      "textChars": 4306,
+      "textChars": 4237,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "Organization",
+        "Country",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint",
+        "FAQPage",
+        "Question",
+        "Answer",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "OP Compare",
+        "orgName": "OP Compare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://opcompare.app/cards/rarity/rare",
+      "final": "https://opcompare.app/cards/rarity/rare",
+      "title": "One Piece Rare cards — Prices & Full List | OP Compare",
+      "description": "Rares: one or more in every pack, many of them deck staples. Every One Piece Rare printing with live prices compared across stores in six markets.",
+      "canonical": "https://opcompare.app/cards/rarity/rare",
+      "selfCanonical": true,
+      "noindex": false,
+      "braveDrops": false,
+      "h1": 1,
+      "h1Text": "One Piece rare cards",
+      "kb": 336,
+      "mainStartsAtKb": 32,
+      "textChars": 4652,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -1577,18 +1484,19 @@
       }
     },
     {
-      "url": "https://opcompare.app/cards/rarity/treasure-rare",
-      "final": "https://opcompare.app/cards/rarity/treasure-rare",
-      "title": "One Piece Treasure Rare cards — Prices & Full List | OP Compare",
-      "description": "Treasure Rares: a special rarity introduced in recent sets, among the hardest pulls. Every One Piece Treasure Rare printing with live prices compared across stores in six markets.",
-      "canonical": "https://opcompare.app/cards/rarity/treasure-rare",
+      "url": "https://opcompare.app/tools/deal-finder",
+      "final": "https://opcompare.app/tools/deal-finder",
+      "title": "One Piece Deal Finder — Underpriced vs TCGplayer & eBay | OP Compare",
+      "description": "One Piece Card Game cards a store or eBay seller in your market sells for less than TCGplayer's market price, the cards whose cheapest copy is on eBay, and the cards a store sells for less than eBay. Direct links to each listing. Cheapest on eBay is free.",
+      "canonical": "https://opcompare.app/tools/deal-finder",
       "selfCanonical": true,
       "noindex": false,
+      "braveDrops": false,
       "h1": 1,
-      "h1Text": "One Piece treasure Rare cards",
-      "kb": 226,
+      "h1Text": "Deal Finder",
+      "kb": 222,
       "mainStartsAtKb": 32,
-      "textChars": 1830,
+      "textChars": 4412,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -1599,6 +1507,137 @@
         "WebSite",
         "SearchAction",
         "EntryPoint",
+        "WebApplication",
+        "FAQPage",
+        "Question",
+        "Answer",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 4,
+        "tagged": 4,
+        "ebay": [
+          4,
+          4
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 6,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "OP Compare",
+        "orgName": "OP Compare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://opcompare.app/tools/best-basket",
+      "final": "https://opcompare.app/tools/best-basket",
+      "title": "Best Basket — Cheapest Way to Buy a One Piece Deck | OP Compare",
+      "description": "Paste a One Piece Card Game decklist, or send your watchlist, and get the cheapest delivered way to buy it across stores — each store's measured postage included. A Silver tool: the store-by-store plan beside the best one-store and two-store orders, at the minimum condition you set.",
+      "canonical": "https://opcompare.app/tools/best-basket",
+      "selfCanonical": true,
+      "noindex": false,
+      "braveDrops": false,
+      "h1": 1,
+      "h1Text": "Best Basket Optimiser",
+      "kb": 208,
+      "mainStartsAtKb": 32,
+      "textChars": 6252,
+      "priceInHtml": false,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "Organization",
+        "Country",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint",
+        "BreadcrumbList",
+        "ListItem",
+        "WebApplication",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 6,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "OP Compare",
+        "orgName": "OP Compare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://opcompare.app/tools/selling-fees",
+      "final": "https://opcompare.app/tools/selling-fees",
+      "title": "One Piece Selling Fee Calculator — Net Proceeds | OP Compare",
+      "description": "Calculate your real net payout after TCGplayer or eBay fees on a One Piece Card Game card sale — commission, payment processing and shipping, all stacked correctly.",
+      "canonical": "https://opcompare.app/tools/selling-fees",
+      "selfCanonical": true,
+      "noindex": false,
+      "braveDrops": false,
+      "h1": 1,
+      "h1Text": "One Piece Selling Fee Calculator",
+      "kb": 199,
+      "mainStartsAtKb": 32,
+      "textChars": 4280,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "Organization",
+        "Country",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint",
+        "WebApplication",
+        "Offer",
+        "FAQPage",
+        "Question",
+        "Answer",
         "BreadcrumbList",
         "ListItem"
       ],
@@ -1624,7 +1663,7 @@
       },
       "geo": {
         "qHeads": 0,
-        "faq": false,
+        "faq": true,
         "freshLd": false,
         "metaDesc": true,
         "siteName": "OP Compare",
@@ -1655,21 +1694,21 @@
     ],
     "sameAs": true
   },
-  "score": 74,
+  "score": 68,
   "notes": [
     "robots blocks sampled pages for meta-externalagent (3)",
-    "11 of 24 pages carry no Product/ItemList/Article/FAQ schema",
-    "6 pages show an answer date older than 3 days"
+    "7 of 24 pages carry no Product/ItemList/Article/FAQ schema",
+    "schema problems: Product without image",
+    "7 pages show an answer date older than 3 days"
   ],
-  "geoScore": 65,
+  "geoScore": 80,
   "geoNotes": [
-    "13 of 24 pages have no question heading or FAQ to quote",
     "2 of 6 product pages carry no fresh date (schema dateModified/priceValidUntil or a visible date within 3 days)",
     "6 of 6 product answer lines don't name the store (\"$X at Store\")"
   ],
   "agentLinks": {
-    "total": 247,
-    "tagged": 247,
+    "total": 239,
+    "tagged": 239,
     "pct": 100
   }
 }
