@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "rift",
- "generatedAt": "2026-12-31T16:44:12.937Z",
+ "generatedAt": "2027-01-01T01:34:59.464Z",
  "links": {
   "US": {
    "deals": "https://riftcompare.com/black-friday",
@@ -152,6 +152,20 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "CA",
+   "title": "Riftbound Radiance Showdown Decks",
+   "url": "https://riftcompare.com/sealed?q=Riftbound%20Radiance%20Showdown%20Decks",
+   "cents": 2000,
+   "currency": "CAD",
+   "store": "Infinity Cards & Collectibles",
+   "image": "https://cdn.shopify.com/s/files/1/0451/6161/1427/files/RadianceShowdownDeck_1905x_2956ede1-78cd-40b3-bdab-c514d485f591.webp?v=1791062846",
+   "refCents": 3995,
+   "refLabel": "median store price",
+   "savingPct": 50
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "CA",
    "title": "Riftbound Spirit Forged Champion Deck (Fiora)",
    "url": "https://riftcompare.com/sealed?q=Riftbound%20Spirit%20Forged%20Champion%20Deck%20(Fiora)",
    "cents": 2294,
@@ -161,20 +175,6 @@
    "refCents": 4199,
    "refLabel": "median store price",
    "savingPct": 45
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "CA",
-   "title": "Riftbound Vendetta Bundle",
-   "url": "https://riftcompare.com/sealed?q=Riftbound%20Vendetta%20Bundle",
-   "cents": 3245,
-   "currency": "CAD",
-   "store": "L'Atelier TCG",
-   "image": "https://ateliertcg.com/img/13729-df649f3d/l.webp",
-   "refCents": 5500,
-   "refLabel": "median store price",
-   "savingPct": 41
   },
   {
    "kind": "deal",
@@ -194,13 +194,13 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "CA",
-   "title": "Riftbound Radiance Showdown Decks",
-   "url": "https://riftcompare.com/sealed?q=Riftbound%20Radiance%20Showdown%20Decks",
-   "cents": 2495,
+   "title": "Riftbound Vendetta Bundle",
+   "url": "https://riftcompare.com/sealed?q=Riftbound%20Vendetta%20Bundle",
+   "cents": 3392,
    "currency": "CAD",
-   "store": "401 Games",
-   "image": "https://cdn.shopify.com/s/files/1/1704/1809/files/RadianceShowdownDeck.png?v=1780582965",
-   "refCents": 3995,
+   "store": "L'Atelier TCG",
+   "image": "https://ateliertcg.com/img/13729-df649f3d/l.webp",
+   "refCents": 5499,
    "refLabel": "median store price",
    "savingPct": 38
   },
@@ -238,10 +238,10 @@
    "region": "EU",
    "title": "Riftbound Legacy Booster Box",
    "url": "https://riftcompare.com/legacy-preorders",
-   "cents": 11900,
+   "cents": 11404,
    "currency": "EUR",
-   "store": "SpellNexus",
-   "image": "https://cdn.shopify.com/s/files/1/1048/0061/6789/files/RiftboundLegacyBoosterBoxEnglish.png?v=1795695929",
+   "store": "PokePower",
+   "image": "https://cdn.shopify.com/s/files/1/0808/2043/7321/files/rb-06bd02-en-product-01.jpg?v=1798362716",
    "releaseDate": "2027-01-29"
   },
   {
@@ -536,7 +536,7 @@
    "currency": "USD",
    "store": "Trove of Collectibles",
    "image": "https://cdn.shopify.com/s/files/1/0620/9771/9502/files/uvsrb01bd01en.jpg?v=1761695239",
-   "refCents": 897,
+   "refCents": 895,
    "refLabel": "median store price",
    "savingPct": 44
   },
@@ -551,20 +551,6 @@
    "store": "Gator's Card Den",
    "image": "https://cdn.shopify.com/s/files/1/0714/4774/0450/files/SpiritforgedFioraDeck.png?v=1770924232",
    "refCents": 3249,
-   "refLabel": "median store price",
-   "savingPct": 38
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "US",
-   "title": "Riftbound Unleashed Champion Deck (Vex)",
-   "url": "https://riftcompare.com/sealed?q=Riftbound%20Unleashed%20Champion%20Deck%20(Vex)",
-   "cents": 1999,
-   "currency": "USD",
-   "store": "JWW Sports Cards & Gaming",
-   "image": "https://cdn.shopify.com/s/files/1/0711/3811/5887/files/678155_in_1000x1000_dbeb2b99-ae06-4969-91cc-0f14f9915107.jpg?v=1776089236",
-   "refCents": 3250,
    "refLabel": "median store price",
    "savingPct": 38
   },
@@ -595,6 +581,20 @@
    "refCents": 7498,
    "refLabel": "median store price",
    "savingPct": 33
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "US",
+   "title": "Riftbound Spirit Forged Booster Pack",
+   "url": "https://riftcompare.com/sealed?q=Riftbound%20Spirit%20Forged%20Booster%20Pack",
+   "cents": 600,
+   "currency": "USD",
+   "store": "LingSter Games",
+   "image": "https://cdn.shopify.com/s/files/1/0600/0990/6315/files/riftboundspiritforgedboosterpack.webp?v=1791495265",
+   "refCents": 849,
+   "refLabel": "median store price",
+   "savingPct": 29
   }
  ]
 }
