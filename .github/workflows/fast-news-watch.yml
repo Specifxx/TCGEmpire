@@ -1,0 +1,99 @@
+name: Fast news watch
+
+# Riot's ban posts and its official Legacy reveals, on the site within about 20 minutes and with nobody involved (1 Jan 2027,
+# docs/fast-news.md). Reads Riot's public news list and card gallery, writes src/lib/fast-news/data, commits it to main when it
+# changed (never a [deploy] subject: nothing builds), then clears the pages that read those files from main and tells IndexNow.
+#
+# It warns and never fails for news it cannot read: the ops check "Fast news from Riot" says so.
+on:
+  schedule:
+    - cron: "4,19,34,49 * * * *"
+  workflow_dispatch:
+    inputs:
+      replay:
+        description: "Dry run over every ban post in Riot's list (writes nothing)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fast-news-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SITE_URL: "https://riftcompare.com"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: |
+            /src/lib/
+            /scripts/fast-news-watch.ts
+            /data/public/cards.json
+            /tsconfig.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Read Riot's news and gallery
+        id: read
+        env:
+          REPLAY: ${{ inputs.replay && '1' || '' }}
+        run: npx --yes tsx@4 scripts/fast-news-watch.ts
+      - name: Commit what is new
+        id: commit
+        run: |
+          if [ -z "$(git status --porcelain src/lib/fast-news/data)" ]; then echo "Nothing new."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add src/lib/fast-news/data
+          git commit -qm "data: news from Riot (bans or official reveals)"
+          for i in 1 2 3 4 5; do
+            if git push -q origin HEAD:main; then echo "pushed=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+            git pull -q --rebase origin main; sleep $((i * 3))
+          done
+          echo "::warning::Could not push; the next run tries again."
+      - name: Wait until GitHub's raw files carry the new commit
+        # raw.githubusercontent.com keeps a file for five minutes; purging sooner would cache the old one for a day.
+        if: steps.commit.outputs.pushed == 'true'
+        run: sleep 330
+      - name: Refresh the pages and tell the search engines
+        if: steps.commit.outputs.pushed == 'true'
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          BANS: ${{ steps.read.outputs.bans }}
+          REVEALS: ${{ steps.read.outputs.reveals }}
+          SLUG: ${{ steps.read.outputs.slug }}
+        run: |
+          if [ -z "$CRON_SECRET" ]; then echo "::warning::No CRON_SECRET secret: the news waits for the next release."; exit 0; fi
+          purge() {
+            code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 60 -X POST "$SITE_URL/api/revalidate?$1" -H "Authorization: Bearer $CRON_SECRET" || true)
+            echo "revalidate $1 -> HTTP ${code:-000}"
+            [ "$code" = "200" ] || echo "::warning::Purge answered ${code:-000}; the news waits for the next release."
+          }
+          urls=()
+          if [ "$BANS" = "true" ]; then
+            purge "scope=fast-news&slug=$SLUG"
+            urls+=("$SITE_URL/blog/$SLUG" "$SITE_URL/guides/riftbound-banlist-explained")
+          fi
+          if [ "$REVEALS" = "true" ]; then
+            purge "scope=legacy-reveals"
+            urls+=("$SITE_URL/sets/legacy/gallery" "$SITE_URL/blog/riftbound-legacy-spoilers-set-6")
+          fi
+          [ ${#urls[@]} -gt 0 ] || exit 0
+          sleep 10
+          for u in "${urls[@]}"; do
+            code=$(curl -sL -o /dev/null -w "%{http_code}" --max-time 60 -A "RiftCompareOpsMonitor/1.0" "$u" || true)
+            echo "$u -> HTTP ${code:-000}"
+            [ "$code" = "200" ] || echo "::warning::$u answered ${code:-000}."
+          done
+          key=43ac93dd97a44d4894bedf52d621c57c
+          body=$(jq -n --arg k "$key" --arg l "$SITE_URL/indexnow.txt" '{host: "riftcompare.com", key: $k, keyLocation: $l, urlList: $ARGS.positional}' --args "${urls[@]}")
+          code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 30 -H "Content-Type: application/json" -d "$body" https://api.indexnow.org/indexnow || true)
+          echo "IndexNow -> HTTP ${code:-000}"

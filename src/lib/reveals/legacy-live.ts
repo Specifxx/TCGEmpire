@@ -11,6 +11,9 @@
 // fails throws, so it is never cached, and the page draws the release's own log. Never `cache: "no-store"`: a static page that
 // reads such a fetch answers 500 the first time it regenerates (the five sites' 500s to Google, 22 Dec 2026).
 import { unstable_cache } from "next/cache";
+import rawGallery from "@/lib/fast-news/data/legacy-gallery.json";
+import { galleryEntry, galleryRow, parseGallery, type GalleryCard } from "@/lib/fast-news/gallery";
+import { cardArtThumb, riotArtJpg, webArt } from "@/lib/card-image-url";
 import type { RevealTile } from "@/lib/radiance-reveals";
 import { CONTENT_TAG } from "@/lib/revalidate-content";
 import { LEGACY_REVEALS, REVEAL_KIND_LABEL, revealKey, type RevealEntry } from "@/lib/reveals/legacy";
@@ -22,6 +25,8 @@ export const LEGACY_REVEALS_TAG = "legacy-reveals";
 const MAIN = "https://raw.githubusercontent.com/Specifxx/TCGEmpire/main";
 const LOG_PATH = "src/lib/reveals/legacy-reveals.json";
 const ROWS_PATH = "prisma/manual-cards.json";
+// Riot's own gallery, read every 15 minutes by scripts/fast-news-watch.ts (2027-01-01, docs/fast-news.md).
+const GALLERY_PATH = "src/lib/fast-news/data/legacy-gallery.json";
 const DAY = 86_400;
 
 async function readMain(path: string): Promise<unknown> {
@@ -75,11 +80,26 @@ const options = { revalidate: DAY, tags: [LEGACY_REVEALS_TAG, CONTENT_TAG] };
 const liveLog = unstable_cache(async () => parseRevealLog(await readMain(LOG_PATH)), ["legacy-reveal-log-v1"], options);
 const liveRows = unstable_cache(async () => parseCapturedRows(await readMain(ROWS_PATH)), ["legacy-reveal-rows-v1"], options);
 
+const liveGallery = unstable_cache(async () => parseGallery(await readMain(GALLERY_PATH)), ["legacy-riot-gallery-v1"], options);
+
+const BUNDLED_GALLERY = parseGallery(rawGallery);
+
+async function riotGallery(): Promise<GalleryCard[]> {
+  const live = await liveGallery().catch(() => null);
+  return live && live.length >= BUNDLED_GALLERY.length ? live : BUNDLED_GALLERY;
+}
+
+/** The log, then each card of Riot's gallery the log does not have: a card we captured first keeps its own entry and picture. */
+export function withRiotGallery(log: RevealEntry[], gallery: GalleryCard[]): RevealEntry[] {
+  const have = new Set(log.map((e) => revealKey(e.setCode, e.collectorNumber)));
+  return [...log, ...gallery.map((c) => galleryEntry(c, LEGACY_SET_CODE)).filter((e) => !have.has(revealKey(e.setCode, e.collectorNumber)))];
+}
+
 /** The newest reveal log there is: main's, or this release's own copy when main's cannot be read or is older. */
 export async function getLegacyRevealLog(): Promise<RevealEntry[]> {
   if (!isBeforeLegacyRelease()) return LEGACY_REVEALS;
-  const live = await liveLog().catch(() => null);
-  return live && live.length >= LEGACY_REVEALS.length ? live : LEGACY_REVEALS;
+  const [live, gallery] = await Promise.all([liveLog().catch(() => null), riotGallery()]);
+  return withRiotGallery(live && live.length >= LEGACY_REVEALS.length ? live : LEGACY_REVEALS, gallery);
 }
 
 /** Every revealed Legacy card for a page, `tiles` being the release's card rows (getLegacyRevealTiles). */
@@ -87,7 +107,8 @@ export async function loadLegacyRevealItems(tiles: RevealTile[]): Promise<Reveal
   const log = await getLegacyRevealLog();
   const have = new Set(tiles.map((t) => revealKey(t.setCode, t.collectorNumber)));
   const rows = log.some((e) => !have.has(revealKey(e.setCode, e.collectorNumber))) ? await liveRows().catch(() => []) : [];
-  return buildRevealItems(tiles, log, rows);
+  const riot = (await riotGallery()).map((c) => galleryRow(c, LEGACY_SET_CODE));
+  return buildRevealItems(tiles, log, [...rows, ...riot]);
 }
 
 const BUNDLED = new Set(LEGACY_REVEALS.map((e) => e.externalId));
@@ -98,10 +119,11 @@ export const inThisRelease = (e: RevealEntry): boolean => BUNDLED.has(e.external
 /**
  * The picture of a revealed card: ours at 600 px, the 300 px copy beside it (scripts/fetch-reveal-images.py writes both), or
  * the 1200 px one the gallery opens full screen (scripts/sharpen-reveal-images.py).
+ * A card from Riot's gallery is Riot's own picture, resized; "full" is a JPEG, which the share pictures and the feed need.
  * A card newer than this release has its files on main only, so it is drawn from there until the next release hosts it.
  */
 export function revealImageSrc(e: RevealEntry, size: "full" | "thumb" | "hd" = "full"): string {
-  if (!e.image.startsWith("/legacy-spoilers/")) return e.image;
+  if (!e.image.startsWith("/legacy-spoilers/")) return size === "thumb" ? cardArtThumb(e.image) : size === "hd" ? webArt(e.image) : riotArtJpg(e.image);
   const path = size === "full" ? e.image : e.image.replace(/^\/legacy-spoilers\/(.+)\.jpg$/, `/legacy-spoilers/${size}/$1.webp`);
   return inThisRelease(e) ? path : `${MAIN}/public${path}`;
 }

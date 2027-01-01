@@ -10,10 +10,16 @@
 // Sources: Riot's ban announcements of 31 March, 17 July (effective 24 July),
 // 15 September (effective 18 September) and 13 November (effective 23
 // November) 2026. A row whose date is still ahead reads "from", not "since"
-// (banIsUpcoming): the November wave was announced ten days before it applied. When Riot bans a card, add a
-// row here AND bump BANLIST_UPDATED to the announcement date.
+// (banIsUpcoming): the November wave was announced ten days before it applied.
+//
+// Since 2027-01-01 a new wave adds itself: scripts/fast-news-watch.ts reads Riot's announcement into fast-news/data/bans.json and
+// BANNED_CARDS is both lists together (docs/fast-news.md). Pages that must show it within minutes read getLiveBans()
+// (fast-news/live.ts); the rest have it from the next release. Write a wave here by hand only when the watcher could not read it, and
+// bump HAND_UPDATED to the announcement's date: the watcher leaves everything up to that day alone.
+import rawWaves from "./fast-news/data/bans.json";
+import { lastUpdated, parseWaves, withWaveCards } from "./fast-news/waves";
 
-export const BANLIST_UPDATED = "2026-11-13";
+export const HAND_UPDATED = "2026-11-13";
 export const BANLIST_SLUG = "riftbound-banlist-explained";
 
 export type BanFormat = "Standard" | "2v2";
@@ -32,7 +38,7 @@ const BOTH: BanFormat[] = ["Standard", "2v2"];
 // Newest first, matching the guide's own section order. The 2v2 list started
 // (July 2026) as the whole Standard list plus Master Yi, so every Standard ban
 // is also a 2v2 ban.
-export const BANNED_CARDS: BannedCard[] = [
+export const HAND_BANNED_CARDS: BannedCard[] = [
   { name: "Riven, Broken Blade", slug: "riven-broken-blade-rad-043-167", formats: BOTH, effective: "2026-11-23" },
   { name: "Zhonya's Hourglass", slug: "zhonya-s-hourglass-ogn-077-298", formats: BOTH, effective: "2026-11-23" },
   { name: "Stellacorn Herder", slug: "stellacorn-herder-sfd-048-221", formats: BOTH, effective: "2026-11-23" },
@@ -57,6 +63,11 @@ export const BANNED_CARDS: BannedCard[] = [
   { name: "The Dreaming Tree", slug: "the-dreaming-tree-ogn-292-298", formats: BOTH, effective: "2026-03-31" },
   { name: "Obelisk of Power", slug: "obelisk-of-power-ogn-284-298", formats: BOTH, effective: "2026-03-31" },
 ];
+
+/** The waves this release was built with. */
+export const BUNDLED_WAVES = parseWaves(rawWaves);
+export const BANNED_CARDS: BannedCard[] = withWaveCards(HAND_BANNED_CARDS, BUNDLED_WAVES);
+export const BANLIST_UPDATED = lastUpdated(HAND_UPDATED, BUNDLED_WAVES);
 
 /** "15 Sep 2026" */
 export function banDate(iso: string): string {

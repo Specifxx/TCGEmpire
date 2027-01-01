@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { prisma } from "@/lib/db";
-import { BANNED_CARDS, BANLIST_UPDATED, banDate, banIsUpcoming } from "@/lib/banlist";
+import { banDate, banIsUpcoming } from "@/lib/banlist";
+import { getLiveBans } from "@/lib/fast-news/live";
 import { cardArtThumb, cardImageSrc, cardImageSrcSet } from "@/lib/card-image-url";
 import { formatMoney } from "@/lib/format";
 import { COUNTRIES, DEFAULT_COUNTRY, priceField } from "@/lib/country";
@@ -8,7 +9,7 @@ import { currentSlug, withSlugAliases } from "@/lib/card-slug-renames";
 
 // Every currently banned Riftbound card as a compact table — the FIRST thing
 // under the ban-list guide's H1. DECISIONS.md, "Search snippets: answers in the
-// title, from data", 2026-09-24. Rows are lib/banlist.ts's; thumbnails and
+// title, from data", 2026-09-24. Rows are lib/banlist.ts's plus any wave read since (fast-news/live.ts); thumbnails and
 // prices are the live card rows.
 //
 // COST: one findMany over 13 slugs (unique index), five columns, on a page
@@ -16,12 +17,13 @@ import { currentSlug, withSlugAliases } from "@/lib/card-slug-renames";
 // because this page has no per-visitor market on the server. Fails open: a
 // database error still renders every ban, without thumbnails or prices.
 export async function BanListTable() {
+  const { cards, updated } = await getLiveBans();
   const field = priceField(DEFAULT_COUNTRY);
   const { currency } = COUNTRIES[DEFAULT_COUNTRY];
   type Row = { slug: string | null; imageUrl: string | null; imageThumbUrl: string | null } & Record<string, unknown>;
   const rows = (await prisma.card
     .findMany({
-      where: { slug: { in: withSlugAliases(BANNED_CARDS.map((b) => b.slug)) } },
+      where: { slug: { in: withSlugAliases(cards.map((b) => b.slug)) } },
       select: { slug: true, imageUrl: true, imageThumbUrl: true, [field]: true },
     })
     .catch(() => [])) as unknown as Row[];
@@ -45,7 +47,7 @@ export async function BanListTable() {
             </tr>
           </thead>
           <tbody className="divide-y divide-ink-800">
-            {BANNED_CARDS.map((b) => {
+            {cards.map((b) => {
               const r = bySlug.get(currentSlug(b.slug));
               const img = r ? cardImageSrc(r) : null;
               const price = r ? (r[field] as number | null) : null;
@@ -78,9 +80,9 @@ export async function BanListTable() {
         </table>
       </div>
       <p className="border-t border-ink-800 px-3 py-2 text-xs text-slate-400" data-banlist-updated>
-        Updated {banDate(BANLIST_UPDATED)} · {BANNED_CARDS.length} cards banned (
-        {BANNED_CARDS.filter((b) => b.formats.includes("Standard")).length} in Standard,{" "}
-        {BANNED_CARDS.filter((b) => b.formats.includes("2v2")).length} in 2v2)
+        Updated {banDate(updated)} · {cards.length} cards banned (
+        {cards.filter((b) => b.formats.includes("Standard")).length} in Standard,{" "}
+        {cards.filter((b) => b.formats.includes("2v2")).length} in 2v2)
       </p>
     </section>
   );

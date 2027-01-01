@@ -1,0 +1,4 @@
+{
+  "_note": "Written by scripts/fast-news-watch.ts (docs/fast-news.md). One entry per Riot ban announcement newer than the hand-written list in src/lib/banlist.ts.",
+  "waves": []
+}
