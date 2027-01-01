@@ -5,7 +5,9 @@ import { useEffect, useMemo, useState } from "react";
 import { formatMoney } from "@/lib/format";
 import { gbpCentsToEur } from "@/lib/fx";
 import { trackEvent } from "@/lib/analytics";
+import type { SetBoxRows } from "@/lib/radiance-cta";
 import { poolsOf, RIFT_ODDS_SOURCE, riftSource, type PoolCardOut } from "@/lib/rip-source";
+import { BoxRows } from "@/components/BoxRows";
 import { useCountry } from "@/components/CountryProvider";
 import { Rip } from "@/components/rip/Rip";
 import { cardUrl, GameShell } from "./shared";
@@ -31,6 +33,8 @@ interface Loaded {
   cards: PoolCardOut[];
   /** Lowest open booster box price per market, in that market's currency. */
   box: Record<string, number>;
+  /** The box's first price rows per market, drawn under the opener. */
+  boxRows?: SetBoxRows;
 }
 
 export function PackSim({ sets }: { sets: PackSimSet[] }) {
@@ -90,6 +94,10 @@ export function PackSim({ sets }: { sets: PackSimSet[] }) {
   const sealedHref = outOn && set.preordersHref ? set.preordersHref : `/sealed?set=${encodeURIComponent(set.code)}`;
   const priced = data ? data.cards.filter((c) => c.usd > 0).length : 0;
 
+  const early = outOn ? `${set.name} is out ${outOn}.${data ? ` ${priced} of its ${data.cards.length} cards have a price so far, and early prices fall fast.` : ""}` : null;
+  const boxRows = data?.boxRows?.[country];
+  const onSealed = () => trackEvent("pack_sim_sealed_compare", { set_id: set.code });
+
   return (
     <GameShell
       emoji="🎁"
@@ -134,21 +142,34 @@ export function PackSim({ sets }: { sets: PackSimSet[] }) {
         </div>
       )}
 
-      <div className="card-surface mt-4 flex flex-wrap items-center justify-between gap-3 p-4">
-        <p className="min-w-0 flex-1 basis-60 text-sm text-slate-300">
-          {outOn
-            ? `${set.name} is out ${outOn}.${data ? ` ${priced} of its ${data.cards.length} cards have a price so far, and early prices fall fast.` : ""}`
-            : `Want to open a real one? Compare every store's ${set.name} box and pack prices.`}
-        </p>
-        <Link
-          href={sealedHref}
-          prefetch={false}
-          onClick={() => trackEvent("pack_sim_sealed_compare", { set_id: set.code })}
-          className="btn-primary min-h-11 text-sm"
-        >
-          {outOn ? "Compare pre-order prices" : "Compare sealed prices"}
-        </Link>
-      </div>
+      {boxRows ? (
+        <div className="mx-auto mt-4 max-w-2xl">
+          {early && <p className="mb-2 text-sm text-slate-300">{early}</p>}
+          <BoxRows
+            box={boxRows}
+            setName={set.name}
+            outOn={outOn}
+            surface="pack_sim_box_rows"
+            pageType="pack_sim"
+            moreHref={sealedHref}
+            onMore={onSealed}
+          />
+        </div>
+      ) : (
+        <div className="card-surface mt-4 flex flex-wrap items-center justify-between gap-3 p-4">
+          <p className="min-w-0 flex-1 basis-60 text-sm text-slate-300">
+            {early ?? `Want to open a real one? Compare every store's ${set.name} box and pack prices.`}
+          </p>
+          <Link
+            href={sealedHref}
+            prefetch={false}
+            onClick={onSealed}
+            className="btn-primary min-h-11 text-sm"
+          >
+            {outOn ? "Compare pre-order prices" : "Compare sealed prices"}
+          </Link>
+        </div>
+      )}
       <p className="mt-3 text-center text-xs leading-relaxed text-slate-500">
         Dealt to Riot&apos;s published pack structure and rates; the tables below cite the source.
         {!hasRunes && ` These packs are a card short: ${set.name}'s basic runes aren't in our list yet.`}{" "}

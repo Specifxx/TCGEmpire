@@ -31465,3 +31465,17 @@ at the foot of the screen shows the product they just opened (quick view closed,
 - An eBay price is a held listing's own; without one the button is a search and says so. No price from either shop, no bar.
 - It is a judgement, not a tested result. Event `looked` {k: shown|click|open|close, v: "<site>:l1-<shop or bar>:<phone|desk>"}; buy clicks
   carry surface `last_looked`, sub-ids `looked_<market>` (eBay) and `tcg_looked`. Read about a week after release; if it earns no more than the panel did, take it off.
+
+## 2027-01-01: Booster box rows on the Legacy gallery and the pack opener (owner)
+
+Owner: "our Google clicks have gone up, but our buy clicks have not ... we need to focus on getting the buy clicks up". On RiftCompare over half of
+late December's Google visitors landed on Legacy information pages, and very few of them pressed a shop link; the card gallery and the pack
+opener had no price row at all, only a link to another page far down.
+
+- `components/BoxRows.tsx` is the block the Legacy articles got on 31 December, on its own: eBay, TCGplayer, three stores by price, the rest one
+  link away. No row is called the cheapest.
+- **Legacy gallery:** after the sixth card, so the pictures still lead, and a link to it under the title. It goes while a filter is on, and on release
+  day. `LaunchGallery` has an optional `inset` for it; the sister sites' copies do not use one yet.
+- **Pack opener:** right under the box, for the set being opened. The rows come with `/api/games/pack-pool`, so a visit is still one read. A
+  market with no open box keeps the plain link.
+- Surfaces `gallery_box_rows` and `pack_sim_box_rows`; read on 14 January beside `legacy_guide_rows`. `tests/legacy-box-line.test.ts`.

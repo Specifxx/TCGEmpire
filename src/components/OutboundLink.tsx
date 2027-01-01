@@ -220,7 +220,9 @@ export function OutboundLink({
     | "ebay_graded"
     | "preorder_cta_ebay"
     | "preorder_cta_box" // the Legacy banner's cheapest open box (components/LegacyPreorderCtaView.tsx, 2026-12-22)
-    | "legacy_guide_rows" // the booster box's price rows at the top of Legacy's articles (same file, 2026-12-31)
+    | "legacy_guide_rows" // the booster box's price rows at the top of Legacy's articles (components/BoxRows.tsx, 2026-12-31)
+    | "gallery_box_rows" // the same rows inside the Legacy card gallery (2027-01-01)
+    | "pack_sim_box_rows" // the same rows under the pack opener, for the set being opened (2027-01-01)
     | "cheapest_ebay"
     | "search_box"
     | "card_top_buy"

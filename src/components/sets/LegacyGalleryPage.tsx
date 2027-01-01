@@ -2,6 +2,7 @@ import { CopyCredit } from "@/components/CopyCredit";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { LaunchGallery } from "@/components/launch-gallery/LaunchGallery";
+import { LegacyPreorderCta } from "@/components/LegacyPreorderCta";
 import { RelatedGuides } from "@/components/RelatedGuides";
 import { DOMAINS } from "@/lib/constants";
 import { guidesForSet } from "@/lib/content/related-guides";
@@ -9,12 +10,12 @@ import { faqPage } from "@/lib/jsonld";
 import { revealDayLabel } from "@/lib/reveals/legacy";
 import { LEGACY_GALLERY_PATH, LEGACY_LEGENDS_GUIDE, legacyGalleryDescription, type LegacyGallery } from "@/lib/reveals/legacy-gallery";
 import { LEGACY_SIGNATURES_SLUG, LEGACY_SPOILERS_SLUG } from "@/lib/reveals/legacy-items";
-import { LEGACY_SET_CODE, LEGACY_TOTAL_CARDS, nextLegacyDate } from "@/lib/sets/legacy";
+import { LEGACY_SET_CODE, LEGACY_TOTAL_CARDS, isBeforeLegacyRelease, nextLegacyDate } from "@/lib/sets/legacy";
 import { SITE_URL } from "@/lib/site";
 
 // "Riftbound legacy card gallery" (2026-12-30, owner). The pictures come first and nothing but the title stands above them;
 // everything else a reader may ask is under them. The spoilers post keeps "legacy spoilers" (day by day, with the news), the
-// Legends guide keeps "legends leaked" (what each leak does); this page is for LOOKING at all of it.
+// Legends guide keeps "legends leaked" (what each leak does); this page is for LOOKING at all of it. Six cards in, the booster box's own price rows (2027-01-01): Google's visitors came, looked and had nothing to press.
 
 const SWATCHES = Object.fromEntries(Object.values(DOMAINS).map((d) => [d.label, d.color]));
 
@@ -93,10 +94,23 @@ export function LegacyGalleryPage({ gallery }: { gallery: LegacyGallery }) {
           <strong className="text-white">{cards.length} Legacy cards so far:</strong> {official} shown by Riot
           {leaked ? ` and ${leaked} leaked Legends that Riot has not confirmed` : ""}. {nextLegacyDate()}
         </p>
+        {isBeforeLegacyRelease() && (
+          <p className="text-sm">
+            <a href="#legacy-box-prices" className="tap-link font-semibold text-brand-400 underline-offset-2 hover:underline">
+              Booster box prices ↓
+            </a>
+          </p>
+        )}
       </header>
 
       <section aria-label="Legacy cards">
-        <LaunchGallery cards={cards} colourLabel="Domain" swatches={SWATCHES} altSuffix="Riftbound Legacy card" />
+        <LaunchGallery
+          cards={cards}
+          colourLabel="Domain"
+          swatches={SWATCHES}
+          altSuffix="Riftbound Legacy card"
+          inset={isBeforeLegacyRelease() ? <LegacyPreorderCta placement="top" page={LEGACY_GALLERY_PATH} pageType="gallery" surface="gallery_box_rows" /> : undefined}
+        />
       </section>
 
       <section className="border-y border-ink-700 py-6">
