@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import s from "./launch-gallery.module.css";
 
 // The launch card gallery (2026-12-30, owner: "a card gallery that has pretty much all the leaks that is formatted in a much
@@ -58,6 +58,9 @@ export interface LaunchGalleryProps {
   buy?: (card: LaunchCard, className: string) => ReactNode;
   /** Tiles drawn before "Show all" (all of them stay in the HTML). */
   first?: number;
+  /** One block across the grid after the first few cards (`insetAfter`), while no filter is on: the set's box prices. */
+  inset?: ReactNode;
+  insetAfter?: number;
 }
 
 /** A card shown by name before a clean picture of it exists: its own facts, never made-up art. */
@@ -74,7 +77,7 @@ function Words({ card, dot }: { card: LaunchCard; dot?: string }) {
 
 const collate = (a: LaunchCard, b: LaunchCard) => (a.number ?? "").localeCompare(b.number ?? "", "en", { numeric: true });
 
-export function LaunchGallery({ cards, colourLabel = "Colour", swatches = {}, altSuffix, eager = 4, first = 60, givenLabel = "Newest first", kindLabel = "All types", buy }: LaunchGalleryProps) {
+export function LaunchGallery({ cards, colourLabel = "Colour", swatches = {}, altSuffix, eager = 4, first = 60, givenLabel = "Newest first", kindLabel = "All types", buy, inset, insetAfter = 6 }: LaunchGalleryProps) {
   const [q, setQ] = useState("");
   const [colour, setColour] = useState("");
   const [kind, setKind] = useState("");
@@ -193,7 +196,9 @@ export function LaunchGallery({ cards, colourLabel = "Colour", swatches = {}, al
       {shown.length === 0 && <p className={s.none}>No card here matches that. Try fewer filters.</p>}
       <ul className={s.grid}>
         {shown.map((c, n) => (
-          <li key={c.id} hidden={n >= limit}>
+          <Fragment key={c.id}>
+          {inset && !filtered && n === insetAfter && <li className={s.inset}>{inset}</li>}
+          <li hidden={n >= limit}>
             <a
               className={s.tile}
               href={(!c.ad && c.href) || c.full || c.img || `#${c.id}`}
@@ -225,6 +230,7 @@ export function LaunchGallery({ cards, colourLabel = "Colour", swatches = {}, al
               </span>
             </a>
           </li>
+          </Fragment>
         ))}
       </ul>
       {limit < shown.length && (
