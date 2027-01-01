@@ -71,6 +71,7 @@
 .pl-price { margin-top: 16px; display: flex; align-items: baseline; gap: 5px; }
 .pl-price b { font-size: 1.95rem; line-height: 1; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .pl-price span { color: var(--p-mut); font-size: 0.92rem; }
+.pl-price s { color: var(--p-mut); font-size: 1.05rem; font-variant-numeric: tabular-nums; }
 .pl-billed { margin-top: 7px !important; font-size: 0.84rem; color: var(--p-mut); }
 .pl-save { font-size: 0.84rem; font-weight: 500; color: var(--p-up); }
 .pl-card ul { margin: 14px 0 18px; display: grid; gap: 8px; font-size: 0.92rem; }

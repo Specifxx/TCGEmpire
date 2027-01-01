@@ -90,7 +90,7 @@ test("checkout and welcome: the trial stated as dated terms, not an undated 'can
   const checkout = code("src/lib/checkout-params.ts");
   // Since 2026-10-12 the note may be followed by the adaptive-pricing currency line; since 2026-11-25 a sister site's
   // checkout puts its "billed by Compare Empire" line before it (lib/premium-brand.ts).
-  assert.match(checkout, /\.\.\.\(trial \|\| i\.brand\?\.sister\s*\?\s*\{\s*custom_text: \{\s*submit: \{\s*message: \[[\s\S]{0,120}trial\s*\?\s*trialCheckoutMessage\(trial, afterTrialPrice\(tier, plan, coupon(, affiliateDiscount \? i\.affiliate!\.percentOff : 0)?\)\)/);
+  assert.match(checkout, /\.\.\.\(trial \|\| i\.brand\?\.sister\s*\?\s*\{\s*custom_text: \{\s*submit: \{\s*message: \[[\s\S]{0,120}trial\s*\?\s*trialCheckoutMessage\(trial, afterTrialPrice\(tier, plan, coupon(, affiliateDiscount \? i\.affiliate!\.percentOff : 0(, !!sale)?)?\)\)/);
   assert.match(checkout, /We'll email you a day or two before day \$\{trial\.days\}/);
   assert.match(checkout, /We'll email you a day or two before your \$\{trial\.days\}-day trial ends/, "the free-trial wording, only for a fee of 0");
   const welcome = code("src/app/premium/welcome/page.tsx");

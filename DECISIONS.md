@@ -31569,6 +31569,20 @@ Owner: "I need to rank higher on google".
 - The line names the Legend, never a member's own deck title, and no store. Same address, no new page. Read the places again about
   1 February. `tests/public-decks.test.ts`.
 
+## 2027-01-01: 20% off the first year of Premium until 10 January (owner)
+
+Owner: "lets give a new year discount for premium".
+
+- 20% off the first 12 months of a new Silver or Gold plan, monthly or yearly, after the free trial. Silver US$4.79 a month or US$39.99 a
+  year, Gold US$7.99 or US$63.99, then the normal price. Not Diamond, not passes, not a member's change of plan.
+- It ends at midnight US Pacific after 10 January 2027 and switches itself off (`lib/premium-sale.ts`, the same file on every site). Pages
+  are stored for hours, so the browser reads the clock (`components/plans/sale.tsx`).
+- Why 20%: it brings back last year's yearly price without going under what members who joined before 1 January pay.
+- Stripe takes it off through one coupon, `newyear-2027-20off-12mo` (`lib/sale-coupon.ts`), made on first use. If Stripe cannot give it, the
+  checkout fails with a message: it never opens at full price for someone who was shown the offer. A session holds one discount, so a creator
+  code worth 20% or more wins over it. The trial emails, the welcome page and the account page quote the first year's price, then the normal one.
+- This checkout serves every sister site, so it must be live before a sister shows the offer. `tests/checkout-params.test.ts`.
+
 ## 2027-01-01: Test nv1 reads a "Shop on TCGplayer" pop-up for new visitors on MTG Compare
 
 Owner, on a pop-up with a clear TCGplayer button in place of a click anywhere opening a tab: "Sure, let's just do that."

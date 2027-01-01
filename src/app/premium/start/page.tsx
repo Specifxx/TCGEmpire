@@ -12,6 +12,8 @@ import { isPremium, premiumCheckoutEnabled, premiumPlusEnabled, premiumTrialEnab
 import { parseCheckoutSelection, parseStartSrc, sanitizeBackPath, PREMIUM_START_PATH } from "@/lib/premium-start";
 import { TIER_NAMES, premiumTrialFee, trialDaysPhrase, tierAnnualAmount, tierMonthlyAmount, PREMIUM_PRICE_PERIOD, introOfferEnabled, introPriceLine } from "@/lib/site";
 import { pageAlternates } from "@/lib/seo";
+import { SALE, saleOn } from "@/lib/premium-sale";
+import { afterTrialPrice } from "@/lib/checkout-params";
 import { AppPremiumNotice } from "@/components/AppPremiumNotice";
 
 // SIGN-IN AS A STEP INSIDE CHECKOUT, NOT A GATE IN FRONT OF IT.
@@ -62,8 +64,9 @@ export default async function PremiumStartPage({
   if (isPremium(user) && !(user && (await freeWeekMayCheckout(user)))) redirect("/premium");
 
   const tierName = TIER_NAMES[tier];
-  const fullPriceLine =
-    plan === "annual"
+  const fullPriceLine = tier !== "plus" && saleOn()
+    ? `${afterTrialPrice(tier, plan, null, 0, true)} (${SALE.name})`
+    : plan === "annual"
       ? `${tierAnnualAmount(tier)}/year`
       : `${tierMonthlyAmount(tier)}/${PREMIUM_PRICE_PERIOD}`;
   // The intro offer (lib/site.ts): monthly plans, never-paid accounts. Signed

@@ -3,6 +3,8 @@ import { prisma } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
 import type Stripe from "stripe";
 import { stripe } from "@/lib/stripe";
+import { saleHonoured } from "@/lib/premium-sale";
+import { ensureSaleCoupon } from "@/lib/sale-coupon";
 import { isPremium, premiumCheckoutEnabled, trialOfferedTo, premiumPlusEnabled, PREMIUM_TRIAL_DAYS, PREMIUM_TRIAL_FEE_CENTS, priceIdFor, priceCurrencyOf, ensureIntroCoupon, forgetIntroCoupons, hasEverPaid, type PremiumTier } from "@/lib/premium";
 import { introOfferEnabled } from "@/lib/site";
 import { goldPriceId } from "@/lib/plan-level";
@@ -123,6 +125,8 @@ export async function POST(req: Request) {
   }
 
   try {
+    // The New Year offer (lib/premium-sale.ts): a new Silver or Gold plan. If its coupon cannot be had this fails, never at full price.
+    const sale = !introCoupon && tier !== "plus" && saleHonoured() ? await ensureSaleCoupon(stripe()) : null;
     // The one-time fee line must be in the plan Price's own currency (Stripe
     // refuses mixed currencies in one Checkout), so a paid trial reads it off the
     // Price first. A free trial (fee 0) has no such line and needs no lookup.
@@ -144,6 +148,7 @@ export async function POST(req: Request) {
         currency,
         trial: trialEligible ? { days: PREMIUM_TRIAL_DAYS, feeCents: PREMIUM_TRIAL_FEE_CENTS } : null,
         coupon,
+        sale,
         affiliate: affiliate && dropAffiliateDiscount ? { ...affiliate, discount: null } : affiliate,
         surface,
         back,
