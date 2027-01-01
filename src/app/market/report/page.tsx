@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import type { MarketIndex, IndexConstituent } from "@/lib/market-index";
-import { loadMarketReport, longDay, reportDay, reportLead } from "@/lib/market-report";
+import { loadMarketReport, longDay, reportLead } from "@/lib/market-report";
+import { MOVE_MIN_STORES } from "@/lib/market-moves";
 import { formatMoney } from "@/lib/format";
 import { cardHref } from "@/lib/card-url";
 import { SITE_URL } from "@/lib/site";
@@ -11,14 +11,10 @@ import { CopyCredit } from "@/components/CopyCredit";
 import { getFamilyFeeds } from "@/lib/family";
 import { clusterSisters, familyMoney } from "@/lib/family-network";
 
-// The monthly market report (DECISIONS.md, "Becoming the cited price outside the
-// US", 2026-10-26): every market's RiftCompare Index side by side, in its own
-// currency, on one page a journalist, creator or store can quote. TCGplayer's
-// numbers are US numbers; this is the page for everyone else.
-//
-// No query of its own: it reads getMarketIndex(), which caches each market's
-// index for days and refreshes on a new history version, so a day here costs
-// nothing. Never lower this below 86400 (CLAUDE.md, slow content).
+// The monthly market report (DECISIONS.md, "Becoming the cited price outside the US", 2026-10-26; its figures 2027-01-01): how far
+// single-card prices moved in every market, side by side, on one page a journalist, creator or store can quote. TCGplayer's numbers
+// are US numbers; this is the page for everyone else. Each market's figures are its own independent shops' (lib/market-moves.ts), read
+// from one small file written by the import, so a day here costs nothing. Never lower this below 86400 (CLAUDE.md, slow content).
 export const revalidate = 86400;
 
 const MONTH = (d: Date) => d.toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
@@ -28,7 +24,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const title = `Riftbound Market Report, ${month}: Prices in Every Market`;
   return {
     title: { absolute: `${title} | RiftCompare` },
-    description: `How Riftbound card prices moved this month in the US, Australia, the UK, Europe, Canada and Singapore: the RiftCompare Index, its 30 and 90-day change, and the biggest movers in each market. Free to cite.`,
+    description: `How Riftbound card prices moved this month in the US, Australia, the UK, Europe, Canada and Singapore: the typical 7 and 30-day change at independent shops and the biggest movers in each market. Free to cite.`,
     alternates: pageAlternates("/market/report"),
     openGraph: siteOpenGraph({ title, url: "/market/report" }),
   };
@@ -43,17 +39,10 @@ function tone(n: number | null): string {
   return n > 0 ? "text-up" : "text-down";
 }
 
-function movers(idx: MarketIndex, dir: 1 | -1, n = 3): IndexConstituent[] {
-  return idx.constituents
-    .filter((c) => c.d7pct != null && c.priceCents > 0 && Math.sign(c.d7pct) === dir)
-    .sort((a, b) => dir * ((b.d7pct ?? 0) - (a.d7pct ?? 0)))
-    .slice(0, n);
-}
-
 export default async function MarketReportPage() {
   const family = await getFamilyFeeds("1d");
-  const markets = await loadMarketReport();
-  const day = reportDay(markets);
+  const report = loadMarketReport();
+  const { markets, day } = report ?? { markets: [], day: null };
   const month = MONTH(day ?? new Date());
   const url = `${SITE_URL}/market/report`;
   const datasetLd = day && {
@@ -61,15 +50,15 @@ export default async function MarketReportPage() {
     "@type": "Dataset",
     "@id": `${url}#dataset`,
     name: `Riftbound market report, ${month}`,
-    description: `Price index of the most-searched Riftbound single cards in ${markets.length} markets, each in its own currency, with its 7, 30 and 90-day change and how many cards rose or fell.`,
+    description: `How far Riftbound single-card prices moved in ${markets.length} markets over 7 and 30 days, from each market's own independent card shops: the median change, and how many cards rose or fell.`,
     url,
     creator: { "@type": "Organization", name: "RiftCompare", "@id": `${SITE_URL}/#org`, url: SITE_URL },
     license: `${url}#quote`,
     isAccessibleForFree: true,
-    temporalCoverage: `${markets.map((m) => m.idx.startDay).sort()[0]}/${day.toISOString().slice(0, 10)}`,
+    temporalCoverage: `${markets.map((m) => (m.moves.d30 ?? m.moves.d7)!.from).sort()[0]}/${day.toISOString().slice(0, 10)}`,
     dateModified: day.toISOString().slice(0, 10),
     spatialCoverage: markets.map((m) => m.info.label),
-    variableMeasured: ["Index level (base 100)", "7-day change", "30-day change", "90-day change"],
+    variableMeasured: ["Median 7-day price change", "Median 30-day price change", "Cards compared", "Cards up", "Cards down"],
     distribution: { "@type": "DataDownload", encodingFormat: "text/csv", contentUrl: `${url}.csv` },
   };
 
@@ -83,20 +72,19 @@ export default async function MarketReportPage() {
         ]}
       />
       <h1 className="font-display text-3xl font-extrabold text-white">Riftbound market report, {month}</h1>
-      {day && (
+      {report && (
         <p data-answer className="mt-2 max-w-3xl leading-relaxed text-slate-200">
-          {reportLead(markets, day)}
+          {reportLead(report)}
         </p>
       )}
       <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-400">
-        How Riftbound single-card prices moved in each market we track, in that market&apos;s own currency. Each figure
-        is the <Link href="/market" className="text-brand-400 hover:underline">RiftCompare Index</Link>: a weighted
-        basket of the most-searched cards, priced at the cheapest in-stock offer across every store we compare there.
-        {day && <> Data as of {longDay(day)}.</>}
+        Each country&apos;s figures come from its own shops, in its own currency: the cheapest in-stock price of every single worth
+        about 5 or more that at least {MOVE_MIN_STORES} independent shops had in stock on both days. Typical means the median: half the cards moved
+        more, half less. TCGplayer, eBay and other marketplaces are left out.
       </p>
 
       {markets.length === 0 ? (
-        <p className="card-surface mt-6 p-5 text-sm text-slate-400">The index is being rebuilt. Check back tomorrow.</p>
+        <p className="card-surface mt-6 p-5 text-sm text-slate-400">The report is being rebuilt. Check back tomorrow.</p>
       ) : (
         <>
           <div className="card-surface mt-6 overflow-x-auto">
@@ -104,60 +92,56 @@ export default async function MarketReportPage() {
               <thead>
                 <tr className="border-b border-ink-800 text-left text-xs uppercase tracking-wide text-slate-500">
                   <th scope="col" className="px-4 py-3 font-semibold">Market</th>
-                  <th scope="col" className="px-4 py-3 text-right font-semibold">Index</th>
+                  <th scope="col" className="px-4 py-3 text-right font-semibold">7 days</th>
                   <th scope="col" className="px-4 py-3 text-right font-semibold">30 days</th>
-                  <th scope="col" className="px-4 py-3 text-right font-semibold">90 days</th>
-                  <th scope="col" className="px-4 py-3 text-right font-semibold">Median card</th>
-                  <th scope="col" className="px-4 py-3 text-right font-semibold">Up / down (7d)</th>
+                  <th scope="col" className="px-4 py-3 text-right font-semibold">Up / down (30d)</th>
+                  <th scope="col" className="px-4 py-3 text-right font-semibold">Cards compared</th>
                 </tr>
               </thead>
               <tbody>
-                {markets.map(({ info, idx }) => (
+                {markets.map(({ info, moves: { d7, d30 } }) => (
                   <tr key={info.code} className="border-b border-ink-800 last:border-0">
                     <th scope="row" className="px-4 py-3 text-left font-semibold text-white">
                       <Link href={`/market?market=${info.code}`} className="hover:underline">
                         {info.label}
                       </Link>
                     </th>
-                    <td className="num px-4 py-3 text-right text-white">{idx.latest.toFixed(1)}</td>
-                    <td className={`num px-4 py-3 text-right ${tone(idx.d30)}`}>{pct(idx.d30)}</td>
-                    <td className={`num px-4 py-3 text-right ${tone(idx.d90)}`}>{pct(idx.d90)}</td>
-                    <td className="num px-4 py-3 text-right text-slate-300">{formatMoney(idx.stats.medianPriceCents, idx.currency)}</td>
+                    <td className={`num px-4 py-3 text-right ${tone(d7?.pct ?? null)}`}>{pct(d7?.pct ?? null)}</td>
+                    <td className={`num px-4 py-3 text-right ${tone(d30?.pct ?? null)}`}>{pct(d30?.pct ?? null)}</td>
                     <td className="num px-4 py-3 text-right text-slate-300">
-                      <span className="text-up">{idx.stats.advancing}</span> / <span className="text-down">{idx.stats.declining}</span>
+                      {d30 ? <><span className="text-up">{d30.up}</span> / <span className="text-down">{d30.down}</span></> : "–"}
                     </td>
+                    <td className="num px-4 py-3 text-right text-slate-300">{d30?.cards ?? "–"}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
           <p className="mt-2 text-xs text-slate-500">
-            Each market&apos;s index starts at 100 on its own first day and is quoted in its own currency, so compare the
-            percentage changes across markets, not the index levels.{" "}
+            Up and down count cards that moved 1% or more. A shop opening a cheaper listing counts as a fall, as it does for a buyer.{" "}
             <a href="/market/report.csv" className="text-brand-400 hover:underline">Download this table (CSV)</a>
           </p>
 
           <h2 className="mt-10 text-xl font-extrabold text-white">Biggest movers this week, by market</h2>
           <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
-            {markets.map(({ info, idx }) => {
-              const up = movers(idx, 1);
-              const down = movers(idx, -1);
+            {markets.map(({ info, moves }) => {
+              const rows = [...moves.risers, ...moves.fallers];
               return (
                 <section key={info.code} className="card-surface p-4">
                   <h3 className="font-bold text-white">{info.label}</h3>
                   <ul className="mt-2 space-y-1 text-sm">
-                    {[...up, ...down].map((c) => (
+                    {rows.map((c) => (
                       <li key={c.id} className="flex items-baseline justify-between gap-3">
                         <Link href={cardHref(c)} className="min-w-0 truncate text-slate-300 hover:text-white hover:underline">
-                          {c.name} <span className="text-xs text-slate-500">{c.setCode} {c.collectorNumber}</span>
+                          {c.name} <span className="text-xs text-slate-500">{c.set} {c.num}</span>
                         </Link>
                         <span className="num shrink-0 text-right">
-                          <span className="text-slate-400">{formatMoney(c.priceCents, idx.currency)}</span>{" "}
-                          <span className={tone(c.d7pct)}>{pct(c.d7pct)}</span>
+                          <span className="text-slate-400">{formatMoney(c.now, info.currency)}</span>{" "}
+                          <span className={tone(c.pct)}>{pct(c.pct)}</span>
                         </span>
                       </li>
                     ))}
-                    {up.length + down.length === 0 && <li className="text-slate-500">No moves to report this week.</li>}
+                    {rows.length === 0 && <li className="text-slate-500">No moves to report this week.</li>}
                   </ul>
                 </section>
               );
@@ -206,7 +190,8 @@ export default async function MarketReportPage() {
           Developers and Discord bots can read the same prices from the free{" "}
           <Link href="/api/docs" className="text-brand-400 hover:underline">price API</Link>, and stores and creators can
           show a live price on their own site with an <Link href="/embed" className="text-brand-400 hover:underline">embed</Link>.
-          How the index is built: <Link href="/methodology" className="text-brand-400 hover:underline">methodology</Link>.
+          One number for the whole game is the <Link href="/market" className="text-brand-400 hover:underline">RiftCompare Index</Link>; how we
+          read prices is in the <Link href="/methodology" className="text-brand-400 hover:underline">methodology</Link>.
         </p>
       </section>
     </div>

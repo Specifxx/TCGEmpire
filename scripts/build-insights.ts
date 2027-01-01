@@ -16,6 +16,7 @@ import {
   SIGNAL_KINDS,
   type SignalKind,
 } from "../src/lib/insights";
+import { marketMoves, movesPath } from "../src/lib/market-moves";
 import { INSIGHT_KINDS, LIST_MAX, MIN_CENTS_BY_KIND, insightsPath, callsPath, type InsightsFile, type InsightRow, type MarketInsights } from "../src/lib/insights-file";
 
 const MARKETS = ["US", "AU", "UK", "CA", "EU", "SG"];
@@ -49,7 +50,11 @@ try {
   const info = cardInfo();
   for (const kind of INSIGHT_KINDS) {
     setMinCents(MIN_CENTS_BY_KIND[kind]);
-    const h = toHistory(readStoreSeries(kind === "cards" ? STORE_CARDS_SUBDIR : STORE_SEALED_SUBDIR));
+    const files = readStoreSeries(kind === "cards" ? STORE_CARDS_SUBDIR : STORE_SEALED_SUBDIR);
+    // The market report's figures (/market/report): each market's own shops, from the same day files.
+    const moves = kind === "cards" ? marketMoves(files, info, MARKETS) : null;
+    if (moves) writeJson(movesPath(), moves);
+    const h = toHistory(files);
     if (!h) {
       console.log(`Insights ${kind}: no store history.`);
       continue;

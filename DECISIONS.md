@@ -31515,3 +31515,17 @@ Owner: "I got like an email from Mediavine. Can we reply to them, please? I gues
   header (the owner removed the top banner on 2026-12-21), and no pop-up, sticky or video unit.
 - Nothing shows until Mediavine launches it. Two weeks after launch, compare its earnings with buy clicks per article visit; if the buy clicks lost cost more
   than the ads earn, switch it off. `tests/ads-off.test.ts`.
+
+## 2027-01-01 — The market report's figures are each country's own shops'
+
+Owner: "lets continue to make changes to get more SEO and AEO authority keeping in mind the low value content and spam filters".
+- **What was wrong.** /market/report said each figure was priced "across every store we compare there", and told readers to compare the
+  changes between markets. They came from the RiftCompare Index, whose history is ONE price a day per card, the cheapest in any market, so
+  every market showed almost the same move (-7.7% in five of six on its first live read). A page made to be quoted must be right.
+- **Now** it reads `data/price-history/insights/market-moves.json` (`lib/market-moves.ts`, written by `scripts/build-insights.ts` each
+  import from the store-only day files): the median change over 7 and 30 days of each single worth about 5 or more that two or more
+  independent shops had in stock on both days. No TCGplayer, eBay or other marketplace. Under 40 cards, no figure.
+- 1 January: US -9.0%, AU -10.3%, UK -8.7%, EU -5.3%, CA -7.1%, SG -18.3% over 30 days. The markets do differ.
+- A card is named as a mover only with three or more shops, a price that held three days, and a move of 60% or less.
+- The index level and its 90-day change left this page; /market keeps the index, which already says its level is worldwide. The CSV's columns
+  changed with it. `/llms-full.txt` and `/llm/market` now say so too. `tests/market-report.test.ts`.
