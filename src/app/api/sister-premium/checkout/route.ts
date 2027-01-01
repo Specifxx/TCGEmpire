@@ -3,6 +3,8 @@ import type Stripe from "stripe";
 import { prisma } from "@/lib/db";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
 import { stripe } from "@/lib/stripe";
+import { saleHonoured } from "@/lib/premium-sale";
+import { ensureSaleCoupon } from "@/lib/sale-coupon";
 import { buildCheckoutSessionParams } from "@/lib/checkout-params";
 import { isPremium, premiumCheckoutEnabled, priceCurrencyOf, priceIdFor, trialOfferedTo, PREMIUM_TRIAL_DAYS, PREMIUM_TRIAL_FEE_CENTS } from "@/lib/premium";
 import { freeWeekMayCheckout } from "@/lib/premium-free-week-server";
@@ -67,6 +69,8 @@ export async function POST(req: Request) {
     const trialEligible = await trialOfferedTo(user);
     const currency = trialEligible && PREMIUM_TRIAL_FEE_CENTS > 0 ? await priceCurrencyOf(priceId) : "usd";
     prisma.premiumClick.create({ data: { userId: user.id, source: "checkout", surface: `sister-${site.key}`, tier } }).catch(() => {});
+    // The New Year offer (lib/premium-sale.ts). If its coupon cannot be had this fails, never at full price.
+    const sale = saleHonoured() ? await ensureSaleCoupon(stripe()) : null;
     const params = (adaptivePricing: boolean): Stripe.Checkout.SessionCreateParams =>
       buildCheckoutSessionParams({
         userId: user.id,
@@ -78,6 +82,7 @@ export async function POST(req: Request) {
         currency,
         trial: trialEligible ? { days: PREMIUM_TRIAL_DAYS, feeCents: PREMIUM_TRIAL_FEE_CENTS } : null,
         coupon: null,
+        sale,
         surface: `sister-${site.key}`,
         brand: (() => {
           const b = brandFromSurface(`sister-${site.key}`);

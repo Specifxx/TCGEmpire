@@ -4,6 +4,10 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { buildCheckoutSessionParams, trialCheckoutMessage, afterTrialPrice, type CheckoutParamsInput } from "../src/lib/checkout-params";
 import { tierMonthlyAmount, tierAnnualAmount } from "../src/lib/site";
+import { SALE } from "../src/lib/premium-sale";
+import { ensureSaleCoupon, saleCouponParams } from "../src/lib/sale-coupon";
+import { discountedAmount } from "../src/lib/creator-affiliate-code";
+import { saleAmountOffNext, subscriptionChargeLine } from "../src/lib/premium";
 
 // The $1 first month (2026-09-30, DECISIONS.md, "A $1 first month for both
 // tiers"): the Stripe Checkout Session a first-timer gets is the recurring plan
@@ -163,4 +167,51 @@ test("adaptive pricing: stated only when asked, and the pay-button note says its
   const note = (p: typeof on) => (p.custom_text?.submit ? (p.custom_text.submit as { message: string }).message : "");
   assert.match(note(on), /in US dollars; Stripe shows what you pay in your own currency above\.$/);
   assert.doesNotMatch(note(off), /US dollars/);
+});
+
+// The New Year offer (lib/premium-sale.ts): one discount on a session, and the pay button says the first year's price and the next.
+test("the New Year offer: its coupon is on the session, no second code box, and the text gives both prices", () => {
+  const sale = { ...base, tier: "premium" as const, trial: { days: 7, feeCents: 0 }, sale: SALE.coupon };
+  const p = buildCheckoutSessionParams(sale);
+  assert.deepEqual(p.discounts, [{ coupon: SALE.coupon }]);
+  assert.equal(p.allow_promotion_codes, undefined);
+  assert.equal(p.subscription_data?.metadata?.sale, SALE.coupon);
+  assert.equal(p.metadata?.intro, "0");
+  const first = (a: string) => discountedAmount(a, SALE.pct);
+  assert.ok(msg(p)?.includes(`Then it's ${first(tierMonthlyAmount("premium"))}/month for your first year, then ${tierMonthlyAmount("premium")}/month unless you cancel`));
+  const y = buildCheckoutSessionParams({ ...sale, tier: "gold", plan: "annual" });
+  assert.ok(msg(y)?.includes(`Then it's ${first(tierAnnualAmount("gold"))} for your first year, then ${tierAnnualAmount("gold")}/year unless you cancel`));
+});
+
+test("the New Year offer never stacks: a creator code worth as much wins, a smaller one only credits the creator", () => {
+  const code = (percentOff: number) => ({ code: "SAM", percentOff, discount: { promotion_code: "promo_1" } });
+  const big = buildCheckoutSessionParams({ ...base, sale: SALE.coupon, affiliate: code(20) });
+  assert.deepEqual(big.discounts, [{ promotion_code: "promo_1" }]);
+  assert.equal(big.metadata?.sale, undefined);
+  const small = buildCheckoutSessionParams({ ...base, sale: SALE.coupon, affiliate: code(10) });
+  assert.deepEqual(small.discounts, [{ coupon: SALE.coupon }]);
+  assert.equal(small.metadata?.affiliateCode, "SAM");
+});
+
+test("both checkouts ask for the offer's coupon while it runs, and none when it is over", () => {
+  for (const f of ["src/app/api/premium/checkout/route.ts", "src/app/api/sister-premium/checkout/route.ts"])
+    assert.match(readFileSync(join(process.cwd(), f), "utf8"), /saleHonoured\(\) \? await ensureSaleCoupon\(stripe\(\)\) : null;/);
+});
+
+test("emails and the account page quote the first year's price, and the normal one once the year is over", () => {
+  const sub = (end: number) => ({ discount: { coupon: { id: SALE.coupon }, end }, current_period_end: 1_000 }) as unknown as Parameters<typeof saleAmountOffNext>[0];
+  assert.equal(saleAmountOffNext(sub(2_000), 4999), 1000);
+  assert.equal(saleAmountOffNext(sub(900), 4999), 0);
+  assert.equal(subscriptionChargeLine({ unitAmount: 599, currency: "usd", introAmountOff: 0, saleAmountOff: saleAmountOffNext(sub(2_000), 599), interval: "month" }), "US$4.79/mo (20% off your first year), then US$5.99/mo");
+});
+
+test("a missing coupon is made once, and one that is not the offer stops the checkout", async () => {
+  const made: unknown[] = [];
+  const fake = (found: unknown) => ({ coupons: {
+    retrieve: async () => { if (!found) throw Object.assign(new Error("none"), { code: "resource_missing" }); return found; },
+    create: async (c: unknown) => { made.push(c); return c; },
+  } }) as unknown as Parameters<typeof ensureSaleCoupon>[0];
+  await assert.rejects(ensureSaleCoupon(fake({ percent_off: 50, duration_in_months: 12 })));
+  assert.equal(await ensureSaleCoupon(fake(null)), SALE.coupon);
+  assert.deepEqual(made, [saleCouponParams()]);
 });
