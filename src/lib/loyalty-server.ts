@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/db";
-import { getPremiumSubscriptionDetails, isPremium } from "@/lib/premium";
+import { getPremiumSubscriptionDetails, isPremium, trialOfferedTo } from "@/lib/premium";
+import { freeWeekMayCheckout } from "@/lib/premium-free-week-server";
 import { grantEarnedDays, premiumSourceFor } from "@/lib/premium-pass-server";
 import { stripe, stripeEnabled } from "@/lib/stripe";
 import { checkinDay, checkinRuleOf, giveawayFor, giveawayState, type GiveawaySite } from "@/lib/giveaway";
@@ -47,6 +48,8 @@ export interface MyLoyalty extends LoyaltyState {
   goal: PremiumDayGoal | null;
   /** While Premium that will simply end (an earned day, a pass) is on: when it ends, ISO. */
   premiumUntil: string | null;
+  /** What checkout would give them while a free day is on, or after one this week: the free days, a plain plan, or nothing. */
+  offer: "trial" | "plan" | null;
   rewards: { key: string; title: string; points: number; available: boolean; reason: string | null }[];
   redeemed: { reward: string; points: number; at: string }[];
   invite: {
@@ -87,7 +90,7 @@ export async function myLoyalty(userId: string, now = new Date()): Promise<MyLoy
     prisma.contribution.aggregate({ where: { userId }, _sum: { points: true } }),
     prisma.loyaltyRedemption.aggregate({ where: { userId }, _sum: { points: true } }),
     prisma.loyaltyRedemption.findMany({ where: { userId }, select: { reward: true, points: true, slot: true, createdAt: true }, orderBy: { createdAt: "desc" }, take: 12 }),
-    prisma.user.findUnique({ where: { id: userId }, select: { id: true, emailVerified: true, stripeCustomerId: true, isAdmin: true, premiumUntil: true, premiumTier: true, premiumTierFloor: true } }),
+    prisma.user.findUnique({ where: { id: userId }, select: { id: true, emailVerified: true, stripeCustomerId: true, isAdmin: true, premiumUntil: true, premiumTier: true, premiumTierFloor: true, trialStartedAt: true } }),
     inviteFriends(userId),
     prisma.loyaltyReferral.findUnique({ where: { referredId: userId }, select: { id: true } }),
   ]);
@@ -99,6 +102,10 @@ export async function myLoyalty(userId: string, now = new Date()): Promise<MyLoy
   const active = !!user?.premiumUntil && user.premiumUntil > now;
   const source = user && active ? await premiumSourceFor(user, now.getTime()) : null;
   const onPlan = !!user && !user.isAdmin && isPremium(user) && (source === "lifetime" || (source === "subscription" && !!user.stripeCustomerId));
+  const goal = onPlan ? null : premiumDayGoal(state, today, slots.has(redemptionSlot(REWARDS[0], today)));
+  // Asked only around a free day, so an ordinary check-in costs no extra read. Checkout's own rules decide, never a promise of ours.
+  const mayBuy = !!user && !!goal && !user.isAdmin && (active ? await freeWeekMayCheckout(user).catch(() => false) : !!goal.opens);
+  const offer = !mayBuy ? null : (await trialOfferedTo(user).catch(() => false)) ? "trial" : "plan";
   const rewards = REWARDS.map((r) => {
     const check = !user?.emailVerified
       ? { ok: false as const, error: "Confirm your email address first." }
@@ -107,8 +114,9 @@ export async function myLoyalty(userId: string, now = new Date()): Promise<MyLoy
   });
   return {
     ...state,
-    goal: onPlan ? null : premiumDayGoal(state, today, slots.has(redemptionSlot(REWARDS[0], today))),
+    goal,
     premiumUntil: active && !onPlan ? user!.premiumUntil!.toISOString() : null,
+    offer,
     rewards,
     redeemed: recent.map((r) => ({ reward: r.reward, points: r.points, at: r.createdAt.toISOString() })),
     invite: {

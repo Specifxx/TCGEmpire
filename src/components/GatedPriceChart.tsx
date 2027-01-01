@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState, type ComponentProps } from "react";
 import { useCountry } from "./CountryProvider";
 import { PriceChart } from "./PriceChart";
 import { SaleTail } from "./plans/sale";
-import { firePremiumClickBeacon } from "@/lib/analytics";
+import { TrialStart, useTrialOpen } from "./plans/trial-start";
 import { formatDayUtc } from "@/lib/format";
 import { DEFAULT_RANGE, isFreeRange, rangePoints, rangesFor, type HistoryRange } from "@/lib/history-access";
 import type { PricePoint } from "@/lib/price-history";
@@ -40,6 +40,7 @@ export function GatedPriceChart({
   const me = useMe();
   const { country } = useCountry();
   const member = me.loaded && me.premium;
+  const trial = useTrialOpen();
   const [range, setRange] = useState<HistoryRange>(DEFAULT_RANGE);
   const [asked, setAsked] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -106,13 +107,11 @@ export function GatedPriceChart({
       <span className="min-w-0 flex-1 basis-56">
         <strong className="font-semibold text-white">See the full price history{older != null ? ` since ${formatDayUtc(older)}` : ""}.</strong>{" "}
         <span className="text-slate-400">
-          Part of Premium: 7 days free, then US{PREMIUM_PRICE_AMOUNT} a month or US{PREMIUM_ANNUAL_AMOUNT} a year, cancel any time.<SaleTail />
+          Part of Premium: {trial ? "7 days free, then " : ""}US{PREMIUM_PRICE_AMOUNT} a month or US{PREMIUM_ANNUAL_AMOUNT} a year, cancel any time.<SaleTail />
         </span>
       </span>
-      <span className="flex items-center gap-3">
-        <a href="/premium?from=price_history" className="btn-ghost min-h-10 px-4 font-semibold" onClick={() => firePremiumClickBeacon(SURFACE)}>
-          Get Premium
-        </a>
+      <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
+        <TrialStart surface={SURFACE} href="/premium?from=price_history" className="btn-ghost min-h-10 px-4 font-semibold" />
         <button type="button" className="min-h-10 font-semibold text-slate-400 underline-offset-2 hover:underline" onClick={() => setAsked(false)}>
           Not now
         </button>

@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { touchActivity } from "@/lib/activity";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
 import { prisma } from "@/lib/db";
+import { freeWeekMayCheckout } from "@/lib/premium-free-week-server";
 import { trialOfferedTo } from "@/lib/premium";
 import { PASS_USER_SELECT, passOffersForUser, premiumSourceFor } from "@/lib/premium-pass-server";
 import { maskEmail, premiumCors, premiumSiteForOrigin, premiumStatusFor, sessionNeedsRenewal, signPremiumSession, verifyPremiumSession } from "@/lib/sister-premium";
@@ -44,7 +45,9 @@ export async function POST(req: Request) {
     const passes = passUser ? await passOffersForUser(passUser).catch(() => []) : [];
     const source = passUser && s.premium ? await premiumSourceFor(passUser).catch(() => null) : null;
     // Whether checkout would give this account the free trial, so the sister's plan page says "$0 today" only when it is true.
-    const trialRow = s.premium ? null : await prisma.user.findUnique({ where: { email }, select: { trialStartedAt: true, stripeCustomerId: true } }).catch(() => null);
+    // Someone on an earned day or a pass may subscribe too, so they are told as well (2027-01-02).
+    const mayBuy = !s.premium || (!!passUser && (await freeWeekMayCheckout(passUser).catch(() => false)));
+    const trialRow = !mayBuy ? null : await prisma.user.findUnique({ where: { email }, select: { trialStartedAt: true, stripeCustomerId: true } }).catch(() => null);
     const trial = trialRow ? await trialOfferedTo(trialRow).catch(() => false) : false;
     // A sliding session: a token over a week old comes back renewed for another 60 days (lib/sister-premium.ts PREMIUM_RENEW_AFTER_DAYS).
     // Sisters that do not read `token` yet simply keep the old one.
