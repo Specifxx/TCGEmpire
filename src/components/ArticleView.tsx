@@ -31,6 +31,7 @@ import { AnswerBox } from "./AnswerBox";
 import { ArticleToc } from "./ArticleToc";
 import { ArticleFaq } from "./ArticleFaq";
 import { ArticleShare } from "./ArticleShare";
+import { GoogleFavorite } from "./GoogleFavorite";
 import { CopyCredit } from "./CopyCredit";
 import { ArticleTopValue } from "./ArticleTopValue";
 import { GuideSetBox } from "./GuideSetBox";
@@ -958,6 +959,7 @@ export async function ArticleView({ article }: { article: Article }) {
 
       <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-ink-800 pt-4">
         <ArticleShare url={articleUrl} title={article.title} />
+        <GoogleFavorite />
         <Link href={backHref} className="text-sm text-slate-400 hover:text-white">
           ← {backLabel}
         </Link>

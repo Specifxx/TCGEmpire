@@ -31659,3 +31659,15 @@ every quarter". This replaces the figures and the February start in the entry ab
   is set before the one ahead of it happens. If a rise is ever skipped, take the sentence out the same day.
 - Stripe: `premium_monthly_779_2027_03` / `premium_annual_6499_2027_03`. The US$6.99 / 59.99 Prices made earlier the same day were never sold. The dashboard, watchlist and
   collection pages carry the same line for a free account.
+
+## 2027-01-01: Google's AI answers are counted weekly, and two small openings
+
+Owner, 1 Jan: "im sure there are better SEO and AEO things we should be doing that we are not using".
+- Search Console's API gives AI Overviews and AI Mode apart from ordinary search since 9 December (`scope: "generativeAi"`): clicks,
+  showings and pages, never the searches. `scripts/gsc-ai-answers.ts` adds all sites to the weekly AEO report. First read, 2 to 29 Dec:
+  MTG shown 7,745, 204 clicks; Rift 6,923 and 157; Dex 1,210 and 22.
+- The audit now marks a page that spells "noindex" in its `<head>` for another crawler. Brave, one of the indexes Claude answers from, drops such a page
+  whoever the word is addressed to. Eleven sister sites now write `none` for Google instead. This site's quiet card pages keep the old tag:
+  Google is the one that pays here, and they are second copies of a card.
+- Articles end with a plain link to add RiftCompare to Google's favorites (`GoogleFavorite`), which Google shows more often in Top Stories,
+  Discover, AI Overviews and AI Mode. Clicks are `share {medium: "google_favorite"}`. Under 20 clicks by 1 March 2027: take it out.
