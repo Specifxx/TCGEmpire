@@ -98,7 +98,7 @@ export default function PrivacyPage() {
             <li>
               <strong className="text-white">Usage data</strong> — pages viewed, searches, clicks and
               similar interactions, collected to operate and improve the Site. When you click through to
-              a store we record the store, the market and the page you came from, not who you are, and
+              a store we record the store, the market, the page you came from and whether you were signed in (yes or no), not who you are, and
               card searches and page views are kept only as anonymous totals per card.
             </li>
             <li>

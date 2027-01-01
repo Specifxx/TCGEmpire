@@ -71,6 +71,10 @@ const EMPTY_ME: Me = {
 };
 
 let mePromise: Promise<Me> | null = null;
+let signedIn = false;
+
+/** Whether this page already knows the visitor is signed in. Never asks the server, so a click can read it (OutboundLink). */
+export const knownSignedIn = (): boolean => signedIn;
 
 // Exported for use-watchlist.ts, which gates on this shared session instead of
 // making its own request (an anonymous visitor then makes no watchlist call).
@@ -103,6 +107,10 @@ export function fetchMe(): Promise<Me> {
           (p: unknown): p is "google" | "discord" => p === "google" || p === "discord"
         ),
       }))
+      .then((me) => {
+        signedIn = me.user != null;
+        return me;
+      })
       .catch(() => EMPTY_ME);
   }
   return mePromise;
@@ -117,6 +125,7 @@ export const ME_INVALIDATED_EVENT = "rc:me-invalidated";
 // Re-fetch on next use (e.g. after login/logout navigation re-mounts the chrome).
 export function invalidateMe() {
   mePromise = null;
+  signedIn = false;
   if (typeof window !== "undefined") window.dispatchEvent(new Event(ME_INVALIDATED_EVENT));
 }
 

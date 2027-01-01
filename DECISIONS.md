@@ -31679,3 +31679,18 @@ Owner, 1 Jan: "im sure there are better SEO and AEO things we should be doing th
   Google is the one that pays here, and they are second copies of a card.
 - Articles end with a plain link to add RiftCompare to Google's favorites (`GoogleFavorite`), which Google shows more often in Top Stories,
   Discover, AI Overviews and AI Mode. Clicks are `share {medium: "google_favorite"}`. Under 20 clicks by 1 March 2027: take it out.
+
+## 2027-01-01: Members: one tap after sign-up, member buy clicks, and a question for the regulars
+
+Bill: "we need a better strategy for our users now that we have 1300 accounts", then "Go with all of this". Of 1,302 accounts 58% were active on
+one day only and 21% have anything saved; those with something saved came back more than twice as often (a link, not proof).
+
+- **One tap after sign-up.** The welcome toast offers the card they were just looking at ("Watch this price"), and the checklist's watch and "I own"
+  steps lead with their last three cards instead of an empty search box. Nothing recent: the most searched cards, as before. No new pop-up.
+- **Member buy clicks.** `/api/click?m=1` adds one to a daily `member` count when the page already knew the visitor was signed in
+  (`knownSignedIn`): a subset like `checkout`, never added to the networks, never whose, and no session is read for it. On /admin/growth.
+  Dex and MTG send `buy_member {k, placement}` to Vercel instead: they have no counter here.
+- **The regulars.** After today's check-in, someone with a five-day streak or 50 points sees "What should we build next?" in the day bar, until they
+  open it. Their answers carry the page `/feedback/regular`.
+- **Not doing:** emails to quiet accounts, rewards for affiliate clicks.
+- Read at the end of February: half of new accounts save something (21% now), 250 active in a week (162 now). `tests/member-plan.test.ts`.

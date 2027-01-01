@@ -16,6 +16,7 @@
 // sharedid placement: `popup_*` is the eBay arm, `bf-popup` / `gift-popup` the TCGplayer arm (EPN Performance by Custom ID).
 // Window: START to END in code, so it ends without a deploy; after END everyone gets the TCGplayer card. First read 6 Dec, full
 // read 10 Dec. Keep eBay: make popupArm() return "ebay"; drop it: "tcg".
+import { knownSignedIn } from "./use-me";
 import { trackEvent } from "@/lib/analytics";
 import { useCountryMaybe } from "@/components/CountryProvider";
 import { affiliateUrl } from "@/lib/affiliate";
@@ -64,7 +65,7 @@ export function popupClick(arm: string, a: HTMLAnchorElement | null, market: str
   if (kind === "ebay" && arm === "ebay") {
     trackEvent("buy_click", { retailer: "ebay_popup", country: market, kind: "sealed", surface: "ebay_popup", page_type: "sale_bar" });
     try {
-      navigator.sendBeacon?.(`/api/click?${new URLSearchParams({ r: "ebay_popup", c: market, paid: "1", pg: "sale_bar" })}`);
+      navigator.sendBeacon?.(`/api/click?${new URLSearchParams({ r: "ebay_popup", c: market, paid: "1", pg: "sale_bar", ...(knownSignedIn() ? { m: "1" } : {}) })}`);
     } catch {
       /* best effort */
     }

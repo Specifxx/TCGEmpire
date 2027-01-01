@@ -12,7 +12,8 @@ import { prisma } from "./db";
 // is a SUBSET of the others and is never added to them.
 // "amazon" (2026-11-08): Amazon rows and searches, counted apart from the stores
 // so the site's own Amazon clicks can be checked against Associates Central.
-export const CLICK_GROUPS = ["ebay", "tcgplayer", "amazon", "store", "checkout"] as const;
+// "member" (2027-01-01) is a subset too: the clicks made by someone signed in. A count for the day, never whose.
+export const CLICK_GROUPS = ["ebay", "tcgplayer", "amazon", "store", "checkout", "member"] as const;
 export type ClickGroup = (typeof CLICK_GROUPS)[number];
 export const CLICK_KEY_PREFIX = "click:";
 

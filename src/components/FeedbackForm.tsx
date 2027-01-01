@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useMe } from "@/lib/use-me";
 import { TIER_NAMES } from "@/lib/site";
@@ -16,11 +16,17 @@ export function FeedbackForm({ days, initialRating = 0 }: { days: number; initia
   const dayLabel = `${days} day${days === 1 ? "" : "s"}`;
   const [granted, setGranted] = useState<boolean | null>(null);
 
+  // Someone who checks in most days came from "What should we build next?" (components/plans/DayBar.tsx): their answer is marked.
+  const [page, setPage] = useState("/feedback");
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("from") === "regular") setPage("/feedback/regular");
+  }, []);
+
   return (
     <div className="card-surface p-6">
       <RatingReviewForm
         source="page"
-        page="/feedback"
+        page={page}
         initialRating={initialRating}
         onDone={(r) => setGranted(r.granted)}
         footer={
