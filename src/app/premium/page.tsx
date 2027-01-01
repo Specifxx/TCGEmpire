@@ -19,6 +19,7 @@ import {
   introEligibleFor,
   PREMIUM_TRIAL_DAYS,
   PREMIUM_TRIAL_FEE_CENTS,
+  checkoutWaitingFor,
 } from "@/lib/premium";
 import { getCountry } from "@/lib/get-country";
 import { premiumHeroLine, PREMIUM_HERO_HEADLINE, PREMIUM_HERO_SUBLINE, MONEY_BACK_LINE } from "@/lib/premium-plan-copy";
@@ -69,6 +70,7 @@ import {
 import { pageAlternates, pageOpenGraph } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ldJson } from "@/lib/jsonld";
+import { CheckoutWaitingLine } from "@/components/premium/CheckoutWaitingLine";
 import { PremiumRecoveryBeacon } from "@/components/PremiumRecoveryBeacon";
 import { AppPremiumNotice } from "@/components/AppPremiumNotice";
 import { freeWeekMayCheckout } from "@/lib/premium-free-week-server";
@@ -235,6 +237,8 @@ async function PremiumAccount({ searchParams }: { searchParams?: { keep?: string
   const silverPrice = { month: amount(tierMonthlyAmount("premium")), year: amount(PREMIUM_ANNUAL_AMOUNT) };
   // One-off passes (lib/premium-pass.ts, 2026-12-11): what this account may buy (none for a subscriber), or the open list
   // for a signed-out visitor; and where a member's Premium comes from, so a pass shows its end and no billing button.
+  // An unpaid checkout in the last 14 days (A49): one inline line at the top of this page, never a pop-up.
+  const checkoutWaiting = checkoutLive && !already ? await checkoutWaitingFor(user).catch(() => false) : false;
   const passOffers = !checkoutLive ? [] : passUser ? await passOffersForUser(passUser).catch(() => []) : publicPassOffers();
   const passSource = already && passUser && !user?.isAdmin ? await premiumSourceFor(passUser).catch(() => null) : null;
   const onPass = passSource === "pass" || passSource === "lifetime";
@@ -296,6 +300,7 @@ async function PremiumAccount({ searchParams }: { searchParams?: { keep?: string
       <AppPremiumNotice />
       <Breadcrumbs trail={[{ name: "Premium", href: "/premium" }]} />
       <PassReturn />
+      {checkoutWaiting && <CheckoutWaitingLine onPremiumPage />}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

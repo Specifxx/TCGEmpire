@@ -1,8 +1,9 @@
+import { CheckoutWaitingLine } from "@/components/premium/CheckoutWaitingLine";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth";
-import { premiumCheckoutEnabled, plusConfigured, premiumAnnualEnabled, premiumTierOf, getPortfolio } from "@/lib/premium";
+import { premiumCheckoutEnabled, plusConfigured, premiumAnnualEnabled, premiumTierOf, getPortfolio, checkoutWaitingFor } from "@/lib/premium";
 import { billingStateFor } from "@/lib/billing-state";
 import { planSwitchPriceLabel } from "@/lib/plan-switch-price";
 import { getCountry } from "@/lib/get-country";
@@ -76,6 +77,8 @@ export default async function DashboardPage() {
   // every paid tool has a free taste — but a future entry without one must
   // still render honestly rather than as an open link into a wall.
   const lockedTools = tools.filter((t) => !t.opens && !t.freeTaste);
+  // An unpaid checkout in the last 14 days (A49): an inline line under the header, never a pop-up.
+  const checkoutWaiting = isFree && premiumCheckoutEnabled() ? await checkoutWaitingFor(user).catch(() => false) : false;
   const canUpgrade = isFree ? premiumCheckoutEnabled() : isPlus && plusConfigured() && !billing.trialing;
 
   return (
@@ -108,6 +111,7 @@ export default async function DashboardPage() {
       </div>
 
       <PremiumRiseLine member={!isFree || !premiumCheckoutEnabled()} />
+      {checkoutWaiting && <CheckoutWaitingLine />}
 
       {/* The three-step setup checklist, FIRST on the page for a new account
           (2026-09-29). It renders nothing outside its 7-day window, once

@@ -502,6 +502,25 @@ export async function runPremiumTrialReminders(): Promise<number> {
 // tabbed away and come back); the upper bound means a click older than 3 days
 // is treated as cold rather than "still waiting". Capped at 200/run for the
 // same reason the maintenance workflow's other batch jobs cap themselves.
+// "Your Premium checkout is waiting" (A44/A49, 2027-01-01): a signed-in account that is not Premium now and started a
+// RiftCompare checkout in the last CHECKOUT_WAITING_DAYS days without paying. It replaces the checkout-recovery email, which
+// is off (owner, 2026-12-21 email cut): the line shows INLINE on the member's own /dashboard and on /premium, never as a
+// pop-up, banner or corner card (the 2026-11-03 "no uninvited Premium prompt" rule). One bounded indexed read (userId).
+export const CHECKOUT_WAITING_DAYS = 14;
+export async function checkoutWaitingFor(user: (EntitlementUser & { id: string; isAdmin?: boolean | null }) | null): Promise<boolean> {
+  if (!user || user.isAdmin || isPremium(user)) return false;
+  const row = await prisma.premiumClick.findFirst({
+    where: {
+      userId: user.id,
+      source: "checkout",
+      createdAt: { gte: new Date(Date.now() - CHECKOUT_WAITING_DAYS * 86_400_000) },
+      OR: [{ surface: null }, { NOT: { surface: { startsWith: "sister-" } } }],
+    },
+    select: { id: true },
+  });
+  return row != null;
+}
+
 export async function runCheckoutRecovery(): Promise<number> {
   const now = Date.now();
   const windowStart = new Date(now - 72 * 3600_000);
