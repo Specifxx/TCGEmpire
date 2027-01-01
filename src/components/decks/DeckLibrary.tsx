@@ -27,7 +27,7 @@ export function DeckLibrary({ decks, legends, domains }: { decks: LibraryDeck[];
   const [legend, setLegend] = useState("");
   const [domain, setDomain] = useState("");
   const [band, setBand] = useState<PriceBand>("all");
-  const [sort, setSort] = useState<"newest" | "cheapest">("newest");
+  const [sort, setSort] = useState<"newest" | "cheapest">("cheapest"); // cheapest first since 2027-01-01: most searches for decks ask for a cheap one
 
   const shown = useMemo(() => {
     const rows = decks.filter(
@@ -75,8 +75,8 @@ export function DeckLibrary({ decks, legends, domains }: { decks: LibraryDeck[];
           ))}
         </select>
         <select aria-label="Sort decks" value={sort} onChange={(e) => setSort(e.target.value as "newest" | "cheapest")} className={select}>
-          <option value="newest">Newest</option>
           <option value="cheapest">Cheapest</option>
+          <option value="newest">Newest</option>
         </select>
       </div>
 

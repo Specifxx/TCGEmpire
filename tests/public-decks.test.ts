@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import {
   changeSincePublished,
   checkPublishText,
+  deckCostSummary,
   deckDomains,
   deckSlug,
   deckTotals,
@@ -122,4 +123,18 @@ test("lowest complete deck ignores missing and zero totals and stays local", () 
   assert.equal(cheapestPriced(decks, "US")?.deck, decks[1]);
   assert.equal(cheapestPriced(decks, "UK")?.deck, decks[0]);
   assert.equal(cheapestPriced(decks, "AU"), null);
+});
+
+test("the cost line counts only complete decks and stays silent under three", () => {
+  const d = (slug: string, US: number | null) => ({ slug, legendName: slug, cardCount: 56, totals: { US } });
+  const s = deckCostSummary([d("a", 9000), d("b", 2133), d("c", null), d("d", 4999), d("e", 20000)], "US");
+  assert.deepEqual(s, { slug: "b", legendName: "b", cardCount: 56, cents: 2133, under50: 2, medianCents: 7000, priced: 4 });
+  assert.equal(deckCostSummary([d("a", 9000), d("b", 2133), d("c", null)], "US"), null);
+  assert.equal(deckCostSummary([d("a", 9000), d("b", 2133), d("c", 1)], "UK"), null);
+});
+
+test("/decks answers what a deck costs and opens cheapest first", () => {
+  const page = readFileSync("src/app/decks/page.tsx", "utf8");
+  assert.ok(page.indexOf("<AnswerBox") < page.indexOf("<DeckLibrary decks"));
+  assert.match(readFileSync("src/components/decks/DeckLibrary.tsx", "utf8"), /useState<"newest" \| "cheapest">\("cheapest"\)/);
 });
