@@ -14,23 +14,24 @@ jobs:
           cat > p.mjs <<'J'
           import { mkdirSync, writeFileSync } from "node:fs";
           mkdirSync("out", { recursive: true });
-          const urls = { news: "https://playriftbound.com/en-us/news/", robots: "https://playriftbound.com/robots.txt",
-            ban: "https://playriftbound.com/en-us/news/announcements/radiance-ban-list-updates-effective-november-23-2026",
-            preview: "https://playriftbound.com/en-us/news/announcements/legacy-preview-season",
-            rules: "https://playriftbound.com/en-us/news/rules-and-releases/", gallery: "https://playriftbound.com/en-us/card-gallery/" };
-          for (const [k, u] of Object.entries(urls)) {
-            const r = await fetch(u, { headers: { "user-agent": "RiftCompareBot/1.0 (+https://riftcompare.com/about)" } });
-            const t = await r.text();
-            console.log(k, r.status, r.url, t.length, /__NEXT_DATA__/.test(t));
-            const m = t.match(/<script id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/);
-            if (k === "robots") writeFileSync("out/robots.txt", t);
-            else if (m) { const p = JSON.parse(m[1]).props.pageProps; const cut = (o, d = 0) => Array.isArray(o) ? o.slice(0, 30).map((x) => cut(x, d + 1)) : o && typeof o === "object" ? Object.fromEntries(Object.entries(o).map(([a, b]) => [a, cut(b, d + 1)])) : o;
-              writeFileSync(`out/${k}.json`, JSON.stringify(cut({ blades: p.page?.blades, keys: Object.keys(p), pageKeys: Object.keys(p.page ?? {}), meta: Object.fromEntries(Object.entries(p.page ?? {}).filter(([a]) => a !== "blades")) }), null, 1)); }
-            await new Promise((s) => setTimeout(s, 1500));
-          }
+          const get = async (u) => { const r = await fetch(u, { headers: { "user-agent": "RiftCompareBot/1.0 (+https://riftcompare.com/about)" } }); return { s: r.status, t: await r.text() }; };
+          const props = (t) => { const m = t.match(/<script id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/); return m ? JSON.parse(m[1]).props.pageProps : null; };
+          const idx = await get("https://playriftbound.com/sitemap_index.xml");
+          const maps = [...idx.t.matchAll(/<loc>([^<]+)</g)].map((m) => m[1]); console.log(maps);
+          let urls = [];
+          for (const m of maps.filter((x) => !/\/(?!en-us)[a-z]{2}-[a-z]{2}\//.test(x)).slice(0, 12)) { const r = await get(m); urls.push(...[...r.t.matchAll(/<loc>([^<]+)</g)].map((x) => x[1])); }
+          const bans = [...new Set(urls.filter((u) => /en-us/.test(u) && /ban/.test(u)))];
+          writeFileSync("out/bans-urls.json", JSON.stringify({ maps, n: urls.length, bans }, null, 1));
+          for (const [i, u] of bans.slice(0, 8).entries()) { const r = await get(u); const p = props(r.t); writeFileSync(`out/oldban-${i}.json`, JSON.stringify({ u, s: r.s, title: p?.page?.title, date: p?.page?.analytics?.publishDate, rich: (p?.page?.blades ?? []).filter((b) => b.type === "articleRichText").map((b) => b.richText.body) }, null, 1)); }
+          const g = props((await get("https://playriftbound.com/en-us/card-gallery/")).t).page.blades.find((b) => b.type === "riftboundCardGallery");
+          const cards = g.cards.items; const count = {}; for (const c of cards) count[c.set.value.id] = (count[c.set.value.id] ?? 0) + 1;
+          const strip = (o) => Array.isArray(o) ? o.map(strip) : o && typeof o === "object" ? Object.fromEntries(Object.entries(o).filter(([k]) => k !== "icon" && k !== "colors").map(([k, v]) => [k, strip(v)])) : o;
+          const pick = {}; for (const c of cards) { const k = c.cardType.type.map((t) => t.id).join("+") + "|" + (c.cardType.superType ?? []).map?.((t) => t.id).join("+") + "|" + c.domain?.values?.length; pick[k] ??= strip(c); }
+          const star = cards.filter((c) => /\*|[a-z]\//i.test(c.publicCode.slice(4))).slice(0, 4).map(strip);
+          writeFileSync("out/gallery2.json", JSON.stringify({ sets: g.sets, placeholders: g.placeholders, count, pick, star, lgc: cards.filter((c) => c.set.value.id === "LGC").map(strip) }, null, 1));
           J
           node p.mjs
       - run: |
-          mkdir -p scratch-probe && cp out/* scratch-probe/
+          mkdir -p scratch-probe; rm -f scratch-probe/*; cp out/* scratch-probe/
           git config user.name "github-actions[bot]"; git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
           git add -f scratch-probe && git commit -qm "probe output (temporary)" && git push
