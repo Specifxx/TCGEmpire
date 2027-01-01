@@ -31591,6 +31591,17 @@ Owner, on a pop-up with a clear TCGplayer button in place of a click anywhere op
   reads it (`lib/earnings/experiments.ts`), on paid clicks per visitor with all buy clicks as the guard.
 - It stays, and is offered to the sister sites, only if paid clicks rise and buy clicks hold.
 
+## Signature and alternate-art card titles keep "Price", and sealed pages answer "MSRP" — 2027-01-01
+
+Owner: "I want like the individual card pages and the individual product pages to rank in the highest positions as well on Google". 28 days of Search
+Console: 712 card pages shown, 239 of them at places 4 to 10, the best for a printing by name ("kayn signature" 2.7, "ezreal signature" 3.7).
+
+- `cardTitle()`: the 26 November rule for overnumbered printings now covers signature and alternate-art ones ("Evelynn Signature Price — Riftbound ...",
+  "... Alt Art Price — ..."). Not promos: two promos of a card can share a number. Base cards and every URL are unchanged.
+- `sealedFaq()`: one more question, the published list price (`lib/msrp.ts`), only for a product and market that has one.
+- No page was added and no hidden page was opened. Most other sites are out of Google as whole sites, so more card pages there would add to the pattern
+  that took them out. Read again about 1 February.
+
 ## 2027-01-01: Legacy's stock alert stands where Legacy's readers land (owner: "yep lets do all of these then")
 
 The offer he answered: a bigger "alert me" sign-up before the 29 January launches, so visitors come back.
