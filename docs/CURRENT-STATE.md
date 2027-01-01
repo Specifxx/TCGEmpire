@@ -242,6 +242,8 @@ longer lands on its entry.
 - **Four plans: Bronze (free), Silver, Gold, Diamond (owner, 2026-12-25):** Silver is the old Premium at its old price; Gold US$9.99 / 79.99 adds nine
   market tools; Diamond US$79.99 / 799.99 is for stores. Levels come from `lib/plan-level.ts`; the tools use only our own store prices and store counts.
   [2026-12-25](../DECISIONS.md#2026-12-25-bronze-silver-gold-and-diamond)
+- **Silver rises to US$6.99 / 59.99 for new members on 1 March 2027, 00:00 Sydney (owner, 2027-01-01):** by the clock (`RISE_AT`, `lib/plans.ts`), Month Pass US$7.99 with it;
+  said on pages from 1 February; members keep their price. US$5.99 / 49.99 until then. [2027-01-01](../DECISIONS.md#2027-01-01-silvers-next-price-rise-is-1-march-2027-and-product-pages-say-what-premium-does-owner)
 - **20% off the first year of a new Silver or Gold plan until 10 January 2027 (owner, 2027-01-01):** one Stripe coupon, ends by itself
   (`lib/premium-sale.ts`, the same file on every site). [2027-01-01](../DECISIONS.md#2027-01-01-20-off-the-first-year-of-premium-until-10-january-owner)
 - **Premium looks quiet (owner, 2026-12-28: "more subtle and the same vibe as mtgstocks"):** plain text in the header, a short list of names, flat
@@ -249,7 +251,7 @@ longer lands on its entry.
 
 - **Traffic first (owner, 2026-12-11):** growth work goes to DexCompare, MTG Compare and RiftCompare (hooks: Rip the Box,
   TCG Prices); every other site is on autopilot (imports and fixes only) until 18 Jan 2027; Premium price and features frozen
-  until May 2027 (except where the owner asks: 16 and 22 Dec); at most one bold A/B test per focus site at a time. [2026-12-11](../DECISIONS.md#L27827)
+  until May 2027 (except where the owner asks: 16 and 22 Dec, 1 Jan); at most one bold A/B test per focus site at a time. [2026-12-11](../DECISIONS.md#L27827)
 - **A/B tests: cut a losing arm early (owner, 2026-12-20):** every running test, from its 2nd day: a variant 20%+ under the control on a
   money metric (first goal, guard, paid, buy) at p < 0.01 with 40+ control hits is switched off that day; the control is the answer;
   ops check `ab:cuts` emails the owner. [2026-12-20](../DECISIONS.md#2026-12-20-ab-tests-a-losing-arm-is-cut-early-every-test-every-read-owner)
