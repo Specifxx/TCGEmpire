@@ -6,10 +6,12 @@ import {
   type CompareCell, type Tier, type TierPrice,
 } from "@/lib/plans";
 import { PLAN_SITE } from "@/lib/plan-config";
+import { SALE, salePrice } from "@/lib/premium-sale";
 import {
   buyPass, downgradeToSilver, openBilling, startDiamond, startPlan, switchToAnnual, upgradeToGold, useCanBuy, useMemberInfo, usePlan, type MemberInfo,
 } from "./plan-adapter";
 import { PremiumBoard, PremiumShow, useGoldFile } from "./PremiumShow";
+import { useSale } from "./sale";
 import { DayBar } from "./DayBar";
 import "./plans.css";
 
@@ -74,6 +76,8 @@ export function PlanPage({
   const level = member?.level ?? state.level;
   /** The free days are for a first plan: anyone we do not know yet, and an account the service says may still have them. */
   const trial = canBuy && checkoutLive && !level && state.trial !== false;
+  /** The New Year offer is for a new Silver or Gold plan, so a member who changes plan never sees it. */
+  const sale = useSale() && canBuy && checkoutLive && (!level || !!member?.canCheckout);
   const price: Record<Exclude<Tier, "bronze">, TierPrice> = useMemo(() => ({ silver, gold: GOLD_PRICE, diamond: DIAMOND_PRICE }), [silver]);
 
   useEffect(() => {
@@ -165,6 +169,9 @@ export function PlanPage({
 
   const card = (t: Tier) => {
     const p = t === "bronze" ? null : price[t];
+    /** What they pay for the first year, when the offer is on this plan. */
+    const off = sale && (t === "silver" || t === "gold") && p ? { month: salePrice(p.month), year: salePrice(p.year) } : null;
+    const now = off ?? p;
     return (
       <article key={t} className={`pl-card is-${t} ${asked === t ? "is-asked" : ""}`} aria-labelledby={`pl-${t}`} data-tier={t}>
         <div className="pl-card-top">
@@ -172,11 +179,12 @@ export function PlanPage({
           <p>{TAGLINE[t]}</p>
         </div>
         <div className="pl-price">
-          <b>{p ? usd(billing === "year" ? perMonth(p) : p.month) : "$0"}</b>
+          {off && p && <s><span className="pl-sr">Normally </span>{usd(billing === "year" ? perMonth(p) : p.month)}</s>}
+          <b>{now ? usd(billing === "year" ? perMonth(now) : now.month) : "$0"}</b>
           <span>{p ? "/mo" : "free for good"}</span>
         </div>
-        <p className="pl-billed">{p && member?.canManage && level === t ? "You keep the price you joined at" : p && trial && t !== "diamond" ? `$0 today, then ${usd(billing === "year" ? p.year : p.month)} a ${billing}` : p ? (billing === "year" ? `Billed as ${usd(p.year)} a year` : "Billed every month") : "No card needed"}</p>
-        <p className="pl-save">{p && billing === "year" ? `You save ${usd(yearSaving(p))} a year` : "\u00a0"}</p>
+        <p className="pl-billed">{p && member?.canManage && level === t ? "You keep the price you joined at" : p && off ? `${trial ? "$0 today, then " : ""}${billing === "year" ? `${usd(off.year)} for your first year, then ${usd(p.year)} a year` : `${usd(off.month)} a month for your first year, then ${usd(p.month)}`}` : p && trial && t !== "diamond" ? `$0 today, then ${usd(billing === "year" ? p.year : p.month)} a ${billing}` : p ? (billing === "year" ? `Billed as ${usd(p.year)} a year` : "Billed every month") : "No card needed"}</p>
+        <p className="pl-save">{off ? `${SALE.pct}% off your first year` : p && billing === "year" ? `You save ${usd(yearSaving(p))} a year` : "\u00a0"}</p>
         <ul>
           {PLAN_SITE.bullets[t].map((b) => (
             <li key={b}><Check />{b}</li>
@@ -234,10 +242,11 @@ export function PlanPage({
         {!level && canBuy && checkoutLive && (
           <div className="pv-cta" data-trial={trial || undefined}>
             <button type="button" className="pl-btn is-solid" disabled={!!busy} onClick={() => run("hero", () => startPlan("silver", "month", state))}>{busy === "hero" ? "Opening…" : trial ? `Start your ${TRIAL_DAYS}-day free trial` : "Get Silver"}</button>
-            <p>{trial ? <><b>$0 today</b>, then {usd(silver.month)} a month. Cancel in the {TRIAL_DAYS} days and pay nothing.</> : <>{usd(silver.month)} a month. Cancel any time.</>}</p>
+            <p>{trial ? <><b>$0 today</b>, then {sale && <><s>{usd(silver.month)}</s>{" "}</>}{usd(sale ? salePrice(silver.month) : silver.month)} a month. Cancel in the {TRIAL_DAYS} days and pay nothing.</> : <>{sale && <><s>{usd(silver.month)}</s>{" "}</>}{usd(sale ? salePrice(silver.month) : silver.month)} a month. Cancel any time.</>}</p>
             <p><a href="#top-pricing">See all plans</a>{passes ? <>{" "}or a <a href="#passes">one-off pass from {usd(PASS_LINE[0].price)}</a></> : null}</p>
           </div>
         )}
+        {sale && <p className="pl-note" data-premium-sale=""><strong>{SALE.name}: {SALE.pct}% off your first year</strong> of Silver or Gold, paid monthly or yearly. Ends {SALE.endsText}.</p>}
         {note}
       </section>
       )}
@@ -247,6 +256,7 @@ export function PlanPage({
       {!embedded && <div className="pv-choose pv-part" id="top-pricing"><h2>Choose your plan</h2>{billingSwitch}</div>}
       <section className="pl-cards" id={embedded ? "top-pricing" : undefined} aria-label="Plans">{(embedded ? TIERS.filter((t) => t !== "bronze") : TIERS).map(card)}</section>
       {trial && <p className="pl-terms" data-trial-terms>{TRIAL_DAYS} days free on your first Silver or Gold plan. We ask for a card and charge nothing today. Your plan starts after {TRIAL_DAYS} days unless you cancel.</p>}
+      {sale && <p className="pl-terms" data-sale-terms>{SALE.name}: {SALE.pct}% off the first {SALE.months} months of a new Silver or Gold plan started by {SALE.endsText}. After that it renews at the normal price shown.</p>}
       <p className="pl-terms" data-premium-terms>{guarantee} on Silver and Gold · Cancel any time · Secure payment by Stripe · Prices in US dollars</p>
 
       {(passesOn || !member) && (

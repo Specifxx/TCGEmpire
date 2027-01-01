@@ -17,6 +17,7 @@ import { stripe, stripeEnabled } from "./stripe";
 import { sendTrialEndingEmail, sendTrialEndingNoChargeEmail, sendCheckoutRecoveryEmail } from "./email";
 import { notify } from "./notifications";
 import { formatMoney } from "./format";
+import { SALE, saleOffCents } from "./premium-sale";
 import { PLUS_ON_SALE, PREMIUM_PRICE_AMOUNT, PREMIUM_PRICE_PERIOD, PREMIUM_RISE_CUTOVER_MS, TIER_NAMES, introFromLine, INTRO_MONTHS, introAmountOffCents, introOfferEnabled, type PremiumTierKey } from "./site";
 
 // The portfolio's price-history read, per (exact card set, market). Read straight
@@ -453,6 +454,7 @@ export async function runPremiumTrialReminders(): Promise<number> {
             currency: price?.currency ?? null,
             interval,
             introAmountOff: introOnKeep ? introAmountOffCents(price!.unit_amount!) : introAmountOff,
+            saleAmountOff: saleAmountOffNext(sub, price?.unit_amount),
           });
           if (await sendTrialEndingNoChargeEmail(u.email, endsAt, planName, keepLine, brand)) {
             sent++;
@@ -461,7 +463,7 @@ export async function runPremiumTrialReminders(): Promise<number> {
         } else {
           // RENEWING — the charge warning, quoting the FIRST charge (the
           // intro price while the coupon lasts) and what follows it.
-          const off = introAmountOff;
+          const off = introAmountOff || saleAmountOffNext(sub, price?.unit_amount);
           const amountLabel =
             price?.unit_amount != null
               ? `${formatMoney(Math.max(0, price.unit_amount - off), price.currency.toUpperCase())}/${price.recurring?.interval ?? "mo"}`
@@ -618,6 +620,8 @@ export interface PremiumSubscriptionDetails {
   currency: string | null;
   /** The intro coupon's amount off per invoice while it lasts (0 when none). */
   introAmountOff: number;
+  /** What the New Year offer takes off the next charge (0 when none). */
+  saleAmountOff: number;
   /** What the customer paid to START this trial, in cents (0 = a free trial, or not a trial). From the subscription's metadata. */
   trialFeeCents: number;
 }
@@ -632,6 +636,8 @@ export function subscriptionChargeLine(d: {
   unitAmount: number | null;
   currency: string | null;
   introAmountOff: number;
+  /** What the New Year offer takes off the next charge (saleAmountOffNext), in cents. */
+  saleAmountOff?: number;
   interval: "month" | "year" | null;
 }): string | null {
   if (d.unitAmount == null || !d.currency) return null;
@@ -641,7 +647,16 @@ export function subscriptionChargeLine(d: {
   if (d.introAmountOff > 0 && d.introAmountOff < d.unitAmount) {
     return `${formatMoney(d.unitAmount - d.introAmountOff, cur)}/${per} (half price), then ${full}`;
   }
+  if (d.saleAmountOff) return `${formatMoney(d.unitAmount - d.saleAmountOff, cur)}/${per} (${SALE.pct}% off your first year), then ${full}`;
   return full;
+}
+
+/** What the New Year offer (lib/premium-sale.ts) takes off a subscription's NEXT charge, in cents: 0 without it, or once that charge falls
+ *  after the discount has ended (a yearly plan's second year). */
+export function saleAmountOffNext(sub: Pick<Stripe.Subscription, "discount" | "current_period_end">, unitAmount: number | null | undefined): number {
+  const d = sub.discount;
+  if (d?.coupon?.id !== SALE.coupon || !unitAmount || (d.end != null && d.end <= sub.current_period_end)) return 0;
+  return saleOffCents(unitAmount);
 }
 
 /**
@@ -694,6 +709,7 @@ export async function getPremiumSubscriptionDetails(stripeCustomerId: string | n
       unitAmount: price?.unit_amount ?? null,
       currency: price?.currency ?? null,
       introAmountOff: coupon && isIntroCouponId(coupon.id) ? coupon.amount_off ?? 0 : 0,
+      saleAmountOff: saleAmountOffNext(sub, price?.unit_amount),
       trialFeeCents: trialFeeCentsOf(sub),
     };
   } catch (e) {

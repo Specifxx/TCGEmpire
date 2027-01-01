@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth";
 import { stripe } from "@/lib/stripe";
 import type Stripe from "stripe";
-import { isPremium, normalizeTier, PREMIUM_TRIAL_DAYS, subscriptionChargeLine, isIntroCouponId } from "@/lib/premium";
+import { isPremium, normalizeTier, PREMIUM_TRIAL_DAYS, subscriptionChargeLine, isIntroCouponId, saleAmountOffNext } from "@/lib/premium";
 import { sanitizeBackPath, PREMIUM_WELCOME_PATH } from "@/lib/premium-start";
 import { TIER_COMPARISON } from "@/components/TierComparisonTable";
 import { PremiumActivationPoller } from "@/components/PremiumActivationPoller";
@@ -85,6 +85,7 @@ export default async function PremiumWelcomePage({
           currency: price?.currency ?? null,
           interval: interval === "month" || interval === "year" ? interval : null,
           introAmountOff: coupon && isIntroCouponId(coupon.id) ? coupon.amount_off ?? 0 : 0,
+          saleAmountOff: saleAmountOffNext(sub, price?.unit_amount),
         }),
       };
     }
