@@ -13,7 +13,7 @@ import {
   premiumLockInHeadline,
   annualSavingPct,
 } from "../src/lib/site";
-import { RISE_NOTE_FROM, riseNoteOn } from "../src/lib/plans";
+import { RISE_LINE, RISE_NOTE_FROM, riseNoteOn } from "../src/lib/plans";
 import { ARTICLES } from "../src/lib/articles";
 
 const ROOT = process.cwd();
@@ -45,17 +45,17 @@ const read = (p: string) => readFileSync(join(ROOT, p), "utf8");
 // changed its number.
 // ─────────────────────────────────────────────────────────────────────────────
 
-test("today's decided price is what the site actually announces: $5.99 until 1 March 2027, $6.99 from then", () => {
+test("today's decided price is what the site actually announces: $5.99 until 1 March 2027, $7.79 from then", () => {
   // Pins the real business decision ($5.99 since the 2027-01-01 rise,
-  // $6.99 from 2027-03-01) so a careless edit changes it loudly rather
+  // $7.79 from 2027-03-01) so a careless edit changes it loudly rather
   // than silently. The cut is exactly the edit that would have announced a
   // FAKE increase had PREMIUM_NEXT_PRICE_AMOUNT stayed a hand-typed "$9.99".
   const risen = Date.now() >= PREMIUM_RISE_CUTOVER_MS;
-  assert.equal(PREMIUM_PRICE_AMOUNT, risen ? "$6.99" : "$5.99");
-  assert.equal(PREMIUM_ANNUAL_AMOUNT, risen ? "$59.99" : "$49.99");
-  assert.equal(PREMIUM_NEXT_PRICE_AMOUNT, "$6.99");
-  assert.equal(PREMIUM_NEXT_ANNUAL_AMOUNT, "$59.99");
-  // Decided 2027-01-01: the rise is said through February only, never months ahead.
+  assert.equal(PREMIUM_PRICE_AMOUNT, risen ? "$7.79" : "$5.99");
+  assert.equal(PREMIUM_ANNUAL_AMOUNT, risen ? "$64.99" : "$49.99");
+  assert.equal(PREMIUM_NEXT_PRICE_AMOUNT, "$7.79");
+  assert.equal(PREMIUM_NEXT_ANNUAL_AMOUNT, "$64.99");
+  // Decided 2027-01-01: the rise, and what waiting costs, is said until the day it happens.
   assert.equal(premiumPriceIncreaseAnnounced(), Date.now() >= RISE_NOTE_FROM && !risen);
 });
 
@@ -65,7 +65,7 @@ test("the next price defaults to TODAY's price, and only a higher one announces 
   // increase by itself; and the numeric check means a stale "$9.99" left in
   // the Vercel dashboard can't dress a price CUT up as "raising the price".
   const src = read("src/lib/site.ts");
-  assert.match(src, /PREMIUM_NEXT_PRICE_AMOUNT = process\.env\.NEXT_PUBLIC_PREMIUM_NEXT_PRICE_AMOUNT \|\| "\$6\.99";/);
+  assert.match(src, /PREMIUM_NEXT_PRICE_AMOUNT = process\.env\.NEXT_PUBLIC_PREMIUM_NEXT_PRICE_AMOUNT \|\| "\$7\.79";/);
   const at = src.indexOf("export function premiumPriceIncreaseAnnounced()");
   const body = src.slice(at, src.indexOf("\n}", at));
   assert.match(body, /premiumMoneyNum\(PREMIUM_NEXT_PRICE_AMOUNT\) > premiumMoneyNum\(PREMIUM_PRICE_AMOUNT\)/);
@@ -137,16 +137,12 @@ test("with no announcement live, the helpers say only what is true: cancel anyti
 });
 
 test("the announced-increase branch, when it DOES fire, names both the current and future price", () => {
-  // Can't flip PREMIUM_NEXT_PRICE_AMOUNT at runtime to exercise this branch live
-  // (it's a module-level constant read once at import) — so this checks the
-  // branch's own template source instead, the same way the self-retiring
-  // comparison itself is checked structurally in the test above it.
+  // The sentence is RISE_LINE (lib/plans.ts), the same words on every site, worked out from the two prices there; these are the same two.
   const src = read("src/lib/site.ts");
-  const lineFnAt = src.indexOf("export function premiumLockInLine()");
-  const lineBody = src.slice(lineFnAt, lineFnAt + 400);
-  assert.match(lineBody, /\$\{PREMIUM_PRICE_AMOUNT\}/, "the announced sentence must still state today's price");
-  assert.match(lineBody, /\$\{PREMIUM_NEXT_PRICE_AMOUNT\}/, "the announced sentence must state the future price");
-
+  assert.match(src, /premiumPriceIncreaseAnnounced\(\)\s*\? RISE_LINE/);
+  assert.match(src, /premiumPriceIncreaseAnnounced\(\)\s*\? RISE_HEADLINE/);
+  assert.ok(RISE_LINE.includes("US$5.99 a month today"), "the announced sentence must still state today's price");
+  assert.ok(RISE_LINE.includes(`US${PREMIUM_NEXT_PRICE_AMOUNT} from then`), "the announced sentence must state the future price");
 });
 
 test("the announced copy names the decided 1 March 2027 date; the steady state names none", { skip: premiumPriceIncreaseAnnounced() && "steady-state copy does not apply while the rise is announced" }, () => {
@@ -372,11 +368,11 @@ test("the premium-interest beacon still fires from every retired dialog entry po
 // popup was removed on 2026-09-30. Its replacement, InlineSignupPrompt, carries
 // the same no-price guarantee in tests/signup-inline.test.ts.
 
-test("the announcement names the decided 1 March 2027 date and the $6.99 / $59.99 prices (2027-01-01)", { skip: !riseNoteOn() && "said from 1 to 28 February 2027 only" }, () => {
+test("the announcement names the decided 1 March 2027 date and the $7.79 / $64.99 prices (2027-01-01)", { skip: !riseNoteOn() && "said until the rise of 1 March 2027 only" }, () => {
   assert.ok(premiumPriceIncreaseAnnounced(), "announced until the cutover");
-  assert.match(premiumLockInLine(), /1 March 2027/);
-  assert.match(premiumLockInLine(), /\$6\.99\/month or \$59\.99\/year/);
-  assert.match(premiumLockInLine(), /never re-priced/);
+  assert.match(premiumLockInHeadline(), /30% on 1 March 2027/);
+  assert.match(premiumLockInLine(), /US\$7\.79 from then, so waiting costs US\$21\.60 more a year\. The yearly plan goes from US\$49\.99 to US\$64\.99/);
+  assert.match(premiumLockInLine(), /every three months; yours stays the same for as long as you stay/);
 });
 
 test("the 1 March 2027 cutover switches new checkouts to the rise Prices by date, not by a Vercel edit (2026-12-08)", async () => {
