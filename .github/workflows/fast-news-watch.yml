@@ -4,8 +4,9 @@ name: Fast news watch
 # 2027, docs/fast-news.md). Reads Riot's public news list and card gallery every ten minutes (half-hourly at night), writes src/lib/fast-news/data, commits
 # it to main when it changed (never a [deploy] subject: nothing builds), then clears the pages that read those files from main.
 #
-# GitHub starts scheduled runs here hours late, so a run stays for five and a half hours and the next one waits in the queue to take
-# over (scripts/fast-news-watch.sh).
+# GitHub starts scheduled runs here hours late, so a run stays for five and a half hours and then starts the next one itself
+# (scripts/fast-news-watch.sh). Left to the schedule, the first handover took two and a half hours (1 Jan 2027, 16:16 to 18:51 UTC).
+# The schedule is the way back in after a run that failed or was cancelled.
 #
 # It warns and never fails for news it cannot read: the ops check "Fast news from Riot" says so.
 on:
@@ -20,6 +21,7 @@ on:
 
 permissions:
   contents: write
+  actions: write # starting the next run
 
 concurrency:
   # A replay never waits for the watch.
@@ -53,3 +55,9 @@ jobs:
         env:
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
         run: bash scripts/fast-news-watch.sh
+      - name: Start the next watch
+        # Only after a whole sitting: a run that breaks at once must not restart itself in a loop.
+        if: ${{ success() && !inputs.replay }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run fast-news-watch.yml --repo "$GITHUB_REPOSITORY" --ref main || echo "::warning::Could not start the next watch; the schedule will."
