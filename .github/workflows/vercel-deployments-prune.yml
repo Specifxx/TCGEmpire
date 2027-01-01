@@ -24,9 +24,10 @@ jobs:
       - env:
           VERCEL_API_TOKEN: ${{ secrets.VERCEL_API_TOKEN }}
           VERCEL_TEAM_ID: ${{ secrets.VERCEL_TEAM_ID }}
-          PROJECTS: ${{ github.event.inputs.projects || 'figurecompare,scentcompare,motorcompare,riftcompare' }}
+          PROJECTS: ${{ github.event.inputs.projects || 'riftcompare' }}
           DELETE: ${{ github.event.inputs.delete || 'true' }}
         run: |
           F=""; [ "$DELETE" = "true" ] && F="--delete"
           node scripts/vercel-deployments-prune.mjs --projects="$PROJECTS" $F
 # rerun with the new guard
+# rift only
