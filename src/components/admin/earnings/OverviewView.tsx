@@ -4,7 +4,7 @@ import { AMAZON_READ_STORES } from "@/lib/earnings/amazon";
 import { amazonStoreCoverage } from "@/lib/earnings/amazon-coverage";
 import { earningsBoard } from "@/lib/earnings/board";
 import { addDays, forecastQuarters, type RangeKey } from "@/lib/earnings/core";
-import { LAG_DAYS, TARGETS_KEY, checkpointView, earningsFlags, headline, sumDays, type EarningsTarget } from "@/lib/earnings/overview";
+import { LAG_DAYS, TARGETS_KEY, checkpointView, earningsFlags, ebayWaiting, headline, sumDays, type EarningsTarget } from "@/lib/earnings/overview";
 import { STORED_SOURCES } from "@/lib/earnings/sources";
 import { readStored } from "@/lib/earnings/stored";
 import { OverviewBoard } from "./OverviewBoard";
@@ -30,6 +30,7 @@ export async function OverviewView({ ctx, split, own }: { ctx: EarningsCtx; spli
   const earned = (r: RangeKey) => sumDays(live, r, today, display);
   const spent = (r: RangeKey) => sumDays(costs, r, today, display);
   const yesterday = sumDays(live, "1d", addDays(today, -1), display);
+  const waiting = ebayWaiting(live, today, display);
   const checkpoint = checkpointView(targets, live, today, display);
 
   const settled = addDays(today, -LAG_DAYS);
@@ -47,6 +48,13 @@ export async function OverviewView({ ctx, split, own }: { ctx: EarningsCtx; spli
           After {money(spent("30d"))} costs
         </Tile>
       </div>
+
+      {waiting && (
+        <p className="mt-2 text-xs text-slate-300" data-earnings-waiting>
+          eBay has not reported {waiting.days.map(shortDay).join(" or ")} yet, so {waiting.days.length > 1 ? "those days are" : "that day is"} not finished. Its sales arrive up to two days late. Its newest day is{" "}
+          {shortDay(waiting.newest.day)}, with {money(waiting.newest.cents)}.
+        </p>
+      )}
 
       {flags.length > 0 && (
         <section aria-label="Needs a look" className="mt-3 rounded-2xl border border-amber-300/40 bg-ink-900 px-3 py-2 sm:px-4" data-earnings-flags>

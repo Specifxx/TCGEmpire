@@ -52,6 +52,19 @@ export function headline(sources: readonly SourceResult[], today: string, displa
   });
 }
 
+/** Today and yesterday read near zero until eBay's sales arrive, up to 48 hours late. The days still waiting for them and eBay's newest day with
+ *  money, or null once yesterday has some (or eBay is not read at all: that is a flag of its own). */
+export function ebayWaiting(sources: readonly SourceResult[], today: string, display: string): { days: string[]; newest: { day: string; cents: number } } | null {
+  const ebay = sources.find((s) => s.key === "ebay" && s.status === "ok");
+  if (!ebay) return null;
+  const yesterday = addDays(today, -1);
+  const on = (day: string) => totalFor(ebay.days, "1d", day, display).cents;
+  if (on(yesterday)) return null;
+  const newest = ebay.days.filter((d) => d.day < yesterday && d.cents).map((d) => d.day).sort().pop();
+  if (!newest) return null;
+  return { days: [yesterday, today].filter((d) => !on(d)), newest: { day: newest, cents: on(newest) } };
+}
+
 // ── Checkpoints ─────────────────────────────────────────────────────────────
 // The owner's targets are amounts, and this repository is public, so they live in one private OpsSnapshot row
 // (`earnings:targets`), set through /api/admin/earnings/targets, never in the source.

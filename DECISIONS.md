@@ -31708,3 +31708,12 @@ one day only and 21% have anything saved; those with something saved came back m
   open it. Their answers carry the page `/feedback/regular`.
 - **Not doing:** emails to quiet accounts, rewards for affiliate clicks.
 - Read at the end of February: half of new accounts save something (21% now), 250 active in a week (162 now). `tests/member-plan.test.ts`.
+
+## 2027-01-02: The earnings overview names the days eBay has not reported yet
+
+Bill, 2 Jan, 7 AM, read today and yesterday near zero as "our worst day in months". The same scare came on 23 and 25 December. Every reader had run;
+eBay simply adds its sales up to 48 hours late. The chart drew those days pale, but the
+first tile said "Today so far" and "Yesterday" with no such word.
+
+- A line under the four tiles now names the days eBay has nothing for yet, and its newest day with money (`ebayWaiting`, `lib/earnings/overview.ts`).
+  It goes once yesterday has an eBay sale. A failed read keeps its own flag. `tests/earnings-overview.test.ts`.
