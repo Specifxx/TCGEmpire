@@ -24,8 +24,8 @@ A wave gets one post (`/blog/riftbound-<month>-<year>-bans`), a section in the b
 own pages get the ban notice with the next daily release. An official Legacy card joins `/sets/legacy/gallery`, the spoilers post and
 its feed, unless we captured it first: then our entry stays.
 
-GitHub starts our scheduled runs six to nine hours apart whatever the cron says, which is why a run stays and the next one queues behind
-it.
+GitHub starts our scheduled runs six to nine hours apart whatever the cron says, which is why a run stays and its last step starts the next
+one. The schedule only brings the watch back after a run that failed or was cancelled.
 
 ## Rules
 

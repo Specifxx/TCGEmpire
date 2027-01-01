@@ -2,7 +2,7 @@
 # One sitting of the fast news watch (fast-news-watch.yml, docs/fast-news.md): read Riot, commit what is new, refresh the pages that
 # show it, wait, again. GitHub starts this repository's scheduled runs six to nine hours apart whatever their cron says (measured
 # 2026-12-28 to 2027-01-01), so a run that read once would bring news half a day late. A run stays instead, until just before GitHub's six-hour limit, and the next
-# one is waiting in the queue by then. Every ten minutes while Riot posts (14:00 to 02:00 UTC; all four ban posts of 2026 fell inside),
+# one is started by the workflow's last step. Every ten minutes while Riot posts (14:00 to 02:00 UTC; all four ban posts of 2026 fell inside),
 # every half hour otherwise.
 set -uo pipefail
 SITE_URL="https://riftcompare.com"
