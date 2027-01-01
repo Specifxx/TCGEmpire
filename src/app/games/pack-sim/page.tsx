@@ -3,6 +3,7 @@ import Link from "next/link";
 import { setByCode } from "@/lib/constants";
 import { SITE_URL } from "@/lib/site";
 import { pageAlternates, pageOpenGraph } from "@/lib/seo";
+import { LegacyPreorderShelf } from "@/components/LegacyPreorderShelf";
 import { PackSim } from "@/components/games/PackSim";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { HubFaq } from "@/components/HubFaq";
@@ -184,6 +185,11 @@ export default async function PackSimPage() {
           preordersHref: s.upcomingOn ? preorderRouteForSet(s.code) : null,
         }))}
       />
+
+      {/* People come here for Legacy before its packs can be opened (2027-01-01). */}
+      <div className="mx-auto mt-4 max-w-2xl">
+        <LegacyPreorderShelf page="/games/pack-sim" pageType="pack_sim" />
+      </div>
 
       {/* ── The content half of the page ────────────────────────────────────
           A simulator is a client-side toy; a crawler sees an empty div. What

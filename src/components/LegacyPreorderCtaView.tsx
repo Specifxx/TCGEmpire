@@ -2,13 +2,9 @@
 
 import Link from "next/link";
 import { useCountry } from "./CountryProvider";
-import { OutboundLink } from "./OutboundLink";
 import { BoxRows, type BoxRowsSurface } from "./BoxRows";
-import { AffiliateDisclosure } from "./AffiliateDisclosure";
-import { ReleaseAlertSignup } from "./ReleaseAlertSignup";
 import { formatMoney } from "@/lib/format";
 import { currencyOf } from "@/lib/country";
-import { ebayLabel, ebaySearchUrl } from "@/lib/affiliate";
 import { trackEvent } from "@/lib/analytics";
 import { readEntrySource } from "@/lib/entry-source";
 import type { SetBoxOffers, SetBoxRows } from "@/lib/radiance-cta";
@@ -20,30 +16,27 @@ import type { SetBoxOffers, SetBoxRows } from "@/lib/radiance-cta";
 export function LegacyPreorderCtaView({
   offers,
   rows,
-  placement,
   pageType,
   surface = "legacy_guide_rows",
 }: {
   offers: SetBoxOffers;
   /** The first price rows per market, on an article's or the gallery's top block only. */
   rows?: SetBoxRows;
-  placement: "top" | "section";
-  pageType: "article" | "set_hub" | "gallery";
+  pageType: "article" | "gallery";
   /** Which page's rows these are, for the click counts. */
   surface?: BoxRowsSurface;
 }) {
   const { country } = useCountry();
   const offer = offers[country];
   const price = offer ? formatMoney(offer.priceCents, currencyOf(country)) : null;
-  const label = ebayLabel(country);
-  const onCompare = () => trackEvent("preorder_cta_click", { placement, has_price: offer != null, entry: readEntrySource(), set: "LGC" });
+  const onCompare = () => trackEvent("preorder_cta_click", { placement: "top", has_price: offer != null, entry: readEntrySource(), set: "LGC" });
 
   const box = rows?.[country];
   if (box) {
     return (
-      <div data-legacy-cta={placement} className="my-6">
+      <div data-legacy-cta="top" className="my-6">
         <BoxRows
-          id={placement === "top" ? "legacy-box-prices" : undefined}
+          id="legacy-box-prices"
           box={box}
           setName="Legacy"
           outOn="29 January 2027"
@@ -57,7 +50,7 @@ export function LegacyPreorderCtaView({
   }
 
   return (
-    <aside aria-label="Legacy pre-orders" data-legacy-cta={placement} id={placement === "top" ? "legacy-box-prices" : undefined} className={pageType === "article" ? "scroll-mt-header not-prose my-6" : ""}>
+    <aside aria-label="Legacy pre-orders" data-legacy-cta="top" id="legacy-box-prices" className="scroll-mt-header not-prose my-6">
       <div className="flex items-center justify-between gap-3 rounded-xl border border-gold/40 bg-gold/10 px-4 py-3 text-sm text-slate-200 [font-feature-settings:'lnum'_1]">
         <div className="min-w-0 flex-1">
           <p className="font-bold text-gold">Legacy booster box pre-order</p>
@@ -73,26 +66,6 @@ export function LegacyPreorderCtaView({
           Compare prices
         </Link>
       </div>
-      {/* The top placement is the one line (it sits above the TL;DR); the
-          section placement adds the eBay line and the release alert. */}
-      {placement === "section" && (
-        <>
-          <div className="mt-1">
-            <OutboundLink
-              href={ebaySearchUrl(country, "Riftbound Legacy", "legacy-preorder-cta")}
-              retailer="ebay_search"
-              country={country}
-              pageType="article"
-              surface="preorder_cta_ebay"
-              className="tap-link min-h-11 text-sm text-sky-300 underline-offset-2 hover:underline"
-            >
-              Or search {label} for Legacy sealed →
-            </OutboundLink>
-            <AffiliateDisclosure partner="ebay" tight />
-          </div>
-          <ReleaseAlertSignup setCode="LGC" setName="Legacy" source="article" className="mt-3 max-w-lg" />
-        </>
-      )}
     </aside>
   );
 }

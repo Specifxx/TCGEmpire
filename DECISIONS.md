@@ -31479,3 +31479,17 @@ opener had no price row at all, only a link to another page far down.
 - **Pack opener:** right under the box, for the set being opened. The rows come with `/api/games/pack-pool`, so a visit is still one read. A
   market with no open box keeps the plain link.
 - Surfaces `gallery_box_rows` and `pack_sim_box_rows`; read on 14 January beside `legacy_guide_rows`. `tests/legacy-box-line.test.ts`.
+
+## 2027-01-01: Legacy's pre-orders on eBay and TCGplayer, on every Legacy page (owner)
+
+Owner: "lets drive those legacy viewers into the preorders and get them to buy preorder stuff on tcgplayer and ebay".
+
+- `components/PreorderShelf.tsx` (`lib/preorder-shelf.ts`, drawn by `LegacyPreorderShelf`): the case, the box, the Vault Bundle and the decks, each
+  with eBay then TCGplayer. Cases first. eBay's button is the market's own open listing, or a search that says "See price"; TCGplayer's is
+  always its US listing, in US$. A product with no open offer anywhere is not drawn. Labelled Ad; never called the cheapest.
+- **Where:** after the intro of every Legacy article (the top keeps the box's price rows), /sets/legacy above the cards (in place of the one
+  line), the card gallery's "Buy Legacy" spot, the pack opener under the box rows, every Legacy card page, and /legacy-preorders under
+  the price table, where it replaces two of the eBay searches until release. It is gone from release day.
+- After an article's intro, not its first section: on the Legends guide that section is ten phone screens long. The release email form stays where it was.
+- /sets/legacy and /legacy-preorders are in the 5 January read of the December change; their email forms and the price table did not move.
+- Surface `preorder_shelf`, page type says where; read on 14 January with the box rows. `tests/legacy-box-line.test.ts`.

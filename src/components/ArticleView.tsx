@@ -645,6 +645,7 @@ export async function ArticleView({ article }: { article: Article }) {
             return (
               <Fragment key={i}>
                 {intro.trim() ? <Markdown content={intro} cards={cards} /> : null}
+                {legacyCta && <LegacyPreorderCta placement="intro" page={isGuide ? "/guides" : "/blog"} />}
                 {chaseCards.length ? (
                   <ChaseWatchCta cards={chaseCards} released={!radianceSeason} className="my-6" />
                 ) : (
