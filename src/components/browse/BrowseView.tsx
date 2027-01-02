@@ -12,6 +12,7 @@ import { isCleanPagination } from "@/lib/browse-seo";
 import { BrowseMarketBoard, BrowseMarketWord } from "./BrowseMarketBoard";
 import { DatabaseFan } from "./DatabaseFan";
 import { FilterDeck } from "./FilterDeck";
+import { RegionLine } from "@/components/RegionLine";
 
 // Breakout Google Trends champions get first billing in the cross-link row
 // below. Deliberately a short curated list, not all ~80 champions — this is
@@ -151,6 +152,7 @@ export function BrowseView({
         {!q && (
           <>
             {/* The compact TCGplayer strip on the first screen, wherever the side rails do not reach (owner, 2026-12-30). A search has no top strip: its results lead. */}
+            <RegionLine />
             <InlineAds at="top" pageType="browse" className="mt-2" />
           </>
         )}

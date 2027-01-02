@@ -61,6 +61,7 @@ import NextTopLoader from "nextjs-toploader";
 import { ReturnBeacon } from "@/components/ReturnBeacon";
 import { VisitSignals } from "@/components/VisitSignals";
 import { EbayBtnArm } from "@/components/EbayBtnArm";
+import { RegionLine } from "@/components/RegionLine";
 
 // Not needed for the initial paint or SEO: the alert modal only opens in
 // response to a PriceWatchButton click. ssr:false + dynamic import keeps it out
@@ -535,6 +536,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               on desktop, collapsible accordions on mobile — see FooterNav /
               nav-groups.ts's FOOTER_GROUPS for the re-bucketing. */}
           <FooterNav />
+          <RegionLine place="footer" className="mb-5 justify-center" />
           {/* The share band ("Find RiftCompare useful? Send it to someone…", five buttons on every page) left the
               footer on 2026-11-13 (owner: "cull the features that we show"). Sharing stays where it is asked for:
               per article (ArticleShare) and per card (ShareButton). */}

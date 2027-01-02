@@ -25,6 +25,7 @@ import { guidesForSet } from "@/lib/content/related-guides";
 import { packsOpenHere } from "@/lib/pack-pool";
 import { LegacyGalleryPage } from "@/components/sets/LegacyGalleryPage";
 import { LEGACY_GALLERY_PATH, getLegacyGallery, legacyGalleryDescription, legacyGalleryTitle } from "@/lib/reveals/legacy-gallery";
+import { RegionLine } from "@/components/RegionLine";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // /sets/<set>/gallery — the visual card gallery
@@ -428,6 +429,7 @@ export default async function SetGalleryPage({ params }: { params: { set: string
           </div>
         </div>
       </section>
+      <RegionLine />
       <InlineAds at="top" pageType="sets-gallery" />
 
       {total === 0 ? (

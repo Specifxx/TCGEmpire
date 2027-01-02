@@ -20,6 +20,7 @@ import { SealedWatchList, type SealedWatchName } from "@/components/SealedWatchL
 import { PremiumButton } from "@/components/PremiumButton";
 import { WatchDigestToggle } from "@/components/WatchDigestToggle";
 import { watchDigestArm } from "@/lib/watch-digest";
+import { RegionLine } from "@/components/RegionLine";
 
 // getCurrentUser() reads cookies(), so this route can never be cached. Declared
 // explicitly rather than left to inference — a stray session read is what once
@@ -130,6 +131,7 @@ export default async function WatchingPage() {
           </li>
         </ul>
       </div>
+      <RegionLine />
       <InlineAds at="top" pageType="watching" className="mt-4" />
 
       <Watchlist />

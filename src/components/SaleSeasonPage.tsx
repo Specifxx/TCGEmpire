@@ -21,6 +21,7 @@ import { saleDealRows } from "@/lib/sale-deals-data";
 import { listRegions, saleDates, saleHeading, saleIntro, saleYear, SALE_SEASONS, type SaleSlug, saleIndexable } from "@/lib/sale-seasons";
 import { sealedSlug } from "@/lib/sealed-slug";
 import { DISCORD_URL } from "@/lib/site";
+import { RegionLine } from "@/components/RegionLine";
 
 // The seasonal sale pages: /boxing-day, /january-sales and /lunar-new-year (2026-11-02,
 // DECISIONS.md "Seasonal sale pages"). One URL each, kept every year like /black-friday, and
@@ -138,6 +139,7 @@ export async function SaleSeasonPage({ slug, lead }: { slug: SaleSlug; lead?: Re
         </p>
         <p className="mt-1 text-xs text-slate-500">Paid links: we may earn a commission, at no cost to you.</p>
       </header>
+      <RegionLine />
       <InlineAds at="top" pageType="sale" className="mt-4" />
 
       <section aria-labelledby="deals-h" className="mt-4">

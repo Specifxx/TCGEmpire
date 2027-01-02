@@ -18,6 +18,7 @@ import {
   comparePricesTitle,
   type CompareRegion,
 } from "@/lib/compare-prices";
+import { RegionLine } from "@/components/RegionLine";
 
 // Shared body for the five per-region "Compare Riftbound Card Prices" landing
 // pages (/au, /uk, /sg, /ca, /eu + /compare-riftbound-card-prices). Modelled on
@@ -131,6 +132,7 @@ export async function CompareRiftboundPricesPage({ region }: { region: CompareRe
           </div>
         </div>
       </section>
+      <RegionLine />
       <InlineAds at="top" pageType="compare-prices" />
 
       {/* Most popular right now */}

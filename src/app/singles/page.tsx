@@ -16,6 +16,7 @@ import { articleHref, guidesForTool } from "@/lib/content/tool-guides";
 import { getPopularCards } from "@/lib/cheapest-cards";
 import { pickPrice } from "@/lib/country";
 import { formatMoney } from "@/lib/format";
+import { RegionLine } from "@/components/RegionLine";
 
 // SEO hub for the "Riftbound singles" search intent. Market-neutral, richly
 // internally-linked, indexable — funnels searchers into the database / sets /
@@ -151,6 +152,7 @@ export default async function SinglesPage() {
           <EbayBuyCta className="mt-5 max-w-2xl" />
         </div>
       </section>
+      <RegionLine />
       <InlineAds at="top" pageType="singles" />
 
       {/* The singles people search for most, with today's price: the answer to "where do I buy it now". */}

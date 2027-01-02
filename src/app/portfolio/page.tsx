@@ -32,6 +32,7 @@ import { CheckupOffer } from "@/components/CheckupOffer";
 import { CHECKUP_MIN_ITEMS } from "@/lib/checkup";
 import { wrappedPhase, WRAPPED_YEAR } from "@/lib/wrapped-card";
 import { portfolioMovers, type Mover } from "@/lib/portfolio-movers";
+import { RegionLine } from "@/components/RegionLine";
 
 export const dynamic = "force-dynamic";
 
@@ -250,6 +251,7 @@ export default async function PortfolioPage() {
         )}
         </div>
       </div>
+      <RegionLine />
       <InlineAds at="top" pageType="portfolio" />
 
       {/* Collector 2026 Wrapped (owner, 2026-12-14; lib/wrapped-card.ts): only while it runs, 18 Dec to 5 Jan, and only with

@@ -24,6 +24,7 @@ import { guidesForChampion } from "@/lib/content/related-guides";
 import { InlineSignupPrompt } from "@/components/InlineSignupPrompt";
 
 import { getRiftboundStocksLinks, rbsChampionUrl } from "@/lib/riftboundstocks";
+import { RegionLine } from "@/components/RegionLine";
 
 // riftdecks.com's /legends/<champion> pages rank #1 for champion queries with
 // build price and win rate in the snippet; ours 404'd entirely. This is the
@@ -281,6 +282,7 @@ export default async function ChampionPage({ params }: { params: { slug: string 
         <DatabaseFan cards={cards} />
         </div>
       </div>
+      <RegionLine />
       <InlineAds at="top" pageType="champions" />
 
       {/* Price stats — the commercial angle riftdecks shows in its snippet, but

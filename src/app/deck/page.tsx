@@ -17,6 +17,7 @@ import { pageAlternates } from "@/lib/seo";
 import Link from "next/link";
 import { cachedOrDirect } from "@/lib/price-history";
 import { PUBLISHED_DECKS_TAG } from "@/lib/published-decks";
+import { RegionLine } from "@/components/RegionLine";
 
 const TITLE = "Riftbound Deck Builder & Deck Price Calculator";
 const DESC =
@@ -121,6 +122,7 @@ export default async function DeckPage({ searchParams }: { searchParams: { list?
       {/* The tool first (2026-09-26): the explanatory text that used to open
           the page now sits below the builder. */}
       <h1 className="mb-3 text-2xl font-extrabold text-white">Deck Builder &amp; Pricing</h1>
+      <RegionLine />
       <InlineAds at="top" pageType="deck" className="mb-4" />
       <section aria-labelledby="start-from-h" className="mb-4">
         <h2 id="start-from-h" className="text-xs font-semibold uppercase tracking-wide text-slate-500">
