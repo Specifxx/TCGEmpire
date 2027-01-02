@@ -31780,3 +31780,12 @@ the pain point.
 - Big events are typed by hand in `src/content/major-events.ts`, each with the page that says it. Only they carry Event structured data.
 - A list older than seven days is hidden, never shown as current. Ops check `data:local-events`: amber from two days, red from five.
 - `src/lib/events/kit.ts` and `src/components/events/` are the same on every site but `adapter.tsx` and `look.ts`.
+
+## 2027-01-02: Fetch TCG is no priority row
+
+Owner: "don't make fetch TCG like a priority price row. It shouldn't be at the very top if it's not cheap."
+
+- `FETCH_PINNED` is false again (`lib/affiliate.ts`), reversing 2026-12-17: in Australia the Fetch TCG row sorts by price among the shops, in the price table
+  and the quick view. It reaches the top of the shop rows only when it is the cheapest. TCGplayer, eBay and Amazon stay first.
+- It keeps its small Ad tag, its referral link and its click count. The methodology page says it sits in price order.
+- Turn the pin back on only when the owner asks.

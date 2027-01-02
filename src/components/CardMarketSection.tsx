@@ -447,9 +447,8 @@ export function CardPriceComparison({
     if (!row) return null;
     return { priceCents: row.priceCents, href: row.buyHref, isEu: country === "EU" };
   }, [rows, country]);
-  // Fetch TCG pays us now (owner, 2026-12-14: "because we can now make money from fetch we should move it higher"; referral
-  // code BCOMPARE, lib/affiliate.ts fetchAffiliateUrl): in Australia its rows close the pinned paid block (under eBay and
-  // TCGplayer), with the small Ad tag, outside the price order and never the cheapest badge; "+N% vs cheapest" when dearer.
+  // Fetch TCG (Australia only), a paid row with the small Ad tag and our referral link: not pinned since 2027-01-02 (FETCH_PINNED false, owner: "It shouldn't be at the very top if it's not cheap").
+  // It sorts by price among the stores, never wears the cheapest badge, and says "+N% vs cheapest" when dearer.
   const renderFetchRow = (r: NonNullable<typeof fetchRows>["rows"][number]) => {
     const href = affiliateUrl(r.url, "fetchtcg", "/card");
     const cheapestCents = prices[0]?.priceCents ?? 0;

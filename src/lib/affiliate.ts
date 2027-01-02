@@ -396,13 +396,11 @@ export function withStoreUtm(u: URL, page = "home"): string {
 // "fetchtcg") split the clicks by site.
 export const FETCH_INVITE_CODE = "BCOMPARE";
 
-/** Whether the Fetch TCG row is pinned at the top with the paid rows. ON again since 2026-12-17 (owner: Fetch has earned real
- *  money, A$30.87 from 24 referrals by 16 Dec; "add the rows higher"). It was OFF from 2026-12-16 (owner: "can we not put fetch rows at the
- *  top until we actually earn some money from them?"): the row sorts by price among the stores, keeps its Ad tag, its BCOMPARE link
- *  and its buy_click (retailer "fetchtcg") so clicks stay measurable. Turn it back on only when the Fetch portal shows real earnings
- *  (the "Fetch TCG referrals" source on /admin/earnings, or the portal's sign-up count). Same switch in the OP, Gundam, Lorcana and
- *  Cyberpunk repos. */
-export const FETCH_PINNED = true;
+/** Whether the Fetch TCG row is pinned at the top with the paid rows. OFF since 2027-01-02 (owner: "don't make fetch TCG like a
+ *  priority price row. It shouldn't be at the very top if it's not cheap"): the row sorts by price among the stores and keeps its Ad tag,
+ *  its BCOMPARE link and its buy_click (retailer "fetchtcg"). Turn it back on only when the owner asks. Same switch in the Rift, OP,
+ *  Gundam, Lorcana and Cyberpunk repos. */
+export const FETCH_PINNED = false;
 
 /** A Fetch TCG page with our referral code and this site's own tag. */
 export function fetchAffiliateUrl(url: string, sub?: string): string {
