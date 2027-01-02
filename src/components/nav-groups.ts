@@ -108,6 +108,8 @@ export const NAV_GROUPS: NavGroup[] = [
       // pre-order searcher now wants Legacy. Same no-"prices" label rule.
       { href: "/legacy-preorders", label: "Legacy pre-orders", keywords: ["legacy", "set 6", "legacy booster box", "legacy preorder", "preorder", "pre-order", "upcoming set"] },
       { href: "/release-dates", label: "Release dates", keywords: ["release date", "release dates", "countdown", "when", "next set", "upcoming", "radiance", "legacy", "when does the next set come out"] },
+      // Shops' own Pre-Rift, Nexus Night and tournament tickets, by region, and Riot's big events (2027-01-02, owner).
+      { href: "/events", label: "Events near you", keywords: ["events", "event", "calendar", "pre-rift", "prerift", "prerelease", "nexus night", "skirmish", "regional", "tournament", "locals", "local events", "where to play", "near me"] },
       // Black Friday sealed deals (2026-10-30, the weekly growth review). No "prices" or bare "deals" in the label: "deals" belongs to the Deal Finder (tests/nav-search.test.ts).
       // Cyber Monday's own page (2026-11-06): the same deals and price watch under the Monday query.
       // The seasonal sale pages (2026-11-02, DECISIONS.md "Seasonal sale pages"): same no-"deals"/"prices" label rule.
@@ -443,7 +445,7 @@ const storeLinks = byTitle["For stores"] ?? [];
 // The footer keeps the pages a buyer and a search engine most need (2026-11-19, core-update quality pass: about 63
 // links on every page down to these). The full index stays in the header menu and /sitemap.
 const FOOTER_KEEP = new Set([
-  "/browse", "/price-guide", "/sets", "/cards", "/sealed", "/release-dates", "/market", "/movers", "/stores/tracked",
+  "/browse", "/price-guide", "/sets", "/cards", "/sealed", "/release-dates", "/events", "/market", "/movers", "/stores/tracked",
   "/decks", "/deck", "/watching", "/portfolio", "/alerts",
   "/tools/deal-finder", "/tools/best-basket", "/tools/box-ev", "/tools",
   "/games/pack-sim", "/riftle",

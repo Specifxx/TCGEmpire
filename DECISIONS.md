@@ -31766,3 +31766,17 @@ changes you need." This replaces every older "eBay first" and "cheaper of the tw
   left, eBay right).
 - Unchanged: shop rows stay sorted by price, the Best price tag stays on the real cheapest, paid rows keep their small Ad tag, and no Amazon
   in strips or pop-ups.
+
+## 2027-01-02: Riftbound events near you (/events)
+
+Owner: "we should probably have events on our individual compare websites ... happening like locally within the region", naming the Riftbound calendar as
+the pain point.
+
+- One page, `/events`: what local shops run, by region, state and day, with the price, the ticket link and a calendar file; then Riot's Regionals and
+  Continentals. No page per city or event: those would be thin, and events expire.
+- Local events are the shops' own tickets. TCG Prices' repository reads them once a day for every site (`tcgcompare` `events.yml`, its `events` branch) and
+  the price run copies Riftbound's file (`scripts/events-sync.ts` to `data/events.json`), so nothing here visits a shop.
+- Riot's event finder is linked, never copied: its terms cover the site's content and it is the place for shops that only take names at the counter.
+- Big events are typed by hand in `src/content/major-events.ts`, each with the page that says it. Only they carry Event structured data.
+- A list older than seven days is hidden, never shown as current. Ops check `data:local-events`: amber from two days, red from five.
+- `src/lib/events/kit.ts` and `src/components/events/` are the same on every site but `adapter.tsx` and `look.ts`.

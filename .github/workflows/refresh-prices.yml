@@ -309,6 +309,8 @@ jobs:
           npx tsx scripts/build-insights.ts || true
           # The Gold and Diamond tools' one file per market (lib/gold-file.ts), from the same history; never fatal.
           npx tsx scripts/build-gold.ts || true
+          # Local events for /events (tcgcompare's daily read of the shops' own tickets); never fatal.
+          npx tsx scripts/events-sync.ts riftbound || true
           bash scripts/publish-price-history.sh "refresh-prices.yml store history (${{ github.event_name }}, run ${{ github.run_id }})" || true
           bash scripts/publish-public-data.sh "refresh-prices.yml (${{ github.event_name }}, run ${{ github.run_id }})"
 
