@@ -17,6 +17,7 @@ import { LEGACY_LEGENDS_ARTICLES } from "./content/legacy-legends-article";
 import { BOX_CHOICE_ARTICLES } from "./content/box-choice-articles";
 import { BOXING_DAY_ARTICLES } from "./content/boxing-day-articles";
 import { YEAR_IN_BOXES_ARTICLES } from "./content/year-in-boxes-article";
+import { DECEMBER_CARDS_ARTICLES } from "./content/december-cards-article";
 import { MSRP_ARTICLES } from "./content/msrp-article";
 import { CHAIN_STORE_ARTICLES } from "./content/chain-store-articles";
 import { monthYear } from "./content/month-year";
@@ -9547,6 +9548,8 @@ The fall was not the same in every set. Among cards worth US$1 or more:
 
 Sealed boxes slipped too. The cheapest Origins booster box in stock at a US store went from US$157.99 to US$124.99 over the same five weeks, Unleashed from US$161.00 to US$139.99 and Radiance from US$90.64 to US$84.95. Origins boxes have their own story, because Riot has said it has no more reprints planned: see **[is Origins still being printed?](/guides/is-riftbound-origins-still-being-printed)**.
 
+For one month card by card, see **[what Riftbound card prices did in December](/blog/riftbound-card-prices-december-2026)**.
+
 Prices tell you what happened, not why. The rest of this guide covers the usual causes, and **[price movers](/movers)** shows what is moving today.
 
 ## Why are Riftbound cards so expensive?
@@ -12418,6 +12421,7 @@ The numbered list as it fills, with filters, is on [the Legacy card list](/sets/
   ...MSRP_ARTICLES,
   ...CHAIN_STORE_ARTICLES,
   ...YEAR_IN_BOXES_ARTICLES,
+  ...DECEMBER_CARDS_ARTICLES,
   ...BOXING_DAY_ARTICLES,
   ...BOX_CHOICE_ARTICLES,
   ...LEGACY_DECEMBER_ARTICLES,
