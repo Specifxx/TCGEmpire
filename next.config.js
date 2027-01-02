@@ -46,6 +46,8 @@ const ADS_FRAME_SRC = [
 // comment's rule is that the allow-list stays correct and complete so
 // promoting it to enforcing can never silently kill measurement.
 const GA_SCRIPT_SRC = ["https://www.googletagmanager.com"];
+// TikTok's tracking code, for visits from our own TikTok ad only (src/lib/tiktok-pixel.ts).
+const TIKTOK_SRC = "https://analytics.tiktok.com";
 const GA_CONNECT_SRC = [
   "https://www.googletagmanager.com",
   "https://www.google-analytics.com",
@@ -69,13 +71,13 @@ const ADS_CONNECT_SRC = [
 
 const cspReportOnly = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline' 'unsafe-eval' https://va.vercel-scripts.com https://*.vercel-insights.com ${ADS_SCRIPT_SRC.join(" ")} ${GA_SCRIPT_SRC.join(" ")}`,
+  `script-src 'self' 'unsafe-inline' 'unsafe-eval' https://va.vercel-scripts.com https://*.vercel-insights.com ${ADS_SCRIPT_SRC.join(" ")} ${GA_SCRIPT_SRC.join(" ")} ${TIKTOK_SRC}`,
   "style-src 'self' 'unsafe-inline'",
   // Ad creatives and tracking pixels come from arbitrary advertiser domains, so
   // img-src must stay open to https: — narrowing it would blank creatives.
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
-  `connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://*.vercel-insights.com https://vitals.vercel-insights.com https://cdn.riftscribe.gg ${ADS_CONNECT_SRC.join(" ")} ${GA_CONNECT_SRC.join(" ")}`,
+  `connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://*.vercel-insights.com https://vitals.vercel-insights.com https://cdn.riftscribe.gg ${ADS_CONNECT_SRC.join(" ")} ${GA_CONNECT_SRC.join(" ")} ${TIKTOK_SRC}`,
   // Ads render inside cross-origin iframes; the consent message does too.
   `frame-src 'self' https: ${ADS_FRAME_SRC.join(" ")}`,
   "frame-ancestors 'self'",
