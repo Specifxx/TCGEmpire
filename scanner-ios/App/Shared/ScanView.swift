@@ -58,6 +58,9 @@ struct ScanView: View {
     .onChange(of: photo) { _, p in Task { await read(p) } }
     .onChange(of: picking != nil || opened != nil || waiting != nil) { _, covered in camera.pause(covered) }
     .task(id: visible && phase == .active) { if visible && phase == .active && Demo.photo == nil { await camera.start() } else { camera.stop() } }
+    #if DEBUG
+    .task(id: model.scanner != nil) { if let s = model.scanner { camera.use(s); await Live.play(camera, s.matcher.pack) } }
+    #endif
     .task(id: model.scanner != nil) { if let demo = Demo.photo, let s = model.scanner, tray.isEmpty { await read(demo, s) } }
   }
 
@@ -112,6 +115,9 @@ struct ScanView: View {
     message = nil
     let item = Scanned(card: pack.cards[first], others: others, sure: done.result.certainty == .sure, versions: done.result.versions.count)
     tray.insert(item, at: 0)
+    #if DEBUG
+    Live.took(item)
+    #endif
     UIAccessibility.post(notification: .announcement, argument: pack.cards[first].name)
     if Scanner.wantsSecondLook(done) { await second(done, photo: photo, item: item.id) }
   }

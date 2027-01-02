@@ -18,6 +18,15 @@ def fetch(c):
     url = c[4] or f"https://tcgplayer-cdn.tcgplayer.com/product/{c[2]}_in_1000x1000.jpg"
     data = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (Macintosh) card-scanner-test"}), timeout=30).read()
     open(f"{out}/card", "wb").write(data)
+# Cards for the live scan: twelve of any price, the same ones each run.
+os.makedirs(f"{out}/live", exist_ok=True)
+live, pool = 0, [c for c in cards if c[1] >= 50]
+for k in range(40):
+    if live == 12: break
+    c = pool[k * 7919 % len(pool)]
+    try: fetch(c)
+    except Exception as e: print("no picture", c[2], e); continue
+    subprocess.run(["sips", "-s", "format", "jpeg", f"{out}/card", "--out", f"{out}/live/{c[2]}.jpg"], check=True, stdout=subprocess.DEVNULL); live += 1
 for c in picked:
     try: fetch(c); break
     except Exception as e: print("no picture", c[2], e)

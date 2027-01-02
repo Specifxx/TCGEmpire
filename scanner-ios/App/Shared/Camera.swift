@@ -13,7 +13,7 @@ final class Camera: NSObject, ObservableObject, AVCaptureVideoDataOutputSampleBu
   @MainActor @Published var frameAspect: CGFloat = 9.0 / 16.0
 
   let session = AVCaptureSession()
-  private let queue = DispatchQueue(label: "scan", qos: .userInitiated)
+  let queue = DispatchQueue(label: "scan", qos: .userInitiated)
   private var device: AVCaptureDevice?
   private var ready = false
   // Only touched on `queue`.
@@ -71,8 +71,12 @@ final class Camera: NSObject, ObservableObject, AVCaptureVideoDataOutputSampleBu
   }
 
   func captureOutput(_ output: AVCaptureOutput, didOutput buffer: CMSampleBuffer, from connection: AVCaptureConnection) {
-    guard !paused, let scanner, let pixels = CMSampleBufferGetImageBuffer(buffer) else { return }
-    let image = CIImage(cvPixelBuffer: pixels)
+    if let pixels = CMSampleBufferGetImageBuffer(buffer) { look(CIImage(cvPixelBuffer: pixels)) }
+  }
+
+  /// One frame, on `queue`.
+  func look(_ image: CIImage) {
+    guard !paused, let scanner else { return }
     let aspect = image.extent.width / image.extent.height
     let scan = scanner.quick(image, thorough: false)
     let corners = scan?.corners
