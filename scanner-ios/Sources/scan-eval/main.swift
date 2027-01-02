@@ -166,8 +166,10 @@ func score(_ truth: Int, _ input: CIImage, _ key: [String], _ tag: String) async
 }
 
 let odd = ["jumbo", "oversize", "art series", "world championship", "foreign", "miscellaneous", "token"]
-// Unleashed's runes carry Origins' pictures in our data, so the picture is not the card being asked about.
-let usable = pack.cards.indices.filter { i in let c = pack.cards[i]; if pack.site == "rift", c.number.hasPrefix("R"), pack.sets[c.set].abbr == "UNL" { return false }; let s = pack.sets[c.set].name.lowercased(); return !odd.contains { s.contains($0) } && !c.name.contains("[") && !c.name.lowercased().contains("oversize") && c.imageURL() != nil && !c.name.contains("(Spanish)") && !c.name.contains("(French)") && !c.name.contains("(Italian)") && !c.name.contains("(German)") }
+// Some Riftbound runes carry another set's picture in our data (Spirit Forged R02 shows Origins 042/298): a photo made from it prints the other card's number, so a right answer would count as wrong.
+var numbersOfPicture: [URL: Set<String>] = [:]
+for c in pack.cards { if let u = c.imageURL(large: true) { numbersOfPicture[u, default: []].insert(c.number.lowercased()) } }
+let usable = pack.cards.indices.filter { i in let c = pack.cards[i]; if let u = c.imageURL(large: true), numbersOfPicture[u]!.count > 1 { return false }; let s = pack.sets[c.set].name.lowercased(); return !odd.contains { s.contains($0) } && !c.name.contains("[") && !c.name.lowercased().contains("oversize") && c.imageURL() != nil && !c.name.contains("(Spanish)") && !c.name.contains("(French)") && !c.name.contains("(Italian)") && !c.name.contains("(German)") }
 // Half the cards are worth scanning (US$1 and up), half are any card at all.
 let dear = usable.filter { (pack.cards[$0].prices.map(\.cents).max() ?? 0) >= 100 }
 var sample: [(Int, String)] = dear.shuffled(using: &rng).prefix(count / 2).map { ($0, "1 dollar and up") }
