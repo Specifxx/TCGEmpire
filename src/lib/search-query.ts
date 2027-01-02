@@ -196,6 +196,15 @@ function storedNumbers(prefix: string, digits: string, letter: string, star: str
   return [...new Set(forms.flatMap((d) => letters.map((l) => `${prefix.toUpperCase()}${d}${l}${star}`)))];
 }
 
+/** The set a search names and nothing else ("origins", "OGN", "spirit forged set"), for the link to its page. PURE. */
+export function setNamed(raw: string): { code: string; name: string; slug: string } | null {
+  const flat = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "");
+  const q = flat((raw ?? "").toLowerCase().replace(/\b(riftbound|set|cards?|list|prices?)\b/g, " "));
+  if (q.length < 3) return null;
+  const s = SETS.find((x) => [x.code, x.name, x.slug].some((w) => flat(w) === q));
+  return s ? { code: s.code, name: s.name, slug: s.slug } : null;
+}
+
 /**
  * A name typed with the number or the set of the printing ("ahri 303a", "Teemo 307", "RAD 174a", "body rune (r04a) vendetta"),
  * which no card name contains. Null when it holds neither. Like the scoped words, an ALTERNATIVE only: buildCardWhere and
@@ -204,7 +213,13 @@ function storedNumbers(prefix: string, digits: string, letter: string, star: str
 export function readPrinting(name: string): PrintingReading | null {
   const out: PrintingReading = { words: [], numbers: [], total: null, setCode: null };
   const left: string[] = [];
-  for (const token of name.toLowerCase().split(/\s+/).filter(Boolean)) {
+  // "ogn123" is "ogn 123", and "#123" says it is a number (2027-01-02).
+  const tokens = name.toLowerCase().split(/\s+/).filter(Boolean).flatMap((t) => {
+    const glued = /^([a-z]{3})(\d{1,3}[a-z]?\*?(?:\/\d{1,3})?)$/.exec(t);
+    return glued && SET_BY_WORD.has(glued[1]) ? [glued[1], glued[2]] : [t];
+  });
+  const hashed = tokens.some((t) => /^\(?#\d/.test(t));
+  for (const token of tokens) {
     const n = NUMBER.exec(token);
     if (n && !out.numbers.length) {
       out.numbers = storedNumbers(n[1], n[2], n[3], n[4]);
@@ -214,7 +229,7 @@ export function readPrinting(name: string): PrintingReading | null {
     else left.push(token);
   }
   // A number alone is the plain match on the collector number, unless the set or the set's size narrows it.
-  if (!out.setCode && !(out.numbers.length && (left.length || out.total))) return null;
+  if (!out.setCode && !(out.numbers.length && (left.length || out.total || hashed))) return null;
   out.words = searchWords(left.join(" "));
   // A word that carries no letters or digits ("-") says nothing; one that was dropped for being a single letter does.
   if (left.some((w) => /^[a-z0-9]$/.test(w) && !out.words.length)) return null;

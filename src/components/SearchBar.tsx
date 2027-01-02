@@ -200,6 +200,8 @@ export function SearchBar({
   const [guides, setGuides] = useState<{ title: string; href: string }[]>([]);
   // Set when the day's search allowance is used up (lib/search-quota.ts).
   const [limited, setLimited] = useState<SearchTier | null>(null);
+  // The set the words name on their own ("origins", "OGN"), drawn as a link to its page above the list.
+  const [setHit, setSetHit] = useState<{ code: string; name: string; href: string } | null>(null);
   const [open, setOpen] = useState(false);
   // Tracked ONLY so the close button can appear the moment the field takes
   // focus. Tapping Search on a phone focuses the box and raises the keyboard,
@@ -352,6 +354,7 @@ export function SearchBar({
       setSuggest([]);
       setPopular([]);
       setLimited(null);
+      setSetHit(null);
       setLoading(false);
       return;
     }
@@ -378,6 +381,7 @@ export function SearchBar({
           return;
         }
         setLimited(null);
+        setSetHit(data.set ?? null);
         const nextResults: Result[] = data.results ?? [];
         const nextSealed: SealedResult[] = data.sealed ?? [];
         setResults(nextResults);
@@ -774,7 +778,7 @@ export function SearchBar({
             clearFocusIntentTimer();
           }}
           onKeyDown={onKeyDown}
-          placeholder={isHero ? "Search any Riftbound card or sealed product…" : "Search cards & boxes"}
+          placeholder={isHero ? "Search a card, set, number or box…" : "Search cards & boxes"}
           className={isHero ? "input border-ink-600 bg-ink-900 py-3.5 pl-11 pr-14 text-base shadow-glow sm:pr-11 sm:text-lg" : "input pl-9 pr-12 sm:pr-10 sm:placeholder-shown:pr-1 lg:placeholder:text-[0.8125rem]"}
           aria-label="Search cards and sealed products"
           autoComplete="off"
@@ -854,6 +858,24 @@ export function SearchBar({
         // nav search is its own full-width row, and a phone cannot afford
         // 416px. The hero/not-found boxes (variant="hero") are unaffected.
         <div className={`absolute z-50 mt-2 w-full ${isHero ? "" : "xl:min-w-[26rem]"} overflow-hidden rounded-xl border border-ink-700 bg-ink-850 shadow-2xl`}>
+          {!isZeroState && setHit && !limited ? (
+            <Link
+              href={setHit.href}
+              prefetch={false}
+              onClick={() => {
+                trackEvent("search_suggestion_selected", { suggestion_rank: 0, result_type: "set", query: trimmed, variant });
+                setOpen(false);
+              }}
+              data-place="search-set"
+              className="flex min-h-11 items-center gap-3 border-b border-ink-800 px-3 py-2 text-sm hover:bg-ink-800"
+            >
+              <span className="grid h-9 w-9 shrink-0 place-items-center rounded bg-ink-800 font-mono text-[10px] font-bold text-slate-300" aria-hidden="true">{setHit.code}</span>
+              <span className="min-w-0 flex-1">
+                <span className="block truncate font-semibold text-white">{setHit.name}</span>
+                <span className="block text-xs text-slate-500">Set · every card with prices</span>
+              </span>
+            </Link>
+          ) : null}
           {isZeroState ? (
             <>
             {/* overflow-y-auto + a measured maxHeight is a safety net, not the
