@@ -1,3 +1,4 @@
+import { InlineAds } from "@/components/InlineAds";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { FeaturedListingBox } from "@/components/FeaturedListingBox";
@@ -48,6 +49,7 @@ export default async function FeaturedPage() {
           from eBay every few hours. They are ads: never part of a price comparison, and never ranked into one.
         </p>
       </header>
+      <InlineAds at="top" pageType="featured" />
 
       <FeatureYourListing limit={MEMBER_FEATURE_LIMIT} days={FEATURE_DAYS} />
 

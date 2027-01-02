@@ -1,3 +1,4 @@
+import { InlineAds } from "@/components/InlineAds";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { pageAlternates, siteOpenGraph } from "@/lib/seo";
@@ -30,6 +31,7 @@ export default function GiveawayWinnersPage() {
           Enter RiftCompare&apos;s giveaway →
         </Link>
       </p>
+      <InlineAds at="top" pageType="giveaway-winners" className="mt-4" />
       <GiveawayWinners url="/api/giveaway/winners" network here="https://riftcompare.com" className="mt-6" />
     </main>
   );

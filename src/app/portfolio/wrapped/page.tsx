@@ -1,3 +1,4 @@
+import { InlineAds } from "@/components/InlineAds";
 import type { Metadata } from "next";
 import { getCurrentUser } from "@/lib/auth";
 import { getCountry } from "@/lib/get-country";
@@ -43,6 +44,7 @@ export default async function WrappedPage() {
         <h1 className="font-display text-2xl font-extrabold text-white">Your {WRAPPED_YEAR} collector Wrapped</h1>
         <p className="mt-1 text-sm text-slate-400">Your Riftbound year in one picture, made from your own binder. Share it to your story, Discord or Reddit.</p>
       </div>
+      <InlineAds at="top" pageType="portfolio-wrapped" />
       <WrappedView state={state} model={model} path={PATH} binderHref="/portfolio" signInHref={`/login?src=wrapped&next=${encodeURIComponent(PATH)}`} />
     </div>
   );

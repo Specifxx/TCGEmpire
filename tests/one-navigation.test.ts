@@ -33,8 +33,7 @@ test("the desktop rail is gone: no component, no reserved width, no consumer lef
   const layout = codeOnly(read("src/app/layout.tsx"));
   assert.doesNotMatch(layout, /<SideNav\b|from "@\/components\/SideNav"/, "layout.tsx must not mount the rail");
   assert.match(layout, /<Navbar \/>/, "the header is still mounted");
-  // The ad zone and the footer are plain, full-width blocks again.
-  assert.match(layout, /<InlineAdsZone \/>/);
+  // The footer is a plain, full-width block again.
   assert.match(layout, /<footer className="border-t border-ink-800 py-8 text-center text-xs text-slate-500">/);
 });
 

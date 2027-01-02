@@ -1,3 +1,4 @@
+import { InlineAds } from "@/components/InlineAds";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -280,6 +281,7 @@ export default async function RisingSnapshotPage({ params }: { params: { token: 
         <span aria-hidden>📌</span>
         Frozen on {snapshotDateLabel(taken)} — prices have moved since
       </p>
+      <InlineAds at="top" pageType="rising" className="mt-4" />
 
       {/* From sm up: on a phone the chart itself is the first thing under the title, and its first three rows are
           these three cards with their own Buy buttons. */}

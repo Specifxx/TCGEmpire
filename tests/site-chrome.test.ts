@@ -77,15 +77,8 @@ test("the policy and trust pages carry no footer banner pair; every other route 
   for (const r of BANNER_FREE_ROUTES) assert.ok(existsSync(join(ROOT, `src/app${r}/page.tsx`)), `${r} is not a route`);
 });
 
-test("the footer zone renders only the one InlineAds block, never a banner (owner, 2026-11-13)", () => {
-  // Whole-line // comments go first: one of them names "/premium/*", which the
-  // block-comment pass would otherwise read as an opening /* and swallow code.
-  const src = codeOnly(read("src/components/InlineAdsZone.tsx").replace(/^\s*\/\/.*$/gm, ""));
-  assert.match(src, /if \(!adBlockAllowed\(pathname\) \|\| !inlineAdsAllowed\(pathname\)\) return null;/);
-  assert.doesNotMatch(src, /adFree/, "Premium sees all ads (owner, 2026-12-02): no ad-free gate here");
-  assert.equal(src.match(/<InlineAds\b/g)?.length, 1, "exactly one block");
-  assert.doesNotMatch(src, /<(EbayAd|TcgplayerAd|AdSlot)\b/, "no banner path in the zone");
-  for (const gone of ["FooterAds", "EbayAd", "TcgplayerAd"]) assert.ok(!existsSync(join(ROOT, `src/components/${gone}.tsx`)), `${gone} is deleted`);
+test("no ad block under the content: the footer zone and the old banners are gone (owner, 2027-01-02)", () => {
+  for (const gone of ["FooterAds", "EbayAd", "TcgplayerAd", "InlineAdsZone"]) assert.ok(!existsSync(join(ROOT, `src/components/${gone}.tsx`)), `${gone} is deleted`);
 });
 
 test("/premium carries the ad block like any page (owner, 2026-12-02)", async () => {

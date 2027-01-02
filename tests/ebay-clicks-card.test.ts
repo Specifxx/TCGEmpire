@@ -93,8 +93,8 @@ test("a pinned row keeps its price rank, says it was moved, and says how much de
 
 // ── 3. Banner order ─────────────────────────────────────────────────────────
 
-test("the card page and the footer carry no eBay or TCGplayer banner, only the one InlineAds block (owner, 2026-11-13)", () => {
-  for (const f of [SECTION, "src/components/InlineAdsZone.tsx"]) {
+test("the card page carries no eBay or TCGplayer banner, only the one InlineAds block (owner, 2026-11-13)", () => {
+  for (const f of [SECTION]) {
     assert.doesNotMatch(read(f), /<(EbayAd|TcgplayerAd) /, `${f}: no leaderboard or rect banner`);
   }
   for (const f of ["src/components/EbayAd.tsx", "src/components/TcgplayerAd.tsx", "src/components/FooterAds.tsx"]) assert.ok(!existsSync(join(process.cwd(), f)), `${f} is deleted`);
@@ -106,10 +106,6 @@ test("the one block is still an ad: labelled, and shown to Premium members too",
   assert.doesNotMatch(inline, /adFree/, "Premium sees all ads (owner, 2026-12-02): no ad-free gate here");
   assert.match(inline, />Ad<\/span>/, "keeps its Ad label");
   assert.match(inline, /data-ad="[a-z-]*"/);
-  const zone = read("src/components/InlineAdsZone.tsx");
-  assert.match(zone, /if \(!adBlockAllowed\(pathname\) \|\| !inlineAdsAllowed\(pathname\)\) return null;/);
-  assert.doesNotMatch(zone, /adFree/, "Premium sees all ads (owner, 2026-12-02): no ad-free gate here");
-  // The block carries its own affiliate line, so the zone adds no second disclosure.
   assert.match(inline, /Affiliate links: RiftCompare may earn a commission/);
 });
 

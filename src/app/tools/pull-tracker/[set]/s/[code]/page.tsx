@@ -1,3 +1,4 @@
+import { InlineAds } from "@/components/InlineAds";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -85,6 +86,8 @@ export default async function SharedPullsPage({ params }: { params: { set: strin
           </div>
         </div>
       </section>
+
+      <InlineAds at="top" pageType="tools-pull-tracker" />
 
       <ul className="grid grid-cols-3 gap-3 sm:grid-cols-5">
         {rows.map(({ card, qty, eachCents }) => {

@@ -1,3 +1,4 @@
+import { InlineAds } from "@/components/InlineAds";
 import { CheckoutWaitingLine } from "@/components/premium/CheckoutWaitingLine";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -109,6 +110,7 @@ export default async function DashboardPage() {
             hub showed this button). */}
         {premiumCheckoutEnabled() && tier != null && user.stripeCustomerId && <ManageSubscriptionButton />}
       </div>
+      <InlineAds at="top" pageType="dashboard" className="mt-4" />
 
       <PremiumRiseLine member={!isFree || !premiumCheckoutEnabled()} />
       {checkoutWaiting && <CheckoutWaitingLine />}

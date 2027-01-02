@@ -1048,8 +1048,8 @@ longer lands on its entry.
 - **Footer:** the always-visible row is Home, Blog, Guides, Tools, About us,
   Editorial policy, Methodology, Who writes this, Contact & feedback, Privacy
   policy, Terms of service (the site map stays collapsed on `/`). Privacy and
-  Terms are also in the menu's Help group (`hideInFooter`). The footer's share band is gone (2026-11-13). Since 2026-11-19 every page's ad block sits below its own content (on phones, since 2026-12-10, the card, sealed, set, /browse and /sealed pages carry a compact TCGplayer strip on the first screen instead: [2026-12-10](../DECISIONS.md#2026-12-10-phone-ads-on-the-first-screen)) (`InlineAdsZone` after `{children}`; the
-  home position test ended) and the site map is the short `FOOTER_KEEP` list. `InlineAdsZone` (2026-11-13: the footer banner pair is gone, one block per page)
+  Terms are also in the menu's Help group (`hideInFooter`). The footer's share band is gone (2026-11-13). Since 2027-01-02 no ad block sits under a page's content: each page has the strip under its title, or is on the
+  no-ad list in `tests/phone-tcg-ads.test.ts` ([2027-01-02](../DECISIONS.md#2027-01-02-no-page-draws-its-tcgplayer-and-ebay-strip-at-the-bottom-any-more)). The site map is the short `FOOTER_KEEP` list. The layout
   renders no ad block on /about, /authors(/*), /contact, /editorial-policy,
   /methodology, /privacy, /support and /terms, nor on `/pokemon` (another game:
   `OFF_TOPIC_ROUTES`). The arcade (/games/*, /riftle) is ad-free for everyone:

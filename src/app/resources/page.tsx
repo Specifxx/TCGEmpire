@@ -1,3 +1,4 @@
+import { InlineAds } from "@/components/InlineAds";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
@@ -171,6 +172,7 @@ export default function ResourcesPage() {
           is affiliated with us or with Riot Games.
         </p>
       </div>
+      <InlineAds at="top" pageType="resources" />
 
       {GROUPS.map((g) => (
         <section key={g.title} className="card-surface flex flex-col gap-4 p-6">

@@ -1,3 +1,4 @@
+import { InlineAds } from "@/components/InlineAds";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { loadMarketReport, longDay, reportLead } from "@/lib/market-report";
@@ -72,6 +73,7 @@ export default async function MarketReportPage() {
         ]}
       />
       <h1 className="font-display text-3xl font-extrabold text-white">Riftbound market report, {month}</h1>
+      <InlineAds at="top" pageType="market-report" className="mt-4" />
       {report && (
         <p data-answer className="mt-2 max-w-3xl leading-relaxed text-slate-200">
           {reportLead(report)}

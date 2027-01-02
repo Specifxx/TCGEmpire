@@ -1,3 +1,4 @@
+import { InlineAds } from "@/components/InlineAds";
 import Link from "next/link";
 import { CardTile } from "@/components/CardTile";
 import { getCheapestCards, getPopularCards, getValuableCards } from "@/lib/cheapest-cards";
@@ -130,6 +131,7 @@ export async function CompareRiftboundPricesPage({ region }: { region: CompareRe
           </div>
         </div>
       </section>
+      <InlineAds at="top" pageType="compare-prices" />
 
       {/* Most popular right now */}
       {popularCards.length > 0 && (

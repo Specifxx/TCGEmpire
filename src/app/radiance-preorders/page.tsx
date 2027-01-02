@@ -1,3 +1,4 @@
+import { InlineAds } from "@/components/InlineAds";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getPreorderGroups, getSealedGroups } from "@/lib/sealed-import";
@@ -319,6 +320,7 @@ export default async function RadiancePreordersPage() {
           </dl>
         )}
       </header>
+      <InlineAds at="top" pageType="radiance-preorders" className="mt-4" />
 
       {/* The eBay strip that sat here went on 2026-10-19 (owner): each
           product now opens with its own eBay search row (PreorderPriceTable). */}

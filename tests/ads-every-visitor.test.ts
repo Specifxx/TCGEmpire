@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
-import { adBlockAllowed, inlineAdsAllowed, SALES_ROUTES } from "../src/lib/ad-routes";
+import { adBlockAllowed, SALES_ROUTES } from "../src/lib/ad-routes";
 
 const read = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8").replace(/^\s*\/\/.*$/gm, "");
 
@@ -10,9 +10,9 @@ test("account, Premium, sign-in, collection, watches and giveaway pages carry th
   assert.deepEqual([...SALES_ROUTES], []);
   for (const p of ["/premium", "/premium/welcome", "/account", "/login", "/dashboard", "/profile", "/portfolio", "/collection", "/watching", "/watches", "/giveaway", "/sealed"]) {
     assert.equal(adBlockAllowed(p), true, `${p} allows the ad block`);
-    assert.equal(inlineAdsAllowed(p), true, `${p} gets the footer zone`);
   }
-  assert.equal(inlineAdsAllowed("/admin"), false, "admin stays bare");
+  // The strip under the title, on the pages where a member looks at cards (owner, 2027-01-02).
+  for (const p of ["dashboard", "profile", "portfolio", "watching", "giveaway"]) assert.match(read(`src/app/${p}/page.tsx`), /<InlineAds at="top"/, p);
 });
 
 test("no ad component asks who the visitor is, and nothing gates the layout's ads by route", () => {
@@ -20,7 +20,7 @@ test("no ad component asks who the visitor is, and nothing gates the layout's ad
   const layout = read("src/app/layout.tsx");
   assert.doesNotMatch(layout, /AdRouteGate/);
   assert.match(layout, /<PhoneDockAds \/>/);
-  for (const f of ["InlineAdsZone", "GutterAds", "PhoneDockAds", "AdDock", "TcgSalePopup"]) {
+  for (const f of ["GutterAds", "PhoneDockAds", "AdDock", "TcgSalePopup"]) {
     assert.doesNotMatch(read(`src/components/${f}.tsx`), /usePremium|isMember|isPremium|useSession|getCurrentUser|adFreePath/, `${f} does not depend on the visitor`);
   }
 });

@@ -51,7 +51,7 @@ test("adFree is always false, and no ad component gates on it (owner, 2026-12-02
   assert.ok(!/const \{ premium \} = useMe\(\)/.test(provider), "reading `premium` here would give ad-free back to every Plus account");
 
   // No ad surface may read the flag at all any more: Premium sees every ad.
-  for (const f of ["EbayPicksLive", "TcgplayerPicksLive", "EbayAdCarouselLive", "EbaySearchPanel", "InlineAds", "InlineAdsZone", "GutterAds", "PhoneDockAds", "AdSlot", "MediavineLoader", "EbayPanelIntro"]) {
+  for (const f of ["EbayPicksLive", "TcgplayerPicksLive", "EbayAdCarouselLive", "EbaySearchPanel", "InlineAds", "GutterAds", "PhoneDockAds", "AdSlot", "MediavineLoader", "EbayPanelIntro"]) {
     assert.doesNotMatch(code(`src/components/${f}.tsx`), /usePremium\(\)|adFree/, `${f} must not gate on premium/ad-free`);
   }
 });
@@ -199,7 +199,7 @@ test("the boot script runs before the (still ungated) AdSense loader, and /api/m
 
 test("no site ad placement can be hidden for a paying member: no hiding rule, no marker", () => {
   assert.doesNotMatch(read("src/app/globals.css"), /:root\[data-adfree\] \[data-ad-placement\]/, "the hiding rule is gone");
-  for (const f of ["AdSlot", "InlineAds", "InlineAdsZone", "EbayPicksLive", "EbayAdCarouselLive"]) {
+  for (const f of ["AdSlot", "InlineAds", "EbayPicksLive", "EbayAdCarouselLive"]) {
     // code(): comments stripped — the comments still record that the marker was removed.
     const src = code(`src/components/${f}.tsx`);
     assert.doesNotMatch(src, /data-ad-placement/, `${f} carries no hiding marker`);
