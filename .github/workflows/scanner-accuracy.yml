@@ -1,0 +1,45 @@
+# How often the iPhone scanner (scanner-ios/) finds the right card: real card pictures turned into phone photos, and real seller photos.
+# Runs when the engine changes, not for a change to a screen. Never signs, uploads or deploys anything.
+name: Scanner accuracy
+on:
+  workflow_dispatch:
+    inputs:
+      cards: { description: "Cards per game", default: "300" }
+  push:
+    branches: ["claude/**"]
+    paths: ["scanner-ios/Sources/**", "scanner-ios/scripts/build-packs.mjs", "scanner-ios/scripts/seller-photos.mjs", ".github/workflows/scanner-accuracy.yml"]
+permissions:
+  contents: read
+concurrency:
+  group: scanner-accuracy-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  accuracy:
+    runs-on: macos-15
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix: { site: [rift, dex, mtg] }
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scanner-ios
+            data/public/cards.json
+            data/public/meta.json
+            data/public/ebay-ads.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        with: { repository: Specifxx/CompareEmpire, path: .sites/dex, sparse-checkout: apps/dexcompare-sealed/data/card-prices }
+      - uses: actions/checkout@v4
+        with: { repository: Specifxx/mtgcompare, path: .sites/mtg, sparse-checkout: data/cards }
+      - run: node scanner-ios/scripts/build-packs.mjs --rift . --dex .sites/dex/apps/dexcompare-sealed --mtg .sites/mtg --out scanner-ios/App/Packs
+      - run: node scanner-ios/scripts/seller-photos.mjs . /tmp/sellers.json
+      - run: swift build -c release --package-path scanner-ios --product scan-eval
+      - run: |
+          extra=""; [ "${{ matrix.site }}" = rift ] && extra=/tmp/sellers.json
+          scanner-ios/.build/release/scan-eval scanner-ios/App/Packs/${{ matrix.site }}.tsv "${{ inputs.cards || '120' }}" /tmp/eval $extra
+          cat /tmp/eval/summary.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "eval-${{ matrix.site }}", path: /tmp/eval, retention-days: 14 }

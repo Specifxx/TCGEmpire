@@ -1,24 +1,34 @@
-# The three iPhone card scanner apps (scanner-ios/): tests, the accuracy test on real card pictures, and a build for the simulator.
+# The three iPhone card scanner apps (scanner-ios/): tests, a build for the simulator, and a picture of every screen.
+# The accuracy test is scanner-accuracy.yml.
 # Runs on macOS runners (free for this public repository). Never signs, uploads or deploys anything.
 name: Scanner apps
 on:
   workflow_dispatch:
-    inputs:
-      cards: { description: "Cards per game in the accuracy test", default: "300" }
   pull_request:
     paths: ["scanner-ios/**", ".github/workflows/scanner-apps.yml"]
 permissions:
   contents: read
 concurrency:
-  group: scanner-apps-${{ github.ref }}
+  group: scanner-build-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  accuracy:
+  tests:
     runs-on: macos-15
-    timeout-minutes: 60
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: scanner-ios }
+      - run: swift test --package-path scanner-ios
+  app:
+    runs-on: xcode-27
+    timeout-minutes: 40
     strategy:
       fail-fast: false
-      matrix: { site: [rift, dex, mtg] }
+      matrix:
+        include:
+          - { site: rift, scheme: RiftScanner, bundle: com.riftcompare.scanner }
+          - { site: dex, scheme: DexScanner, bundle: io.dexcompare.scanner }
+          - { site: mtg, scheme: MTGScanner, bundle: app.mtgcompare.scanner }
     steps:
       - uses: actions/checkout@v4
         with:
@@ -26,21 +36,24 @@ jobs:
             scanner-ios
             data/public/cards.json
             data/public/meta.json
-            data/public/ebay-ads.json
           sparse-checkout-cone-mode: false
       - uses: actions/checkout@v4
         with: { repository: Specifxx/CompareEmpire, path: .sites/dex, sparse-checkout: apps/dexcompare-sealed/data/card-prices }
       - uses: actions/checkout@v4
         with: { repository: Specifxx/mtgcompare, path: .sites/mtg, sparse-checkout: data/cards }
       - run: node scanner-ios/scripts/build-packs.mjs --rift . --dex .sites/dex/apps/dexcompare-sealed --mtg .sites/mtg --out scanner-ios/App/Packs
-      - run: node scanner-ios/scripts/seller-photos.mjs . /tmp/sellers.json
-      - run: swift test --package-path scanner-ios
-        if: matrix.site == 'rift'
-      - run: swift build -c release --package-path scanner-ios --product scan-eval
-      - run: |
-          extra=""; [ "${{ matrix.site }}" = rift ] && extra=/tmp/sellers.json
-          scanner-ios/.build/release/scan-eval scanner-ios/App/Packs/${{ matrix.site }}.tsv "${{ inputs.cards || '120' }}" /tmp/eval $extra
-          cat /tmp/eval/summary.md >> "$GITHUB_STEP_SUMMARY"
+      - run: brew install xcodegen
+      - run: xcodegen
+        working-directory: scanner-ios
+      - name: Build
+        working-directory: scanner-ios
+        run: |
+          set -o pipefail
+          xcodebuild -project ScannerApps.xcodeproj -scheme ${{ matrix.scheme }} -configuration Debug -sdk iphonesimulator \
+            -destination "generic/platform=iOS Simulator" -derivedDataPath build/dd CODE_SIGNING_ALLOWED=NO ARCHS=arm64 build 2>&1 | tee /tmp/build.log | grep -E "error:|warning: .*App/|BUILD" || { tail -60 /tmp/build.log; exit 1; }
+      - name: Run it and take a picture of every screen
+        working-directory: scanner-ios
+        run: bash scripts/screens.sh ${{ matrix.site }} ${{ matrix.bundle }} "build/dd/Build/Products/Debug-iphonesimulator/${{ matrix.scheme }}.app" /tmp/screens
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: "eval-${{ matrix.site }}", path: /tmp/eval, retention-days: 14 }
+        with: { name: "screens-${{ matrix.site }}", path: /tmp/screens, retention-days: 14 }

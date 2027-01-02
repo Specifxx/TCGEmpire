@@ -84,4 +84,15 @@ final class MatcherTests: XCTestCase {
     XCTAssertEqual(dex.search("charizard 199").map { dex.pack.cards[$0].id }, ["1"])
     XCTAssertEqual(dex.search("charizard").map { dex.pack.cards[$0].id }.first, "3")
   }
+  func testDeckList() {
+    let r = DeckList.check("Deck\n4x Lightning Bolt (M10) 146\n2 Forest\n\nSideboard\n1 Lightning Bolt\n1 Fire\n3 Made Up Card", matcher: mtg) { $0.id == "2" ? 3 : 0 }
+    XCTAssertEqual(r.lines.map(\.name), ["Lightning Bolt", "Forest", "Fire // Ice"])
+    XCTAssertEqual(r.lines.map(\.wanted), [5, 2, 1])
+    XCTAssertEqual(r.lines[0].have, 3)
+    XCTAssertEqual(r.lines[0].cents, 180)
+    XCTAssertEqual(r.unknown, ["Made Up Card"])
+  }
+  func testMisreadLetterAfterTheNumberStaysPossible() {
+    XCTAssertEqual(id(rift, [at("JINX", 0.3, 0.6), at("REBEL", 0.3, 0.64), at("SFD 030x/221", 0.05, 0.96)]).0, "c")
+  }
 }

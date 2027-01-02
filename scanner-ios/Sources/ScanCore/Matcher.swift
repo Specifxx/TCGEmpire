@@ -2,7 +2,7 @@ import Foundation
 
 /// What the text on the card says, before the catalogue is asked.
 public struct Reading: Sendable {
-  public struct Number: Sendable, Hashable { public let key: String; public let total: String?; public let setHint: String? }
+  public struct Number: Sendable, Hashable { public let key: String; public let total: String?; public let setHint: String?; public var weak = false }
   public var numbers: [Number] = []
   public var setCodes: Set<String> = []
   public var year: Int?
@@ -92,8 +92,8 @@ public final class Matcher: @unchecked Sendable {
   public func read(_ lines: [TextLine]) -> Reading {
     var r = Reading()
     var seen = Set<Reading.Number>()
-    func add(_ key: String, _ total: String?, _ hint: String? = nil) {
-      let n = Reading.Number(key: key, total: total, setHint: hint)
+    func add(_ key: String, _ total: String?, _ hint: String? = nil, weak: Bool = false) {
+      let n = Reading.Number(key: key, total: total, setHint: hint, weak: weak)
       if !key.isEmpty, seen.insert(n).inserted { r.numbers.append(n) }
     }
     for l in lines where rules.numberBand.contains(l.midY) {
@@ -106,12 +106,13 @@ public final class Matcher: @unchecked Sendable {
         let known = abbrs.contains(String(prefix))
         if known { r.setCodes.insert(String(prefix)) }
         // "OGN 066/298" carries a set code; "TG05/TG30" carries a number prefix.
-        let keep = tPrefix.isEmpty && (known || prefix.count >= 3) ? "" : String(prefix)
+        let keep = tPrefix.isEmpty && !(rules.promoPrefixes.contains(String(prefix)) && !known) ? "" : String(prefix)
         let letters = suffix.uppercased().filter { $0 == "*" || $0.isLetter }
         if letters.contains("*") { r.signature = true }
         let d = Text.digits(num)
         add(Text.trimZeros(keep + d + letters), Text.trimZeros(String(tPrefix) + Text.digits(total)))
-        if !letters.isEmpty { add(Text.trimZeros(keep + d), Text.trimZeros(String(tPrefix) + Text.digits(total))) }
+        // The letter may be a smudge: the plain number stays possible, a step behind.
+        if !letters.isEmpty { add(Text.trimZeros(keep + d), Text.trimZeros(String(tPrefix) + Text.digits(total)), weak: true) }
       }
       for p in rules.promoPrefixes {
         guard let at = text.range(of: p) else { continue }
@@ -231,7 +232,7 @@ public final class Matcher: @unchecked Sendable {
     var best = 0.0
     for n in read where n.key == key {
       if let hint = n.setHint { best = max(best, hint == abbr(c) ? 1 : 0.1); continue }
-      if let a = n.total, let b = total { best = max(best, a == b ? 1 : 0.35) } else if n.total != nil { best = max(best, 0.55) } else { best = max(best, total == nil ? 0.75 : 0.5) }
+      if let a = n.total, let b = total { best = max(best, a == b ? (n.weak ? 0.8 : 1) : 0.35) } else if n.total != nil { best = max(best, 0.55) } else { best = max(best, total == nil ? 0.75 : 0.5) }
     }
     return best
   }
@@ -284,6 +285,17 @@ public final class Matcher: @unchecked Sendable {
     var out: [Int] = []
     for r in ranked where r.score >= top.score - Self.tie && !out.contains(where: { sameCard($0, r.card) }) { out.append(r.card); if out.count == limit { break } }
     return out
+  }
+
+  /// Every printing of a card by its printed name; a two-part card answers to its first half too.
+  public func cards(named name: String) -> [Int] {
+    let key = Text.key(Text.printedName(name.replacingOccurrences(of: " / ", with: " // ")))
+    return nameIndex[key].map { cardsOfName[$0] } ?? []
+  }
+
+  /// The other printings of the same card, dearest first.
+  public func printings(of card: Card) -> [Int] {
+    cards(named: card.name).filter { pack.cards[$0] != card }.sorted { (pack.cards[$0].prices.map(\.cents).max() ?? 0) > (pack.cards[$1].prices.map(\.cents).max() ?? 0) }
   }
 
   /// Search by name or number, for the app's search box.

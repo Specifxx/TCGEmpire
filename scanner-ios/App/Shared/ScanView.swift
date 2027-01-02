@@ -1,0 +1,207 @@
+import PhotosUI
+import ScanCore
+import SwiftUI
+
+/// A card the camera just read, waiting in the tray.
+struct Scanned: Identifiable, Equatable {
+  let id = UUID()
+  var card: Card
+  /// Other printings it could be, and other finishes of the same one.
+  var others: [Card]
+  var sure: Bool
+  var kept = false
+  static func == (a: Scanned, b: Scanned) -> Bool { a.id == b.id && a.card == b.card && a.kept == b.kept && a.sure == b.sure }
+}
+
+struct ScanView: View {
+  @EnvironmentObject var model: Model
+  @StateObject private var camera = Camera()
+  @Environment(\.scenePhase) private var phase
+  @State private var tray: [Scanned] = []
+  @State private var busy = false
+  @State private var message: String?
+  @State private var photo: PhotosPickerItem?
+  @State private var picking: Scanned?
+  @State private var opened: Card?
+  let visible: Bool
+
+  var body: some View {
+    NavigationStack {
+      ZStack {
+        Color.black.ignoresSafeArea()
+        if let demo = Demo.photo { Image(uiImage: demo).resizable().scaledToFill().ignoresSafeArea() } else { Preview(session: camera.session).ignoresSafeArea() }
+        if let c = camera.corners, c.count == 4 {
+          Outline(corners: c, aspect: camera.frameAspect).stroke(Site.current.accent, style: StrokeStyle(lineWidth: 4, lineJoin: .round)).ignoresSafeArea().animation(.easeOut(duration: 0.15), value: c)
+        } else if tray.isEmpty { Guide() }
+        VStack(spacing: 12) {
+          top
+          Spacer()
+          note
+          if let last = tray.first { ResultCard(item: last, opened: $opened, picking: $picking, keep: keep).transition(.move(edge: .bottom).combined(with: .opacity)).id(last.id) }
+          if tray.count > 1 { TrayRow(items: Array(tray.dropFirst().prefix(12)), opened: $opened) }
+        }
+        .padding(.horizontal, 14).padding(.bottom, 10)
+        .animation(.snappy, value: tray)
+      }
+      .toolbar(.hidden, for: .navigationBar)
+      .navigationDestination(item: $opened) { CardView(card: $0) }
+      .sheet(item: $picking) { item in WhichOne(item: item) { chosen in choose(item, chosen) } }
+    }
+    .onAppear { camera.found = { scan in Task { await take(scan) } }; camera.use(model.scanner) }
+    .onChange(of: model.pack?.day) { camera.use(model.scanner) }
+    .onChange(of: photo) { _, p in Task { await read(p) } }
+    .onChange(of: picking != nil || opened != nil) { _, covered in camera.pause(covered) }
+    .task(id: visible && phase == .active) { if visible && phase == .active && Demo.photo == nil { await camera.start() } else { camera.stop() } }
+    .task(id: model.scanner != nil) { if let demo = Demo.photo, let s = model.scanner, tray.isEmpty { await read(demo, s) } }
+  }
+
+  private var top: some View {
+    HStack {
+      VStack(alignment: .leading, spacing: 1) {
+        Text(Site.current.name).font(.headline)
+        Text(tray.isEmpty ? "Scanner" : "\(tray.count) scanned, \(Money.text(tray.reduce(0) { $0 + (model.price($1.card)?.cents ?? 0) }, model.currency))").font(.caption).monospacedDigit()
+      }
+      Spacer()
+      if camera.state == .running { Button { camera.toggleTorch() } label: { Image(systemName: camera.torch ? "bolt.fill" : "bolt.slash").frame(width: 44, height: 44) }.accessibilityLabel(camera.torch ? "Turn the light off" : "Turn the light on") }
+      PhotosPicker(selection: $photo, matching: .images) { Image(systemName: "photo").frame(width: 44, height: 44) }.accessibilityLabel("Scan a photo")
+    }
+    .padding(.leading, 16).padding(.trailing, 6).padding(.vertical, 4)
+    .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 18))
+    .environment(\.colorScheme, .dark).foregroundStyle(.white)
+  }
+
+  @ViewBuilder private var note: some View {
+    let text: String? = message ?? (model.failed ? "The card list could not be opened. Please reinstall the app." : model.scanner == nil ? "Opening the card list" : camera.state == .denied ? nil : camera.state == .missing ? "No camera here. Pick a photo of a card instead." : busy ? "Comparing printings" : tray.isEmpty ? Site.current.hint : nil)
+    if camera.state == .denied {
+      VStack(spacing: 10) {
+        Text("The camera is switched off for this app. Turn it on in Settings, or pick a photo of a card.").multilineTextAlignment(.center)
+        Button("Open Settings") { UIApplication.shared.open(URL(string: UIApplication.openSettingsURLString)!) }.buttonStyle(.borderedProminent).tint(Site.current.accent).foregroundStyle(Site.current.onAccent)
+      }.padding().background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 18)).environment(\.colorScheme, .dark)
+    } else if let text {
+      Text(text).font(.subheadline.weight(.medium)).padding(.horizontal, 16).padding(.vertical, 10).background(.ultraThinMaterial, in: Capsule()).environment(\.colorScheme, .dark).foregroundStyle(.white)
+    }
+  }
+
+  private func take(_ scan: Scanner.Scan) async {
+    guard let scanner = model.scanner else { return }
+    var done = scan
+    if scan.result.needsPictures { busy = true; done = await scanner.settle(scan) { await Pictures.shared.image($0.imageURL())?.cgImage }; busy = false }
+    let pack = scanner.matcher.pack
+    guard let first = done.result.cards.first else { return }
+    let others = (done.result.versions + done.result.cards.dropFirst()).map { pack.cards[$0] }
+    UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+    message = nil
+    tray.insert(Scanned(card: pack.cards[first], others: others, sure: done.result.certainty == .sure), at: 0)
+    UIAccessibility.post(notification: .announcement, argument: pack.cards[first].name)
+  }
+
+  private func read(_ item: PhotosPickerItem?) async {
+    guard let item, let scanner = model.scanner else { return }
+    photo = nil
+    guard let d = try? await item.loadTransferable(type: Data.self), let i = UIImage(data: d) else { message = "That photo could not be opened."; return }
+    await read(i, scanner)
+  }
+
+  private func read(_ i: UIImage, _ scanner: Scanner) async {
+    busy = true; message = nil
+    let upright = UIGraphicsImageRenderer(size: i.size).image { _ in i.draw(at: .zero) }
+    let scan = await Task.detached { upright.cgImage.flatMap { scanner.quick(CIImage(cgImage: $0)) } }.value
+    busy = false
+    if let scan, scan.result.certainty != .none { await take(scan) } else { message = "No card found in that photo. Try one with the whole card in view." }
+  }
+
+  private func keep(_ item: Scanned, kind: String?) {
+    model.add(item.card, kind: kind)
+    if let i = tray.firstIndex(where: { $0.id == item.id }) { tray[i].kept = true }
+    UINotificationFeedbackGenerator().notificationOccurred(.success)
+  }
+
+  private func choose(_ item: Scanned, _ card: Card) {
+    guard let i = tray.firstIndex(where: { $0.id == item.id }) else { return }
+    tray[i].others = [tray[i].card] + tray[i].others.filter { $0 != card }
+    tray[i].card = card; tray[i].sure = true; tray[i].kept = false
+  }
+}
+
+private struct Guide: View {
+  var body: some View {
+    RoundedRectangle(cornerRadius: 18).stroke(.white.opacity(0.75), style: StrokeStyle(lineWidth: 3, dash: [34, 22]))
+      .aspectRatio(63.0 / 88.0, contentMode: .fit).padding(.horizontal, 54).accessibilityHidden(true)
+  }
+}
+
+/// The newest scan: what it is, what it costs, keep it or correct it.
+private struct ResultCard: View {
+  @EnvironmentObject var model: Model
+  let item: Scanned
+  @Binding var opened: Card?
+  @Binding var picking: Scanned?
+  let keep: (Scanned, String?) -> Void
+  @State private var kind: String?
+
+  var body: some View {
+    let card = item.card
+    let price = kind.flatMap { k in card.prices.first { $0.kind == k } }.flatMap { p in model.pack?.kind(p.kind).map { ($0, p.cents) } } ?? model.price(card).map { ($0.kind, $0.cents) }
+    VStack(spacing: 12) {
+      HStack(alignment: .top, spacing: 14) {
+        Button { opened = card } label: { CardPicture(card: card).frame(width: 84) }
+        VStack(alignment: .leading, spacing: 4) {
+          Text(card.name).font(.headline).lineLimit(2)
+          Text("\(model.pack?.set(of: card).name ?? "") \(card.number)").font(.subheadline).foregroundStyle(.secondary).lineLimit(2)
+          if let price { Text(Money.text(price.1, price.0.currency)).font(.title2.bold()).monospacedDigit() } else { Text("No price yet").font(.subheadline).foregroundStyle(.secondary) }
+          if !Site.current.regional, card.prices.count > 1 {
+            Picker("Finish", selection: Binding(get: { kind ?? card.prices[0].kind }, set: { kind = $0 })) { ForEach(card.prices, id: \.kind) { Text(model.pack?.kind($0.kind)?.name ?? $0.kind).tag($0.kind) } }.pickerStyle(.menu).tint(Site.current.accent).padding(.leading, -12)
+          }
+        }
+        Spacer(minLength: 0)
+      }
+      if !item.sure { Button { picking = item } label: { Label("This card has look-alikes. Check it is the right one.", systemImage: "exclamationmark.triangle").font(.subheadline).frame(maxWidth: .infinity, alignment: .leading) }.tint(.orange) }
+      HStack(spacing: 10) {
+        Button { keep(item, kind) } label: { Label(item.kept ? "Add another" : "Add to collection", systemImage: item.kept ? "checkmark" : "plus").frame(maxWidth: .infinity).padding(.vertical, 4) }
+          .buttonStyle(.borderedProminent).tint(Site.current.accent).foregroundStyle(Site.current.onAccent)
+        if !item.others.isEmpty { Button("Wrong card?") { picking = item }.buttonStyle(.bordered).padding(.vertical, 4) }
+      }
+    }
+    .padding(14).background(.regularMaterial, in: RoundedRectangle(cornerRadius: 22))
+  }
+}
+
+private struct TrayRow: View {
+  let items: [Scanned]
+  @Binding var opened: Card?
+  var body: some View {
+    ScrollView(.horizontal, showsIndicators: false) { HStack(spacing: 8) { ForEach(items) { i in Button { opened = i.card } label: { CardPicture(card: i.card).frame(height: 62) } } } }
+  }
+}
+
+/// The other printings, side by side with their prices.
+private struct WhichOne: View {
+  @EnvironmentObject var model: Model
+  @Environment(\.dismiss) private var dismiss
+  let item: Scanned
+  let choose: (Card) -> Void
+  @State private var query = ""
+  var body: some View {
+    NavigationStack {
+      let cards = query.count >= 2 ? (model.scanner?.matcher.search(query, limit: 60) ?? []).compactMap { model.pack?.cards[$0] } : [item.card] + item.others
+      ScrollView { LazyVGrid(columns: [GridItem(.adaptive(minimum: 104), spacing: 12)], spacing: 16) { ForEach(cards) { c in Button { choose(c); dismiss() } label: { Tile(card: c) }.buttonStyle(.plain) } }.padding(16) }
+        .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "Name or number")
+        .navigationTitle("Which one is it?").navigationBarTitleDisplayMode(.inline)
+        .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Close") { dismiss() } } }
+    }
+  }
+}
+
+struct Tile: View {
+  @EnvironmentObject var model: Model
+  let card: Card
+  var faded = false
+  var body: some View {
+    VStack(alignment: .leading, spacing: 3) {
+      CardPicture(card: card).opacity(faded ? 0.35 : 1)
+      Text(card.name).font(.caption.weight(.semibold)).lineLimit(1)
+      Text("\(model.pack?.set(of: card).name ?? "") \(card.number)").font(.caption2).foregroundStyle(.secondary).lineLimit(1)
+      if let p = model.price(card) { Text(Money.text(p.cents, p.kind.currency)).font(.caption.weight(.semibold)).monospacedDigit() } else { Text("No price yet").font(.caption2).foregroundStyle(.secondary) }
+    }
+  }
+}
