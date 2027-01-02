@@ -2,16 +2,16 @@
 # Installs one app in the simulator, opens each tab with sample cards and takes a picture: screens.sh <site> <bundle> <app> <out>
 set -euo pipefail
 site=$1 bundle=$2 app=$3 out=$4; mkdir -p "$out"
-# The newest iOS here with the biggest iPhone it starts. Runner images differ in what they list, so each pair is tried until one boots.
+# The folding iPhone has two screens, which the screenshot tool refuses. The newest iOS here with the biggest iPhone it starts. Runner images differ in what they list, so each pair is tried until one boots.
 xcrun simctl list -j runtimes devicetypes > /tmp/sims.json
 python3 - > /tmp/pairs <<'PY'
 import json
 d = json.load(open('/tmp/sims.json'))
 big = lambda ts: [t['identifier'] for t in ts if 'iPhone' in t['name'] and 'Pro Max' in t['name']][::-1]
-phone = lambda ts: [t['identifier'] for t in ts if 'iPhone' in t['name']][::-1]
+phone = lambda ts: [t['identifier'] for t in ts if 'iPhone' in t['name'] and 'Duo' not in t['name']][::-1]
 for r in [r for r in d['runtimes'] if 'iOS' in r['name'] and r['isAvailable']][::-1]:
     own = r.get('supportedDeviceTypes') or []
-    for t in (big(own) or big(d['devicetypes']))[:4] + phone(own)[:2]: print(r['identifier'], t)
+    for t in (big(own) or big(d['devicetypes']))[:4] + phone(own)[:4]: print(r['identifier'], t)
 PY
 id=""
 while read -r runtime type; do

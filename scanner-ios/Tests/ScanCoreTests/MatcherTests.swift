@@ -149,4 +149,17 @@ final class MatcherTests: XCTestCase {
     XCTAssertEqual(r.certainty, .check)
     XCTAssertTrue(mtg.pictureCandidates(ranked).contains { mtg.pack.cards[$0].id == "12" })
   }
+
+  func testWhoeverIsQuotedUnderTheRulesIsNotTheCard() {
+    let ranked = mtg.rank([at("Season of Loss", 0.1, 0.07), at("—Man-o'-War", 0.5, 0.8)]).ranked
+    XCTAssertFalse(ranked.contains { mtg.pack.cards[$0.card].name.hasPrefix("Man-o") })
+  }
+
+  func testAMissingPictureNeverHandsTheScanToAnotherCard() {
+    let ranked = mtg.rank([at("Lightning Bolt", 0.1, 0.07)]).ranked
+    let other = ranked.first { mtg.pack.cards[$0.card].number != mtg.pack.cards[ranked[0].card].number }!
+    let r = mtg.decide(ranked, pictures: [other.card: 0.9])
+    XCTAssertEqual(r.cards.first, ranked[0].card)
+    XCTAssertEqual(r.certainty, .check)
+  }
 }

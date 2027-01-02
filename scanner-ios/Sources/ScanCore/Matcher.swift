@@ -169,6 +169,8 @@ public final class Matcher: @unchecked Sendable {
       let low = l.text.lowercased()
       if low.contains("of the coast") || low.contains(/(©|™|tm &).*wizards/) || ((l.midY > 0.8 || l.midY < 0.1) && low.contains("wizards of")) { continue }
       let inBand = rules.nameBand.contains(l.midY)
+      // "—Gix, Yawgmoth praetor" under a quote is who said it, not which card this is.
+      if !inBand, let first = l.text.first(where: { $0 != " " }), "—–-―~".contains(first) { continue }
       let weight = inBand ? 1.0 : 0.7
       var words = l.text.split(whereSeparator: { $0 == " " }).map { Text.key(String($0)) }.filter { !$0.isEmpty }
       if words.count > 12 { words = Array(words.prefix(12)) }
@@ -296,7 +298,10 @@ public final class Matcher: @unchecked Sendable {
   private func reach(_ top: Ranked) -> Double { top.score - (top.clash ? 0.4 : Self.tie) }
 
   /// `pictures`: how like the photo each candidate's own picture is (see PictureCheck), when it was asked.
-  public func decide(_ ranked: [Ranked], pictures: [Int: Double] = [:]) -> MatchResult {
+  public func decide(_ ranked: [Ranked], pictures asked: [Int: Double] = [:]) -> MatchResult {
+    // The likeliest card's own picture did not arrive (slow network): the others' pictures prove nothing, so the text decides and we ask.
+    let blind = !asked.isEmpty && ranked.first.map { t in !ranked.contains { $0.score >= t.score - 0.05 && asked[$0.card] != nil && ($0.card == t.card || sameCard($0.card, t.card)) } } ?? false
+    let pictures = blind ? [:] : asked
     guard let top = ranked.first, top.name + top.number >= 0.72 else { return MatchResult(certainty: .none, cards: [], versions: [], why: "nothing read", needsPictures: false) }
     var list = ranked.filter { $0.score >= top.score - 0.5 }
     if !pictures.isEmpty {
