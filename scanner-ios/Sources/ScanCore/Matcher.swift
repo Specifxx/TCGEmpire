@@ -277,7 +277,7 @@ public final class Matcher: @unchecked Sendable {
   public func rank(_ lines: [TextLine], setAndNumber: (String?, String?)? = nil) -> (reading: Reading, ranked: [Ranked]) {
     var reading = read(lines)
     // The second reader names the set code and the number apart, so a bare "058" beside "PAL" is a whole number.
-    if let (set?, number?) = setAndNumber, abbrs.contains(set.uppercased()), !number.contains("/") {
+    if case let (set?, number?)? = setAndNumber, abbrs.contains(set.uppercased()), !number.contains("/") {
       reading.numbers.append(Reading.Number(key: Text.numberKey(number).key, total: nil, setHint: set.uppercased()))
     }
     let seen = namesSeen(lines)
