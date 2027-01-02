@@ -26,8 +26,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { site: rift, scheme: RiftScanner, bundle: com.riftcompare.scanner }
           - { site: dex, scheme: DexScanner, bundle: io.dexcompare.scanner }
+          - { site: rift, scheme: RiftScanner, bundle: com.riftcompare.scanner }
           - { site: mtg, scheme: MTGScanner, bundle: app.mtgcompare.scanner }
     steps:
       - uses: actions/checkout@v4
