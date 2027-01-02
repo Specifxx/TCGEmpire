@@ -5,6 +5,7 @@ import { SITE_URL } from "@/lib/site";
 import { pageAlternates } from "@/lib/seo";
 import { SISTER_SITES } from "@/lib/sister-sites";
 import { FamilySearchForm } from "./FamilySearchForm";
+import { RegionLine } from "@/components/RegionLine";
 
 // The one page for "compare TCG card prices" (2026-10-28, project thread
 // "Decide whether to unify all compare sites"): every card game the Compare
@@ -58,6 +59,7 @@ export default function TcgPriceComparisonPage() {
         own currency, so you can see where a card or a booster box costs least before you buy. Pick your game below, or search
         any card or product.
       </p>
+      <RegionLine />
       <InlineAds at="top" pageType="tcg-price-comparison" className="mt-4" />
       <section className="card-surface mt-6 p-4">
         <h2 className="text-lg font-extrabold text-white">Search any game</h2>

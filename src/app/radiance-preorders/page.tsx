@@ -23,6 +23,7 @@ import { isBeforeRadianceRelease, RADIANCE_PRODUCTS, RADIANCE_MERCH_DRAW } from 
 import { SITE_URL } from "@/lib/site";
 import { ReleaseAlertSignup } from "@/components/ReleaseAlertSignup";
 import { FamilyDeals } from "@/components/FamilyDeals";
+import { RegionLine } from "@/components/RegionLine";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // /radiance-preorders — the same box, at every store, before it ships.
@@ -320,6 +321,7 @@ export default async function RadiancePreordersPage() {
           </dl>
         )}
       </header>
+      <RegionLine />
       <InlineAds at="top" pageType="radiance-preorders" className="mt-4" />
 
       {/* The eBay strip that sat here went on 2026-10-19 (owner): each

@@ -25,6 +25,7 @@ import { sealedSlug } from "@/lib/sealed-slug";
 import { DISCORD_URL } from "@/lib/site";
 import { TcgplayerSaleBlock } from "@/components/TcgplayerSaleBlock";
 import { TcgplayerCyberBanner } from "@/components/TcgplayerCyberBanner";
+import { RegionLine } from "@/components/RegionLine";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // The Black Friday and Cyber Monday pages, /black-friday and /cyber-monday.
@@ -165,6 +166,7 @@ export async function HolidaySalePage({ event }: { event: SaleEvent }) {
         </p>
         <p className="mt-1 text-xs text-slate-500">Paid links: we may earn a commission, at no cost to you.</p>
       </header>
+      <RegionLine />
       <InlineAds at="top" pageType="sale" className="mt-4" />
 
       <div className="mt-4">

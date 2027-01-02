@@ -2,6 +2,10 @@ import Link from "next/link";
 import { Fragment, type ReactNode } from "react";
 import { hubIntro } from "@/lib/content/hub-intros";
 import { InlineAds } from "./InlineAds";
+import { RegionLine } from "@/components/RegionLine";
+
+/** The hubs that show one market's prices and have no region switch of their own: a small one stands above their strip (owner, 2027-01-02). */
+const PRICED_HUBS = new Set<string>(["/sealed", "/champions", "/decks", "/sets", "/trade", "/tools/box-ev", "/tools/best-basket", "/gallery", "/market/records", "/tools/selling-fees"]);
 
 // Renders the editorial intro for a hub or tool page. Nothing if the route has
 // no entry, so adding one is a single edit in lib/content/hub-intros.ts.
@@ -66,6 +70,7 @@ export function HubIntro({ path, className, lead, ad = true }: { path: string; c
         </details>
       )}
     </div>
+    {PRICED_HUBS.has(path) && <RegionLine />}
     {ad && <InlineAds at="top" pageType={path.split("/").filter(Boolean).join("-") || "hub"} className="mt-4" />}
     </>
   );

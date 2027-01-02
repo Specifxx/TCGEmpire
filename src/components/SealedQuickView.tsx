@@ -46,6 +46,7 @@ import { TcgSaleChip } from "@/components/TcgSaleChip";
 import { applyFilter, folds, openRange } from "@/lib/row-filter";
 import { RowFold, RowTools, useAnchor, useRowFilter } from "./RowFilter";
 import { visitStep } from "@/lib/visit-signals";
+import { RegionLine } from "./RegionLine";
 
 // Quick-view popup for sealed products — the sealed twin of QuickView.tsx (cards).
 // Clicking a SealedTile opens this instead of expanding the whole /sealed page, so
@@ -235,6 +236,7 @@ function SealedQuickViewModal({ group, currency, onClose }: { group: SealedGroup
         <>
           {/* The same set's sealed case, right above the rows (owner, 2026-12-31). */}
           {extra?.kase ? <CaseBuy data={extra.kase} country={country} page="quickview" className="mb-3" /> : extra === null && caseKeyFor(group) ? <div className="mb-3"><CaseBuyWait /></div> : null}
+          <RegionLine place="quickview" className="mb-3" />
           <SealedOffers group={group} currency={currency} amazon tcgUsd={country === "AU" ? extra?.tcg ?? null : null} />
         </>
       }

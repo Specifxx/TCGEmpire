@@ -13,6 +13,7 @@ import { SITE_URL } from "@/lib/site";
 import { pageAlternates, siteOpenGraph } from "@/lib/seo";
 import { faqPage } from "@/lib/jsonld";
 import { InlineMarkdown } from "@/components/Markdown";
+import { RegionLine } from "@/components/RegionLine";
 
 export const revalidate = 86400;
 
@@ -153,6 +154,7 @@ export default async function KeywordPage({ params }: { params: { slug: string }
           </a>
         )}
       </div>
+      <RegionLine />
       <InlineAds at="top" pageType="keywords" />
 
       {explain &&

@@ -10,6 +10,7 @@ import { championBySlug, championCardWhere } from "@/lib/champions";
 import { currentTotals, liveDecks } from "@/lib/published-decks-server";
 import { guidesForTool } from "@/lib/content/tool-guides";
 import { SITE_URL } from "@/lib/site";
+import { RegionLine } from "@/components/RegionLine";
 
 // Legend landing pages (2026-09-26): every published deck for one champion's
 // Legend. ISR, six hours (an hour until 2026-10-14, DECISIONS.md, "Cached pages
@@ -83,6 +84,7 @@ export default async function LegendDecksPage({ params }: { params: { legend: st
           Every {champ.name} card and price →
         </Link>
       </p>
+      <RegionLine />
       <InlineAds at="top" pageType="decks-legend" className="mt-4" />
       {rows.length === 0 ? (
         <section className="card-surface mt-6 p-8 text-center">

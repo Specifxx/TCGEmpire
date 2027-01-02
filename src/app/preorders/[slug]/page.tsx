@@ -18,6 +18,7 @@ import { pageAlternates, siteOpenGraph } from "@/lib/seo";
 import { autoPreorderState, releaseDateLabel } from "@/lib/release-calendar";
 import type { SetInfo } from "@/lib/constants";
 import { SITE_URL } from "@/lib/site";
+import { RegionLine } from "@/components/RegionLine";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // /preorders/<set slug> — the AUTOMATIC pre-order page (2026-11-02).
@@ -191,6 +192,7 @@ export default async function AutoPreorderPage({ params }: Params) {
           </dl>
         )}
       </header>
+      <RegionLine />
       <InlineAds at="top" pageType="preorders" className="mt-4" />
 
       {listed.length > 0 ? (

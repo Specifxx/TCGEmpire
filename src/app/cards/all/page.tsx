@@ -10,6 +10,7 @@ import { pageAlternates, siteOpenGraph } from "@/lib/seo";
 import { cardDisplayName } from "@/lib/card-name";
 import { MarketSlots } from "@/components/MarketSlots";
 import { getWantedLines } from "@/lib/wanted-card";
+import { RegionLine } from "@/components/RegionLine";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // /cards/all — every card page on the site, as plain links, on one page
@@ -153,6 +154,7 @@ export default async function AllCardsPage() {
       <p className="mt-1 font-mono text-xs text-slate-500">
         {cards.length.toLocaleString()} cards · {groups.length} {groups.length === 1 ? "set" : "sets"}
       </p>
+      <RegionLine />
       <InlineAds at="top" pageType="cards-all" className="mt-4" />
 
       {/* Editorial context. A page of links and nothing else is the definition of

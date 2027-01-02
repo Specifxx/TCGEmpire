@@ -31907,3 +31907,13 @@ Owner: "can we please have a section to keep track of our active subscriptions o
   their "Domain x.com (purchase)" cost: a year from that day, auto-renew "not known". Their yearly price stays out of the monthly total because most will not renew by themselves.
 - Found while building it: every domain but riftcompare.com has auto-renew off. The ops check `site:domains` warns 45 days before one of our sites' domains lapses and is red at 14.
   The check's log is public, so it names our sites' domains only.
+
+## 2027-01-02: small region switches where prices are read
+
+Bill: "there should be some more small areas that helps the users switch regions in our websites". The header and the home page had the switch; someone who
+landed on a list, an item or a quick view had to scroll back up for it. `src/components/RegionLine.tsx` is one line, a flag and the region's name with the browser's own
+menu behind it, and it now stands on lists, by the price rows, in the quick view and in the footer wherever one was missing. It is 28 files here.
+
+- The choices are the site's own `COUNTRY_LIST`: a region added or closed changes every switch with no edit.
+- It uses the header's own way of switching, so the pick is remembered and the page reprices or moves to the same page in that region.
+- Never a pop-up, a banner or a heading, and no price is converted. 32px to the eye, 44px to a finger.

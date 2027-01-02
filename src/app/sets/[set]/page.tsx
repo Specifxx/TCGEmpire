@@ -108,6 +108,7 @@ import { CaseShelf } from "@/components/CaseBuy";
 import { getCaseShelves } from "@/lib/case-shelf";
 import { getSealedGroups } from "@/lib/sealed-import";
 import { InlineSignupPrompt } from "@/components/InlineSignupPrompt";
+import { RegionLine } from "@/components/RegionLine";
 
 // searchParams-driven (filters/pagination), so the route stays dynamic — same
 // tradeoff as /browse.
@@ -542,6 +543,7 @@ export default async function SetPage({
           </h1>
           <ShareButton className="mt-3" name={`Riftbound ${set.name} card list & prices`} medium="set" />
           {/* The TCGplayer strip right under the title, this set first, wherever the side rails do not reach (owner, 2026-12-30). */}
+          <RegionLine />
           <InlineAds at="top" pageType="set_hub" setCode={set.code} className="mt-3" />
           <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-400">
             {!live ? (

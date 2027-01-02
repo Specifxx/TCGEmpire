@@ -27,6 +27,7 @@ import { LaunchBoard } from "@/components/LaunchBoard";
 import { msrpCents } from "@/lib/msrp";
 import { msrpSignupOpen } from "@/lib/release-alerts";
 import type { Country } from "@/lib/country";
+import { RegionLine } from "@/components/RegionLine";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // /legacy-preorders — Riftbound Set 6, every store's pre-order, before it ships.
@@ -281,6 +282,7 @@ export default async function LegacyPreordersPage() {
           </p>
         </div>
 
+        <RegionLine />
         <InlineAds at="top" pageType="legacy_preorders" setCode={SET_CODE} className="mt-4" />
 
         {listed.length > 0 && (

@@ -12,6 +12,7 @@ import { SITE_URL } from "@/lib/site";
 import { buildCollectionNarrative, type CollectionKind } from "@/lib/content/collection-narrative";
 import { getSiteMedianCents } from "@/lib/content/site-median";
 import type { Facet } from "@/lib/facets";
+import { RegionLine } from "@/components/RegionLine";
 
 // Bounded render — a "Unit" or "Common" facet can run into the hundreds of cards,
 // and an unbounded server-rendered grid is exactly the kind of thing that
@@ -184,6 +185,7 @@ export async function FacetPageBody({
         <DatabaseFan cards={cards} />
         </div>
       </div>
+      <RegionLine />
       <InlineAds at="top" pageType="cards-facet" />
 
       {(() => {
