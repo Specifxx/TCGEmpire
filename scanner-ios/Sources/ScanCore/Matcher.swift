@@ -66,7 +66,7 @@ public final class Matcher: @unchecked Sendable {
     }
     lesser = pack.cards.map { oddSet[$0.set] || $0.name.contains("(") || $0.name.contains("[") }
     stamped = pack.sets.enumerated().map { i, s in
-      oddSet[i] || ["prerelease", "promo", "league", "championship", "reprints", "stamped", "classic collection"].contains { s.name.lowercased().contains($0) }
+      oddSet[i] || ["prerelease", "promo", "league", "championship", "reprints", "stamped", "classic collection", "battle stadium"].contains { s.name.lowercased().contains($0) }
     }
     numberKeys.reserveCapacity(pack.cards.count)
     namesOfCard = [[Int]](repeating: [], count: pack.cards.count)
@@ -80,7 +80,9 @@ public final class Matcher: @unchecked Sendable {
       if printed.contains(" // ") { forms += printed.components(separatedBy: " // ") }
       if rules.site == "rift", printed.contains(",") { forms += printed.components(separatedBy: ",") }
       // Magic's crossover cards print a flavour name over the real one; our lists join them with a dash.
-      let halves = rules.site == "mtg" ? printed.components(separatedBy: " - ") : []
+      var halves = rules.site == "mtg" ? printed.components(separatedBy: " - ") : []
+      // "Reshiram & Charizard GX" is printed over two lines, and the GX is a drawing.
+      if rules.site == "dex", printed.contains(" & ") { halves = printed.replacing(/ (GX|ex|EX|V)$/, with: "").components(separatedBy: " & ") }
       if halves.count == 2 { forms += halves }
       // An energy's own word is art or a symbol more often than print: ENERGY alone is what gets read.
       if rules.site == "dex", printed.hasSuffix(" Energy") { forms.append("Energy") }
@@ -145,6 +147,12 @@ public final class Matcher: @unchecked Sendable {
         let d = Text.digits(run)
         add(Text.trimZeros(p + d), nil)
         add(Text.trimZeros(d), nil, p)
+      }
+      // "MEP EN" and "029" are often read as two pieces of one row.
+      if rules.slashNumbersOnly, let m = text.wholeMatch(of: /\W*0?(\d{2,3})\W*/) {
+        for side in lines where abs(side.midY - l.midY) < 0.02 && side.midX < l.midX && side.midX > l.midX - 0.3 {
+          for p in rules.promoPrefixes where p.count == 3 && side.text.replacingOccurrences(of: " ", with: "").contains(/^\W*[A-Z]{3}(EN)?\W*$/) && side.text.contains(p) { add(Text.trimZeros(String(m.1)), nil, p) }
+        }
       }
       for raw in text.split(whereSeparator: { !$0.isLetter && !$0.isNumber && $0 != "*" }) {
         let token = String(raw)
@@ -253,6 +261,14 @@ public final class Matcher: @unchecked Sendable {
     }
     // The longer name was read whole, so the shorter one inside it is not the card.
     for id in inner.subtracting(outer).subtracting(energies) { if let s = found[id] { found[id] = min(s, 0.8) } }
+    // "Mega Charzard X eX" in the title and "Charizard" in the small print under it: the long name, one letter off, is the card.
+    if rules.site != "rift" {
+      let long = found.filter { $0.value >= 0.88 && names[$0.key].count >= 6 && !energies.contains($0.key) }
+      for (id, s) in found where names[id].count >= 3 && !energies.contains(id) {
+        let short = String(decoding: names[id], as: UTF8.self)
+        for (l, of) in long where names[l].count >= names[id].count + 3 && String(decoding: names[l], as: UTF8.self).contains(short) { found[id] = min(found[id] ?? s, of - 0.15) }
+      }
+    }
     return found
   }
 
@@ -283,7 +299,7 @@ public final class Matcher: @unchecked Sendable {
       // Both printed names read: this is the crossover card, not the plain one.
       if let two = bothNames[c] {
         let read = two.compactMap { seen[$0] }
-        if read.count == 2 { name = max(name, 1.15 * (read[0] + read[1]) / 2) } else if let s = seen[two[0]] { name = max(name, s) }
+        if read.count == 2 { name = max(name, 1.15 * (read[0] + read[1]) / 2) } else if rules.site == "mtg", let s = seen[two[0]] { name = max(name, s) }
       }
       let number = numberScore(c, reading.numbers)
       var score = name + 0.9 * number
@@ -297,7 +313,7 @@ public final class Matcher: @unchecked Sendable {
       if lesser[c] || stamped[pack.cards[c].set] { score -= 0.02 }
       let otherName = title >= 0.97 && name < 0.97 && name < title - 0.05 && namesOfCard[c].count == 1
       if otherName { score -= 0.25 }
-      let vague = rules.site == "dex" && number < 0.5 && namesOfCard[c].count > 1 && (seen[namesOfCard[c][0]] ?? 0) < 0.72
+      let vague = energies.contains(namesOfCard[c][0]) && number < 0.5 && namesOfCard[c].count > 1 && (seen[namesOfCard[c][0]] ?? 0) < 0.72
       let clash = otherName || (!reading.numbers.isEmpty && number == 0) || (!reading.setCodes.isEmpty && !reading.setCodes.contains(abbr(c)))
       out.append(Ranked(card: c, score: score, name: name, number: number, clash: clash, vague: vague))
     }
@@ -332,6 +348,8 @@ public final class Matcher: @unchecked Sendable {
     if x.set == y.set { return !n.key.isEmpty || x.name == y.name }
     // No number on either: only a reprint that adds nothing but a stamp counts, a Prize Pack card or The List's own "(VIS)" copy.
     if n.key.isEmpty { return onlyStamps(a, over: b) || onlyStamps(b, over: a) }
+    // A Pokémon energy with a bare number keeps it in every set that reprints it: 008 is the same Metal Energy everywhere.
+    if rules.site == "dex", n.total == nil, m.total == nil, x.name.contains("Energy") { return true }
     return !n.key.isEmpty && (n.total == m.total || n.total == nil || m.total == nil) && (stamped[x.set] || stamped[y.set])
   }
 

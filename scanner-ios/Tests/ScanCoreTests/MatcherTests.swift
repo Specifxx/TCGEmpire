@@ -33,6 +33,10 @@ final class MatcherTests: XCTestCase {
   C\t27\t7\tRillaboom VMAX\tSV106/SV122\trilla\t\tSR\tH:197
   C\t28\t7\tZoroark ex\t067/103\tzex\t\tDR\tH:56
   C\t29\t7\tZoroark\t143/086\tzor\t\tR\tH:900
+  S\tmep\tME: Mega Evolution Promo\tMEP\t2025-09-26
+  C\t30\t7\tReshiram & Charizard GX\t20/214\tresh\t\tUR\tH:5569
+  C\t31\t10\tMega Charizard X ex\t029\tmega\t\tP\tH:530
+  C\t32\t10\tMega Charizard X ex\t023\tmega-23\t\tP\tH:2561
   """))
   let mtg = Matcher(pack: try! Pack(text: """
   V\t1\tmtg\t2027-01-01
@@ -227,5 +231,15 @@ final class MatcherTests: XCTestCase {
     let turned = duress.map { TextLine($0.text, x: 1 - $0.x - $0.width, y: 1 - $0.y - $0.height) }
     XCTAssertEqual(Matcher.flow(duress), 2)
     XCTAssertLessThanOrEqual(Matcher.flow(turned), 0)
+  }
+
+  func testAPairOfPokemonPrintedOverTwoLines() {
+    let r = id(dex, [at("Reshiram&", 0.19, 0.05), at("Charizard", 0.27, 0.07), at("20/214 *", 0.13, 0.93)])
+    XCTAssertEqual(r.0, "30"); XCTAssertEqual(r.1, .sure)
+  }
+
+  func testALongNameOneLetterOffBeatsTheShortOneInTheSmallPrint() {
+    let r = id(dex, [at("Mega Charzard X eX", 0.19, 0.04), at("Charizard", 0.63, 0.12), at("MEP EN", 0.11, 0.94), at("029", 0.17, 0.94)])
+    XCTAssertEqual(r.0, "31"); XCTAssertEqual(r.1, .sure)
   }
 }
