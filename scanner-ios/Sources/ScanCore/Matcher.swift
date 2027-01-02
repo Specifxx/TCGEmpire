@@ -174,8 +174,14 @@ public final class Matcher: @unchecked Sendable {
         var shared: [Int32: Int] = [:]
         let g = Set(Self.grams(t))
         for x in g { for id in trigrams[x] ?? [] { shared[id, default: 0] += 1 } }
-        let near = shared.map { (Int($0.key), 2 * Double($0.value) / Double(g.count + max(1, names[Int($0.key)].count - 2))) }.filter { $0.1 >= 0.3 }.sorted { $0.1 > $1.1 }.prefix(12)
-        for (id, _) in near {
+        var near: [(id: Int, like: Double)] = []
+        for (id, both) in shared {
+          let other: Int = max(1, names[Int(id)].count - 2)
+          let like: Double = 2.0 * Double(both) / Double(g.count + other)
+          if like >= 0.3 { near.append((Int(id), like)) }
+        }
+        near.sort { $0.like > $1.like }
+        for (id, _) in near.prefix(12) {
           let s = Text.similarity(t, names[id])
           if s >= 0.72 { note(id, weight * s * 0.97) }
         }
@@ -244,7 +250,12 @@ public final class Matcher: @unchecked Sendable {
     var list = ranked.filter { $0.score >= top.score - 0.5 }
     if !pictures.isEmpty {
       // Pictures only settle cards the text could not separate; they never lift a card the text ruled out.
-      list = list.map { var r = $0; if r.score >= top.score - Self.tie { r.score = top.score + (pictures[r.card] ?? -1) * 0.5 - (lesser[r.card] ? 0.004 : 0) }; return r }
+      let reach = top.score - Self.tie
+      for i in list.indices where list[i].score >= reach {
+        let like: Double = pictures[list[i].card] ?? -1
+        let handicap: Double = lesser[list[i].card] ? 0.004 : 0
+        list[i].score = top.score + like * 0.5 - handicap
+      }
       list.sort { $0.score != $1.score ? $0.score > $1.score : $0.card < $1.card }
     }
     let best = list[0]
