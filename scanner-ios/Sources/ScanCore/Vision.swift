@@ -160,7 +160,10 @@ public final class Scanner: @unchecked Sendable {
         // Vision reads upside-down print too: when the lines only make sense turned around, the card is the wrong way up.
         let flipped = lines.map { TextLine($0.text, x: 1 - $0.x - $0.width, y: 1 - $0.y - $0.height, width: $0.width, height: $0.height) }
         let (_, other) = matcher.rank(flipped)
-        if (other.first?.score ?? 0) > (ranked.first?.score ?? 0) + 0.05, let upright = reader.turned(image, .down) {
+        // A name quoted at the foot of the card looks like a title upside down, so the order of the rules text has the last word.
+        let order = Matcher.flow(flipped) - Matcher.flow(lines)
+        let upsideDown = order >= 2 || (order > -2 && (other.first?.score ?? 0) > (ranked.first?.score ?? 0) + 0.05)
+        if upsideDown, let upright = reader.turned(image, .down) {
           image = upright; lines = flipped + reader.text(upright); ranked = matcher.rank(lines).ranked
         }
         let result = matcher.decide(ranked)

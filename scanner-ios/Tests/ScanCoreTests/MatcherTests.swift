@@ -221,4 +221,11 @@ final class MatcherTests: XCTestCase {
   func testANameInsideASentenceIsNotTheCard() {
     XCTAssertTrue(mtg.rank([at("struck lightning bolt into the hearts of even their foes", 0.2, 0.1)]).ranked.isEmpty)
   }
+
+  func testTheRulesTextShowsWhichWayIsUp() {
+    let duress = [at("Look at target opponent's hand and", 0.1, 0.65), at("choose a noncreature, nonland card", 0.1, 0.69), at("there. That player discards that card.", 0.1, 0.73), at("\u{201C}We decide who is worthy of our works.\u{201D}", 0.1, 0.79)]
+    let turned = duress.map { TextLine($0.text, x: 1 - $0.x - $0.width, y: 1 - $0.y - $0.height) }
+    XCTAssertEqual(Matcher.flow(duress), 2)
+    XCTAssertLessThanOrEqual(Matcher.flow(turned), 0)
+  }
 }

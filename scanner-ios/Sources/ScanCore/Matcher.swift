@@ -167,6 +167,19 @@ public final class Matcher: @unchecked Sendable {
     return r
   }
 
+  /// Which way up the rules text runs: a line that starts in lower case carries on from the line above it, which then does not end a
+  /// sentence. Above zero the lines are in reading order, below zero the card is probably upside down.
+  static func flow(_ lines: [TextLine]) -> Int {
+    let prose = lines.filter { $0.text.split(separator: " ").count >= 3 }
+    var votes = 0
+    for l in prose where l.text.first?.isLowercase == true {
+      let above = prose.filter { $0.midY < l.midY - 0.012 && $0.midY > l.midY - 0.08 && $0.x < l.x + l.width && l.x < $0.x + $0.width }.max { $0.midY < $1.midY }
+      guard let end = above?.text.last(where: { $0 != " " }) else { continue }
+      votes += ".!?\"”)".contains(end) ? -1 : 1
+    }
+    return votes
+  }
+
   /// Every catalogue name seen on the card, with how well it was read (0...1).
   func namesSeen(_ lines: [TextLine]) -> [Int: Double] {
     var found: [Int: Double] = [:]
