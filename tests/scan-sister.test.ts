@@ -40,8 +40,8 @@ test("the route reads no session and stores no photo", () => {
 
 test("the apps' second look: capped, off without the key, no website may call it, nothing stored", () => {
   assert.equal(appScanConfig({}).enabled, false);
-  assert.equal(appScanConfig({ ANTHROPIC_API_KEY: "k" }).enabled, false);
-  assert.deepEqual(appScanConfig({ ANTHROPIC_API_KEY: "k", APP_SCAN: "1" }), { enabled: true, dailyCap: 1000, perVisitor: 60 });
+  assert.equal(appScanConfig({ ANTHROPIC_API_KEY: "k", APP_SCAN: "0" }).enabled, false);
+  assert.deepEqual(appScanConfig({ ANTHROPIC_API_KEY: "k" }), { enabled: true, dailyCap: 1000, perVisitor: 60 });
   const src = readFileSync("src/app/api/scan/app/route.ts", "utf8");
   assert.match(src, /headers\.get\("origin"\)/);
   assert.ok(!/getCurrentUser|cookies\(|lib\/ebay|Access-Control/.test(src));

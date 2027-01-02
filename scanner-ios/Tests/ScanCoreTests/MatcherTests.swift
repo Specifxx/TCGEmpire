@@ -263,6 +263,20 @@ final class MatcherTests: XCTestCase {
     XCTAssertEqual(id(rift, [at("Order Rune", 0.3, 0.6), at("R06a", 0.05, 0.96)]).1, .sure)
   }
 
+  func testOneNumberInOneRiftboundSetIsOneCard() {
+    let pack = try! Pack(text: """
+    V\t1\trift\t2027-01-01
+    K\tN\tNormal\tUSD
+    S\togs\tProving Grounds\tOGS\t2025-10-31
+    C\ta\t0\tMaster, Wuju Bladesman - Starter\t019/024\ta\t\tR\tN:10
+    C\tb\t0\tMaster Yi, Wuju Bladesman (Promo)\t019/024\tb\t\tR\tN:900
+    C\tc\t0\tFury Rune\tNN1\tc\t\tC\tN:10
+    C\td\t0\tMind Rune\tNN1\td\t\tC\tN:10
+    """)
+    let m = Matcher(pack: pack)
+    XCTAssertTrue(m.sameCard(0, 1)); XCTAssertFalse(m.sameCard(2, 3)) // versions of one card, and "NN1" is no number
+  }
+
   // MARK: the second look
 
   func testBothReadingsAgreeing() {

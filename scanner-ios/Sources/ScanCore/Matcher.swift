@@ -351,6 +351,8 @@ public final class Matcher: @unchecked Sendable {
   public func sameCard(_ a: Int, _ b: Int) -> Bool {
     if a == b { return true }
     let x = pack.cards[a], y = pack.cards[b], n = numberKeys[a], m = numberKeys[b]
+    // Riftbound never gives one plain number ("19", not "NN1") to two cards of a set; the list only spells some names two ways ("Master, Wuju Bladesman", "Master Yi, Wuju Bladesman").
+    if rules.site == "rift", x.set == y.set, n.key == m.key, n.key.first?.isNumber == true { return true }
     guard n.key == m.key, Text.key(Text.printedName(x.name)) == Text.key(Text.printedName(y.name)) else { return false }
     if x.set == y.set { return !n.key.isEmpty || x.name == y.name }
     // No number on either: only a reprint that adds nothing but a stamp counts, a Prize Pack card or The List's own "(VIS)" copy.

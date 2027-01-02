@@ -80,7 +80,8 @@ test("no request-time AI call exists, and the policy says so", () => {
   // Since 2026-11-20 the same read also serves TCG Singles DB's scanner (api/scan/read): the pages say so.
   assert.match(text("src/app/privacy/page.tsx"), /serves the scanner on our sister site TCG Singles DB/);
   assert.match(policy, /the photo is not kept/);
-  // /api/scan/app (2027-01-02) is the same read for our iPhone apps, off unless APP_SCAN=1: the privacy page must name it before it is on.
+  // /api/scan/app (2027-01-02) is the same read for our iPhone apps (on since 2027-01-02): the privacy page names it.
+  assert.match(text("src/app/privacy/page.tsx"), /iPhone scanner apps when you have allowed a second look/);
   const users: string[] = [];
   const walk = (d: string) => {
     for (const f of readdirSync(join(process.cwd(), d), { withFileTypes: true })) {

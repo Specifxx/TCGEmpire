@@ -38,7 +38,7 @@ targetTemplates:
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         UILaunchScreen: {}
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
-        NSCameraUsageDescription: The camera reads the card in front of it to find its price. Your phone reads it, and no picture leaves it.
+        NSCameraUsageDescription: The camera reads the card in front of it to find its price. Your phone reads it. A picture is sent for a second look only if you allow that.
         BGTaskSchedulerPermittedIdentifiers: [prices.daily]
         UIBackgroundModes: [fetch]
         ITSAppUsesNonExemptEncryption: false
