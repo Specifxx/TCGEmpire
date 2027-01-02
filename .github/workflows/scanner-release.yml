@@ -1,4 +1,5 @@
-# Signs one of the three iPhone scanner apps (scanner-ios/) and uploads it to App Store Connect, where it shows up in TestFlight.
+# "build" signs one of the three iPhone scanner apps (scanner-ios/) and uploads it to App Store Connect, where it shows up in TestFlight.
+# "page" fills its store page: the texts of store/listings.json, store pictures drawn from a Scanner apps run, and the newest build (store-page.py).
 # Run by hand, one app at a time. It never submits an app for review and never releases one: both are pressed in App Store Connect.
 # Needs the App Store Connect key (role Admin, for Apple's own cloud signing) as secrets. Without them the run stops and says so.
 name: Scanner app upload
@@ -6,15 +7,36 @@ on:
   workflow_dispatch:
     inputs:
       app: { description: "Which app", type: choice, options: [mtg, dex, rift], required: true }
+      what: { description: "Send a build, or fill the store page", type: choice, options: [build, page], default: build }
+      screens_run: { description: "page: the Scanner apps run whose pictures to use (its number in the address)", default: "" }
       version: { description: "Version people see", default: "1.0", required: true }
+      mac: { description: "GitHub Mac to build on (macos-26 when xcode-27 Macs are all busy)", type: choice, options: [xcode-27, macos-26], default: xcode-27 }
 permissions:
   contents: read
+  actions: read
 concurrency:
-  group: scanner-release-${{ inputs.app }}
+  group: scanner-release-${{ inputs.app }}-${{ inputs.mac }}
   cancel-in-progress: false
 jobs:
+  page:
+    if: inputs.what == 'page'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "scanner-ios\nassets/fonts" }
+      - uses: actions/download-artifact@v4
+        with: { name: "screens-${{ inputs.app }}", path: /tmp/screens, run-id: "${{ inputs.screens_run }}", github-token: "${{ github.token }}" }
+      - run: pip install --quiet pillow==12.0.0 pyjwt==2.10.1 cryptography==46.0.3
+      - env:
+          APP: ${{ inputs.app }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: python3 scanner-ios/scripts/store-page.py "$APP" /tmp/screens
   upload:
-    runs-on: xcode-27
+    if: inputs.what != 'page'
+    runs-on: ${{ inputs.mac }}
     timeout-minutes: 45
     env:
       SCHEME: ${{ inputs.app == 'mtg' && 'MTGScanner' || inputs.app == 'dex' && 'DexScanner' || 'RiftScanner' }}
