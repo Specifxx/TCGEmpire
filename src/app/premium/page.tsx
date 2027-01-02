@@ -276,6 +276,7 @@ async function PremiumAccount({ searchParams }: { searchParams?: { keep?: string
     level: planLevel(user) ?? "silver",
     billing: memberPlan.current === "annual" ? "year" : memberPlan.current === "monthly" ? "month" : null,
     canCheckout: memberPlan.canCheckout,
+    trial: freeWeekTrial,
     canUpgradeGold: planLevel(user) === "silver" && subDetails?.status === "active" && !subDetails.cancelAtPeriodEnd,
     canSwitchAnnual: memberPlan.canSwitchAnnual && planLevel(user) === "silver",
     canManage: memberPlan.canManage,
@@ -287,7 +288,8 @@ async function PremiumAccount({ searchParams }: { searchParams?: { keep?: string
     who: user?.email ?? null,
   };
   // The full account card stays for what the dashboard's one line cannot say: a trial, an old Plus plan, a free week, admin access.
-  const accountCard = !memberPlan || !!user?.isAdmin || freeWeekKeep || subDetails?.status === "trialing" || subDetails?.tier === "plus" || currentTier === "plus";
+  // A pass or an earned day is the dashboard's own: its end, and the button that keeps it (2027-01-02).
+  const accountCard = !memberPlan || !!user?.isAdmin || (freeWeekKeep && passSource !== "pass") || subDetails?.status === "trialing" || subDetails?.tier === "plus" || currentTier === "plus";
   // A member who may check out again (pass holder, free week) still sees the price-rise note; nobody already paying is re-priced.
   const memberRiseNote = memberPlan?.canCheckout && premiumPriceIncreaseAnnounced() && (
     <p className="pl-note" data-rise>

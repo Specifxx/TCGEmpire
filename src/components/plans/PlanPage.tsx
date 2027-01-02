@@ -74,8 +74,9 @@ export function PlanPage({
   const [asked, setAsked] = useState<Tier | null>(null);
   const table = useRef<HTMLDetailsElement>(null);
   const level = member?.level ?? state.level;
-  /** The free days are for a first plan: anyone we do not know yet, and an account the service says may still have them. */
-  const trial = canBuy && checkoutLive && !level && state.trial !== false;
+  /** The free days are for a first plan: anyone we do not know yet, and an account the service says may still have them,
+   *  an earned day or a pass holder included. */
+  const trial = canBuy && checkoutLive && (level ? !!member?.canCheckout && member.trial === true : state.trial !== false);
   /** The New Year offer is for a new Silver or Gold plan, so a member who changes plan never sees it. */
   const sale = useSale() && canBuy && checkoutLive && (!level || !!member?.canCheckout);
   const price: Record<Exclude<Tier, "bronze">, TierPrice> = useMemo(() => ({ silver, gold: GOLD_PRICE, diamond: DIAMOND_PRICE }), [silver]);
@@ -102,12 +103,14 @@ export function PlanPage({
     const q = new URLSearchParams(location.search);
     const p = q.get("plan");
     if (went.current || !state.ready || q.get("go") !== "1") return;
+    // Premium that simply ends can still start a plan; the member's details say so, a moment later.
+    if (state.level && !member) return;
     went.current = true;
     q.delete("go");
     history.replaceState(null, "", `${location.pathname}?${q}`);
-    if (state.signedIn && !state.level && (p === "silver" || p === "gold")) void run(p, () => startPlan(p, q.get("billing") === "yearly" ? "year" : "month", state));
+    if (state.signedIn && (!state.level || member?.canCheckout) && (p === "silver" || p === "gold")) void run(p, () => startPlan(p, q.get("billing") === "yearly" ? "year" : "month", state));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [state.ready]);
+  }, [state.ready, member]);
 
   // A member's switch opens on the way they already pay.
   useEffect(() => {
