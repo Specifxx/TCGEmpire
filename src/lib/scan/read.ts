@@ -136,7 +136,7 @@ export async function readAnyCard(client: Anthropic, imageBase64: string, gameHi
         role: "user",
         content: [
           { type: "image", source: { type: "base64", media_type: "image/jpeg", data: imageBase64 } },
-          { type: "text", text: gameHint ? `Read this card. The visitor says it is a ${gameHint.replace(/-/g, " ")} card.` : "Read this card." },
+          { type: "text", text: gameHint ? `Read this card. The visitor says it is a ${gameHint === MAGIC_HINT ? MAGIC_HINT : `${gameHint.replace(/-/g, " ")} card`}.` : "Read this card." },
         ],
       },
     ],
@@ -166,6 +166,18 @@ export async function readAnyCard(client: Anthropic, imageBase64: string, gameHi
     ms: Date.now() - t0,
   };
 }
+
+// ── The iPhone scanner apps (scanner-ios/; /api/scan/app) ───────────────────────────────────────────────────────
+// Asked only when the phone's own reading is not sure. The app matches what was read to its own card list.
+export const APP_SCAN_GAMES = ["rift", "dex", "mtg"] as const;
+export type AppScanGame = (typeof APP_SCAN_GAMES)[number];
+
+export async function readAppCard(client: Anthropic, imageBase64: string, game: AppScanGame): Promise<ReadResult> {
+  if (game === "rift") return readCard(client, imageBase64);
+  return readAnyCard(client, imageBase64, game === "dex" ? "pokemon" : MAGIC_HINT);
+}
+const MAGIC_HINT =
+  'Magic: The Gathering card (the name is at the top left; at the bottom left, in very small print, newer cards show a collector number such as "0123" or "123/281" and under it a three to five letter set code before the language, such as "BLB EN"; older cards show neither, so use null there and never take the power and toughness at the right for a number)';
 
 /** "Thinking off" is spelled differently per model: Sonnet 5.5 refuses `disabled` and takes `between_tools`. */
 export function thinkingOff(model: string): Anthropic.ThinkingConfigParam {

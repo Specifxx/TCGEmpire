@@ -1,3 +1,4 @@
+import { AppStoreBadge } from "@/components/AppStoreBadge";
 import { heroTries } from "./HomeStory";
 import { SearchTries } from "./SearchTries";
 import { Suspense } from "react";
@@ -168,6 +169,7 @@ export function CinematicHero({
         <div className="rb-rise" style={riseAt(4)}>
           <HeroStats totalCards={totalCards} statsByCountry={statsByCountry} freshness={freshness} freshnessAt={freshnessAt} lockCountry={region?.code} />
         </div>
+        <AppStoreBadge place="hero" className="mt-3 text-center" />
       </div>
 
       <HeroAd />

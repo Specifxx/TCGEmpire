@@ -1,0 +1,87 @@
+# The three iPhone card scanner apps (scanner-ios/): tests, a build for the simulator, and a picture of every screen.
+# The accuracy test is scanner-accuracy.yml.
+# Runs on macOS runners (free for this public repository). Never signs, uploads or deploys anything.
+name: Scanner apps
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ["scanner-ios/**", ".github/workflows/scanner-apps.yml"]
+permissions:
+  contents: read
+concurrency:
+  group: scanner-build-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  tests:
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: scanner-ios }
+      - run: swift test --package-path scanner-ios
+  app:
+    runs-on: xcode-27
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { site: dex, scheme: DexScanner, bundle: io.dexcompare.scanner }
+          - { site: rift, scheme: RiftScanner, bundle: com.riftcompare.scanner }
+          - { site: mtg, scheme: MTGScanner, bundle: app.mtgcompare.scanner }
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scanner-ios
+            data/public/cards.json
+            data/public/meta.json
+            data/public/sealed-listings.json
+            data/price-history/tcg-market
+            data/price-history/sealed
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Specifxx/CompareEmpire
+          path: .sites/dex
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            apps/dexcompare-sealed/data/card-prices
+            apps/dexcompare-sealed/data/card-history
+            apps/dexcompare-sealed/data/public/products.json
+            apps/dexcompare-sealed/data/public/product-stats.json
+            apps/dexcompare-sealed/data/public/meta.json
+      - uses: actions/checkout@v4
+        with:
+          repository: Specifxx/mtgcompare
+          path: .sites/mtg
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            data/cards
+            data/card-history
+            data/public/products.json
+            data/public/product-stats.json
+            data/public/meta.json
+      - run: node scanner-ios/scripts/build-packs.mjs --rift . --dex .sites/dex/apps/dexcompare-sealed --mtg .sites/mtg --extras 1 --out scanner-ios/App/Packs
+      - run: brew install xcodegen
+      - run: xcodegen
+        working-directory: scanner-ios
+      - name: Build
+        working-directory: scanner-ios
+        run: |
+          set -o pipefail
+          xcodebuild -project ScannerApps.xcodeproj -scheme ${{ matrix.scheme }} -configuration Debug -sdk iphonesimulator \
+            -destination "generic/platform=iOS Simulator" -derivedDataPath build/dd CODE_SIGNING_ALLOWED=NO ARCHS=arm64 build 2>&1 | tee /tmp/build.log | grep -E "error:|warning: .*App/|BUILD" || { tail -60 /tmp/build.log; exit 1; }
+      - name: Run it and take a picture of every screen
+        working-directory: scanner-ios
+        run: bash scripts/screens.sh ${{ matrix.site }} ${{ matrix.bundle }} "build/dd/Build/Products/Debug-iphonesimulator/${{ matrix.scheme }}.app" /tmp/screens
+      # The pictures go in the log too, small, so they can be looked at where artifact downloads are blocked.
+      - name: Pictures in the log
+        if: always()
+        run: |
+          cd /tmp/screens || exit 0
+          for f in *.png; do sips -s format jpeg -s formatOptions 72 -Z 1500 "$f" --out "/tmp/${f%.png}.jpg" >/dev/null; echo "PICTURE ${f%.png}"; base64 -i "/tmp/${f%.png}.jpg" | fold -w 4000; echo; echo "END PICTURE"; done
+          for f in *.log; do [ -f "$f" ] && { echo "APP LOG $f"; tail -5 "$f"; } || true; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "screens-${{ matrix.site }}", path: /tmp/screens, retention-days: 14 }
