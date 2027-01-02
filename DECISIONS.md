@@ -31799,3 +31799,10 @@ Owner, 2 January: one TikTok ad each for DexCompare, RiftCompare and MTG Compare
 - A buy button is sent as `InitiateCheckout`, an opened product as `ViewContent`. No price, name or search words. The same pixel as Dex: one ad account.
 - Undo: empty `TIKTOK_PIXEL_ID`. `tests/tiktok-pixel.test.ts`.
 - The earnings dashboard has a row for each of the three ads (`lib/earnings/ad-tests.ts`): A$20 a day each from 2 January, inside the A$490 already booked.
+
+## 2027-01-02: The search box finds sets and card numbers
+
+Owner, on mydextcg.com's search bar: "if you like search a set or a card number, like the search bar should also still work as well."
+
+- A set named alone ("OGN", "origins") is a link to its page above the list (`setNamed`). "ogn123" and "#123" are read as a set and a number (`readPrinting`). Cards were already
+  found by number; the free and member limits on searches are unchanged. `tests/search-set-number.test.ts`.
