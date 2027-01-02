@@ -21,11 +21,11 @@ jobs:
       VERSION: ${{ inputs.version }}
       ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
       ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
-      APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      APPLE_TEAM_ID: 39JFX2B26X # printed in every signed app, so not a secret
     steps:
       - name: The key is there
         run: |
-          for v in ASC_KEY_ID ASC_ISSUER_ID APPLE_TEAM_ID; do [ -n "${!v}" ] || { echo "::error::The secret $v is not set"; exit 1; }; done
+          for v in ASC_KEY_ID ASC_ISSUER_ID; do [ -n "${!v}" ] || { echo "::error::The secret $v is not set"; exit 1; }; done
           [[ "$VERSION" =~ ^[0-9]+(\.[0-9]+){1,2}$ ]] || { echo "::error::The version must look like 1.0"; exit 1; }
       - uses: actions/checkout@v4
         with:
