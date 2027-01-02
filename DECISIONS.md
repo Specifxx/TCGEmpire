@@ -31811,7 +31811,8 @@ Compare, Apple first.
   test went unanswered. Until a run shows it finds more cards without more sure mistakes, `SecondLook.on` stays false and no picture leaves the phone. To
   switch it on: both switches, the three privacy pages, the store descriptions and `PrivacyInfo.xcprivacy`, together.
 - **The phone alone, 2 January (120 cards a game, three simulated photos each):** Magic 94.4% and Riftbound 96.3% right, 0.0% wrong while sure; 150 real
-  Riftbound seller photos 87.3% right, 1.3% wrong while sure. Not yet tried on a real iPhone.
+  Riftbound seller photos 87.3% right, 1.3% wrong while sure. Pokémon 95.5% right, 1.7% wrong while sure: half of those took a number whose
+  total did not fit ("4/135" as 4/10), which is never sure now. Not yet tried on a real iPhone.
 - **The sites' features in the apps (owner: "our apps should have a bunch of other cool features that our websites have"):** the week's price moves (TCGplayer's
   price, both ends US$5 or more, threefold at most, sets of the last two years), sealed products ("From $X · N stores", three shops or more, never a shop's
   name, a link to the site's page), a chart of what the collection is worth, and watched cards. All free. The moves and sealed prices are

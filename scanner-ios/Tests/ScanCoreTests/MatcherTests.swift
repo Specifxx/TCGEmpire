@@ -37,6 +37,10 @@ final class MatcherTests: XCTestCase {
   C\t30\t7\tReshiram & Charizard GX\t20/214\tresh\t\tUR\tH:5569
   C\t31\t10\tMega Charizard X ex\t029\tmega\t\tP\tH:530
   C\t32\t10\tMega Charizard X ex\t023\tmega-23\t\tP\tH:2561
+  S\tme01\tME01: Mega Evolution\tMEG\t2025-09-26
+  S\tsea\tSoutheast Asia Exclusives\tSEA\t2023-08-05
+  C\t33\t11\tMega Signal\t121/132\tsignal\t\tU\tN:30
+  C\t34\t12\tMega Signal (GYM)\t121/132\tsignal-gym\t\tP\tN:900
   """))
   let mtg = Matcher(pack: try! Pack(text: """
   V\t1\tmtg\t2027-01-01
@@ -113,6 +117,15 @@ final class MatcherTests: XCTestCase {
   }
   func testANumberThatDoesNotFitIsNeverSure() {
     XCTAssertNotEqual(id(mtg, [at("Darksteel Colossus", 0.1, 0.05), at("M 0244", 0.05, 0.93)]).1, .sure)
+  }
+  /// Accuracy run of 2 January: Magnemite 43/135 read as "4/135" was called 4/10 of another set, and sure of it.
+  func testHalfANumberThatFitsIsNeverSure() {
+    XCTAssertNotEqual(id(dex, [at("Charizard", 0.2, 0.05), at("4/135", 0.8, 0.95)]).1, .sure)
+  }
+  func testAStoreExclusiveStampIsAVersion() {
+    let r = dex.decide(dex.rank([at("Mega Signal", 0.1, 0.08), at("121/132", 0.17, 0.95)]).ranked)
+    XCTAssertEqual(r.cards.map { dex.pack.cards[$0].id }, ["33"])
+    XCTAssertEqual(r.versions.map { dex.pack.cards[$0].id }, ["34"])
   }
   func testNameAloneWithTwoPrintingsAsks() {
     XCTAssertEqual(id(mtg, [at("Lightning Bolt", 0.1, 0.05)]).1, .check)

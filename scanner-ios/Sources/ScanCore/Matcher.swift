@@ -66,7 +66,7 @@ public final class Matcher: @unchecked Sendable {
     }
     lesser = pack.cards.map { oddSet[$0.set] || $0.name.contains("(") || $0.name.contains("[") }
     stamped = pack.sets.enumerated().map { i, s in
-      oddSet[i] || ["prerelease", "promo", "league", "championship", "reprints", "stamped", "classic collection", "battle stadium"].contains { s.name.lowercased().contains($0) }
+      oddSet[i] || ["prerelease", "promo", "league", "championship", "reprints", "stamped", "classic collection", "battle stadium", "exclusives"].contains { s.name.lowercased().contains($0) }
     }
     numberKeys.reserveCapacity(pack.cards.count)
     namesOfCard = [[Int]](repeating: [], count: pack.cards.count)
@@ -320,7 +320,8 @@ public final class Matcher: @unchecked Sendable {
       var vague = energies.contains(namesOfCard[c][0]) && number < 0.5 && namesOfCard[c].count > 1 && (seen[namesOfCard[c][0]] ?? 0) < 0.72
       // Riftbound's runes keep one picture through several sets: without the number a rune is never certain.
       if rules.site == "rift", number < 0.5, Text.printedName(pack.cards[c].name).hasSuffix(" Rune") { vague = true }
-      let clash = otherName || (!reading.numbers.isEmpty && number == 0) || (!reading.setCodes.isEmpty && !reading.setCodes.contains(abbr(c)))
+      // "4/135" is not the 4/10 of another set: half a number that fits is a number that does not.
+      let clash = otherName || (!reading.numbers.isEmpty && number < 0.5) || (!reading.setCodes.isEmpty && !reading.setCodes.contains(abbr(c)))
       out.append(Ranked(card: c, score: score, name: name, number: number, clash: clash, vague: vague))
     }
     out.sort { $0.score != $1.score ? $0.score > $1.score : $0.card < $1.card }
