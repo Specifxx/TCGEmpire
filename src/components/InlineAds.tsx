@@ -266,13 +266,13 @@ function PhoneTcgAds({ pageType, className = "", at, setCode = "" }: { pageType:
 
 type StripTile = Tile & { shop: "eBay" | "TCGplayer" };
 
-/** The strip under the title: eBay's live listings and TCGplayer's sealed products take turns, eBay first (owner, 2026-12-30: "get more eBay
- *  ads more attention"). Where one runs out the other goes on, up to PHONE_TCG_MAX. Pure. */
+/** The strip under the title: TCGplayer's sealed products and eBay's live listings take turns, TCGplayer first (owner, 2027-01-02:
+ *  "number 1 TCG Player, number 2 would be eBay"). Where one runs out the other goes on, up to PHONE_TCG_MAX. Pure. */
 export function topStripTiles(data: MiniData, country: string): StripTile[] {
   const ebay = railTiles(data, country, "phone").ebay.filter((t) => t.image).map((t): StripTile => ({ ...t, key: `e${t.key}`, shop: "eBay" }));
   const tcg = phoneTcgTiles(data, country).map((t): StripTile => ({ ...t, key: `t${t.key}`, shop: "TCGplayer" }));
   const out: StripTile[] = [];
-  for (let n = 0; n < Math.max(ebay.length, tcg.length); n++) out.push(...ebay.slice(n, n + 1), ...tcg.slice(n, n + 1));
+  for (let n = 0; n < Math.max(ebay.length, tcg.length); n++) out.push(...tcg.slice(n, n + 1), ...ebay.slice(n, n + 1));
   return out.slice(0, PHONE_TCG_MAX);
 }
 
@@ -282,11 +282,11 @@ function PhoneTopStrip({ tiles, pageType, className, country }: { tiles: StripTi
   if (!tiles) return <div className={box} style={{ height: PHONE_TOP_H }} aria-hidden="true" />;
   const pt = `phone-top-${pageType}`;
   return (
-    <aside data-ad="phone-top" aria-label="Ad: Riftbound on eBay and TCGplayer" className={`${box} card-surface flex min-w-0 flex-col overflow-hidden p-2`} style={{ height: PHONE_TOP_H }}>
+    <aside data-ad="phone-top" aria-label="Ad: Riftbound on TCGplayer and eBay" className={`${box} card-surface flex min-w-0 flex-col overflow-hidden p-2`} style={{ height: PHONE_TOP_H }}>
       <div className="flex h-5 shrink-0 items-center justify-between gap-2">
         <p className="flex min-w-0 items-center gap-1.5">
           <span className="text-[10px] leading-3 text-slate-500">Ad</span>
-          <span className="truncate text-xs font-bold tracking-tight text-white">Top picks · eBay and TCGplayer</span>
+          <span className="truncate text-xs font-bold tracking-tight text-white">Top picks · TCGplayer and eBay</span>
         </p>
       </div>
       <ul role="list" className="mt-1.5 flex h-[120px] shrink-0 snap-x gap-2 overflow-x-auto overflow-y-hidden">
@@ -300,7 +300,7 @@ function PhoneTopStrip({ tiles, pageType, className, country }: { tiles: StripTi
               </span>
               <span className="mt-1 block h-[14px] truncate text-[10px] font-semibold leading-[14px] text-slate-200 group-hover:text-white">{t.name}</span>
               <span className="num block h-4 truncate text-xs font-bold leading-4 text-white">{t.price}</span>
-              <span className={`mt-0.5 block h-[14px] shrink-0 truncate rounded-sm text-center text-[10px] font-bold leading-[14px] ${t.shop === "eBay" ? "bg-[#0064d2] text-[#ffffff]" : "border border-ink-700 text-slate-200"}`}>{t.shop}</span>
+              <span className={`mt-0.5 block h-[14px] shrink-0 truncate rounded-sm text-center text-[10px] font-bold leading-[14px] ${t.shop === "TCGplayer" ? "bg-[#1f6fe5] text-[#ffffff]" : "border border-ink-700 text-slate-200"}`}>{t.shop}</span>
             </OutboundLink>
           </li>
         ))}

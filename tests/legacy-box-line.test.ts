@@ -39,7 +39,7 @@ test("the spoilers post keeps the cards first and links down to the box prices f
   assert.match(read("src/components/LegacyPreorderCtaView.tsx"), /id="legacy-box-prices"/);
 });
 
-test("a Legacy article opens with the box's own price rows: eBay, TCGplayer, then stores, and every other offer one link away", async () => {
+test("a Legacy article opens with the box's own price rows: TCGplayer, eBay, then stores, and every other offer one link away", async () => {
   assert.match(read("src/components/LegacyPreorderCta.tsx"), /const rows = await getSetBoxRows/);
   const { LegacyPreorderCtaView } = await import("../src/components/LegacyPreorderCtaView");
   const { CountryProvider } = await import("../src/components/CountryProvider");
@@ -54,8 +54,8 @@ test("a Legacy article opens with the box's own price rows: eBay, TCGplayer, the
     return renderToStaticMarkup(h(AppRouterContext.Provider, { value: router }, h(CountryProvider, { initial: "US", children: view })));
   };
   const withoutEbay = draw([row("tcgplayer", "TCGplayer", 10876, true), row("a", "Store A", 11999), row("b", "Store B", 12495)], 12);
-  assert.ok(withoutEbay.indexOf("Search eBay") < withoutEbay.indexOf("TCGplayer"), "eBay keeps the first row as a search");
-  assert.ok(withoutEbay.indexOf("TCGplayer") < withoutEbay.indexOf("Store A"));
+  assert.ok(withoutEbay.indexOf("TCGplayer") < withoutEbay.indexOf("Search eBay"), "TCGplayer first, eBay as a search right under it (owner, 2027-01-02)");
+  assert.ok(withoutEbay.indexOf("Search eBay") < withoutEbay.indexOf("Store A"));
   assert.match(withoutEbay, /See all 12 box prices/);
   assert.equal((withoutEbay.match(/Pre-order<\/a>/g) ?? []).length, 3);
   const withEbay = draw([row("ebay_us", "eBay", 12999, true), row("a", "Store A", 11999)], 2);
@@ -92,7 +92,7 @@ test("a released set's rows say Buy, a coming one's Pre-order, and none is calle
   assert.doesNotMatch(out, /cheapest|best price|Pre-order/i);
 });
 
-test("every Legacy page a reader lands on has the shelf: case, box, bundle, decks, eBay then TCGplayer (owner, 2027-01-01)", async () => {
+test("every Legacy page a reader lands on has the shelf: case, box, bundle, decks, TCGplayer then eBay (owner, 2027-01-01)", async () => {
   for (const f of ["src/components/LegacyPreorderCta.tsx", "src/components/sets/LegacyGalleryPage.tsx", "src/app/games/pack-sim/page.tsx", "src/app/legacy-preorders/page.tsx", "src/app/card/[id]/page.tsx"])
     assert.match(read(f), /<LegacyPreorderShelf /, f);
   assert.match(read("src/components/LegacyPreorderShelf.tsx"), /if \(!isBeforeLegacyRelease\(\)\) return null/);
@@ -119,7 +119,7 @@ test("every Legacy page a reader lands on has the shelf: case, box, bundle, deck
   const router = { refresh() {}, push() {}, replace() {}, prefetch() {}, back() {}, forward() {} };
   const html = renderToStaticMarkup(h(AppRouterContext.Provider, { value: router }, h(CountryProvider, { initial: "US", children: h(PreorderShelf, { shelves: { US: shelfFor(markets, "US", "LGC", now) }, setName: "Legacy", outOn: "29 January 2027", moreHref: "/legacy-preorders", page: "/blog", pageType: "article" }) })));
   assert.equal((html.match(/>eBay<\/span>/g) ?? []).length, 3);
-  assert.ok(html.indexOf(">eBay</span>") < html.indexOf(">TCGplayer</span>"));
+  assert.ok(html.indexOf(">TCGplayer</span>") < html.indexOf(">eBay</span>"));
   assert.match(html, /US\$826\.88|\$826\.88/);
   assert.match(html, />Ad</);
   assert.doesNotMatch(html, /cheapest|best price|amazon\./i);

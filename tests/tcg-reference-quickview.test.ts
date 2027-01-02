@@ -124,11 +124,11 @@ test("the popup still strips fallback retailers from its buyable list", () => {
   assert.match(code, /\.filter\(\(p\) => !isFallbackRetailer\(p\.retailer\)\)/);
 });
 
-test("TCGplayer's US$ price is a pinned row right after eBay, never one of the ranked rows (owner, 2026-12-28)", () => {
+test("TCGplayer's US$ price is the first pinned row, never one of the ranked rows (owner, 2026-12-28)", () => {
   const code = codeOnly(read(QUICKVIEW));
   assert.doesNotMatch(code, /<TcgMarketPrice/, "no separate section");
   assert.match(code, /const tcgUsdRow = tcgRef && tcgUsd != null/);
-  assert.match(code, /\.\.\.qvStoresList\.slice\(0, usdAt\), \{ usd: true as const, pinned: true \}, \.\.\.qvStoresList\.slice\(usdAt\)/);
+  assert.match(code, /\[\{ usd: true as const, pinned: true \}, \.\.\.qvStoresList\]/);
   assert.match(code, /formatMoney\(tcgUsd, "USD"\)/, "in US$, never converted");
   // The headline, the store count and "Best price" read `inStock` and Fetch only.
   assert.match(code, /quickOffer\(inStock, fetchHere,/);

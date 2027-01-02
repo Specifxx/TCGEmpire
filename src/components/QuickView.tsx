@@ -830,11 +830,11 @@ function QuickViewModal({
                 </div>
               ) : (
                 <ul className="divide-y divide-ink-800">
-                  {/* eBay and TCGplayer first, the cheaper on top (pinMarketplaces, owner 2026-10-27); `i`
+                  {/* TCGplayer, then eBay, first (pinMarketplaces, owner 2027-01-02); `i`
                       stays the PRICE rank, so "Cheapest" stays on the cheapest. f1 (lib/fold-test.ts): the pinned
                       rows and the first store after them always show; the rest folds in the test's "fold" arm. */}
                   {(() => {
-                  // TCGplayer's US$ row (tcgUsdRow) goes right after eBay's; it is no rank and no store.
+                  // TCGplayer's US$ row (tcgUsdRow) leads, above eBay's (owner, 2027-01-02); it is no rank and no store.
                   const qvStoresList = (() => {
                     const pin = pinMarketplaces(inStock);
                     const lead = (pin.tcgFirst ? [pin.tcgplayer, pin.ebay] : [pin.ebay, pin.tcgplayer]).filter((p): p is (typeof inStock)[number] => p != null);
@@ -852,8 +852,7 @@ function QuickViewModal({
                     }
                     return [...lead.map((p) => ({ p, pinned: true })), { fetch: true as const }, ...pin.rest.map((p) => ({ p, pinned: false }))].slice(0, 7);
                   })();
-                  const usdAt = qvStoresList.filter((x) => "p" in x && x.pinned && x.p.retailer.startsWith("ebay")).length;
-                  const qvList = tcgUsdRow ? [...qvStoresList.slice(0, usdAt), { usd: true as const, pinned: true }, ...qvStoresList.slice(usdAt)] : qvStoresList;
+                  const qvList = tcgUsdRow ? [{ usd: true as const, pinned: true }, ...qvStoresList] : qvStoresList;
                   const qvFirstStore = qvList.findIndex((x) => "fetch" in x || !x.pinned);
                   const qvKeep = qvFirstStore < 0 ? qvList.length : qvFirstStore + 1;
                   const qvStores = inStock.length - inStock.filter((p) => p.retailer.startsWith("ebay") || p.retailer.startsWith("tcgplayer")).length + fetchHere.length;

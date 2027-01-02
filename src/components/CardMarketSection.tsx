@@ -759,62 +759,13 @@ export function CardPriceComparison({
             extra best price tag, are always shown on top, and have coloured buttons"). This reverses the 2026-11-24 "marketplaces in a labelled
             block below the stores" (UX review P1 10): the rows are the first rows of the one table, with no separate label, in the store rows'
             layout. Each row keeps its price rank number, so a marketplace that is the cheapest still says 1 and wears the Cheapest mark.
-            eBay and TCGplayer (owner, 2026-10-27), the cheaper of the two on top (tcgFirst): the cheapest listing of each when this market
+            TCGplayer, then eBay (owner, 2027-01-02): the cheapest listing of each when this market
             has one, else eBay's search and, outside the US, TCGplayer's US market price as a labelled reference. Stores follow, ranked by price. */}
         {/* Always drawn (2026-11-19, "a row that is always there beats a perfect row that is often missing"): with no TCGplayer row
             or reference for this market, a tagged TCGplayer search (tcgSearchHref) stands in, as eBay's search does for eBay. */}
         {(pin.ebay || ebay || pin.tcgplayer || tcg || tcgSearchHref) && (
           <ul className="divide-y divide-ink-800" aria-label="Marketplaces, paid links" data-marketplaces>
-            {pin.tcgFirst && pin.tcgplayer && renderRow(pin.tcgplayer, true)}
-            {pin.ebay
-              ? renderRow(pin.ebay, true)
-              : lastEbay
-                ? renderLastKnownRow(lastEbay)
-                : ebay && (
-                  <li className={`flex flex-wrap items-center gap-x-3 gap-y-2 p-3 sm:flex-nowrap sm:p-4 ${PIN_OUTLINE.ebay}`}>
-                    <div className="w-5 shrink-0 sm:w-6" />
-                    <div className="min-w-0 flex-1">
-                      <div className="flex min-w-0 items-center gap-2">
-                        <span className="min-w-0 truncate font-semibold text-white">{ebay.label}</span>
-                      </div>
-                      <p className="mt-0.5 text-xs text-slate-500">
-                        {preRelease
-                          ? "Not released yet: eBay sellers set their own dispatch dates, so check each listing."
-                          : "No eBay price on file for this card. Search eBay's current listings."}{" "}
-                        <PaidLinkTag />
-                      </p>
-                    </div>
-                    {/* Every price row has an Add to cart (owner, 2026-11-17), a search row too: the line opens this tagged search and says "See today's price". */}
-                    <div className="order-last flex w-full basis-full items-stretch gap-2 sm:order-none sm:w-auto sm:basis-auto">
-                    <CartAddButton
-                      href={ebay.url}
-                      productUrl={ebay.url}
-                      storeName={ebay.label}
-                      title={displayName}
-                      detail="Search results"
-                      priceCents={0}
-                      currency={COUNTRIES[country].currency}
-                      image={image}
-                      className="text-slate-300"
-                    />
-                    <OutboundLink
-                      href={ebay.url}
-                      retailer="ebay_no_listing"
-                      country={country}
-                      cardId={cardId}
-                      cardName={displayName}
-                      pageType="card_detail"
-                      surface="ebay_fallback"
-                      className="btn-primary flex-1 justify-center sm:flex-none xl:min-w-[11.25rem]"
-                    >
-                      Search {ebay.label} →
-                    </OutboundLink>
-                    </div>
-                  </li>
-                )}
-            {pin.tcgFirst
-              ? null
-              : pin.tcgplayer
+            {pin.tcgplayer
               ? renderRow(pin.tcgplayer, true)
               : !tcg?.href ? (
                   <li className="flex flex-wrap items-center gap-x-3 gap-y-2 p-3 sm:flex-nowrap sm:p-4">
@@ -902,6 +853,52 @@ export function CardPriceComparison({
                       </OutboundLink>
                       </div>
                     )}
+                  </li>
+                )}
+            {pin.ebay
+              ? renderRow(pin.ebay, true)
+              : lastEbay
+                ? renderLastKnownRow(lastEbay)
+                : ebay && (
+                  <li className={`flex flex-wrap items-center gap-x-3 gap-y-2 p-3 sm:flex-nowrap sm:p-4 ${PIN_OUTLINE.ebay}`}>
+                    <div className="w-5 shrink-0 sm:w-6" />
+                    <div className="min-w-0 flex-1">
+                      <div className="flex min-w-0 items-center gap-2">
+                        <span className="min-w-0 truncate font-semibold text-white">{ebay.label}</span>
+                      </div>
+                      <p className="mt-0.5 text-xs text-slate-500">
+                        {preRelease
+                          ? "Not released yet: eBay sellers set their own dispatch dates, so check each listing."
+                          : "No eBay price on file for this card. Search eBay's current listings."}{" "}
+                        <PaidLinkTag />
+                      </p>
+                    </div>
+                    {/* Every price row has an Add to cart (owner, 2026-11-17), a search row too: the line opens this tagged search and says "See today's price". */}
+                    <div className="order-last flex w-full basis-full items-stretch gap-2 sm:order-none sm:w-auto sm:basis-auto">
+                    <CartAddButton
+                      href={ebay.url}
+                      productUrl={ebay.url}
+                      storeName={ebay.label}
+                      title={displayName}
+                      detail="Search results"
+                      priceCents={0}
+                      currency={COUNTRIES[country].currency}
+                      image={image}
+                      className="text-slate-300"
+                    />
+                    <OutboundLink
+                      href={ebay.url}
+                      retailer="ebay_no_listing"
+                      country={country}
+                      cardId={cardId}
+                      cardName={displayName}
+                      pageType="card_detail"
+                      surface="ebay_fallback"
+                      className="btn-primary flex-1 justify-center sm:flex-none xl:min-w-[11.25rem]"
+                    >
+                      Search {ebay.label} →
+                    </OutboundLink>
+                    </div>
                   </li>
                 )}
             {FETCH_PINNED && fetchItems.map((x) => x.node)}

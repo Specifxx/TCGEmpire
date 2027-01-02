@@ -247,7 +247,7 @@ export default function PrivacyPage() {
             Some outbound links to retailers (such as eBay, Amazon and TCGplayer) are affiliate
             links. If you buy through them we may earn a commission at no extra cost to you. This
             never affects the prices we show, and it does not affect the order in which stores are
-            ranked, with one exception we label where it happens: eBay and TCGplayer are shown first
+            ranked, with one exception we label where it happens: TCGplayer and eBay are shown first
             in each price comparison, marked as paid links.
           </p>
           <p>

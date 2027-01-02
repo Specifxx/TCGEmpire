@@ -5,17 +5,17 @@ import { PIN_OUTLINE, pinMarketplaces, rowOutline, tcgplayerLeads } from "../src
 
 const row = (retailer: string, priceCents: number) => ({ retailer, priceCents });
 
-test("eBay always leads, TCGplayer never goes above it (owner, 2026-11-06: eBay on the very top)", () => {
-  assert.equal(tcgplayerLeads(row("ebay", 500), row("tcgplayer", 450)), false);
-  assert.equal(tcgplayerLeads(row("ebay", 450), row("tcgplayer", 450)), false);
-  assert.equal(tcgplayerLeads(null, row("tcgplayer", 450)), false);
-  assert.equal(tcgplayerLeads(null, null), false);
+test("TCGplayer always leads, eBay second, whichever is cheaper (owner, 2027-01-02)", () => {
+  assert.equal(tcgplayerLeads(row("ebay", 500), row("tcgplayer", 450)), true);
+  assert.equal(tcgplayerLeads(row("ebay", 450), row("tcgplayer", 450)), true);
+  assert.equal(tcgplayerLeads(null, row("tcgplayer", 450)), true);
+  assert.equal(tcgplayerLeads(null, null), true);
 });
 
-test("pinMarketplaces keeps the rest in price order, eBay on top", () => {
+test("pinMarketplaces keeps the rest in price order, TCGplayer on top", () => {
   const prices = [row("store-a", 300), row("tcgplayer", 350), row("store-b", 360), row("ebay", 420)];
   const pin = pinMarketplaces(prices);
-  assert.equal(pin.tcgFirst, false);
+  assert.equal(pin.tcgFirst, true);
   assert.equal(pin.ebay?.retailer, "ebay");
   assert.deepEqual(pin.rest.map((p) => p.retailer), ["store-a", "store-b"]);
 });

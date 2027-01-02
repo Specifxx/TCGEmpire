@@ -55,11 +55,11 @@ export function worthABar(i: LookedItem | null | undefined): i is LookedItem {
   return !!i && !!i.key && !!i.name && !!i.image && !!(i.ebay?.price || i.tcgplayer?.price);
 }
 
-/** The buttons, eBay first (owner, 2026-12-30). Pure. */
+/** The buttons, TCGplayer first (owner, 2027-01-02). Pure. */
 export function lookedLinks(i: LookedItem): (LookedLink & { shop: LookedShop })[] {
   const out: (LookedLink & { shop: LookedShop })[] = [];
-  if (i.ebay?.href) out.push({ ...i.ebay, shop: "ebay" });
   if (i.tcgplayer?.href) out.push({ ...i.tcgplayer, shop: "tcgplayer" });
+  if (i.ebay?.href) out.push({ ...i.ebay, shop: "ebay" });
   return out;
 }
 

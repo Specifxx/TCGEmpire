@@ -147,13 +147,13 @@ const section = (html: string, key: string) =>
 // It now pins the new order AND the three things that keep it honest: the
 // headline is still the cheapest open offer from anyone, the dearer eBay row
 // still shows its "+N%", and the store rows below keep their price order.
-test("pre-order table: open eBay, then TCGplayer lead each product; stores follow in price-and-stock order", () => {
+test("pre-order table: open TCGplayer, then eBay lead each product; stores follow in price-and-stock order", () => {
   const box = section(render(), "RAD|Booster Box");
   const rows = [...box.matchAll(/<li data-stock="(\w+)"[\s\S]*?<\/li>/g)].map(
     (m) => `${m[0].match(/truncate text-sm[^"]*">([^<]+)</)?.[1]}:${m[1]}`,
   );
   // Sold-out rows are left out since 2026-10-19 (owner: "make sure they're removed").
-  assert.deepEqual(rows, ["ebay_us:open", "tcgplayer:open", "gamenerdz:open"]);
+  assert.deepEqual(rows, ["tcgplayer:open", "ebay_us:open", "gamenerdz:open"]);
   assert.match(box, /1 sold out or unconfirmed, not shown/);
   assert.doesNotMatch(box.split("</summary>")[0], /gamenerdz/, "no store is named above the rows (owner, 2026-12-30)");
   // The true figure stays on the dearer eBay row.
@@ -178,14 +178,16 @@ test("pre-order table: every paid row carries the Paid link tag, a plain store r
   assert.doesNotMatch(li("gamenerdz"), /Paid link/);
 });
 
-test("pre-order table: the per-product eBay search is the first row, tinted eBay blue, a search with no Paid link tag", () => {
+test("pre-order table: the per-product eBay search sits right under TCGplayer's open row, tinted eBay blue, a search with no Paid link tag", () => {
   // 2026-10-19 (owner: "have the ebay link at the very top of the price rows and
   // make it look similar to a price row except different colour. And get rid of
   // the Paid link").
   const box = section(render(), "RAD|Booster Box");
-  const ulStart = box.indexOf("<ul");
   const search = box.indexOf("data-ebay-search");
+  const ulStart = box.indexOf("<ul", search);
   assert.ok(search > 0 && search < ulStart, "above the ranked rows, inside the product's <section>");
+  const above = [...box.slice(0, search).matchAll(/truncate text-sm[^"]*">([^<]+)</g)].map((m) => m[1]);
+  assert.deepEqual(above, ["tcgplayer"], "only TCGplayer's open row is above it (owner, 2027-01-02)");
   const line = box.slice(search, ulStart);
   assert.doesNotMatch(line, />Paid link</);
   assert.match(line, /bg-sky-500\/10 px-4 py-2\.5/, "a row's shape, eBay's tint");
@@ -210,10 +212,10 @@ test("pre-order table: the hub reports its own EPN source", () => {
 test("pre-order table: the footnote says what is paid and what is ranked, with the network disclosure", () => {
   const html = render();
   assert.match(html, /Every price above is a <strong[^>]*>pre-order<\/strong>/, "the pre-order paragraph stays");
-  assert.match(html, /Links marked (?:&ldquo;|“)Paid link(?:&rdquo;|”), and the blue (?:&ldquo;|“)Search eBay(?:&rdquo;|”) row at the top of each product,\s+earn us a commission/);
+  assert.match(html, /Links marked (?:&ldquo;|“)Paid link(?:&rdquo;|”), and the blue (?:&ldquo;|“)Search eBay(?:&rdquo;|”) row in each product,\s+earn us a commission/);
   // The pinned eBay rows are disclosed as pinned, paid and often dearer; the
   // neutrality claim now covers only what is still neutral.
-  assert.match(html, /Open eBay and TCGplayer listings are shown first in each product\. They are paid links\s+and are often not the cheapest/);
+  assert.match(html, /Open TCGplayer and eBay listings are shown first in each product\. They are paid links\s+and are often not the cheapest/);
   assert.match(html, /Every other row is sorted purely by price, whether it pays us or not, and only offers open at our last check are listed\./);
   assert.doesNotMatch(html, /Every row above is sorted purely by price/, "no longer true of this table");
   assert.match(html, /rows are searches of eBay, not ranked results\./);
@@ -426,7 +428,7 @@ test("policy copy: the promise is the ORDER of a ranked comparison, and the eBay
   // survives in visible copy.
   const policy = code("src/app/editorial-policy/page.tsx");
   assert.match(policy, /None of it affects the prices we show\. It affects the order of a comparison in one labelled\s+way/);
-  assert.match(policy, /shows eBay and TCGplayer, our affiliate partners, first,\s+marked as paid links/);
+  assert.match(policy, /shows TCGplayer and eBay, our affiliate partners, first,\s+marked as paid links/);
   assert.match(policy, /Every store below them is ranked by item price, with known postage\s+breaking ties;/);
   assert.match(policy, /the headline price is always the\s+cheapest offer from anyone/);
   assert.match(policy, /eBay buttons use eBay&apos;s own colour/);
@@ -436,12 +438,12 @@ test("policy copy: the promise is the ORDER of a ranked comparison, and the eBay
 
   const about = code("src/app/about/page.tsx");
   assert.match(about, /With one labelled exception, none of that money buys a position\./);
-  assert.match(about, /eBay and TCGplayer,\s+our affiliate partners, are shown first in every price comparison/);
+  assert.match(about, /TCGplayer and eBay,\s+our affiliate partners, are shown first in every price comparison/);
   assert.doesNotMatch(about, /full stop/, "an absolute that is no longer absolute");
 
-  assert.match(code("src/app/privacy/page.tsx"), /eBay and TCGplayer are shown first\s+in each price comparison/);
+  assert.match(code("src/app/privacy/page.tsx"), /TCGplayer and eBay are shown first\s+in each price comparison/);
   assert.doesNotMatch(code("src/app/privacy/page.tsx"), /This\s+never affects the prices we show or the order in which a price comparison is ranked\./, "no longer true");
-  assert.match(code("src/app/terms/page.tsx"), /eBay and TCGplayer, our affiliate partners, are shown first in each price\s+comparison/);
+  assert.match(code("src/app/terms/page.tsx"), /TCGplayer and eBay, our affiliate partners, are shown first in each price\s+comparison/);
   assert.doesNotMatch(code("src/app/terms/page.tsx"), /None of these affects the prices we show\s+or the order in which results are ranked\./);
   assert.match(code("src/app/methodology/page.tsx"), /A card&rsquo;s comparison starts with eBay and TCGplayer/);
   assert.doesNotMatch(code("src/app/methodology/page.tsx"), /nothing is moved up or down for money/, "no longer true");
