@@ -166,7 +166,8 @@ public final class Matcher: @unchecked Sendable {
     func note(_ id: Int, _ s: Double) { if s > (found[id] ?? 0) { found[id] = s } }
     for l in lines {
       // "Wizards of the Coast" is on every Magic card and is no card's name.
-      if l.midY > 0.8 || l.midY < 0.1, l.text.lowercased().contains(/wizards of|of the coast/) { continue }
+      let low = l.text.lowercased()
+      if low.contains("of the coast") || low.contains(/(©|™|tm &).*wizards/) || ((l.midY > 0.8 || l.midY < 0.1) && low.contains("wizards of")) { continue }
       let inBand = rules.nameBand.contains(l.midY)
       let weight = inBand ? 1.0 : 0.7
       var words = l.text.split(whereSeparator: { $0 == " " }).map { Text.key(String($0)) }.filter { !$0.isEmpty }
@@ -220,6 +221,9 @@ public final class Matcher: @unchecked Sendable {
       // A number printed without a total ("0124 SOA") is as good as a whole one once its set code was read too.
       for c in cardsOfNumber[n.key] ?? [] where n.total != nil ? numberScore(c, [n]) >= 0.95 : numberScore(c, [n]) >= 0.75 && setHit(c, reading, n) { pool.insert(c) }
     }
+    // One name was read letter for letter in the title: a card whose name is only close to it ("Tainted Isle" for "Tainted Field")
+    // is most likely a misread number, so it drops back and is never sure on the text alone.
+    let title = seen.values.max() ?? 0
     var out: [Ranked] = []
     out.reserveCapacity(pool.count)
     for c in pool {
@@ -242,7 +246,9 @@ public final class Matcher: @unchecked Sendable {
       if !reading.numbers.isEmpty && number == 0 { score -= 0.15 }
       // The plain printing comes before the same card with a stamp: a stamp is rare, and often worth far more than the card in hand.
       if lesser[c] || stamped[pack.cards[c].set] { score -= 0.02 }
-      let clash = (!reading.numbers.isEmpty && number == 0) || (!reading.setCodes.isEmpty && !reading.setCodes.contains(abbr(c)))
+      let otherName = title >= 0.97 && name < 0.97 && name < title - 0.05 && namesOfCard[c].count == 1
+      if otherName { score -= 0.25 }
+      let clash = otherName || (!reading.numbers.isEmpty && number == 0) || (!reading.setCodes.isEmpty && !reading.setCodes.contains(abbr(c)))
       out.append(Ranked(card: c, score: score, name: name, number: number, clash: clash))
     }
     out.sort { $0.score != $1.score ? $0.score > $1.score : $0.card < $1.card }

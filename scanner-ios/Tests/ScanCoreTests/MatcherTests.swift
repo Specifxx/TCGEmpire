@@ -34,12 +34,15 @@ final class MatcherTests: XCTestCase {
   C\t6\t3\tSeason of Loss\t112\tloss-pre\t\tM\tN:1200
   C\t7\t4\tOptimus Prime - Darksteel Colossus\t1081\toptimus\t\tM\tN:2000
   C\t8\t4\tDarksteel Colossus\t57\tcolossus\t\tM\tN:800
+  S\tfallout\tUniverses Beyond: Fallout\tPIP\t2024-03-08
+  C\t12\t5\tTainted Field\t298\tfield\t\tU\tN:100
+  C\t13\t5\tTainted Isle\t299\tisle\t\tU\tN:100
   S\tvisions\tVisions\tVIS\t1997-02-03
   S\tportal\tPortal\tPOR\t1997-05-01
   S\tlist\tThe List Reprints\tLIST\t2020-09-25
-  C\t9\t5\tMan-o'-War\t\tmow\t\tC\tN:100
-  C\t10\t6\tMan-o'-War\t\tmow-por\t\tC\tN:100
-  C\t11\t7\tMan-o'-War (VIS)\t\tmow-list\t\tC\tN:100
+  C\t9\t6\tMan-o'-War\t\tmow\t\tC\tN:100
+  C\t10\t7\tMan-o'-War\t\tmow-por\t\tC\tN:100
+  C\t11\t8\tMan-o'-War (VIS)\t\tmow-list\t\tC\tN:100
   """))
   let rift = Matcher(pack: try! Pack(text: """
   V\t1\trift\t2027-01-01
@@ -139,5 +142,11 @@ final class MatcherTests: XCTestCase {
   func testAStarReadAsADegreeSign() {
     let r = id(rift, [at("JAYCE", 0.3, 0.6), at("DEFENDER", 0.3, 0.64), at("OGN 304°/298", 0.05, 0.96)])
     XCTAssertEqual(r.0, "f"); XCTAssertEqual(r.1, .sure)
+  }
+  func testAMisreadNumberNeverBeatsTheNameThatWasRead() {
+    let ranked = mtg.rank([at("Tainted Field", 0.08, 0.06), at("U 0299", 0.06, 0.93), at("PIP • EN", 0.06, 0.95)]).ranked
+    let r = mtg.decide(ranked)
+    XCTAssertEqual(r.certainty, .check)
+    XCTAssertTrue(mtg.pictureCandidates(ranked).contains { mtg.pack.cards[$0].id == "12" })
   }
 }
