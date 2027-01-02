@@ -249,4 +249,24 @@ final class MatcherTests: XCTestCase {
     XCTAssertEqual(rift.decide(ranked, pictures: [ranked[0].card: 0.95]).certainty, .check)
     XCTAssertEqual(id(rift, [at("Order Rune", 0.3, 0.6), at("R06a", 0.05, 0.96)]).1, .sure)
   }
+
+  // MARK: the second look
+
+  func testBothReadingsAgreeing() {
+    let mine = mtg.rank([at("Lightning Bolt", 0.1, 0.05)]).ranked
+    XCTAssertEqual(mtg.decide(mine).certainty, .check)
+    let r = mtg.decide(mtg.merge(mine, SecondReading(name: "Lightning Bolt", setCode: "M11", collectorNumber: "149/249")))
+    XCTAssertEqual(mtg.pack.cards[r.cards[0]].id, "3"); XCTAssertEqual(r.certainty, .sure)
+  }
+
+  func testACardOnlyTheReaderSawIsNeverSure() {
+    let r = dex.decide(dex.merge([], SecondReading(name: "Zoroark ex", setCode: nil, collectorNumber: "067/103")))
+    XCTAssertEqual(dex.pack.cards[r.cards[0]].id, "28"); XCTAssertEqual(r.certainty, .check)
+  }
+
+  func testANothingReadingChangesNothing() {
+    let mine = mtg.rank([at("Lightning Bolt", 0.1, 0.05)]).ranked
+    XCTAssertEqual(mtg.merge(mine, SecondReading(isTradingCard: false, name: "Forest")).map(\.card), mine.map(\.card))
+    XCTAssertEqual(mtg.merge(mine, SecondReading(name: "Qwxyz")).map(\.card), mine.map(\.card))
+  }
 }

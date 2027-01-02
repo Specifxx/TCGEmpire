@@ -8,7 +8,7 @@ on:
       seed: { description: "Repeat the cards of an earlier run (blank: new ones)", default: "" }
   push:
     branches: ["claude/**"]
-    paths: ["scanner-ios/Sources/**", "scanner-ios/scripts/build-packs.mjs", "scanner-ios/scripts/seller-photos.mjs", ".github/workflows/scanner-accuracy.yml"]
+    paths: ["scanner-ios/Sources/**", "src/lib/scan/read.ts", "scanner-ios/scripts/build-packs.mjs", "scanner-ios/scripts/seller-photos.mjs", ".github/workflows/scanner-accuracy.yml"]
 permissions:
   contents: read
 concurrency:
@@ -26,6 +26,8 @@ jobs:
         with:
           sparse-checkout: |
             scanner-ios
+            scripts/scan-eval/app-server.ts
+            src/lib/scan
             data/public/cards.json
             data/public/meta.json
             data/public/ebay-ads.json
@@ -37,8 +39,14 @@ jobs:
       - run: node scanner-ios/scripts/build-packs.mjs --rift . --dex .sites/dex/apps/dexcompare-sealed --mtg .sites/mtg --out scanner-ios/App/Packs
       - run: node scanner-ios/scripts/seller-photos.mjs . /tmp/sellers.json
       - run: swift build -c release --package-path scanner-ios --product scan-eval
-      - env: { SEED: "${{ inputs.seed || github.run_id }}" }
+      # The second look, by the code the website runs: about 100 to 300 small Haiku reads a game, under US$0.10.
+      - run: npm init -y >/dev/null && npm pkg set type=module && npm i --no-audit --no-fund @anthropic-ai/sdk@^1.10.0 tsx@^4
+      - env:
+          SEED: "${{ inputs.seed || github.run_id }}"
+          ANTHROPIC_API_KEY: ${{ secrets.SCAM_AI_KEY }}
+          READER_URL: http://127.0.0.1:8787/
         run: |
+          npx tsx scripts/scan-eval/app-server.ts & sleep 5
           extra=""; [ "${{ matrix.site }}" = rift ] && extra=/tmp/sellers.json
           scanner-ios/.build/release/scan-eval scanner-ios/App/Packs/${{ matrix.site }}.tsv "${{ inputs.cards || '120' }}" /tmp/eval $extra
           cat /tmp/eval/summary.md >> "$GITHUB_STEP_SUMMARY"

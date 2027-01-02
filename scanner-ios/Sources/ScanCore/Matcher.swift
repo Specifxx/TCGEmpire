@@ -274,8 +274,12 @@ public final class Matcher: @unchecked Sendable {
 
   // MARK: ranking
 
-  public func rank(_ lines: [TextLine]) -> (reading: Reading, ranked: [Ranked]) {
-    let reading = read(lines)
+  public func rank(_ lines: [TextLine], setAndNumber: (String?, String?)? = nil) -> (reading: Reading, ranked: [Ranked]) {
+    var reading = read(lines)
+    // The second reader names the set code and the number apart, so a bare "058" beside "PAL" is a whole number.
+    if let (set?, number?) = setAndNumber, abbrs.contains(set.uppercased()), !number.contains("/") {
+      reading.numbers.append(Reading.Number(key: Text.numberKey(number).key, total: nil, setHint: set.uppercased()))
+    }
     let seen = namesSeen(lines)
     var pool = Set<Int>()
     for (id, s) in seen where s >= 0.6 { for c in cardsOfName[id] { pool.insert(c) } }

@@ -89,6 +89,21 @@ func name(_ i: Int) -> String { let c = pack.cards[i]; return "\(c.name) [\(pack
 func plainName(_ s: String) -> String { s.split(separator: "(").first.map { $0.trimmingCharacters(in: .whitespaces).lowercased() } ?? s }
 func same(_ a: Int, _ b: Int) -> Bool { let x = pack.cards[a], y = pack.cards[b]; return a == b || (x.set == y.set && x.number == y.number && (!x.number.isEmpty || x.name == y.name) && plainName(x.name.components(separatedBy: " - ")[0]) == plainName(y.name.components(separatedBy: " - ")[0])) }
 
+// The second look (src/lib/scan/read.ts, served by scripts/scan-eval/app-server.ts): asked only when the phone is not sure, as in the app.
+let readerURL = ProcessInfo.processInfo.environment["READER_URL"].flatMap { URL(string: $0) }
+var asked = 0, unanswered = 0
+var changes: [String] = []
+func secondLook(_ jpeg: Data) async -> SecondReading? {
+  guard let readerURL else { return nil }
+  var q = URLRequest(url: readerURL)
+  q.httpMethod = "POST"; q.timeoutInterval = 30
+  q.setValue("application/json", forHTTPHeaderField: "Content-Type")
+  q.httpBody = try? JSONSerialization.data(withJSONObject: ["game": pack.site, "image": jpeg.base64EncodedString()])
+  struct Answer: Decodable { let reading: SecondReading }
+  guard let (d, r) = try? await session.data(for: q), (r as? HTTPURLResponse)?.statusCode == 200 else { return nil }
+  return (try? JSONDecoder().decode(Answer.self, from: d))?.reading
+}
+
 struct Tally { var n = 0, sure = 0, sureRight = 0, first = 0, card = 0, listed = 0, nameRight = 0, none = 0, pictures = 0; var ms: [Double] = [] }
 var tallies: [String: Tally] = [:]
 var misses: [String] = []
@@ -117,6 +132,31 @@ func score(_ truth: Int, _ input: CIImage, _ key: [String], _ tag: String) async
     let mine = scan.likeness.first { scanner.matcher.sameCard($0.key, truth) }?.value ?? -1
     let other = scan.likeness.filter { !scanner.matcher.sameCard($0.key, truth) }.values.max() ?? -1
     likenessRows.append(String(format: "%.3f\t%.3f\t%@", mine, other, tag))
+  }
+  if readerURL != nil {
+    var after = scan, said: SecondReading?
+    if Scanner.wantsSecondLook(scan), let j = scanner.picture(of: scan, photo: input) {
+      asked += 1
+      said = await secondLook(j)
+      if let said { after = await scanner.combine(scan, said, load: load) } else { unanswered += 1 }
+    }
+    let a = after.result
+    let first2 = a.cards.first.map { same($0, truth) } ?? false
+    let card2 = first2 || (a.cards.first.map { scanner.matcher.sameCard($0, truth) } ?? false)
+    for k in key {
+      let k = "2nd look: " + k
+      var x = tallies[k, default: Tally()]
+      x.n += 1
+      if a.certainty == .sure { x.sure += 1; if card2 { x.sureRight += 1 } }
+      if first2 { x.first += 1 }; if card2 { x.card += 1 }
+      if card2 || a.cards.prefix(12).contains(where: { same($0, truth) }) { x.listed += 1 }
+      if a.cards.first.map({ plainName(pack.cards[$0].name.components(separatedBy: " - ")[0]) == plainName(pack.cards[truth].name.components(separatedBy: " - ")[0]) }) ?? false { x.nameRight += 1 }
+      if a.certainty == .none { x.none += 1 }
+      tallies[k] = x
+    }
+    if card2 != card || (!card2 && said != nil) || (a.certainty == .sure && !card2) {
+      changes.append("\(card2 ? "FIXED" : card ? "BROKE" : "STILL") \(a.certainty.rawValue) \(tag) truth \(name(truth)) → \(a.cards.first.map(name) ?? "nothing") (\(a.why)); phone said \(r.cards.first.map(name) ?? "nothing"); reader: \(said.map { "\($0.name ?? "-") | \($0.setCode ?? "-") | \($0.collectorNumber ?? "-") | card \($0.isTradingCard)" } ?? "not asked")")
+    }
   }
   if !card {
     let read = scan.lines.filter { $0.y < 0.2 || $0.y > 0.85 }.map { "\($0.text)@\(String(format: "%.2f,%.2f", $0.x, $0.y))" }.joined(separator: " | ")
@@ -157,7 +197,8 @@ if args.count > 4, let d = try? Data(contentsOf: URL(fileURLWithPath: args[4])),
 
 func pct(_ a: Int, _ b: Int) -> String { b == 0 ? "-" : String(format: "%.1f%%", 100 * Double(a) / Double(b)) }
 var md = "## \(pack.site): \(pack.cards.count) cards\n\nPictures that could not be fetched: \(missing) of \(sample.count)\n\n| Photos | Scans | Right card | and right stamp | In the list | Right name | Said sure | Sure and wrong | Found nothing | Asked pictures | Text time, middle |\n|---|---|---|---|---|---|---|---|---|---|---|\n"
-for k in ["ALL", "1 dollar and up", "any card"] + Look.allCases.map(\.rawValue) + ["SELLER PHOTOS"] {
+let rows = ["ALL", "1 dollar and up", "any card"] + Look.allCases.map(\.rawValue) + ["SELLER PHOTOS"]
+for k in rows + rows.map({ "2nd look: " + $0 }) {
   guard let t = tallies[k] else { continue }
   let mid = t.ms.sorted().dropFirst(t.ms.count / 2).first ?? 0
   md += "| \(k) | \(t.n) | \(pct(t.card, t.n)) | \(pct(t.first, t.n)) | \(pct(t.listed, t.n)) | \(pct(t.nameRight, t.n)) | \(pct(t.sure, t.n)) | \(pct(t.sure - t.sureRight, t.n)) | \(pct(t.none, t.n)) | \(pct(t.pictures, t.n)) | \(Int(mid)) ms |\n"
@@ -168,3 +209,4 @@ try misses.joined(separator: "\n").write(to: out.appendingPathComponent("misses.
 try likenessRows.joined(separator: "\n").write(to: out.appendingPathComponent("likeness.tsv"), atomically: true, encoding: .utf8)
 print(misses.joined(separator: "\n"))
 print("LIKENESS (right, best wrong, photo)\n" + likenessRows.joined(separator: "\n"))
+print("SECOND LOOK asked \(asked), unanswered \(unanswered)\n" + changes.joined(separator: "\n"))
