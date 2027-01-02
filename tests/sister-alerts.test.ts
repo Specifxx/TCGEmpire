@@ -326,3 +326,12 @@ test("quiet sites (ScentCompare, KaeYoung, SportsCardCompare, FigureCompare) nev
   }
   assert.ok(!/RiftCompare's alert service/.test(buildConfirmEmail("mtg", "tok", 4999, "US").html), "since 2026-11-19 no site names RiftCompare");
 });
+
+test("DexCompare's Korea region is accepted, priced in US$ at US stores (2027-01-02)", async () => {
+  const { SISTER_REGIONS, REGION_CURRENCY } = await import("../src/lib/sister-alerts/sites");
+  const { REGION_LABEL, money } = await import("../src/lib/sister-alerts/email");
+  assert.ok((SISTER_REGIONS as readonly string[]).includes("KR"));
+  assert.equal(REGION_CURRENCY.KR, "USD");
+  assert.equal(REGION_LABEL.KR, "US");
+  assert.equal(money(16499, "KR"), "US$164.99");
+});
