@@ -110,6 +110,8 @@ export const NAV_GROUPS: NavGroup[] = [
       { href: "/release-dates", label: "Release dates", keywords: ["release date", "release dates", "countdown", "when", "next set", "upcoming", "radiance", "legacy", "when does the next set come out"] },
       // Shops' own Pre-Rift, Nexus Night and tournament tickets, by region, and Riot's big events (2027-01-02, owner).
       { href: "/events", label: "Events near you", keywords: ["events", "event", "calendar", "pre-rift", "prerift", "prerelease", "nexus night", "skirmish", "regional", "tournament", "locals", "local events", "where to play", "near me"] },
+      // The iPhone scanner app's page (2027-01-02, owner). The web scanner is /scan.
+      { href: "/card-scanner", label: "Card scanner app", keywords: ["scanner", "scan app", "iphone", "app", "app store"] },
       // Black Friday sealed deals (2026-10-30, the weekly growth review). No "prices" or bare "deals" in the label: "deals" belongs to the Deal Finder (tests/nav-search.test.ts).
       // Cyber Monday's own page (2026-11-06): the same deals and price watch under the Monday query.
       // The seasonal sale pages (2026-11-02, DECISIONS.md "Seasonal sale pages"): same no-"deals"/"prices" label rule.

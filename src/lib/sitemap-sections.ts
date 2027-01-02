@@ -225,6 +225,7 @@ async function core(): Promise<SitemapEntry[]> {
     { url: `${SITE_URL}/release-dates`, changeFrequency: "daily", priority: 0.8, lastModified: staticPageDate("/release-dates") },
     // Local events and Riot's big ones (2027-01-02): one page, read from the shops every morning.
     { url: `${SITE_URL}/events`, changeFrequency: "daily", priority: 0.8, lastModified: staticPageDate("/events") },
+    { url: `${SITE_URL}/card-scanner`, changeFrequency: "monthly", priority: 0.6, lastModified: staticPageDate("/card-scanner") },
     { url: `${SITE_URL}/radiance-preorders`, changeFrequency: "daily", priority: 0.8, lastModified: staticPageDate("/radiance-preorders") },
     // Legacy's pre-order page (2026-10-25). Indexable from day one, unlike
     // /sets/legacy: it carries real content (Riot's product list, the

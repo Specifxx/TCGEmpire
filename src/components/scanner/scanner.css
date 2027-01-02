@@ -1,0 +1,104 @@
+/* The card scanner page (ScannerPage.tsx, owner, 2027-01-02). Only opacity and transform move. What is tied to the scroll uses view timelines, so it
+   runs at the visitor's own speed; without them, or under reduced motion, everything stands finished. Colours: the --ps-* set in globals.css. */
+.cs { color: rgb(var(--ps-ink)); }
+.cs-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); align-items: center; gap: 2rem; min-height: min(calc(100svh - 11rem), 46rem); padding: 1.5rem 0 2rem; }
+.cs-hero h1 { max-width: 12ch; font-size: clamp(2.5rem, 5.4vw, 4.5rem); font-weight: 800; line-height: 1; letter-spacing: -0.04em; text-wrap: balance; }
+.cs-lead { max-width: 34rem; margin-top: 1.25rem; font-size: 1.1875rem; line-height: 1.5; color: rgb(var(--ps-muted)); text-wrap: pretty; }
+.cs-soon { display: inline-flex; align-items: center; gap: 0.5rem; margin-bottom: 1.25rem; border-radius: 999px; padding: 0.4rem 0.9rem; font-size: 0.875rem; font-weight: 600; background: rgb(var(--ps-surface)); box-shadow: inset 0 0 0 1px rgb(var(--ps-ink) / 0.14); }
+.cs-soon i { width: 0.5rem; height: 0.5rem; border-radius: 999px; background: rgb(var(--ps-good)); }
+.cs-act { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: 1.5rem; }
+.cs-now { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 3rem; border-radius: 999px; padding: 0 1.4rem; font-weight: 700; color: rgb(var(--ps-surface)); background: rgb(var(--ps-ink)); transition: transform 0.2s; }
+.cs-now:active { transform: scale(0.97); }
+.cs-now:focus-visible { outline: 2px solid rgb(var(--ps-brand)); outline-offset: 3px; }
+.cs-small { margin-top: 1rem; font-size: 0.9375rem; color: rgb(var(--ps-muted)); }
+.cs-show { position: relative; display: grid; place-items: center; perspective: 90rem; }
+.cs-glow { position: absolute; width: min(34rem, 100%); aspect-ratio: 1; border-radius: 999px; background: radial-gradient(closest-side, rgb(var(--ps-brand) / 0.38), rgb(var(--ps-good) / 0.12) 60%, transparent); }
+.cs-phone { position: relative; height: min(38rem, 72svh); aspect-ratio: 508 / 1100; overflow: hidden; border-radius: 2.4rem; background: #0b0b10; box-shadow: 0 0 0 0.45rem #16161c, 0 0 0 0.52rem rgb(255 255 255 / 0.22), 0 50px 70px -40px rgb(0 0 0 / 0.65); }
+.cs-phone img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+.cs-phone img[data-on] { opacity: 1; }
+.cs-lead-phone { height: min(41rem, 74svh); }
+/* The camera's frame round the card on the scan screen, and the light that reads it. */
+.cs-frame { position: absolute; left: 11%; right: 11%; top: 25.4%; height: 35.5%; overflow: hidden; }
+.cs-frame i { position: absolute; inset: 0; border-bottom: 3px solid rgb(var(--ps-brand)); background: linear-gradient(transparent 60%, rgb(var(--ps-brand) / 0.4)); opacity: 0; }
+
+.cs-tour { margin-top: 5rem; }
+.cs-tour .ps-scene { padding-block: 2.5rem; }
+.cs-tour .ps-stage { grid-template-columns: minmax(0, 26rem) minmax(0, 1fr); }
+
+.cs-cards { margin-top: 6rem; }
+.cs-cards h2, .cs-plan h2, .cs-faq h2 { font-size: clamp(1.75rem, 3.4vw, 2.75rem); font-weight: 700; line-height: 1.08; letter-spacing: -0.03em; text-wrap: balance; }
+.cs-cards > p, .cs-plan > p { max-width: 38rem; margin-top: 0.75rem; font-size: 1.0625rem; line-height: 1.55; color: rgb(var(--ps-muted)); }
+.cs-rows { display: grid; gap: 1rem; margin: 2rem calc(50% - 50vw) 0; overflow-x: clip; }
+.cs-row { display: flex; gap: 1rem; width: max-content; }
+.cs-row:last-child { margin-left: -14rem; }
+.cs-row img { flex: none; width: 10.5rem; height: 14.7rem; border-radius: 0.7rem; object-fit: cover; box-shadow: 0 16px 24px -18px rgb(0 0 0 / 0.6); }
+
+.cs-price { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 20rem); gap: 2rem; margin-top: 6rem; overflow: hidden; border-radius: 2rem; padding: 0 3rem; background: linear-gradient(135deg, rgb(var(--ps-brand) / 0.2), rgb(var(--ps-good) / 0.13) 60%, rgb(var(--ps-brand) / 0.07)); }
+.cs-plan { padding: 3rem 0; align-self: center; }
+.cs-plan ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem 1.5rem; margin: 1.75rem 0 0; padding: 0; list-style: none; }
+.cs-plan li { display: flex; gap: 0.65rem; font-weight: 500; line-height: 1.45; }
+.cs-plan li svg { flex: none; color: rgb(var(--ps-good)); }
+.cs-cut { position: relative; height: 27rem; align-self: end; }
+.cs-cut .cs-phone { position: absolute; top: 3rem; left: 50%; height: 38rem; margin-left: -8.8rem; }
+
+.cs-faq { max-width: 46rem; margin: 6rem auto 0; }
+.cs-faq h2 { margin-bottom: 1rem; }
+.cs-faq details { border-top: 1px solid rgb(var(--ps-ink) / 0.13); }
+.cs-faq details:last-child { border-bottom: 1px solid rgb(var(--ps-ink) / 0.13); }
+.cs-faq summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.5rem; font-size: 1.0625rem; font-weight: 600; cursor: pointer; list-style: none; }
+.cs-faq summary::-webkit-details-marker { display: none; }
+.cs-faq summary::after { content: "+"; font-size: 1.5rem; font-weight: 400; color: rgb(var(--ps-muted)); }
+.cs-faq details[open] summary::after { content: "−"; }
+.cs-faq summary:focus-visible { outline: 2px solid rgb(var(--ps-brand)); outline-offset: 2px; border-radius: 0.4rem; }
+.cs-faq p { padding: 0 2rem 1.25rem 0; line-height: 1.6; color: rgb(var(--ps-muted)); }
+.cs-credit { max-width: 46rem; margin: 2.5rem auto 4rem; font-size: 0.8125rem; line-height: 1.55; color: rgb(var(--ps-muted)); }
+
+@media (max-width: 1023.98px) {
+  .cs-tour .ps-stage { grid-template-columns: minmax(0, 1fr); }
+  .cs-tour .ps-scene { padding-block: 1.25rem; }
+  .cs-tour .cs-phone { height: min(33rem, calc(100svh - 21rem)); min-height: 21rem; border-radius: 1.7rem; }
+}
+@media (max-width: 767px) {
+  .cs-hero { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; min-height: 0; padding: 1rem 0 1.5rem; }
+  .cs-hero h1 { font-size: 2.625rem; }
+  .cs-lead { margin-top: 0.9rem; font-size: 1.0625rem; }
+  .cs-soon { margin-bottom: 0.9rem; }
+  .cs-act { margin-top: 1.1rem; }
+  .cs-small { margin-top: 0.75rem; font-size: 0.875rem; }
+  /* The phone stands half out of its stage: the card, the light and the price are all on a first screen. */
+  .cs-lead-phone { height: 31rem; border-radius: 2rem; }
+  .cs-tour, .cs-cards, .cs-price, .cs-faq { margin-top: 3.5rem; }
+  .cs-rows { gap: 0.65rem; margin-top: 1.25rem; }
+  .cs-row { gap: 0.65rem; }
+  .cs-row img { width: 6.75rem; height: 9.45rem; border-radius: 0.45rem; }
+  .cs-price { grid-template-columns: minmax(0, 1fr); gap: 0; border-radius: 1.5rem; padding: 0 1.35rem; }
+  .cs-plan { padding: 1.75rem 0 0; }
+  .cs-plan ul { grid-template-columns: minmax(0, 1fr); gap: 0.7rem; margin-top: 1.25rem; }
+  .cs-cut { height: 19rem; }
+  .cs-cut .cs-phone { top: 1.75rem; height: 30rem; margin-left: -6.9rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cs-words > * { animation: cs-rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+  .cs-words > :nth-child(n + 3) { animation-delay: 0.08s; }
+  .cs-words > :nth-child(n + 4) { animation-delay: 0.16s; }
+  .cs-frame i { animation: cs-beam 2.6s 0.6s cubic-bezier(0.45, 0, 0.55, 1) 4; }
+  .cs-tour .cs-phone img { transform: translateY(7%) scale(0.97); transition: opacity 0.45s, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+  .cs-tour .cs-phone img[data-past] { transform: translateY(-5%) scale(0.97); }
+  .cs-tour .cs-phone img[data-on] { transform: none; }
+  @supports (animation-timeline: view()) and (animation-range: entry 0% cover 40%) {
+    .cs-show { view-timeline: --cs-show block; }
+    .cs-lead-phone { animation: cs-tilt linear both; animation-timeline: --cs-show; animation-range: exit-crossing 0% exit-crossing 90%; transform-origin: 50% 100%; }
+    .cs-rows { view-timeline: --cs-rows block; }
+    .cs-row { animation: cs-drift linear both; animation-timeline: --cs-rows; animation-range: cover 0% cover 100%; }
+    .cs-row:last-child { animation-direction: reverse; }
+    .cs-price { view-timeline: --cs-price block; }
+    .cs-plan li svg path { stroke-dasharray: 1; animation: cs-tick linear both; animation-timeline: --cs-price; animation-range: cover calc(18% + var(--i) * 4%) cover calc(28% + var(--i) * 4%); }
+    .cs-cut .cs-phone { animation: cs-up linear both; animation-timeline: --cs-price; animation-range: entry 10% cover 50%; }
+  }
+}
+@keyframes cs-rise { from { transform: translateY(1.25rem); } to { transform: none; } }
+@keyframes cs-beam { 0% { opacity: 0; transform: translateY(-100%); } 12%, 85% { opacity: 1; } 100% { opacity: 0; transform: none; } }
+@keyframes cs-tilt { from { transform: none; } to { transform: rotateX(16deg) scale(0.88) translateY(3rem); } }
+@keyframes cs-drift { from { transform: translateX(0); } to { transform: translateX(-22%); } }
+@keyframes cs-tick { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes cs-up { from { transform: translateY(9rem) rotate(5deg); } to { transform: none; } }
