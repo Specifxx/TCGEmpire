@@ -1,3 +1,4 @@
+import { ALERT_DAILY_BUDGET } from "../src/lib/price-alerts";
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
@@ -269,7 +270,7 @@ test("snoozed and paused advance their baseline without an email; a failed group
 });
 
 test("the shared budget: a new address past ALERT_DAILY_BUDGET is deferred with its baseline held", async () => {
-  const recent = Array.from({ length: 50 }, (_, i) => `r${i}@example.com`);
+  const recent = Array.from({ length: ALERT_DAILY_BUDGET }, (_, i) => `r${i}@example.com`);
   const rows = [sealedRow("s1", plus, { lastPriceCents: 20000 }), sealedRow("s2", plus, { lastPriceCents: 20000, email: "r0@example.com" })];
   const h = sealedHarness(rows, { groups: [group([offer(17000)])], recent });
   const s = await h.run();

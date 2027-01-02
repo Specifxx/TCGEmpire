@@ -89,8 +89,8 @@ test("a quiet address keeps a null baseline, so the notice re-detects next run",
   assert.equal(h.writes.length, 0, "no baseline write — lastPriceCents stays null");
 });
 
-test("the per-run send cap (25) defers the overflow instead of dropping it", async () => {
-  assert.equal(FIRST_PRICE_SEND_CAP, 25);
+test("the per-run send cap (200) defers the overflow instead of dropping it", async () => {
+  assert.equal(FIRST_PRICE_SEND_CAP, 200);
   const rows = Array.from({ length: FIRST_PRICE_SEND_CAP + 5 }, (_, i) => row(`r${i}`, { price: 500 }));
   const h = harness(rows);
   const summary = await h.run();

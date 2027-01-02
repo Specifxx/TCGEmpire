@@ -1,26 +1,32 @@
 // The weekly price-drop email's database and mail half (rules and content in lib/weekly-drop.ts). Runs on Vercel behind
 // /api/cron/weekly-drop because the mail key is a Vercel variable (the same split as lib/premium-gift-pass-server.ts).
 //
-// Modes: dry (counts only, the default), preview (the email for one region, no address), test (one real copy to the owner),
+// Modes: dry (counts only, the default), preview (the email for one region, no address), test (one real copy to the company inbox),
 // send (one batch of the current issue, in the audience's fixed order), report (opens, clicks and unsubscribes of an issue).
 // Each address is sent each issue once: a Counter row (wd:<issue>:<hash>) is CLAIMED before the send and released if the
 // provider refuses it, so a crashed or repeated run never double-sends and a failed one is retried by the next batch.
 import { randomUUID } from "node:crypto";
 import { prisma } from "./db";
 import { getLastEmailError, isBrevoEnabled, sendEmailBrevo } from "./email";
-import { announcementUnsubUrls } from "./premium-offer";
+import { announcementUnsubUrls, howOftenUrl } from "./premium-offer";
+import { isPremium } from "./premium";
+import { claimPace, loadPace } from "./marketing-pace";
+import { marketingStop } from "./marketing-health";
+import { CONTACT_EMAIL } from "./site";
 import { getPriceMovers } from "./price-history";
 import { cardHref } from "./card-url";
 import { currencyOf, normalizeCountry } from "./country";
-import { ownerEmail } from "./ops/owner";
 import { readDrops, type Drop } from "./sister-alerts/digest";
 import { SISTER_REGIONS, type SisterRegion } from "./sister-alerts/sites";
 import {
   DAILY_LIMIT,
   EDITION_MAX_AGE_DAYS,
+  LAST_ISSUE_PREFIX,
   MAX_BATCH,
   WEEKLY_DROP_SITES,
   buildIssue,
+  lastIssueKey,
+  premiumLine,
   pickIssue,
   leadArm,
   leadFirst,
@@ -50,6 +56,12 @@ export interface WeeklyDropResult {
   optedOut?: number;
   alreadyWeekly?: number;
   alreadySent?: number;
+  /** No visit for too long, or already had their one last issue. */
+  gone?: number;
+  /** Had another marketing email from us within the week (or month, if they chose that). */
+  tooSoon?: number;
+  /** Of those pending: quiet readers getting their one last issue. */
+  lastIssues?: number;
   pending?: number;
   pendingByRegion?: Record<string, number>;
   regionsReady?: string[];
@@ -114,27 +126,33 @@ async function issueMaker(now: Date, edition: string) {
   return { make, sister };
 }
 
-async function loadAudience(edition: string): Promise<AudienceResult> {
-  const [users, subscribers, ann, dig, weekly, sent] = await Promise.all([
+// No fallback on any list: if an opt-out, a slot or a last-issue mark cannot be read the run fails, it never mails someone who said no.
+async function loadAudience(edition: string, now: Date): Promise<AudienceResult> {
+  const [users, subscribers, ann, dig, weekly, sent, lastSent, tooSoon] = await Promise.all([
     prisma.user.findMany({
       where: { AND: [{ emailVerified: { not: null } }, { isAdmin: false }, { NOT: { OR: [{ email: { endsWith: "@tcgempire.au" } }, { email: "test@test.com" }] } }] },
-      select: { email: true, preferredCountry: true, isAdmin: true, signupSource: true },
+      select: { email: true, preferredCountry: true, isAdmin: true, signupSource: true, createdAt: true, lastActiveAt: true, lastLoginAt: true, premiumUntil: true, premiumTier: true, premiumTierFloor: true },
       take: 50_000,
     }),
     prisma.newsletterSubscriber.findMany({ select: { email: true, market: true }, take: 50_000 }),
-    prisma.announcementOptOut.findMany({ where: { optedOutAt: { not: null } }, select: { email: true }, take: 100_000 }).catch(() => []),
-    prisma.userDigestOptOut.findMany({ where: { optedOutAt: { not: null } }, select: { email: true }, take: 100_000 }).catch(() => []),
-    prisma.sisterDigest.findMany({ select: { email: true }, take: 100_000 }).catch(() => []),
+    prisma.announcementOptOut.findMany({ where: { optedOutAt: { not: null } }, select: { email: true }, take: 100_000 }),
+    prisma.userDigestOptOut.findMany({ where: { optedOutAt: { not: null } }, select: { email: true }, take: 100_000 }),
+    prisma.sisterDigest.findMany({ select: { email: true }, take: 100_000 }),
     prisma.counter.findMany({ where: { key: { startsWith: sentPrefix(edition) } }, select: { key: true }, take: 100_000 }),
+    prisma.counter.findMany({ where: { key: { startsWith: LAST_ISSUE_PREFIX } }, select: { key: true }, take: 100_000 }),
+    loadPace(prisma, now),
   ]);
   const lower = (rows: { email: string }[]) => new Set(rows.map((r) => r.email.trim().toLowerCase()));
   return weeklyDropAudience({
-    users,
+    users: users.map((u) => ({ ...u, premium: isPremium(u) })),
     subscribers,
     optedOut: new Set([...lower(ann), ...lower(dig)]),
     alreadyWeekly: lower(weekly),
     sentKeys: new Set(sent.map((c) => c.key)),
     edition,
+    tooSoon,
+    lastKeys: new Set(lastSent.map((c) => c.key)),
+    now: now.getTime(),
   });
 }
 
@@ -144,9 +162,9 @@ function fromAddress(): string {
   return `TCG Price Drops <${addr}>`;
 }
 
-async function sendOne(to: string, region: SisterRegion, issue: Issue, edition: string, token: string, tags: string[]): Promise<boolean> {
+async function sendOne(to: string, region: SisterRegion, issue: Issue, edition: string, token: string, tags: string[], who: { last?: boolean; premium?: boolean; lead?: string | null } = {}): Promise<boolean> {
   const urls = announcementUnsubUrls(token);
-  const mail = buildIssue(issue, { region, edition, unsubUrl: urls.unsubUrl, oneClickUrl: urls.oneClickUrl });
+  const mail = buildIssue(issue, { region, edition, unsubUrl: urls.unsubUrl, oneClickUrl: urls.oneClickUrl, howOftenUrl: howOftenUrl(token), last: who.last, premium: who.premium ? null : premiumLine(edition, who.lead ?? null) });
   return sendEmailBrevo(to, mail.subject, mail.html, {
     text: mail.text,
     headers: mail.headers,
@@ -183,7 +201,7 @@ export async function runWeeklyDrop(opts: { mode: WeeklyDropMode; limit?: number
     const region = regionOf(opts.region);
     const issue = await make(region);
     if (!issue) return { ok: true, ...base, preview: null, sitesUsed: sister.used, sitesStale: sister.stale };
-    const mail = buildIssue(issue, { region, edition, unsubUrl: "https://riftcompare.com/announcements/unsubscribe?token=preview", oneClickUrl: "https://riftcompare.com/api/announcements/unsubscribe?token=preview" });
+    const mail = buildIssue(issue, { region, edition, unsubUrl: "https://riftcompare.com/announcements/unsubscribe?token=preview", oneClickUrl: "https://riftcompare.com/api/announcements/unsubscribe?token=preview", howOftenUrl: howOftenUrl("preview"), premium: premiumLine(edition, null, now.getTime()) });
     return { ok: true, ...base, preview: { region, subject: mail.subject, html: mail.html, rows: issue.rows.length }, sitesUsed: sister.used, sitesStale: sister.stale };
   }
 
@@ -192,14 +210,14 @@ export async function runWeeklyDrop(opts: { mode: WeeklyDropMode; limit?: number
     const region = regionOf(opts.region);
     const issue = await make(region);
     if (!issue) return { ok: false, ...base, error: `fewer than 3 real drops for ${region} this week, nothing to send`, sitesUsed: sister.used, sitesStale: sister.stale };
-    const to = ownerEmail();
+    const to = CONTACT_EMAIL; // the company inbox, never the owner's own (owner, 2026-12-27: "I dont want to receive emails")
     const token = await tokenFor(to.toLowerCase());
     if (!token) return { ok: false, ...base, error: "opt-out row could not be written" };
     const ok = await sendOne(to, region, issue, edition, token, [`${weeklyDropCampaign(edition)}-test`]).catch(() => false);
     return ok ? { ok: true, ...base, sent: 1, sitesUsed: sister.used } : { ok: false, ...base, error: getLastEmailError() ?? "the mail provider refused the test" };
   }
 
-  const aud = await loadAudience(edition);
+  const aud = await loadAudience(edition, now);
   const regionsReady: string[] = [];
   const regionsThin: string[] = [];
   const issues = new Map<SisterRegion, Issue | null>();
@@ -215,6 +233,9 @@ export async function runWeeklyDrop(opts: { mode: WeeklyDropMode; limit?: number
     optedOut: aud.optedOut,
     alreadyWeekly: aud.alreadyWeekly,
     alreadySent: aud.alreadySent,
+    gone: aud.gone,
+    tooSoon: aud.tooSoon,
+    lastIssues: aud.lastIssues,
     pending: aud.pending.length,
     pendingByRegion: aud.byRegion as Record<string, number>,
     regionsReady,
@@ -224,6 +245,9 @@ export async function runWeeklyDrop(opts: { mode: WeeklyDropMode; limit?: number
   };
   if (mode === "dry") return { ok: true, ...summary, sent: 0, failed: 0, remaining: aud.pending.length };
   if (!isBrevoEnabled()) return { ok: false, ...summary, error: "BREVO_API_KEY is not set in this environment, nothing would send" };
+
+  const why = await marketingStop(now);
+  if (why) return { ok: false, ...summary, error: `Marketing mail is stopped: ${why}` };
 
   const limit = Math.max(1, Math.min(opts.limit && opts.limit > 0 ? opts.limit : DAILY_LIMIT, MAX_BATCH));
   const tag = weeklyDropCampaign(edition);
@@ -242,16 +266,25 @@ export async function runWeeklyDrop(opts: { mode: WeeklyDropMode; limit?: number
     // Claim first: a second run (or a crash after the send) can never mail this address this issue again.
     const claimed = await prisma.counter.create({ data: { key, value: Math.floor(now.getTime() / 1000) } }).then(() => true, () => false);
     if (!claimed) continue;
+    // The shared once-a-week slot: another campaign may have written to them since the audience was read.
+    const giveBack = await claimPace(prisma, r.email, now);
+    if (!giveBack) {
+      await prisma.counter.deleteMany({ where: { key } }).catch(() => {});
+      continue;
+    }
     const token = await tokenFor(r.email);
     let ok = false;
     // Test lf1 ("your game first"): the lead arm gets the same rows with its own site first; both arms carry the issue tag (the
     // whole issue's report) and their arm tag (the test's read).
     const arm = leadArm(r.email);
     const mine = arm === "lead" ? leadFirst(issue, r.lead) : issue;
-    if (token) ok = await sendOne(r.email, r.region, mine, edition, token, [tag, `${tag}-${LEAD_TEST}-${arm}`]).catch(() => false);
-    if (ok) sent++;
-    else {
+    if (token) ok = await sendOne(r.email, r.region, mine, edition, token, [tag, `${tag}-${LEAD_TEST}-${arm}`, ...(r.last ? [`${tag}-last`] : [])], r).catch(() => false);
+    if (ok) {
+      sent++;
+      if (r.last) await prisma.counter.create({ data: { key: lastIssueKey(r.email), value: Math.floor(now.getTime() / 1000) } }).catch(() => {});
+    } else {
       failed++;
+      await giveBack();
       await prisma.counter.deleteMany({ where: { key } }).catch(() => {});
       if (errors.size < 5) errors.add(token ? (getLastEmailError() ?? "the mail provider returned false") : "opt-out row could not be written");
     }

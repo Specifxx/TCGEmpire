@@ -104,7 +104,7 @@ test("the daily cap counts confirmations sent — one slot per call, per UTC day
   const c = counterStub();
   const results: boolean[] = [];
   for (let i = 0; i < CONFIRMATION_DAILY_CAP + 2; i++) results.push(await claimConfirmationSlot(c.db, day));
-  assert.equal(CONFIRMATION_DAILY_CAP, 30);
+  assert.equal(CONFIRMATION_DAILY_CAP, 150);
   assert.equal(results.filter(Boolean).length, CONFIRMATION_DAILY_CAP, "exactly the cap is sent");
   assert.deepEqual(results.slice(-2), [false, false]);
   assert.equal(c.rows.get(confirmationKey(day)), CONFIRMATION_DAILY_CAP + 2);

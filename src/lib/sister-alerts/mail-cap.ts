@@ -1,16 +1,16 @@
-// The service's own daily mail cap, beside the shared alert budget: Resend's
-// free quota (100 a day) also carries RiftCompare's sign-in, verification and
-// alert mail, so confirmations and sister alerts together send at most
-// SISTER_DAILY_MAIL_CAP a UTC day. One Counter row per day.
+// The service's own daily mail cap, beside the shared alert budget: confirmations
+// and sister alerts together send at most SISTER_DAILY_MAIL_CAP a UTC day. It was 30
+// on Resend's free plan; since 2 January 2027 (paid plan, 50,000 a month) it is a
+// guard against a bug, not a ration. One Counter row per day.
 import type { prisma as Prisma } from "../db";
 
-export const SISTER_DAILY_MAIL_CAP = 30;
+export const SISTER_DAILY_MAIL_CAP = 300;
 
 /**
  * DexCompare's own lane (2026-11-12). Dex mail leaves through its own Brevo account
  * (send.ts, DEX_BREVO_API_KEY: 300 a day free), not Resend, so while that key is set
  * its confirmations, alerts and weekly email count on their own counter and never
- * spend the 30 the other sites share. Without the key Dex is an ordinary site again.
+ * spend the cap the other sites share. Without the key Dex is an ordinary site again.
  */
 export const DEX_DAILY_MAIL_CAP = 250;
 

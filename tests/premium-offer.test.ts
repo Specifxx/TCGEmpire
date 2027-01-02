@@ -182,20 +182,41 @@ test("a live run refuses without a configured provider, and the default batch st
   assert.equal(run.remaining, 10);
 });
 
-test("one batch only (Bill, 2026-12-26): newest first, never past PREMIUM_OFFER_CAP in all, a re-send included", async () => {
-  assert.equal(PREMIUM_OFFER_CAP, 100);
-  const many = Array.from({ length: 150 }, (_, i) => user(`u${i}`, i < 5 ? { priceDropEmailSentAt: new Date("2026-11-22T06:00:00Z") } : {}));
+test("the campaign has a hard end: newest first, never past PREMIUM_OFFER_CAP in all, a re-send included", async () => {
+  assert.equal(PREMIUM_OFFER_CAP, 600);
+  const many = Array.from({ length: PREMIUM_OFFER_CAP + 50 }, (_, i) => user(`u${i}`, i < 5 ? { priceDropEmailSentAt: new Date("2026-11-22T06:00:00Z") } : {}));
   const f = fakeDeps(many, new Set(["u3@example.com"]));
   const dry = await runPremiumOfferBlast({ dryRun: true, limit: 100 }, f.deps);
-  assert.equal(dry.room, 100, "November's stamps belong to the last email and take no room");
-  const first = await runPremiumOfferBlast({ dryRun: false, limit: 300 }, f.deps);
-  assert.equal(first.sent, 100);
+  assert.equal(dry.room, PREMIUM_OFFER_CAP, "November's stamps belong to the last email and take no room");
+  const first = await runPremiumOfferBlast({ dryRun: false, limit: PREMIUM_OFFER_CAP + 200 }, f.deps);
+  assert.equal(first.sent, PREMIUM_OFFER_CAP);
   assert.equal(first.room, 0);
-  assert.deepEqual(f.sent.map((s) => s.to), many.filter((u) => u.id !== "u3").slice(0, 100).map((u) => u.email), "the newest 100 who can be emailed");
-  for (const again of [{ limit: 100 }, { userIds: ["u149"] }, { userIds: ["u0"], resend: true }]) {
+  assert.deepEqual(f.sent.map((s) => s.to), many.filter((u) => u.id !== "u3").slice(0, PREMIUM_OFFER_CAP).map((u) => u.email), "the newest who can be emailed");
+  for (const again of [{ limit: 100 }, { userIds: [`u${PREMIUM_OFFER_CAP + 49}`] }, { userIds: ["u0"], resend: true }]) {
     assert.equal((await runPremiumOfferBlast({ dryRun: false, ...again }, f.deps)).sent, 0);
   }
-  assert.equal(f.sent.length, 100);
+  assert.equal(f.sent.length, PREMIUM_OFFER_CAP);
+});
+
+test("only members seen in the last 30 days, and none who had another marketing email this week (Bill, 2027-01-02)", async () => {
+  const seen = (days: number) => ({ createdAt: new Date(Date.now() - 200 * DAY), lastActiveAt: new Date(Date.now() - days * DAY) });
+  const f = fakeDeps([user("here", seen(3)), user("had-one", seen(3)), user("quiet", seen(45)), user("gone", seen(120)), user("bounces", seen(1))]);
+  const given: string[] = [];
+  f.failOn("bounces@example.com");
+  const deps: PriceDropDeps = { ...f.deps, claim: async (email) => (email.startsWith("had-one") ? null : async () => void given.push(email)) };
+  const r = await runPremiumOfferBlast({ dryRun: false }, deps);
+  assert.deepEqual(f.sent.map((s) => s.to), ["here@example.com"]);
+  assert.equal(r.quiet, 2);
+  assert.equal(r.tooSoon, 1);
+  assert.deepEqual(given, ["bounces@example.com"], "a failed send gives the week's slot back");
+});
+
+test("the stop rule: with spam reports or opt-outs too high, nobody is emailed", async () => {
+  const f = fakeDeps(ROWS);
+  const r = await runPremiumOfferBlast({ dryRun: false }, { ...f.deps, stop: async () => "too many opt-outs" });
+  assert.equal(r.ok, false);
+  assert.match(r.error!, /too many opt-outs/);
+  assert.equal(f.sent.length, 0);
 });
 
 test("opt-outs that cannot be read stop the run: nobody is emailed", async () => {
