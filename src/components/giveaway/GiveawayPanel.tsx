@@ -15,11 +15,13 @@ export type Me = {
   emailVerified?: boolean;
   entered?: boolean;
   points?: number;
-  breakdown?: { entry: number; bonus: number; bonusVia: string | null; checkin: number; referral: number; contribution?: number; discord?: number; share?: number; igFollow?: number; ebay?: number; referralsCounted: number; starCounted?: number };
+  breakdown?: { entry: number; bonus: number; bonusVia: string | null; checkin: number; referral: number; contribution?: number; discord?: number; share?: number; igFollow?: number; igSteps?: number; ebay?: number; referralsCounted: number; starCounted?: number };
   /** What each way of earning is worth this round (RiftCompare lib/giveaway.ts weightsOf); older APIs send none: WEIGHTS below. */
   weights?: Weights;
   /** The Instagram handle the entrant said follows us this round. */
   igFollow?: { handle: string } | null;
+  /** The round's Instagram post: follow, like and tag a friend (RiftCompare lib/giveaway-ig.ts); null or absent without one. */
+  igSteps?: { post: string; points: number; name: string; status: string | null; reason: string | null } | null;
   /** The eBay purchase bonus (RiftCompare lib/ebay-bonus.ts); null or absent where it isn't on for this account. */
   ebay?: EbayBonus | null;
   /** The entrant's own shared posts (lib/giveaway.ts SHARE_POINTS); older APIs send none. */
@@ -147,6 +149,7 @@ export function GiveawayPanel({
   const [shareUrl, setShareUrl] = useState("");
   const [ig, setIg] = useState("");
   const [copied, setCopied] = useState(false);
+  const [copiedComment, setCopiedComment] = useState(false);
   const [flash, setFlash] = useState<string | null>(null);
 
   useEffect(() => {
@@ -279,13 +282,16 @@ export function GiveawayPanel({
     { label: b.bonusVia === "premium" ? "Premium" : "Bonus", v: b.bonus, cls: "bg-gold" },
     { label: "Check-ins", v: b.checkin, cls: "bg-sky-400" },
     { label: "Friends", v: b.referral, cls: "bg-fuchsia-400" },
-    { label: "Instagram", v: b.igFollow ?? 0, cls: "bg-pink-400" },
+    { label: "Instagram", v: (b.igFollow ?? 0) + (b.igSteps ?? 0), cls: "bg-pink-400" },
     { label: "Discord", v: b.discord ?? 0, cls: "bg-[#818cf8]" },
     { label: "Shares", v: b.share ?? 0, cls: "bg-orange-400" },
     { label: "eBay", v: b.ebay ?? 0, cls: "bg-blue-400" },
     { label: "Community", v: b.contribution ?? 0, cls: "bg-emerald-400" },
   ].filter((p) => p.v > 0);
   const open = me.state === "open";
+  const steps = me.igSteps ?? null;
+  const stepsDone = (b.igSteps ?? 0) > 0;
+  const comment = steps ? `@yourfriend RiftCompare: ${steps.name || "your username"}` : "";
   const w = me.weights ?? WEIGHTS;
   const sharesNow = me.shares ?? [];
   const igShared = sharesNow.some((x) => x.host === "instagram.com" && x.status !== "refused");
@@ -294,6 +300,7 @@ export function GiveawayPanel({
   // The ladder (owner, 2026-12-15: "show members clearly how to earn each multiplier and what they have now").
   const ladder = [
     { id: "", label: "Be a member", x: times(w.entry, w), pts: `+${w.entry}`, done: true, have: "✓ You're in" },
+    ...(steps ? [{ id: "gw-igpost", label: "Follow, like and tag a friend", x: times(steps.points, w), pts: `+${steps.points}`, done: stepsDone, have: stepsDone ? "✓ Yours" : "How" }] : []),
     { id: "gw-checkin", label: "Daily check-in", x: `up to ${times(w.checkinMax, w)} a day`, pts: `+${ciToday} today`, done: !!me.checkedInToday, have: me.checkedInToday ? "✓ Done today" : "Check in" },
     ...(w.igFollow > 0 ? [{ id: "gw-ig", label: "Follow us on Instagram", x: times(w.igFollow, w), pts: `+${w.igFollow}`, done: !!me.igFollow, have: me.igFollow ? `✓ @${me.igFollow.handle}` : "Add" }] : []),
     { id: "gw-discord", label: "Join our Discord", x: times(w.discord, w), pts: `+${w.discord}`, done: (b.discord ?? 0) > 0, have: (b.discord ?? 0) > 0 ? "✓ Yours" : "Join" },
@@ -371,6 +378,48 @@ export function GiveawayPanel({
 
       {open && (
         <div className="mt-5 grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-[repeat(2,minmax(0,1fr))]">
+          {/* The round's Instagram post: all the steps, one bonus, added by the weekly check (owner, 2027-01-02) */}
+          {steps && (
+            <div id="gw-igpost" className="scroll-mt-24 rounded-xl border border-pink-400/50 p-3 sm:col-span-2">
+              <p className="font-semibold">
+                Our Instagram post · <span className="text-pink-400">+{steps.points}</span> <span className="opacity-70">({times(steps.points, w)})</span>
+              </p>
+              {stepsDone ? (
+                <p className="mt-0.5 text-sm opacity-80">✓ Yours. Keep the follow, the like and the comment until the draw: we check the winner&apos;s.</p>
+              ) : (
+                <>
+                  <p className="mt-0.5 text-sm opacity-80">
+                    Do all of it on{" "}
+                    <a href={steps.post} target="_blank" rel="noopener" className="underline">
+                      this post
+                    </a>
+                    : follow @{OUR_INSTAGRAM}, like the post, and comment with a friend tagged and your RiftCompare username. We check every Monday, so your
+                    tickets arrive then.
+                  </p>
+                  {steps.reason && <p className="mt-1 text-sm text-pink-400">{steps.reason}</p>}
+                  <div className="mt-2 flex items-center gap-2">
+                    <code className="min-w-0 flex-1 truncate rounded-lg bg-black/30 px-2 py-2 text-xs">{comment}</code>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        navigator.clipboard.writeText(comment).then(
+                          () => setCopiedComment(true),
+                          () => {}, // the comment is on screen to copy by hand
+                        )
+                      }
+                      className="shrink-0 rounded-lg border border-white/20 px-3 py-2 text-sm font-semibold hover:bg-white/10"
+                    >
+                      {copiedComment ? "Copied" : "Copy"}
+                    </button>
+                  </div>
+                  <a href={steps.post} target="_blank" rel="noopener" className="mt-2 block w-full rounded-lg bg-pink-400 px-3 py-2 text-center text-sm font-semibold text-black hover:brightness-110">
+                    Open the post on Instagram
+                  </a>
+                </>
+              )}
+            </div>
+          )}
+
           {/* Daily check-in */}
           <div id="gw-checkin" className="scroll-mt-24 rounded-xl border border-white/10 p-3">
             <p className="font-semibold">Daily check-in · +{ciToday}</p>

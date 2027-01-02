@@ -31985,3 +31985,18 @@ menu behind it, and it now stands on lists, by the price rows, in the quick view
 - The choices are the site's own `COUNTRY_LIST`: a region added or closed changes every switch with no edit.
 - It uses the header's own way of switching, so the pick is remembered and the page reprices or moves to the same page in that region.
 - Never a pop-up, a banner or a heading, and no price is converted. 32px to the eye, 44px to a finger.
+
+## 2027-01-02: +500 tickets for the steps on the Lee Sin Instagram post
+
+Bill: "On our Instagram, can we make a post similar to this, but with our ... Lee Sin ... Follow, like, tag a friend ... if they do all of these steps, they get plus 500
+tickets ... a weekly job to check who's done all 3 steps ... when you tag a friend, they should also enter their username". The post is a carousel on @riftcompare; the round
+carries its address (`igPost`), and only a round with one has the bonus (`src/lib/giveaway-ig.ts`).
+
+- One bonus of 500 for all three steps, once an entrant a round, one Instagram account an entry. It is on top of the +20 follow and +100 share, and not a round weight.
+  It reverses "tagging other people earns nothing" for our own post only; the rules and their "Changes" line say so from today.
+- `giveaway-instagram.yml` reads every comment on Mondays 00:11 UTC, and twice after the close on 14 February before the draw. A comment counts when it tags someone and names ONE
+  entrant: the Instagram name added on /giveaway, else the community handle, else a display name nobody else has. Unclear means no tickets and a line on /admin/giveaway, never a guess.
+- **Instagram's API does not say who liked a post or who follows us.** The bonus is given on trust when the comment is read; the likes and followers are looked at by eye
+  (buttons on /admin/giveaway), a missing step takes it back, and the winner is checked before the prize is posted.
+- A half-read comment list stops the job, so nobody loses tickets to an Instagram error. A drawn round never changes. The log is public and prints counts only.
+- Free, like every other way to earn points: still no purchase necessary.

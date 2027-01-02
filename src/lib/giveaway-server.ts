@@ -41,6 +41,7 @@ import {
   SHARER_BOARD,
   SHARER_FROM,
 } from "@/lib/giveaway";
+import { IG_STEPS_KIND, IG_STEPS_POINTS } from "@/lib/giveaway-ig";
 import { readSharedPage } from "@/lib/giveaway-share";
 import { myEbayBonus, purchasePointsFor, type MyEbayBonus } from "@/lib/ebay-bonus-server";
 
@@ -197,7 +198,7 @@ export async function liveWeights(
     const held = (watches.get(u.id) ?? 0) + (emailCount.get(u.email.toLowerCase()) ?? 0);
     const days = checkinDays.get(u.id) ?? [];
     const c = new Set(days).size;
-    const p = entryPoints({ premium, watches: held, bonusClaimed: claimed.has(u.id), checkins: c, checkinPoints: checkinPointsFor(rule, days), referrals, starReferrals: starCount.get(u.id) ?? 0, contributions: (contrib.get(u.id) ?? 0) + (taskOf.get(u.id) ?? 0), app: appOpened.has(u.id), discord: inDiscord.has(u.id), shares: sharePoints(sharesOf.get(u.id) ?? [], weights), igFollow: followed(sharesOf.get(u.id) ?? []), weights, crowd, ebay: ebay.get(u.id) ?? 0, bonusPoints: bonusPointsOf(giveawayByKey(g.key) ?? {}) });
+    const p = entryPoints({ premium, watches: held, bonusClaimed: claimed.has(u.id), checkins: c, checkinPoints: checkinPointsFor(rule, days), referrals, starReferrals: starCount.get(u.id) ?? 0, contributions: (contrib.get(u.id) ?? 0) + (taskOf.get(u.id) ?? 0), app: appOpened.has(u.id), discord: inDiscord.has(u.id), shares: sharePoints(sharesOf.get(u.id) ?? [], weights), igFollow: followed(sharesOf.get(u.id) ?? []), igSteps: (sharesOf.get(u.id) ?? []).some((r) => r.kind === IG_STEPS_KIND) ? IG_STEPS_POINTS : 0, weights, crowd, ebay: ebay.get(u.id) ?? 0, bonusPoints: bonusPointsOf(giveawayByKey(g.key) ?? {}) });
     out.set(u.id, { ...p, weight: p.points, referrals, watches: held, checkins: c, admin: u.isAdmin || isAdminEmail(u.email) });
   }
   return out;
@@ -284,7 +285,7 @@ export interface MyGiveaway {
   emailVerified: boolean;
   entered: boolean;
   points: number;
-  breakdown: { entry: number; bonus: number; bonusVia: string | null; checkin: number; referral: number; contribution: number; app: number; discord: number; share: number; igFollow: number; ebay: number; referralsCounted: number; starCounted: number };
+  breakdown: { entry: number; bonus: number; bonusVia: string | null; checkin: number; referral: number; contribution: number; app: number; discord: number; share: number; igFollow: number; igSteps: number; ebay: number; referralsCounted: number; starCounted: number };
   /** The eBay purchase bonus (lib/ebay-bonus.ts), or null where it isn't on for this account. */
   ebay: MyEbayBonus | null;
   /** The entrant's own shared posts this round (never anyone else's; the Instagram follow is igFollow). */
@@ -293,6 +294,8 @@ export interface MyGiveaway {
   weights: RoundWeights;
   /** The Instagram handle the entrant said follows us this round, or null. */
   igFollow: { handle: string } | null;
+  /** The round's Instagram post and where this entrant's bonus for it stands, or null when the round has no post. */
+  igSteps: { post: string; points: number; name: string; status: string | null; reason: string | null } | null;
   /** TCG Prices' launch draw: whether this entrant has the home-screen points, and how many of the APP_POINTS_CAP are left. */
   app: { claimed: boolean; left: number } | null;
   checkins: number;
@@ -323,13 +326,14 @@ export async function accountByEmail(email: string): Promise<Account | null> {
 
 export async function myGiveaway(g: Giveaway, user: Account, isAdminEmail: (e: string) => boolean, inviteBase: string): Promise<MyGiveaway> {
   const now = new Date();
-  const [entry, w, days, myShares] = await Promise.all([
+  const [entry, w, days, myShares, me] = await Promise.all([
     prisma.giveawayEntry.findUnique({ where: { giveaway_userId: { giveaway: g.key, userId: user.id } }, select: { showName: true } }),
     liveWeights(g, [user], isAdminEmail).then((m) => m.get(user.id)),
     prisma.giveawayCheckin.findMany({ where: { giveaway: g.key, userId: user.id }, select: { day: true }, orderBy: { day: "desc" }, take: 120 }),
     prisma.giveawayShare
       .findMany({ where: { giveaway: g.key, userId: user.id }, select: { host: true, kind: true, status: true, reason: true, url: true }, orderBy: { createdAt: "asc" }, take: 20 })
       .catch(() => []),
+    g.igPost ? prisma.user.findUnique({ where: { id: user.id }, select: { handle: true, displayName: true } }).catch(() => null) : Promise.resolve(null),
   ]);
   const today = checkinDay(now);
   const dayList = days.map((d) => d.day);
@@ -343,6 +347,7 @@ export async function myGiveaway(g: Giveaway, user: Account, isAdminEmail: (e: s
   const weights = weightsOf(g);
   const p = w ?? entryPoints({ premium: false, watches: 0, bonusClaimed: false, checkins: 0, referrals: 0, weights });
   const follow = myShares.find((r) => r.kind === "follow" && r.status !== "refused");
+  const steps = myShares.find((r) => r.kind === IG_STEPS_KIND);
   const rule = checkinRuleOf(g);
   const outlook = checkinOutlook(rule, dayList, today);
   return {
@@ -351,10 +356,14 @@ export async function myGiveaway(g: Giveaway, user: Account, isAdminEmail: (e: s
     emailVerified: !!user.emailVerified,
     entered: !!entry,
     points: entry ? p.points : 0,
-    breakdown: { entry: p.entry, bonus: p.bonus, bonusVia: p.bonusVia, checkin: p.checkin, referral: p.referral, contribution: p.contribution, app: p.app, discord: p.discord, share: p.share, igFollow: p.igFollow, ebay: p.ebay, referralsCounted: p.referralsCounted, starCounted: p.starCounted },
-    shares: myShares.filter((r) => r.kind !== "follow").map(({ host, kind, status, reason }) => ({ host, kind, status, reason })),
+    breakdown: { entry: p.entry, bonus: p.bonus, bonusVia: p.bonusVia, checkin: p.checkin, referral: p.referral, contribution: p.contribution, app: p.app, discord: p.discord, share: p.share, igFollow: p.igFollow, igSteps: p.igSteps, ebay: p.ebay, referralsCounted: p.referralsCounted, starCounted: p.starCounted },
+    shares: myShares.filter((r) => r.kind !== "follow" && r.kind !== IG_STEPS_KIND).map(({ host, kind, status, reason }) => ({ host, kind, status, reason })),
     weights,
     igFollow: follow ? { handle: follow.url.replace(/^https:\/\/www\.instagram\.com\/|\/$/g, "") } : null,
+    // The name to type in the comment: never an email, should an account have one as its display name.
+    igSteps: g.igPost
+      ? { post: g.igPost, points: IG_STEPS_POINTS, name: me?.handle ?? (me?.displayName.includes("@") ? "" : (me?.displayName ?? "")), status: steps?.status ?? null, reason: steps?.reason ?? null }
+      : null,
     app: g.site === "tcgprices" ? { claimed: p.app > 0, left: await appPointsLeft(g) } : null,
     ebay: await myEbayBonus(g, user, !!entry),
     checkins: w?.checkins ?? 0,

@@ -29,6 +29,7 @@ import {
   OUR_INSTAGRAM_URL,
   type RoundWeights,
 } from "@/lib/giveaway";
+import { IG_STEPS_POINTS } from "@/lib/giveaway-ig";
 import { EBAY_BONUS_RULES, EBAY_PURCHASE_POINTS, ebayBonusLive } from "@/lib/ebay-bonus";
 import { GiveawayEnter } from "@/components/giveaway/GiveawayEnter";
 import { BUY_CLICK_POINTS, CONTRIBUTION_POINTS, DAILY_CONTRIBUTION_CAP } from "@/lib/contributions";
@@ -58,11 +59,14 @@ export function generateMetadata(): Metadata {
 }
 
 // How to earn, as the owner's ladder (2026-12-15): multiples of being a member. December's rounds keep their published numbers.
-const ways = (STREAK: boolean, w: RoundWeights) => {
+const ways = (STREAK: boolean, w: RoundWeights, igPost?: string) => {
   const x = (n: number) => `×${Math.round((n / w.entry) * 10) / 10}`;
   const sharing = Date.now() >= Date.parse(BONUS_190_FROM);
   return [
     { pts: x(w.entry), sub: `+${w.entry}`, title: "Be a member", text: `Sign in free and press Enter: your first ${w.entry} tickets.`, tone: "text-brand-400" },
+    ...(igPost
+      ? [{ pts: x(IG_STEPS_POINTS), sub: `+${IG_STEPS_POINTS}`, title: "Follow, like and tag a friend", text: `All three on our Instagram post, with your RiftCompare username in the comment. We check every Monday.`, tone: "text-pink-400" }]
+      : []),
     STREAK
       ? { pts: `up to ${x(STREAK_CAP)}`, sub: `+1 to +${STREAK_CAP} a day`, title: "Check in daily", text: `Day one is 1 point, each day in a row one more, up to ${STREAK_CAP} a day.`, tone: "text-sky-400" }
       : { pts: x(CHECKIN_POINTS), sub: `+${CHECKIN_POINTS} a day`, title: "Check in daily", text: "One tap a day while the giveaway is open. It adds up fast.", tone: "text-sky-400" },
@@ -90,7 +94,7 @@ export default function GiveawayPage() {
   const G = currentGiveaway(now);
   const STREAK = checkinRuleOf(G) === "streak";
   const W = weightsOf(G);
-  const WAYS = ways(STREAK, W);
+  const WAYS = ways(STREAK, W, G.igPost);
   const open = giveawayState(G, now) === "open";
   const closesText = `${sydneyDateTime(G.closesAt)} Sydney time (${sydneyZone(G.closesAt)})`;
   const closesShort = sydneyDate(G.closesAt);
@@ -247,7 +251,20 @@ export default function GiveawayPage() {
               platforms. A post on the entrant&apos;s own blog, site or forum earns {W.siteLink} points once if its link to us
               is marked rel=&quot;nofollow&quot;, &quot;sponsored&quot; or &quot;ugc&quot;. We read each post once when it is pasted. A post we cannot read
               counts on trust and is checked by hand if it belongs to the winner: a fake, private or deleted post voids the win and the win is void and the prize is not awarded.
-              Reddit posts, purchases, tagging other people and copied posts earn nothing. Sharing is free, like every other way to earn points.
+              Reddit posts, purchases and copied posts earn nothing, and tagging other people earns nothing{G.igPost ? " except on our own Instagram post (next rule)" : ""}. Sharing is free, like every other way to earn points.
+            </li>
+          )}
+          {G.igPost && (
+            <li>
+              <strong>Our Instagram post.</strong> An entrant who follows @{OUR_INSTAGRAM}, likes{" "}
+              <a className="underline" href={G.igPost} rel="noopener">
+                this giveaway&apos;s post
+              </a>{" "}
+              and comments on it with a friend tagged and their {SITE_NAME} username earns {IG_STEPS_POINTS} points once, for all three together. We read the
+              comments every week and once more after entries close, and add the points then; a comment we can&apos;t match to one entry earns nothing until it
+              names the right username. One Instagram account per entry. Instagram doesn&apos;t give us a list of likes and followers to check by machine, so
+              we look at them by hand, take the points back if a step is missing, and check the winner&apos;s before the prize is posted. Please tag someone who
+              would want to know. We keep the Instagram username and use it only for this check. It is free, like every other way to earn points.
             </li>
           )}
           {ebayBonusLive() && (
@@ -345,6 +362,7 @@ export default function GiveawayPage() {
                 down, and they count for everyone who entered, from the start of this giveaway.
               </>
             )}
+            {G.igPost && <> On 2 January 2027 we added {IG_STEPS_POINTS} points for the steps on our Instagram post. Nothing else changed.</>}
           </li>
         </ol>
       </section>

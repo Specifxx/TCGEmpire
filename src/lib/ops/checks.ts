@@ -575,6 +575,8 @@ export const JOBS: { file: string; title: string; staleH: number; scheduledSince
   // A red site fails the run, so a core update hit shows here; docs/core-update-playbook.md says what to do.
   { file: "core-update-watch.yml", title: "Core update watch (daily)", staleH: 36, scheduledSince: "2026-12-08T08:41:00Z" },
   // Every six hours (2026-11-22): the five sites' giveaway draws, winner emails and redraws (lib/giveaway-run.ts).
+  // Weekly (2027-01-02, owner): the Instagram post's +500 tickets (lib/giveaway-ig.ts).
+  { file: "giveaway-instagram.yml", title: "Giveaway Instagram check job (weekly)", staleH: 200, scheduledSince: "2027-01-04T00:00:00Z" },
   { file: "giveaway-draw.yml", title: "Giveaway draw job", staleH: 18, scheduledSince: "2026-11-23T00:41:00Z" },
   // Hourly (2026-11-26): the QA guard walks every live site's core journeys after each release (scripts/qa-guard/).
   // Red here means the guard itself broke; a broken SITE is a `qa-guard` issue the daily fix session works.

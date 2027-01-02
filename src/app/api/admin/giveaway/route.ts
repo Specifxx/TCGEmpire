@@ -4,6 +4,7 @@ import { isGiveawayTeamEmail } from "@/lib/admin-emails";
 import { SITE_URL } from "@/lib/site";
 import { prisma } from "@/lib/db";
 import { currentGiveaway, giveawayByKey, giveawayState } from "@/lib/giveaway";
+import { checkIgSteps } from "@/lib/giveaway-ig-server";
 import { giveawayEntrants } from "@/lib/giveaway-server";
 import { runGiveawayDraws } from "@/lib/giveaway-run";
 import { sendProofEmail, setProofStatus } from "@/lib/giveaway-proof";
@@ -46,6 +47,7 @@ export async function GET(req: Request) {
 }
 
 // POST { giveaway, action }: admin only, same origin.
+//   ig-steps: { checks: [{ username, follows, liked }] }, the weekly look at the Instagram post (lib/giveaway-ig.ts).
 //   draw:    run the published drand draw for that giveaway now (lib/giveaway-run.ts; the same thing the six-hourly cron does,
 //            so it never draws twice: a pending winner inside the claim window is left alone).
 //   shipped: mark the claimed prize as posted (the public trophy then says so) and email the winner the optional proof link.
@@ -75,6 +77,16 @@ export async function POST(req: Request) {
     });
     console.info(`[giveaway] ${g.key} marked shipped by ${user.id}, posted email ${emailed ? "sent" : "not sent"}`);
     return NextResponse.json({ ok: true, did: "shipped", emailed }, { headers: noStore });
+  }
+  if (body?.action === "ig-steps") {
+    const raw = (body as { checks?: unknown }).checks;
+    const checks = (Array.isArray(raw) ? raw : []).filter(
+      (c): c is { username: string; follows: boolean; liked: boolean } => typeof c?.username === "string" && typeof c.follows === "boolean" && typeof c.liked === "boolean",
+    );
+    if (!checks.length || checks.length > 2000) return NextResponse.json({ error: "No checks given." }, { status: 400, headers: noStore });
+    const n = await checkIgSteps(g, checks).catch(() => -1);
+    if (n < 0) return NextResponse.json({ error: "Not saved (a drawn giveaway can't change)." }, { status: 409, headers: noStore });
+    return NextResponse.json({ ok: true, did: `${n} checked` }, { headers: noStore });
   }
   // Proof of a posted prize (lib/giveaway-proof.ts): approve or hide one, or send the optional invite again by hand.
   if (body?.action === "proof-approve" || body?.action === "proof-hide" || body?.action === "proof-invite") {
