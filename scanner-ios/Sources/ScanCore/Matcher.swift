@@ -313,7 +313,9 @@ public final class Matcher: @unchecked Sendable {
       if lesser[c] || stamped[pack.cards[c].set] { score -= 0.02 }
       let otherName = title >= 0.97 && name < 0.97 && name < title - 0.05 && namesOfCard[c].count == 1
       if otherName { score -= 0.25 }
-      let vague = energies.contains(namesOfCard[c][0]) && number < 0.5 && namesOfCard[c].count > 1 && (seen[namesOfCard[c][0]] ?? 0) < 0.72
+      var vague = energies.contains(namesOfCard[c][0]) && number < 0.5 && namesOfCard[c].count > 1 && (seen[namesOfCard[c][0]] ?? 0) < 0.72
+      // Riftbound's runes keep one picture through several sets: without the number a rune is never certain.
+      if rules.site == "rift", number < 0.5, Text.printedName(pack.cards[c].name).hasSuffix(" Rune") { vague = true }
       let clash = otherName || (!reading.numbers.isEmpty && number == 0) || (!reading.setCodes.isEmpty && !reading.setCodes.contains(abbr(c)))
       out.append(Ranked(card: c, score: score, name: name, number: number, clash: clash, vague: vague))
     }

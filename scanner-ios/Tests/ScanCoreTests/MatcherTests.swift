@@ -242,4 +242,11 @@ final class MatcherTests: XCTestCase {
     let r = id(dex, [at("Mega Charzard X eX", 0.19, 0.04), at("Charizard", 0.63, 0.12), at("MEP EN", 0.11, 0.94), at("029", 0.17, 0.94)])
     XCTAssertEqual(r.0, "31"); XCTAssertEqual(r.1, .sure)
   }
+
+  func testARuneWithoutItsNumberIsNeverSure() {
+    let ranked = rift.rank([at("Order Rune", 0.3, 0.6)]).ranked
+    XCTAssertEqual(rift.decide(ranked).certainty, .check)
+    XCTAssertEqual(rift.decide(ranked, pictures: [ranked[0].card: 0.95]).certainty, .check)
+    XCTAssertEqual(id(rift, [at("Order Rune", 0.3, 0.6), at("R06a", 0.05, 0.96)]).1, .sure)
+  }
 }
