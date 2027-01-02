@@ -31927,3 +31927,8 @@ It is on the three sites that have a scanner app: RiftCompare, DexCompare and MT
 - It says "Coming to iPhone" until the app's number is in `lib/app-store.ts`; then the App Store badge takes its place. It never claims an accuracy figure.
 - The pinned phone uses the home page's stage (`use-moving-stage.ts`): a fast scroll plays the steps quicker and leaves none out. `tests/scanner-page.test.ts`.
 - The cards in the drifting rows are real ones with no price on them. When the app changes, take new screens (`public/img/scanner`).
+
+## 2027-01-02: The shared price alerts accept Korea
+
+DexCompare has a four-week Korea test from today (US stores that post there, in US$; its DECISIONS.md). Its "Email me when the price drops" form was refused, because
+`SISTER_REGIONS` did not know `KR`. Added in US$, and the emails say "US stores", which is what they are. DexCompare's UAE form is refused the same way, still.
