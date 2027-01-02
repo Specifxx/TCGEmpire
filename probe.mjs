@@ -1,0 +1,14 @@
+import crypto from "node:crypto";
+const page=await fetch("https://tcgprices.app/",{headers:{"user-agent":"Mozilla/5.0 (compatible; site-check)"}});const h=await page.text();
+const title=(h.match(/<title>(.*?)<\/title>/s)||[])[1]||"";
+console.log("HOME",page.status,page.headers.get("age"),page.headers.get("x-vercel-cache"),title,"|",(h.match(/<h1.*?<\/h1>/s)||[])[0]?.replace(/<[^>]+>/g,""),"| alternateName:",/"alternateName":\["TCGPrices","tcgprices.app"\]/.test(h),"| riftcompare IG in sameAs:",/"sameAs":\[[^\]]*riftcompare/i.test(h));
+if(!title.startsWith("TCG Prices |"))process.exit(1);
+const k=JSON.parse(process.env.GSC_SA_KEY);const b=s=>Buffer.from(s).toString("base64url");const now=Math.floor(Date.now()/1000);
+const i=b('{"alg":"RS256","typ":"JWT"}')+"."+b(JSON.stringify({iss:k.client_email,scope:"https://www.googleapis.com/auth/webmasters",aud:"https://oauth2.googleapis.com/token",iat:now,exp:now+3000}));
+const jwt=i+"."+crypto.createSign("RSA-SHA256").update(i).sign(k.private_key).toString("base64url");
+const t=(await(await fetch("https://oauth2.googleapis.com/token",{method:"POST",body:new URLSearchParams({grant_type:"urn:ietf:params:oauth:grant-type:jwt-bearer",assertion:jwt})})).json()).access_token;
+const H={authorization:"Bearer "+t,"content-type":"application/json"};
+const S="https://www.googleapis.com/webmasters/v3/sites/"+encodeURIComponent("sc-domain:tcgprices.app")+"/sitemaps";
+const r=await fetch(S+"/"+encodeURIComponent("https://tcgprices.app/sitemap.xml"),{method:"PUT",headers:H});console.log("RESUBMIT",r.status,(await r.text()).slice(0,200));
+for(const s of (await(await fetch(S,{headers:H})).json()).sitemap||[])console.log(s.path,s.lastSubmitted,s.lastDownloaded,s.isPending,s.errors);
+const x=(await(await fetch("https://searchconsole.googleapis.com/v1/urlInspection/index:inspect",{method:"POST",headers:H,body:JSON.stringify({inspectionUrl:"https://tcgprices.app/",siteUrl:"sc-domain:tcgprices.app"})})).json()).inspectionResult?.indexStatusResult;console.log("INSPECT",x?.coverageState,x?.lastCrawlTime);
