@@ -29,22 +29,17 @@ struct ScanView: View {
 
   var body: some View {
     NavigationStack {
-      ZStack {
-        Color.black.ignoresSafeArea()
-        if let demo = Demo.photo { Image(uiImage: demo).resizable().scaledToFill().ignoresSafeArea() } else { Preview(session: camera.session).ignoresSafeArea() }
-        if let c = camera.corners, c.count == 4 {
-          Outline(corners: c, aspect: camera.frameAspect).stroke(Site.current.accent, style: StrokeStyle(lineWidth: 4, lineJoin: .round)).ignoresSafeArea().animation(.easeOut(duration: 0.15), value: c)
-        } else if tray.isEmpty { Guide() }
-        VStack(spacing: 12) {
-          top
-          Spacer()
-          note
-          if let last = tray.first { ResultCard(item: last, opened: $opened, picking: $picking, keep: keep).transition(.move(edge: .bottom).combined(with: .opacity)).id(last.id) }
-          if tray.count > 1 { TrayRow(items: Array(tray.dropFirst().prefix(12)), opened: $opened) }
-        }
-        .padding(.horizontal, 14).padding(.bottom, 10)
-        .animation(.snappy, value: tray)
+      VStack(spacing: 12) {
+        top
+        Spacer()
+        note
+        if let last = tray.first { ResultCard(item: last, opened: $opened, picking: $picking, keep: keep).transition(.move(edge: .bottom).combined(with: .opacity)).id(last.id) }
+        if tray.count > 1 { TrayRow(items: Array(tray.dropFirst().prefix(12)), opened: $opened) }
       }
+      .padding(.horizontal, 14).padding(.bottom, 10)
+      .animation(.snappy, value: tray)
+      .frame(maxWidth: .infinity, maxHeight: .infinity)
+      .background { backdrop }
       .toolbar(.hidden, for: .navigationBar)
       .navigationDestination(item: $opened) { CardView(card: $0) }
       .sheet(item: $picking) { item in WhichOne(item: item) { chosen in choose(item, chosen) } }
@@ -55,6 +50,17 @@ struct ScanView: View {
     .onChange(of: picking != nil || opened != nil) { _, covered in camera.pause(covered) }
     .task(id: visible && phase == .active) { if visible && phase == .active && Demo.photo == nil { await camera.start() } else { camera.stop() } }
     .task(id: model.scanner != nil) { if let demo = Demo.photo, let s = model.scanner, tray.isEmpty { await read(demo, s) } }
+  }
+
+  /// What the camera sees, behind everything: in the background, so its size never moves the buttons off the screen.
+  private var backdrop: some View {
+    ZStack {
+      if let demo = Demo.photo { Color.black.overlay { Image(uiImage: demo).resizable().scaledToFill() }.clipped() } else { Color.black; Preview(session: camera.session) }
+      if let c = camera.corners, c.count == 4 {
+        Outline(corners: c, aspect: camera.frameAspect).stroke(Site.current.accent, style: StrokeStyle(lineWidth: 4, lineJoin: .round)).animation(.easeOut(duration: 0.15), value: c)
+      } else if tray.isEmpty { Guide() }
+    }
+    .ignoresSafeArea()
   }
 
   private var top: some View {

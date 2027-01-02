@@ -92,7 +92,7 @@ struct CollectionView: View {
             NavigationLink(value: c) {
               HStack(spacing: 12) {
                 CardPicture(card: c).frame(width: 38)
-                VStack(alignment: .leading, spacing: 2) { Text(o.name).fontWeight(.medium).lineLimit(1); Text("\(o.set) \(o.number)\(model.pack?.kind(o.kind).map { o.kind == "N" ? "" : ", \($0.name)" } ?? "")").font(.caption).foregroundStyle(.secondary).lineLimit(1) }
+                VStack(alignment: .leading, spacing: 2) { Text(o.name).fontWeight(.medium).lineLimit(1); Text("\(o.set)\(o.number.isEmpty ? "" : " " + o.number)\(model.pack?.kind(o.kind).map { o.kind == "N" ? "" : ", \($0.name)" } ?? "")").font(.caption).foregroundStyle(.secondary).lineLimit(1) }
                 Spacer()
                 VStack(alignment: .trailing, spacing: 2) { if let p = model.price(o) { Text(Money.text(p.cents * o.copies, p.currency)).monospacedDigit() }; Text("\(o.copies) ×").font(.caption).foregroundStyle(.secondary) }
               }

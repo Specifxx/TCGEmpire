@@ -10,7 +10,8 @@ for line in open(pack, encoding="utf-8"):
         cards.append((int(f[2]), int(f[8].split("|")[0].split(":")[1]), f[1], f[3], f[6]))
 today = next(l.split("\t")[3].strip() for l in open(pack, encoding="utf-8") if l[0] == "V")
 picked = []
-for s in sorted((i for i, d in enumerate(sets) if d and d <= today), key=lambda i: sets[i], reverse=True)[:7]:
+dated = any(sets)  # Riftbound's list carries no dates
+for s in sorted((i for i, d in enumerate(sets) if not dated or (d and d <= today)), key=lambda i: sets[i], reverse=True)[:7]:
     picked += sorted((c for c in cards if c[0] == s and 200 <= c[1] <= 20000), key=lambda c: -c[1])[:4]
 picked = picked[:22]
 def fetch(c):

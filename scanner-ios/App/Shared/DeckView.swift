@@ -36,7 +36,7 @@ struct DeckView: View {
         if !unknown.isEmpty { Section("Not recognised") { ForEach(unknown, id: \.self) { Text($0) } } }
       }
       .scrollContentBackground(.hidden).background(Backdrop()).navigationTitle("Deck check")
-      .task(id: model.scanner != nil) { if Demo.on, model.scanner != nil { check() } }
+      .task(id: Demo.on ? "\(model.scanner != nil) \(model.owned.count) \(model.deckText)" : "") { if Demo.on, model.scanner != nil, !model.deckText.isEmpty { check() } }
     }
   }
 
