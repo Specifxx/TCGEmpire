@@ -10,10 +10,14 @@ on:
         description: "Hub room"
         required: true
         type: choice
-        options: [riftbound, announcements, giveaways, general, pokemon, one-piece, magic, lorcana, yugioh, more-tcgs]
+        options: [riftbound, announcements, giveaways, general, welcome, bot-help, feedback, pokemon, one-piece, magic, lorcana, yugioh, more-tcgs]
       text:
         description: "The post (\\n for a new line; no pings)"
         required: true
+      edit:
+        description: "Optional: id of one of the bot's own posts in that room to rewrite in place instead of posting"
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -32,4 +36,5 @@ jobs:
           DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
           ROOM: ${{ inputs.room }}
           TEXT: ${{ inputs.text }}
+          EDIT: ${{ inputs.edit }}
         run: npx -y tsx scripts/discord-say.ts
