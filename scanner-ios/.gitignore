@@ -1,0 +1,4 @@
+App/Packs/
+.build/
+build/
+*.xcodeproj

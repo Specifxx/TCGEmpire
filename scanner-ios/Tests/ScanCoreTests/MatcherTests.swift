@@ -1,0 +1,87 @@
+import XCTest
+@testable import ScanCore
+
+final class MatcherTests: XCTestCase {
+  let dex = Matcher(pack: try! Pack(text: """
+  V\t1\tdex\t2027-01-01
+  K\tN\tNormal\tUSD
+  K\tH\tHolofoil\tUSD
+  S\tsv-151\tSV: Scarlet & Violet 151\tMEW\t2023-09-22
+  S\tbase-set\tBase Set\tBS\t1999-01-09
+  S\tsvp\tSV Promos\tSVP\t2023-03-31
+  S\tlost-tg\tLost Origin Trainer Gallery\tLOR:TG\t2022-09-09
+  C\t1\t0\tCharizard ex - 199/165\t199/165\tcharizard-ex\t\tSIR\tH:30000
+  C\t2\t0\tCharizard ex - 006/165\t006/165\tcharizard-ex-006\t\tDR\tH:600
+  C\t3\t1\tCharizard\t004/102\tcharizard\t\tR\tH:101967
+  C\t4\t2\tPikachu\t045\tpikachu\t\tP\tH:900
+  C\t5\t3\tPikachu V\tTG16/TG30\tpikachu-v\t\tR\tH:700
+  C\t6\t0\tMew ex (Poke Ball Pattern)\t151/165\tmew-pb\t\tDR\tH:900
+  C\t7\t0\tMew ex\t151/165\tmew\t\tDR\tH:500
+  """))
+  let mtg = Matcher(pack: try! Pack(text: """
+  V\t1\tmtg\t2027-01-01
+  K\tN\tNormal\tUSD
+  S\tbloomburrow\tBloomburrow\tBLB\t2024-08-02
+  S\tmagic-2010\tMagic 2010\tM10\t2009-07-17
+  S\tmagic-2011\tMagic 2011\tM11\t2010-07-16
+  C\t1\t0\tForest\t277\tforest\t\tL\tN:20
+  C\t2\t1\tLightning Bolt\t146\tbolt-m10\t\tC\tN:200
+  C\t3\t2\tLightning Bolt\t149\tbolt-m11\t\tC\tN:180
+  C\t4\t0\tFire // Ice\t12\tfire-ice\t\tU\tN:30
+  """))
+  let rift = Matcher(pack: try! Pack(text: """
+  V\t1\trift\t2027-01-01
+  K\tUS\tUnited States\tUSD
+  S\togn\tOrigins\tOGN\t
+  S\tsfd\tSpirit Forged\tSFD\t
+  C\ta\t0\tJinx, Demolitionist\t030/298\tjinx\tx\tRare\tUS:10
+  C\tb\t0\tJinx, Demolitionist\t030a/298\tjinx-a\tx\tShowcase\tUS:900
+  C\tc\t1\tJinx, Rebel\t030/221\tjinx-r\tx\tRare\tUS:20
+  C\td\t0\tOrder Rune\tR06a\trune\tx\tRare\tUS:20
+  """))
+
+  func id(_ m: Matcher, _ lines: [TextLine]) -> (String?, Certainty) {
+    let r = m.decide(m.rank(lines).ranked)
+    return (r.cards.first.map { m.pack.cards[$0].id }, r.certainty)
+  }
+  func at(_ t: String, _ x: Double, _ y: Double) -> TextLine { TextLine(t, x: x, y: y) }
+
+  func testNumberAndName() {
+    let r = id(dex, [at("STAGE 2 Charizard ex HP330", 0.05, 0.04), at("MEW EN 199/165 ★★", 0.05, 0.95)])
+    XCTAssertEqual(r.0, "1"); XCTAssertEqual(r.1, .sure)
+  }
+  func testMisreadDigitsAndLetters() {
+    let r = id(dex, [at("Charizand", 0.2, 0.05), at("4/l02", 0.8, 0.95)])
+    XCTAssertEqual(r.0, "3"); XCTAssertEqual(r.1, .sure)
+  }
+  func testPromoPrefixAndGallery() {
+    XCTAssertEqual(id(dex, [at("Pikachu", 0.2, 0.05), at("SVP EN 045", 0.05, 0.95)]).0, "4")
+    XCTAssertEqual(id(dex, [at("Pikachu V", 0.2, 0.05), at("TG16/TG30", 0.05, 0.95)]).0, "5")
+  }
+  func testFoilPatternIsAVersionNotARival() {
+    let r = dex.decide(dex.rank([at("Mew ex", 0.2, 0.05), at("151/165", 0.05, 0.95)]).ranked)
+    XCTAssertEqual(r.certainty, .sure)
+    XCTAssertEqual(r.cards.map { dex.pack.cards[$0].id }, ["7"])
+    XCTAssertEqual(r.versions.map { dex.pack.cards[$0].id }, ["6"])
+  }
+  func testNameAloneWithTwoPrintingsAsks() {
+    XCTAssertEqual(id(mtg, [at("Lightning Bolt", 0.1, 0.05)]).1, .check)
+  }
+  func testSetCodeAndYear() {
+    XCTAssertEqual(id(mtg, [at("Forest", 0.1, 0.05), at("L 0277", 0.05, 0.93), at("BLB • EN Artist", 0.05, 0.96)]).0, "1")
+    XCTAssertEqual(id(mtg, [at("Lightning Bolt", 0.1, 0.05), at("™ & © 1993-2009 Wizards of the Coast 146/249", 0.05, 0.95)]).0, "2")
+  }
+  func testPowerAndToughnessIsNotANumber() {
+    XCTAssertTrue(mtg.read([at("12/12", 0.85, 0.9)]).numbers.isEmpty)
+  }
+  func testRiftNameInTwoPlacesAndAltArt() {
+    XCTAssertEqual(id(rift, [at("JINX", 0.3, 0.6), at("DEMOLITIONIST", 0.3, 0.64), at("OGN • 030/298", 0.05, 0.96)]).0, "a")
+    XCTAssertEqual(id(rift, [at("JINX", 0.3, 0.6), at("DEMOLITIONIST", 0.3, 0.64), at("OGN • 030a/298", 0.05, 0.96)]).0, "b")
+    XCTAssertEqual(id(rift, [at("ORDER RUNE", 0.3, 0.6), at("OGN • R06a", 0.05, 0.96)]).0, "d")
+  }
+  func testNothing() { XCTAssertEqual(id(mtg, [at("Grocery list", 0.1, 0.05)]).1, .none) }
+  func testSearch() {
+    XCTAssertEqual(dex.search("charizard 199").map { dex.pack.cards[$0].id }, ["1"])
+    XCTAssertEqual(dex.search("charizard").map { dex.pack.cards[$0].id }.first, "3")
+  }
+}

@@ -1,0 +1,296 @@
+import Foundation
+
+/// What the text on the card says, before the catalogue is asked.
+public struct Reading: Sendable {
+  public struct Number: Sendable, Hashable { public let key: String; public let total: String?; public let setHint: String? }
+  public var numbers: [Number] = []
+  public var setCodes: Set<String> = []
+  public var year: Int?
+  public var signature = false
+}
+
+public struct Ranked: Sendable {
+  public let card: Int
+  public var score: Double
+  public let name: Double
+  public let number: Double
+}
+
+public enum Certainty: String, Sendable { case sure, check, none }
+
+public struct MatchResult: Sendable {
+  public let certainty: Certainty
+  /// Best first. Other versions of the very same printing (a foil pattern, a promo stamp) sit in `versions`, not here.
+  public let cards: [Int]
+  public let versions: [Int]
+  public let why: String
+  /// The text alone could not separate these: compare their pictures.
+  public let needsPictures: Bool
+}
+
+/// Turns the lines read off a card into one printing of the catalogue, or a short list, or nothing. Pure and deterministic.
+/// The printed number is the key, the name must agree with it, and a tie is never hidden: it goes to the picture check or to the person.
+public final class Matcher: @unchecked Sendable {
+  public let pack: Pack
+  public let rules: GameRules
+
+  private var names: [[UInt8]] = []
+  private var nameIndex: [String: Int] = [:]
+  private var cardsOfName: [[Int]] = []
+  private var namesOfCard: [[Int]] = []
+  private var trigrams: [UInt32: [Int32]] = [:]
+  private var numberKeys: [(key: String, total: String?)] = []
+  private var cardsOfNumber: [String: [Int]] = [:]
+  private let abbrs: Set<String>
+  private let lesser: [Bool]
+
+  public init(pack: Pack) {
+    self.pack = pack
+    rules = GameRules.named(pack.site)
+    abbrs = Set(pack.sets.flatMap { s -> [String] in
+      let whole = s.abbr.split(separator: ":").first.map(String.init) ?? ""
+      return whole.count >= 2 ? [whole] : []
+    })
+    let oddSet = pack.sets.map { s in
+      ["the list", "world championship", "foreign", "oversize", "jumbo", "art series", "collector's edition", "collectors edition", "international edition", "prize pack", "deck exclusives", "miscellaneous", "battle academy", "trick or trade", "mystery booster", "player rewards", "blister"].contains { s.name.lowercased().contains($0) }
+    }
+    lesser = pack.cards.map { oddSet[$0.set] || $0.name.contains("(") || $0.name.contains("[") }
+    numberKeys.reserveCapacity(pack.cards.count)
+    namesOfCard = [[Int]](repeating: [], count: pack.cards.count)
+    for (i, c) in pack.cards.enumerated() {
+      let k = Text.numberKey(c.number)
+      numberKeys.append(k)
+      if !k.key.isEmpty { cardsOfNumber[k.key, default: []].append(i) }
+      let printed = Text.printedName(c.name)
+      var forms = [printed]
+      // "Jinx, Demolitionist" and "Fire // Ice" are printed in two places on the card.
+      if printed.contains(" // ") { forms += printed.components(separatedBy: " // ") }
+      if rules.site == "rift", printed.contains(",") { forms += printed.components(separatedBy: ",") }
+      for (n, form) in forms.enumerated() {
+        let key = Text.key(form)
+        guard key.count >= (n == 0 ? 1 : 4) else { continue }
+        let id: Int
+        if let known = nameIndex[key] { id = known } else {
+          id = names.count
+          nameIndex[key] = id
+          names.append(Array(key.utf8))
+          cardsOfName.append([])
+          for t in Set(Self.grams(names[id])) { trigrams[t, default: []].append(Int32(id)) }
+        }
+        if !namesOfCard[i].contains(id) { namesOfCard[i].append(id); cardsOfName[id].append(i) }
+      }
+    }
+  }
+
+  private static func grams(_ s: [UInt8]) -> [UInt32] {
+    guard s.count >= 3 else { return [] }
+    return (0...(s.count - 3)).map { UInt32(s[$0]) << 16 | UInt32(s[$0 + 1]) << 8 | UInt32(s[$0 + 2]) }
+  }
+
+  // MARK: reading the lines
+
+  public func read(_ lines: [TextLine]) -> Reading {
+    var r = Reading()
+    var seen = Set<Reading.Number>()
+    func add(_ key: String, _ total: String?, _ hint: String? = nil) {
+      let n = Reading.Number(key: key, total: total, setHint: hint)
+      if !key.isEmpty, seen.insert(n).inserted { r.numbers.append(n) }
+    }
+    for l in lines where rules.numberBand.contains(l.midY) {
+      let text = l.text.replacingOccurrences(of: "\u{2217}", with: "*")
+      for m in text.matches(of: /([A-Z]{0,4})\s?([0-9OoIlSBZ]{1,4})([a-zA-Z*]{0,2})\s*[\/|]\s*([A-Z]{0,3})([0-9OoIlSBZ]{2,4})/) {
+        let (_, prefix, num, suffix, tPrefix, total) = m.output
+        // A Magic creature's "3/3" sits at the right edge; a printed collector number never does.
+        if rules.site == "mtg", l.midX > 0.7 { continue }
+        guard num.contains(where: \.isNumber) || num.count >= 2, total.contains(where: \.isNumber) else { continue }
+        let known = abbrs.contains(String(prefix))
+        if known { r.setCodes.insert(String(prefix)) }
+        // "OGN 066/298" carries a set code; "TG05/TG30" carries a number prefix.
+        let keep = tPrefix.isEmpty && (known || prefix.count >= 3) ? "" : String(prefix)
+        let letters = suffix.uppercased().filter { $0 == "*" || $0.isLetter }
+        if letters.contains("*") { r.signature = true }
+        let d = Text.digits(num)
+        add(Text.trimZeros(keep + d + letters), Text.trimZeros(String(tPrefix) + Text.digits(total)))
+        if !letters.isEmpty { add(Text.trimZeros(keep + d), Text.trimZeros(String(tPrefix) + Text.digits(total))) }
+      }
+      for p in rules.promoPrefixes {
+        guard let at = text.range(of: p) else { continue }
+        let rest = text[at.upperBound...].replacingOccurrences(of: "EN", with: "").drop { $0 == " " || $0 == "•" || $0 == "." }
+        let run = rest.prefix { "0123456789OoIl".contains($0) }
+        guard run.count >= 1, run.count <= 3, run.contains(where: \.isNumber) else { continue }
+        let d = Text.digits(run)
+        add(Text.trimZeros(p + d), nil)
+        add(Text.trimZeros(d), nil, p)
+      }
+      for raw in text.split(whereSeparator: { !$0.isLetter && !$0.isNumber && $0 != "*" }) {
+        let token = String(raw)
+        if token.count >= 2, token == token.uppercased(), abbrs.contains(token) { r.setCodes.insert(token) }
+        // "BLB•EN" is often read as one word, "BLBEN".
+        if token.count >= 5, token.hasSuffix("EN"), abbrs.contains(String(token.dropLast(2))) { r.setCodes.insert(String(token.dropLast(2))) }
+        if !rules.slashNumbersOnly, l.midX < 0.65 {
+          let d = Text.digits(raw)
+          if d.count >= 1, d.count <= 4, raw.filter(\.isNumber).count * 2 >= raw.count, d.allSatisfy(\.isNumber), !(d.count == 4 && (d.hasPrefix("19") || d.hasPrefix("20"))) { add(Text.trimZeros(d), nil) }
+          // Riftbound's runes and tokens: "R01a", "T05".
+          if rules.site == "rift", let m = token.wholeMatch(of: /([RTP])([0-9OIl]{2})([ab]?)/) { add(Text.trimZeros(String(m.1) + Text.digits(m.2) + m.3.uppercased()), nil) }
+        }
+      }
+    }
+    if rules.printsYear {
+      for l in lines where l.midY > 0.85 {
+        for m in l.text.matches(of: /(19[89]\d|20[0-3]\d)/) { if let y = Int(m.1) { r.year = max(r.year ?? 0, y) } }
+      }
+    }
+    return r
+  }
+
+  /// Every catalogue name seen on the card, with how well it was read (0...1).
+  func namesSeen(_ lines: [TextLine]) -> [Int: Double] {
+    var found: [Int: Double] = [:]
+    func note(_ id: Int, _ s: Double) { if s > (found[id] ?? 0) { found[id] = s } }
+    for l in lines {
+      let inBand = rules.nameBand.contains(l.midY)
+      let weight = inBand ? 1.0 : 0.7
+      var words = l.text.split(whereSeparator: { $0 == " " }).map { Text.key(String($0)) }.filter { !$0.isEmpty }
+      if words.count > 12 { words = Array(words.prefix(12)) }
+      guard !words.isEmpty else { continue }
+      let lineLength = words.reduce(0) { $0 + $1.count }
+      for from in words.indices {
+        var key = ""
+        for to in from..<words.count {
+          key += words[to]
+          guard let id = nameIndex[key] else { continue }
+          // A short name inside a longer line ("Basic Mew HP60") is weaker evidence than a name that is the line.
+          let share = Double(key.count) / Double(lineLength)
+          if key.count < 3 && share < 0.5 { continue }
+          note(id, weight * (0.86 + 0.14 * share))
+        }
+      }
+      guard inBand, lineLength >= 4 else { continue }
+      // Misread letters: nearest names by shared letter triples, for the line and for the line without its first or last words.
+      var tries: [[UInt8]] = [Array(words.joined().utf8)]
+      if words.count > 1 { tries.append(Array(words.dropFirst().joined().utf8)); tries.append(Array(words.dropLast().joined().utf8)) }
+      if words.count > 2 { tries.append(Array(words.dropLast(2).joined().utf8)); tries.append(Array(words.dropFirst().dropLast().joined().utf8)) }
+      for t in tries where t.count >= 4 && t.count <= 60 {
+        var shared: [Int32: Int] = [:]
+        let g = Set(Self.grams(t))
+        for x in g { for id in trigrams[x] ?? [] { shared[id, default: 0] += 1 } }
+        let near = shared.map { (Int($0.key), 2 * Double($0.value) / Double(g.count + max(1, names[Int($0.key)].count - 2))) }.filter { $0.1 >= 0.3 }.sorted { $0.1 > $1.1 }.prefix(12)
+        for (id, _) in near {
+          let s = Text.similarity(t, names[id])
+          if s >= 0.72 { note(id, weight * s * 0.97) }
+        }
+      }
+    }
+    return found
+  }
+
+  // MARK: ranking
+
+  public func rank(_ lines: [TextLine]) -> (reading: Reading, ranked: [Ranked]) {
+    let reading = read(lines)
+    let seen = namesSeen(lines)
+    var pool = Set<Int>()
+    for (id, s) in seen where s >= 0.6 { for c in cardsOfName[id] { pool.insert(c) } }
+    for n in reading.numbers where n.total != nil || n.setHint != nil || !reading.setCodes.isEmpty {
+      for c in cardsOfNumber[n.key] ?? [] where numberScore(c, [n]) >= 0.95 && (n.total != nil || setHit(c, reading, n)) { pool.insert(c) }
+    }
+    var out: [Ranked] = []
+    out.reserveCapacity(pool.count)
+    for c in pool {
+      var name = 0.0
+      // A whole name beats a part of one ("Jinx, Demolitionist" over any other Jinx).
+      for (k, id) in namesOfCard[c].enumerated() { if let s = seen[id] { name = max(name, k == 0 ? s : s * 0.9) } }
+      if rules.site == "rift", namesOfCard[c].count >= 3 {
+        let parts = namesOfCard[c].dropFirst().compactMap { seen[$0] }
+        if parts.count == namesOfCard[c].count - 1 { name = max(name, parts.reduce(0, +) / Double(parts.count)) }
+      }
+      let number = numberScore(c, reading.numbers)
+      var score = name + 0.9 * number
+      if !reading.setCodes.isEmpty { score += reading.setCodes.contains(abbr(c)) ? 0.3 : -0.1 }
+      if let y = reading.year, let sy = pack.sets[pack.cards[c].set].year { score += abs(y - sy) <= 1 ? 0.15 : -0.2 }
+      if !reading.numbers.isEmpty && number == 0 { score -= 0.15 }
+      if lesser[c] { score -= 0.02 }
+      out.append(Ranked(card: c, score: score, name: name, number: number))
+    }
+    out.sort { $0.score != $1.score ? $0.score > $1.score : $0.card < $1.card }
+    return (reading, out)
+  }
+
+  private func abbr(_ c: Int) -> String { pack.sets[pack.cards[c].set].abbr.split(separator: ":").first.map(String.init) ?? "" }
+  private func setHit(_ c: Int, _ r: Reading, _ n: Reading.Number) -> Bool { r.setCodes.contains(abbr(c)) || (n.setHint != nil && n.setHint == abbr(c)) }
+
+  private func numberScore(_ c: Int, _ read: [Reading.Number]) -> Double {
+    let (key, total) = numberKeys[c]
+    guard !key.isEmpty else { return 0 }
+    var best = 0.0
+    for n in read where n.key == key {
+      if let hint = n.setHint { best = max(best, hint == abbr(c) ? 1 : 0.1); continue }
+      if let a = n.total, let b = total { best = max(best, a == b ? 1 : 0.35) } else if n.total != nil { best = max(best, 0.55) } else { best = max(best, total == nil ? 0.75 : 0.5) }
+    }
+    return best
+  }
+
+  /// The same printing under another finish or stamp: same set, same number, same printed name.
+  func sameCard(_ a: Int, _ b: Int) -> Bool {
+    let x = pack.cards[a], y = pack.cards[b]
+    return x.set == y.set && numberKeys[a].key == numberKeys[b].key && (!numberKeys[a].key.isEmpty || x.name == y.name) && Text.key(Text.printedName(x.name)) == Text.key(Text.printedName(y.name))
+  }
+
+  public static let tie = 0.12
+
+  /// `pictures`: how like the photo each candidate's own picture is (see PictureCheck), when it was asked.
+  public func decide(_ ranked: [Ranked], pictures: [Int: Double] = [:]) -> MatchResult {
+    guard let top = ranked.first, top.name + top.number >= 0.72 else { return MatchResult(certainty: .none, cards: [], versions: [], why: "nothing read", needsPictures: false) }
+    var list = ranked.filter { $0.score >= top.score - 0.5 }
+    if !pictures.isEmpty {
+      // Pictures only settle cards the text could not separate; they never lift a card the text ruled out.
+      list = list.map { var r = $0; if r.score >= top.score - Self.tie { r.score = top.score + (pictures[r.card] ?? -1) * 0.5 - (lesser[r.card] ? 0.004 : 0) }; return r }
+      list.sort { $0.score != $1.score ? $0.score > $1.score : $0.card < $1.card }
+    }
+    let best = list[0]
+    let versions = list.dropFirst().filter { sameCard($0.card, best.card) }.map(\.card)
+    var groups: [Ranked] = [best]
+    for r in list.dropFirst() where !groups.contains(where: { sameCard($0.card, r.card) }) { groups.append(r) }
+    let rivals = groups.dropFirst().filter { $0.score >= best.score - Self.tie }
+    let agree = best.name >= 0.72 && best.number >= 0.5
+    let certainty: Certainty
+    let why: String
+    if pictures.isEmpty {
+      if agree && rivals.isEmpty { certainty = .sure; why = "number and name agree" }
+      else if best.name >= 0.95 && rivals.isEmpty { certainty = .sure; why = "the only printing of this name that fits" }
+      else { certainty = .check; why = rivals.isEmpty ? "only part of the card was read" : "\(rivals.count + 1) printings fit the text" }
+    } else {
+      let p = pictures[best.card] ?? 0
+      let next = rivals.compactMap { pictures[$0.card] }.max() ?? -1
+      if p >= PictureCheck.same && p - next >= PictureCheck.margin && (best.name >= 0.72 || best.number >= 0.95) { certainty = .sure; why = "the picture settles it" } else { certainty = .check; why = "look-alike printings" }
+    }
+    return MatchResult(certainty: certainty, cards: groups.prefix(24).map(\.card), versions: versions, why: why, needsPictures: pictures.isEmpty && certainty == .check)
+  }
+
+  /// The cards whose pictures are worth fetching when the text left a tie.
+  public func pictureCandidates(_ ranked: [Ranked], limit: Int = 30) -> [Int] {
+    guard let top = ranked.first else { return [] }
+    var out: [Int] = []
+    for r in ranked where r.score >= top.score - Self.tie && !out.contains(where: { sameCard($0, r.card) }) { out.append(r.card); if out.count == limit { break } }
+    return out
+  }
+
+  /// Search by name or number, for the app's search box.
+  public func search(_ query: String, limit: Int = 60) -> [Int] {
+    let words = query.split(separator: " ").map(String.init)
+    let numberWord = words.last.flatMap { w in w.contains(where: \.isNumber) ? Text.numberKey(w) : nil }
+    let nameKey = Text.key(numberWord != nil && words.count > 1 ? words.dropLast().joined() : query)
+    var hits: [(Int, Int, Int)] = []
+    for (i, c) in pack.cards.enumerated() {
+      let whole = Text.key(c.name)
+      var tier: Int
+      if whole == nameKey { tier = 0 } else if whole.hasPrefix(nameKey) { tier = 1 } else if whole.contains(nameKey) { tier = 2 } else { tier = 9 }
+      if let n = numberWord {
+        let hit = numberKeys[i].key == n.key && (n.total == nil || n.total == numberKeys[i].total)
+        if words.count == 1 { if hit { tier = min(tier, 1) } } else if !hit { tier = 9 }
+      }
+      if tier < 9 { hits.append((tier, -(c.prices.map(\.cents).max() ?? 0), i)) }
+    }
+    return hits.sorted { ($0.0, $0.1, $0.2) < ($1.0, $1.1, $1.2) }.prefix(limit).map(\.2)
+  }
+}
