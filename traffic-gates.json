@@ -1,0 +1,86 @@
+{
+  "v": 1,
+  "updated": "2027-01-02T09:36:20.968Z",
+  "rule": {
+    "adsLine": 100,
+    "popupLine": 200,
+    "measure": "median of the last 7 full UTC days of Vercel Web Analytics visitors, CN excluded; off again under 80% of the line over 14 days"
+  },
+  "sites": {
+    "op": {
+      "ads": true,
+      "popups": false,
+      "since": "2027-01-02"
+    },
+    "gundam": {
+      "ads": false,
+      "popups": false,
+      "since": "2026-12-20"
+    },
+    "lorcana": {
+      "ads": false,
+      "popups": false,
+      "since": "2026-12-20"
+    },
+    "cyberpunk": {
+      "ads": false,
+      "popups": false,
+      "since": "2026-12-20"
+    },
+    "ygo": {
+      "ads": false,
+      "popups": false,
+      "since": "2026-12-23"
+    },
+    "fab": {
+      "ads": false,
+      "popups": false,
+      "since": "2026-12-20"
+    },
+    "swu": {
+      "ads": false,
+      "popups": false,
+      "since": "2027-01-02"
+    },
+    "trd": {
+      "ads": false,
+      "popups": false,
+      "since": "2026-12-20"
+    },
+    "rtb": {
+      "ads": false,
+      "popups": false,
+      "since": "2026-12-20"
+    },
+    "scent": {
+      "ads": true,
+      "popups": false,
+      "since": "2026-12-26"
+    },
+    "ky": {
+      "ads": false,
+      "popups": false,
+      "since": "2026-12-20"
+    },
+    "brick": {
+      "ads": false,
+      "popups": false,
+      "since": "2026-12-20"
+    },
+    "figure": {
+      "ads": false,
+      "popups": false,
+      "since": "2026-12-20"
+    },
+    "wargame": {
+      "ads": false,
+      "popups": false,
+      "since": "2026-12-20"
+    },
+    "ce": {
+      "ads": true,
+      "popups": true,
+      "since": "2026-12-20"
+    }
+  }
+}
