@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { impactBonuses, impactBonusDays, monthEndOf, manualBonusDays, invoiceFailureNote, otherEarningsBonuses, keepBonusMonths, KNOWN_IMPACT_BONUSES } from "../src/lib/earnings/core";
+import { bonusLines, bonusNeedsTyping, impactBonuses, impactBonusDays, monthEndOf, manualBonusDays, invoiceFailureNote, otherEarningsBonuses, keepBonusMonths, KNOWN_IMPACT_BONUSES } from "../src/lib/earnings/core";
 
 // Impact performance bonuses come from invoice lines whose Description is "BONUS"
 // (owner, 2026-11-23), never from Actions; MEDIA_PAYOUT lines are the commissions
@@ -123,4 +123,27 @@ test("keepBonusMonths: a bonus month never drops off; a fresh read of the same m
   ]);
   // The seed holds the two bonuses read off the portal on 17 Dec 2026.
   assert.equal(KNOWN_IMPACT_BONUSES.reduce((a, d) => a + d.cents, 0), 44527);
+});
+
+test("the overview names each month's bonus once, newest first, from counted checks only", () => {
+  const days = [
+    { day: "2026-11-30", currency: "USD", cents: 31955, pendingCents: 0 },
+    { day: "2026-12-31", currency: "USD", cents: 22293, pendingCents: 22293 },
+  ];
+  const source = {
+    checks: [
+      { label: "Approved (3 actions)", counted: true, days: [{ day: "2026-12-30", currency: "USD", cents: 999 }] },
+      { label: "Performance bonus (last known)", counted: true, days },
+      { label: "Impact bonuses entered by hand (0 entries)", counted: true, days: [] },
+    ],
+  };
+  assert.deepEqual(bonusLines(source, "USD").map((b) => [b.month, b.cents, b.native.USD, b.pending]), [["2026-12", 22293, 22293, true], ["2026-11", 31955, 31955, false]]);
+  assert.deepEqual(bonusLines(undefined, "USD"), []);
+
+  // A refused read warns only when last month's bonus is really missing, and not before Impact has had time to post it.
+  const refused = { ...source, detail: "x" + invoiceFailureNote("403 Access Denied") };
+  assert.equal(bonusNeedsTyping(refused, "2027-01-10"), false);
+  assert.equal(bonusNeedsTyping(refused, "2027-02-02"), false);
+  assert.equal(bonusNeedsTyping(refused, "2027-02-05"), true);
+  assert.equal(bonusNeedsTyping({ ...source, detail: "all read" }, "2027-02-05"), false);
 });

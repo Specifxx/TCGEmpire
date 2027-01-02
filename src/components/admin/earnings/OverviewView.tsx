@@ -3,7 +3,7 @@ import { EarningsForecast } from "@/components/admin/EarningsForecast";
 import { AMAZON_READ_STORES } from "@/lib/earnings/amazon";
 import { amazonStoreCoverage } from "@/lib/earnings/amazon-coverage";
 import { earningsBoard } from "@/lib/earnings/board";
-import { addDays, forecastQuarters, type RangeKey } from "@/lib/earnings/core";
+import { addDays, bonusLines, bonusNeedsTyping, forecastQuarters, type RangeKey } from "@/lib/earnings/core";
 import { loadDomains } from "@/lib/earnings/domains";
 import { LAG_DAYS, TARGETS_KEY, checkpointView, earningsFlags, ebayWaiting, headline, sumDays, type EarningsTarget } from "@/lib/earnings/overview";
 import { STORED_SOURCES } from "@/lib/earnings/sources";
@@ -16,6 +16,9 @@ import { Card, Change, Fold, Tile, shortDay, wholeMoney, type EarningsCtx } from
 // The dashboard's first screen (2026-12-22): what needs a look, the four numbers, the next checkpoint, then the board
 // (OverviewBoard) whose range and split switch in the browser. Nothing here waits on an analytics query.
 
+const nativeMoney = (cents: number, currency: string) => new Intl.NumberFormat("en-AU", { style: "currency", currency, currencyDisplay: "code" }).format(cents / 100);
+const monthName = (month: string) => new Date(`${month}-01T00:00:00Z`).toLocaleDateString("en-AU", { month: "long", year: "numeric", timeZone: "UTC" });
+
 /** What only the overview reads: the private checkpoint targets, how far each Amazon store's figures reach, and the domains. */
 export const loadOverview = (fresh = false) =>
   Promise.all([readStored<EarningsTarget[]>([TARGETS_KEY]).then((m) => m.get(TARGETS_KEY) ?? null), amazonStoreCoverage(), loadDomains(fresh)]);
@@ -26,8 +29,10 @@ export async function OverviewView({ ctx, split, own }: { ctx: EarningsCtx; spli
   const [targets, coverage, domains] = await own;
 
   const flags = earningsFlags({ sources: ctx.sources, costs, amazon: coverage, stored: STORED_SOURCES, today, now: Date.now(), shortDay });
-  if (live.some((s) => s.key === "tcgplayer" && /Bonus invoices could not be read|refuses invoice reads/.test(s.detail ?? "")))
-    flags.push({ id: "impact-bonus", level: "late", text: "TCGplayer's bonuses can't be read automatically. Add them under Setup, TCGplayer bonuses.", links: [] });
+  const tcgplayer = live.find((s) => s.key === "tcgplayer");
+  const bonuses = bonusLines(tcgplayer, display);
+  if (bonusNeedsTyping(tcgplayer, today))
+    flags.push({ id: "impact-bonus", level: "late", text: "TCGplayer's bonus for last month could not be read. Add it under Setup, TCGplayer bonuses.", links: [] });
   const tiles = headline(live, today, display);
   const earned = (r: RangeKey) => sumDays(live, r, today, display);
   const spent = (r: RangeKey) => sumDays(costs, r, today, display);
@@ -117,6 +122,25 @@ export async function OverviewView({ ctx, split, own }: { ctx: EarningsCtx; spli
       )}
 
       <OverviewBoard board={earningsBoard({ sources: ctx.sources, live, costs, today, display })} display={display} range={ctx.range} split={split} sitesHref={ctx.href({ view: "sites" })} costsHref={`${ctx.href({ view: "setup" })}#costs`} />
+
+      {bonuses.length > 0 && (
+        <Card data-earnings-bonuses="" title="TCGplayer bonuses" aside={`${money(bonuses.reduce((n, b) => n + b.cents, 0))} so far`}>
+          <ul className="mt-2 divide-y divide-ink-800 text-sm text-slate-300">
+            {bonuses.slice(0, 6).map((b) => (
+              <li key={b.month} className="flex items-baseline justify-between gap-3 py-2" data-bonus-month={b.month}>
+                <span>
+                  {monthName(b.month)}
+                  <span className="ml-2 text-xs text-slate-400">{b.pending ? "not paid yet" : "paid"}</span>
+                </span>
+                <span className="num shrink-0">
+                  <b className="text-white">{money(b.cents)}</b> <span className="text-xs text-slate-400">{Object.entries(b.native).map(([c, v]) => nativeMoney(v, c)).join(" + ")}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-1 text-xs text-slate-400">Already counted in TCGplayer&apos;s earnings above, on the last day of the month each one rewards.</p>
+        </Card>
+      )}
 
       <SubscriptionsCard ctx={ctx} stored={domains} />
 
