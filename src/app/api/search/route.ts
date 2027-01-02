@@ -3,7 +3,7 @@ import type { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/db";
 import { normalizeSearch } from "@/lib/format";
 import { buildCardWhere, cardTileSelect } from "@/lib/cards";
-import { parseSearchQuery } from "@/lib/search-query";
+import { parseSearchQuery, setNamed } from "@/lib/search-query";
 import { getSealedGroups } from "@/lib/sealed-import";
 import { loadSealedForSearch, matchSealedGroups } from "@/lib/sealed-search";
 import { getCountry } from "@/lib/get-country";
@@ -132,8 +132,11 @@ export async function GET(req: Request) {
           .map((g) => ({ name: g.name, href: sealedPath(g.groupKey) }))
       : [];
 
+  // The set itself when that is all that was typed ("origins", "OGN"): its page lists every card with prices (2027-01-02).
+  const namedSet = setNamed(q);
+
   return NextResponse.json(
-    { results: ranked, sealed, sealedCurrency, ...(sealedLead ? { sealedLead } : {}), ...(suggest.length ? { suggest } : {}), ...(guides.length ? { guides } : {}), ...(popular.length ? { popular } : {}), ...(quota ? { quota } : {}) },
+    { results: ranked, sealed, sealedCurrency, ...(namedSet ? { set: { code: namedSet.code, name: namedSet.name, href: `/sets/${namedSet.slug}` } } : {}), ...(sealedLead ? { sealedLead } : {}), ...(suggest.length ? { suggest } : {}), ...(guides.length ? { guides } : {}), ...(popular.length ? { popular } : {}), ...(quota ? { quota } : {}) },
     { headers: { "Cache-Control": "private, no-store" } },
   );
 }

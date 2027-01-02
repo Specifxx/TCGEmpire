@@ -31833,3 +31833,10 @@ campaigns in one December week, sent to everyone, and opt-outs went from 37 to 5
 - **Own sending addresses** for Dex, MTG, TCG Prices, YGO, Cyberpunk, Gundam and Brick (`OWN_SENDER_DOMAINS`), so an alert comes from the site the reader signed up on. A refusal is sent
   once more from RiftCompare's address. Lorcana's domain is held by another Resend team and keeps the shared address.
 - Undo: repository variable `WEEKLY_DROP_LIVE=off`, disable the workflow, or take a campaign out of `MARKETING_ALLOWED`. `tests/marketing-pace.test.ts`, `tests/own-sender.test.ts`.
+
+## 2027-01-02: The search box finds sets and card numbers
+
+Owner, on mydextcg.com's search bar: "if you like search a set or a card number, like the search bar should also still work as well."
+
+- A set named alone ("OGN", "origins") is a link to its page above the list (`setNamed`). "ogn123" and "#123" are read as a set and a number (`readPrinting`). Cards were already
+  found by number; the free and member limits on searches are unchanged. `tests/search-set-number.test.ts`.
