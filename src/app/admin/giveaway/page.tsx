@@ -6,6 +6,9 @@ import { prisma } from "@/lib/db";
 import { GIVEAWAYS, GIVEAWAY_SITES, giveawayState, giveawayFunnel, sydneyDay, sydneyMonth, sitePath, MAX_REFERRALS } from "@/lib/giveaway";
 import { giveawayEntrants, topSharers, type Entrant } from "@/lib/giveaway-server";
 import { GiveawayAdminAction } from "@/components/giveaway/GiveawayAdminAction";
+import { GiveawayIgAction } from "@/components/giveaway/GiveawayIgAction";
+import { igAdmin, type IgAdmin } from "@/lib/giveaway-ig-server";
+import { IG_STEPS_KIND, IG_STEPS_POINTS } from "@/lib/giveaway-ig";
 import { GiveawayProofAction } from "@/components/giveaway/GiveawayProofAction";
 import { adminWinnerRows } from "@/lib/giveaway-proof";
 
@@ -45,7 +48,7 @@ export default async function GiveawayAdminPage() {
             .findMany({ where: { giveaway: g.key, userId: { in: draws.map((d) => d.winnerId) }, status: { in: ["ok", "trust"] } }, select: { userId: true, url: true, status: true, kind: true } })
             .catch(() => [])
         : [];
-      return { g, state: giveawayState(g, now), rows, draws, claim, shares };
+      return { g, state: giveawayState(g, now), rows, draws, claim, shares, ig: await igAdmin(g).catch(() => null) };
     }),
   );
   return (
@@ -53,7 +56,7 @@ export default async function GiveawayAdminPage() {
       <h1 className="text-2xl font-bold">Giveaways</h1>
       <WinnerProofs rows={await adminWinnerRows().catch(() => [])} />
       <TopSharers now={now} />
-      {sections.map(({ g, state, rows, draws, claim, shares }) => {
+      {sections.map(({ g, state, rows, draws, claim, shares, ig }) => {
         const valid = rows?.filter((r) => !r.admin) ?? [];
         const entries = valid.reduce((s, r) => s + r.weight, 0);
         const perDay = new Map<string, number>();
@@ -100,6 +103,8 @@ export default async function GiveawayAdminPage() {
                     Public page and leaderboard
                   </a>
                 </div>
+
+                {ig && <InstagramPost giveaway={g.key} post={g.igPost!} ig={ig} drawn={draws.length > 0} />}
 
                 <h3 className="mt-6 text-sm font-semibold uppercase tracking-wide opacity-70">New entrants per day (Sydney)</h3>
                 <ul className="mt-2 flex flex-wrap gap-2 text-sm">
@@ -185,6 +190,8 @@ export default async function GiveawayAdminPage() {
                           <span key={x.url} className="block">
                             {x.kind === "follow"
                               ? "Says they follow @riftcompare (check this account is in the follower list before posting the prize; not following = the win is void): "
+                              : x.kind === IG_STEPS_KIND
+                                ? "Has the Instagram post bonus (check this account follows us, liked the post and still has its comment before posting the prize): "
                               : `Shared post (${x.status === "trust" ? "check by hand before posting the prize: a fake one voids the win" : "read and linked us"}): `}
                             <a href={x.url} rel="noopener noreferrer nofollow" target="_blank" className="underline">{x.url}</a>
                           </span>
@@ -217,6 +224,49 @@ export default async function GiveawayAdminPage() {
         );
       })}
     </main>
+  );
+}
+
+// The round's Instagram post (lib/giveaway-ig.ts): who has the bonus, and whose comment could not be matched to one entry.
+const WAIT = { "no-tag": "tagged nobody", "no-username": "no RiftCompare username we know", unclear: "could be more than one entrant" } as const;
+function InstagramPost({ giveaway, post, ig, drawn }: { giveaway: string; post: string; ig: IgAdmin; drawn: boolean }) {
+  return (
+    <div id="instagram" className="mt-6 rounded-lg border border-white/10 p-3 text-sm">
+      <h3 className="font-semibold">
+        Instagram post · +{IG_STEPS_POINTS} each ·{" "}
+        <a href={post} target="_blank" rel="noopener" className="underline">
+          open it
+        </a>
+      </h3>
+      <p className="mt-1 opacity-80">
+        {ig.report ? `Comments last read ${when(new Date(ig.report.at))}: ${ig.report.comments} from ${ig.report.commenters} people.` : "The comments have not been read yet."} The
+        comment is checked by the weekly job. Follows and likes are not in Instagram&apos;s API: look at the post&apos;s likes and our followers, then press one button a
+        row.
+      </p>
+      <ul className="mt-2 space-y-2">
+        {ig.rows.map((r) => (
+          <li key={r.username} data-ig={r.username} data-status={r.status} className="flex flex-wrap items-center gap-2">
+            <span>
+              @{r.username} · {r.name} · <b>{r.status === "ok" ? "all steps checked" : r.status === "trust" ? "follow and like not checked yet" : "not counted"}</b>
+              {r.reason ? ` (${r.reason})` : ""}
+            </span>
+            {!drawn && <GiveawayIgAction giveaway={giveaway} username={r.username} />}
+          </li>
+        ))}
+      </ul>
+      {!!ig.report?.waiting.length && (
+        <details className="mt-3">
+          <summary className="cursor-pointer">{ig.report.waiting.length} commented but not matched</summary>
+          <ul className="mt-1 list-disc pl-5">
+            {ig.report.waiting.map((w) => (
+              <li key={w.username}>
+                @{w.username}: {WAIT[w.why]}
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
+    </div>
   );
 }
 
