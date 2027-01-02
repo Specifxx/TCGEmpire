@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       cards: { description: "Cards per game", default: "300" }
+      seed: { description: "Repeat the cards of an earlier run (blank: new ones)", default: "" }
   push:
     branches: ["claude/**"]
     paths: ["scanner-ios/Sources/**", "scanner-ios/scripts/build-packs.mjs", "scanner-ios/scripts/seller-photos.mjs", ".github/workflows/scanner-accuracy.yml"]
@@ -36,7 +37,8 @@ jobs:
       - run: node scanner-ios/scripts/build-packs.mjs --rift . --dex .sites/dex/apps/dexcompare-sealed --mtg .sites/mtg --out scanner-ios/App/Packs
       - run: node scanner-ios/scripts/seller-photos.mjs . /tmp/sellers.json
       - run: swift build -c release --package-path scanner-ios --product scan-eval
-      - run: |
+      - env: { SEED: "${{ inputs.seed || github.run_id }}" }
+        run: |
           extra=""; [ "${{ matrix.site }}" = rift ] && extra=/tmp/sellers.json
           scanner-ios/.build/release/scan-eval scanner-ios/App/Packs/${{ matrix.site }}.tsv "${{ inputs.cards || '120' }}" /tmp/eval $extra
           cat /tmp/eval/summary.md >> "$GITHUB_STEP_SUMMARY"

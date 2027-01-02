@@ -20,7 +20,10 @@ let scanner = Scanner(pack: pack)
 print("\(pack.site): \(pack.cards.count) cards, matcher ready in \(String(format: "%.2f", -t0.timeIntervalSinceNow)) s")
 
 struct RNG: RandomNumberGenerator { var s: UInt64; mutating func next() -> UInt64 { s ^= s << 13; s ^= s >> 7; s ^= s << 17; return s } }
-var rng = RNG(s: 20270102)
+// Other cards every run, so the rules are never fitted to one sample; SEED repeats a run.
+let seed = UInt64(ProcessInfo.processInfo.environment["SEED"] ?? "") ?? 20270102
+print("seed \(seed)")
+var rng = RNG(s: seed)
 let session: URLSession = { let c = URLSessionConfiguration.default; c.timeoutIntervalForRequest = 20; c.httpMaximumConnectionsPerHost = 6; return URLSession(configuration: c) }()
 
 func image(_ data: Data) -> CGImage? { CGImageSourceCreateWithData(data as CFData, nil).flatMap { CGImageSourceCreateImageAtIndex($0, 0, nil) } }

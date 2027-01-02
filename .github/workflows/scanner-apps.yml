@@ -10,7 +10,7 @@ permissions:
   contents: read
 concurrency:
   group: scanner-build-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   tests:
     runs-on: macos-15
