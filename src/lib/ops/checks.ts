@@ -1732,6 +1732,37 @@ export async function closedShopsCheck(d: OpsDeps): Promise<CheckResult> {
 }
 
 /**
+ * Local events (DECISIONS.md 2027-01-02): tcgcompare's "Local events" job reads the shops' own tickets every morning onto its `events`
+ * branch and each single-game site copies its game's file. Amber from the second missed day; the pages hide the local list at a week, so
+ * red from five days leaves two to fix it. Also amber when a game the sites show has lost nearly all its events.
+ */
+export const EVENTS_META_URL = "https://raw.githubusercontent.com/Specifxx/tcgcompare/events/meta.json";
+export async function localEventsCheck(d: OpsDeps): Promise<CheckResult> {
+  const id = "data:local-events";
+  const area: OpsArea = "data";
+  const title = "Local events (every card site)";
+  const r = await d.fetch(EVENTS_META_URL, { headers: { "User-Agent": "RiftCompareOpsMonitor/1.0" } });
+  if (!r.ok) return unknown(d, id, area, title, `The events list answered HTTP ${r.status} (the job has not run yet).`);
+  const meta = (await r.json()) as { updated?: string; counts?: Record<string, number> };
+  const at = Date.parse(meta.updated ?? "");
+  if (!Number.isFinite(at)) return unknown(d, id, area, title, "The events list is not readable.");
+  const age = hoursSince(new Date(at), d.now);
+  const counts = meta.counts ?? {};
+  const thin = ["riftbound", "lorcana", "magic", "pokemon", "onepiece"].filter((g) => (counts[g] ?? 0) < 20);
+  if (age > 54 || thin.length) {
+    return result(d, {
+      id,
+      area,
+      title,
+      severity: age > 120 ? "crit" : "warn",
+      summary: age > 54 ? `The shops' events were last read ${Math.round(age / 24)} days ago. The events pages hide their local list at seven.` : `Almost no events found for ${thin.join(", ")}.`,
+      action: 'Tell Claude: "the local events job has stopped or is finding nothing". It reads the last run of tcgcompare\'s events.yml.',
+    });
+  }
+  return result(d, { id, area, title, severity: "ok", summary: `${Object.values(counts).reduce((a, b) => a + b, 0).toLocaleString("en-US")} dates at local shops, read ${Math.round(age)} hours ago.` });
+}
+
+/**
  * Bing URL submission (DECISIONS.md 2026-11-10 "Bing URL submission"): bing-submit.yml sends the small sites' best URLs
  * to Bing once a day and publishes data/hq/bing-submit.json. This reads that file: pages in Bing per site, and whether
  * any submit failed. A refused submit or a target site missing from (or unverified in) the owner's Bing Webmaster account
@@ -1857,6 +1888,7 @@ export async function runChecks(d: OpsDeps): Promise<CheckResult[]> {
   await add("site:report-forms", "site", "Report forms can save (every site)", () => reportFormsCheck(d));
   await add("site:ai-readers", "site", "AI assistants can open our pages", () => aiReadersCheck(d));
   await add("data:closed-shops", "data", "Shops that take no orders (every card site)", () => closedShopsCheck(d));
+  await add("data:local-events", "data", "Local events (every card site)", () => localEventsCheck(d));
   await add("discord:bot", "site", "Discord price bot", () => discordBot(d));
   await add("discord:members", "site", "Discord hub members", () => discordMembers(d));
   await add("partner:dexcompare", "data", "DexCompare store prices (Pokémon)", () => dexcompareIndex(d));

@@ -19,6 +19,8 @@ set -euo pipefail
 WHO="${1:-a workflow}"
 DIR="data/public"
 WINS="data/store-wins"
+# The shops' own event tickets for /events (scripts/events-sync.ts, 2027-01-02): one file, same commit.
+EVENTS="data/events.json"
 
 if printf '%s' "$WHO" | grep -qiF -- '[deploy]'; then
   echo "::error::refusing to publish public data with a deploy marker in the message."
@@ -48,10 +50,12 @@ for attempt in 1 2 3 4 5; do
   mkdir -p "$WORK/tree/$DIR"
   rsync -a --delete --exclude='*.tmp-*' "$DIR/" "$WORK/tree/$DIR/"
   if [ -d "$WINS" ]; then mkdir -p "$WORK/tree/$WINS" && rsync -a "$WINS/" "$WORK/tree/$WINS/"; fi
+  if [ -f "$EVENTS" ]; then cp "$EVENTS" "$WORK/tree/$EVENTS"; fi
   if (
     cd "$WORK/tree"
     git add -A -- "$DIR"
     if [ -d "$WINS" ]; then git add -A -- "$WINS"; fi
+    if [ -f "$EVENTS" ]; then git add -A -- "$EVENTS"; fi
     if git diff --cached --quiet; then
       echo "Public data: main already has this snapshot."
       exit 0
