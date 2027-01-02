@@ -31928,6 +31928,11 @@ It is on the three sites that have a scanner app: RiftCompare, DexCompare and MT
 - The pinned phone uses the home page's stage (`use-moving-stage.ts`): a fast scroll plays the steps quicker and leaves none out. `tests/scanner-page.test.ts`.
 - The cards in the drifting rows are real ones with no price on them. When the app changes, take new screens (`public/img/scanner`).
 
+## 2027-01-02: The shared price alerts accept Korea
+
+DexCompare has a four-week Korea test from today (US stores that post there, in US$; its DECISIONS.md). Its "Email me when the price drops" form was refused, because
+`SISTER_REGIONS` did not know `KR`. Added in US$, and the emails say "US stores", which is what they are. DexCompare's UAE form is refused the same way, still.
+
 ## 2027-01-02: small region switches where prices are read
 
 Bill: "there should be some more small areas that helps the users switch regions in our websites". The header and the home page had the switch; someone who
