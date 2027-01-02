@@ -378,6 +378,16 @@ export default function PrivacyPage() {
           </ul>
         </section>
 
+        <section id="scanner-app" className="space-y-2">
+          <h2 className="text-lg font-bold text-white">The RiftCompare Card Scanner app</h2>
+          <p>
+            The iPhone app reads cards on your phone. Camera pictures and photos you pick are never sent to us or anyone else, there is no account,
+            and your collection is stored only on your phone: deleting the app deletes it. The app has no ads, analytics or trackers. It downloads
+            the card list from GitHub, card pictures from TCGplayer and live shop prices from RiftCompare; those servers see your IP address, as any
+            website does. Links in the app open this Site, where the rest of this policy applies.
+          </p>
+        </section>
+
         <section className="space-y-2">
           <h2 className="text-lg font-bold text-white">How we use information</h2>
           <p>
