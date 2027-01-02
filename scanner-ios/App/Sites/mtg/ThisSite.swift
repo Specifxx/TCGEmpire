@@ -9,5 +9,6 @@ extension Site {
     extraTab: .deck, collection: .ledger, priceNote: "TCGplayer market price, in US dollars: what the card has been selling for.", regional: false,
     hint: "Hold a Magic card in front of the camera",
     notice: "MTG Compare is unofficial Fan Content permitted under the Fan Content Policy. Not approved/endorsed by Wizards. Portions of the materials used are property of Wizards of the Coast. ©Wizards of the Coast LLC.",
+    sealedFirst: false, up: Color(red: 0.35, green: 0.86, blue: 0.55), down: Color(red: 1, green: 0.50, blue: 0.48),
     cardPath: { card, set in "/card-prices/\(set.slug)/\(card.slug)" })
 }

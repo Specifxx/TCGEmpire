@@ -22,12 +22,33 @@ jobs:
             scanner-ios/scripts
             data/public/cards.json
             data/public/meta.json
+            data/public/sealed-listings.json
+            data/price-history/tcg-market
+            data/price-history/sealed
           sparse-checkout-cone-mode: false
       - uses: actions/checkout@v4
-        with: { repository: Specifxx/CompareEmpire, path: .sites/dex, sparse-checkout: apps/dexcompare-sealed/data/card-prices }
+        with:
+          repository: Specifxx/CompareEmpire
+          path: .sites/dex
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            apps/dexcompare-sealed/data/card-prices
+            apps/dexcompare-sealed/data/card-history
+            apps/dexcompare-sealed/data/public/products.json
+            apps/dexcompare-sealed/data/public/product-stats.json
+            apps/dexcompare-sealed/data/public/meta.json
       - uses: actions/checkout@v4
-        with: { repository: Specifxx/mtgcompare, path: .sites/mtg, sparse-checkout: data/cards }
-      - run: node scanner-ios/scripts/build-packs.mjs --rift . --dex .sites/dex/apps/dexcompare-sealed --mtg .sites/mtg --out /tmp/packs
+        with:
+          repository: Specifxx/mtgcompare
+          path: .sites/mtg
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            data/cards
+            data/card-history
+            data/public/products.json
+            data/public/product-stats.json
+            data/public/meta.json
+      - run: node scanner-ios/scripts/build-packs.mjs --rift . --dex .sites/dex/apps/dexcompare-sealed --mtg .sites/mtg --extras 1 --out /tmp/packs
       - name: Refuse a short list
         run: |
           for want in rift:1700 dex:27000 mtg:100000; do
@@ -37,6 +58,6 @@ jobs:
       - name: Publish
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
-          cd /tmp/packs && git init -q -b scanner-packs && git add ./*.tsv
+          cd /tmp/packs && git init -q -b scanner-packs && git add ./*.tsv ./*.json
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "scanner card lists: $(date -u +%F)"
           git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" scanner-packs

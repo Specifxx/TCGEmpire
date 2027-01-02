@@ -37,7 +37,8 @@ shot 1-scan -demoTab 0 -demoPhoto "$data/Documents/photo.jpg"
 shot 2-collection -demoTab 1
 shot 3-extra -demoTab 2 -demoDeck "4 Lightning Bolt;4 Counterspell;1 Sol Ring;2 Swords to Plowshares;1 Rhystic Study;1 Cyclonic Rift"
 shot 4-search -demoTab 3 -demoQuery "$(cat /tmp/sample/query)"
-shot 5-card -demoTab 3 -demoOpen "$(cut -d, -f1 /tmp/sample/ids)"
+shot 7-prices -demoTab 3 -demoWatch YES
+shot 5-card -demoTab 3 -demoWatch YES -demoOpen "$(cut -d, -f1 /tmp/sample/ids)"
 cards="" shot 6-first-run -demoTab 1
 xcrun simctl shutdown "$id"; xcrun simctl delete "$id"
 ls -la "$out"

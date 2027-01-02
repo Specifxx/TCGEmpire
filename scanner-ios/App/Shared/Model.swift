@@ -15,24 +15,35 @@ struct Owned: Codable, Identifiable, Hashable {
 struct SavedDeck: Codable { var text: String }
 
 @MainActor final class Model: ObservableObject {
+  static let shared = Model()
   @Published var scanner: Scanner?
   @Published var failed = false
   @Published private(set) var owned: [Owned] = []
+  @Published private(set) var extras: Extras?
+  @Published private(set) var watches: [Watch] = []
+  @Published private(set) var worth: [Worth] = []
+  /// A card to show: someone tapped its alert.
+  @Published var opening: String?
   @Published var deckText: String { didSet { UserDefaults.standard.set(deckText, forKey: "deck") } }
-  @Published var market: String { didSet { UserDefaults.standard.set(market, forKey: "market") } }
+  @Published var market: String { didSet { UserDefaults.standard.set(market, forKey: "market"); record() } }
 
   var pack: Pack? { scanner?.matcher.pack }
   private let folder = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
   private var file: URL { folder.appendingPathComponent("collection.json") }
+  private var watchFile: URL { folder.appendingPathComponent("watching.json") }
+  private var worthFile: URL { folder.appendingPathComponent("worth.json") }
+  private var freshExtras: URL { folder.appendingPathComponent("\(Site.current.id)-extras.json") }
   private var freshPack: URL { folder.appendingPathComponent("\(Site.current.id).tsv") }
 
   init() {
     deckText = UserDefaults.standard.string(forKey: "deck") ?? ""
     let region = Locale.current.region?.identifier ?? "US"
-    let guess = ["AU": "AU", "NZ": "AU", "GB": "UK", "CA": "CA", "SG": "SG", "US": "US"][region] ?? (["DE", "FR", "ES", "IT", "NL", "BE", "AT", "IE", "PT", "FI"].contains(region) ? "EU" : "US")
+    let guess = ["AU": "AU", "NZ": Site.current.regional ? "AU" : "NZ", "GB": "UK", "CA": "CA", "SG": "SG", "US": "US"][region] ?? (["DE", "FR", "ES", "IT", "NL", "BE", "AT", "IE", "PT", "FI"].contains(region) ? "EU" : "US")
     market = UserDefaults.standard.string(forKey: "market") ?? guess
     try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
     if let d = try? Data(contentsOf: file), let saved = try? JSONDecoder().decode([Owned].self, from: d) { owned = saved }
+    if let d = try? Data(contentsOf: watchFile), let saved = try? JSONDecoder().decode([Watch].self, from: d) { watches = saved }
+    if let d = try? Data(contentsOf: worthFile), let saved = try? JSONDecoder().decode([Worth].self, from: d) { worth = saved }
     Demo.fill(self)
   }
 
@@ -48,21 +59,104 @@ struct SavedDeck: Codable { var text: String }
     }.value
     scanner = made
     failed = made == nil
-    if !Demo.on { await refresh() }
+    loadExtras()
+    remember()
+    await daily()
   }
 
-  /// Once a day, today's prices. A bad or partial download is thrown away.
-  private func refresh() async {
+  private func loadExtras() {
+    let saved = [freshExtras, Bundle.main.url(forResource: "\(Site.current.id)-extras", withExtension: "json")].compactMap { $0.flatMap { try? Data(contentsOf: $0) } }.compactMap { Extras.read($0, site: Site.current.id) }
+    extras = saved.max { $0.day < $1.day }
+  }
+
+  /// What a later check behind the scenes holds the download against, without opening the whole list first.
+  private func remember() {
+    guard let pack else { return }
+    UserDefaults.standard.set(pack.day, forKey: "packDay"); UserDefaults.standard.set(pack.cards.count, forKey: "packCards")
+  }
+
+  /// Once a day, today's prices. A bad, partial or older download is thrown away.
+  private func download() async -> Pack? {
     let last = UserDefaults.standard.double(forKey: "packChecked")
-    guard Date().timeIntervalSince1970 - last > 20 * 3600, let now = pack else { return }
-    guard let (d, r) = try? await URLSession.shared.data(from: Site.current.packURL), (r as? HTTPURLResponse)?.statusCode == 200 else { return }
-    let keep = freshPack
-    let made = await Task.detached(priority: .utility) { () -> Scanner? in
-      guard let p = try? Pack(text: String(decoding: d, as: UTF8.self)), p.site == now.site, p.day >= now.day, p.cards.count * 10 >= now.cards.count * 9 else { return nil }
+    guard Date().timeIntervalSince1970 - last > 20 * 3600, let (d, r) = try? await URLSession.shared.data(from: Site.current.packURL), (r as? HTTPURLResponse)?.statusCode == 200 else { return nil }
+    let keep = freshPack, day = UserDefaults.standard.string(forKey: "packDay") ?? "", count = UserDefaults.standard.integer(forKey: "packCards")
+    let made = await Task.detached(priority: .utility) { () -> Pack? in
+      guard let p = try? Pack(text: String(decoding: d, as: UTF8.self)), p.site == Site.current.id, p.day >= day, p.cards.count * 10 >= count * 9 else { return nil }
       try? d.write(to: keep, options: .atomic)
-      return Scanner(pack: p)
+      return p
     }.value
-    if let made { scanner = made; UserDefaults.standard.set(Date().timeIntervalSince1970, forKey: "packChecked") }
+    guard let made else { return nil }
+    UserDefaults.standard.set(Date().timeIntervalSince1970, forKey: "packChecked")
+    if let (d, r) = try? await URLSession.shared.data(from: Site.current.extrasURL), (r as? HTTPURLResponse)?.statusCode == 200, Extras.read(d, site: Site.current.id) != nil { try? d.write(to: freshExtras, options: .atomic); loadExtras() }
+    return made
+  }
+
+  private func refresh() async {
+    guard let new = await download() else { return }
+    scanner = await Task.detached(priority: .utility) { Scanner(pack: new) }.value
+    remember()
+  }
+
+  /// Opening the app: new prices if there are any, the watched cards, today's point on the chart.
+  func daily() async {
+    guard !Demo.on else { return }
+    await refresh()
+    if let pack { look(at: pack) }
+    record()
+  }
+
+  /// The iPhone woke the app for a moment: today's prices, then the watched cards.
+  func checkInBackground() async {
+    guard !watches.isEmpty else { return }
+    Alerts.schedule()
+    guard let new = await download() else { return }
+    look(at: new)
+    if scanner != nil { scanner = await Task.detached(priority: .utility) { Scanner(pack: new) }.value; remember() }
+  }
+
+  // MARK: watching
+
+  func card(_ id: String) -> Card? { pack.flatMap { p in p.byID[id].map { p.cards[$0] } } }
+  func watch(_ card: Card) -> Watch? { watches.first { $0.card == card.id } }
+
+  func startWatching(_ card: Card) {
+    guard let p = price(card), watch(card) == nil else { return }
+    watches.insert(Watch(card: card.id, kind: p.kind.code, name: card.name, currency: p.kind.currency, start: p.cents, percent: 10), at: 0)
+    saveWatches()
+  }
+  func retarget(_ card: Card, percent: Int) {
+    guard let i = watches.firstIndex(where: { $0.card == card.id }) else { return }
+    watches[i].target = Watch.target(watches[i].start, percent); watches[i].told = false
+    saveWatches()
+  }
+  func unwatch(_ card: Card) { watches.removeAll { $0.card == card.id }; saveWatches() }
+
+  private func look(at pack: Pack) {
+    guard !watches.isEmpty else { return }
+    for i in watches.indices {
+      guard let c = pack.byID[watches[i].card], let p = pack.cards[c].prices.first(where: { [kind = watches[i].kind] in $0.kind == kind }) else { continue }
+      if watches[i].check(p.cents) { Alerts.tell(watches[i], p.cents) }
+    }
+    saveWatches()
+  }
+  private func saveWatches() {
+    guard !Demo.on else { return }
+    if let d = try? JSONEncoder().encode(watches) { try? d.write(to: watchFile, options: .atomic) }
+    if !watches.isEmpty { Alerts.schedule() }
+  }
+
+  // MARK: worth
+
+  /// The points of the currency now shown.
+  var worthShown: [Worth] { worth.filter { $0.currency == currency } }
+
+  /// One point a day: the latest total of that day's prices.
+  private func record() {
+    guard !Demo.on, let pack else { return }
+    worth.removeAll { $0.day == pack.day && $0.currency == currency }
+    if !owned.isEmpty { worth.append(Worth(day: pack.day, currency: currency, cents: total)) }
+    worth = Array(worth.sorted { $0.day < $1.day }.suffix(800))
+    if let d = try? JSONEncoder().encode(worth) { try? d.write(to: worthFile, options: .atomic) }
   }
 
   // MARK: prices
@@ -105,11 +199,15 @@ struct SavedDeck: Codable { var text: String }
     save()
   }
 
-  func clear() { owned = []; save() }
+  func clear() { owned = []; worth = []; save() }
+  #if DEBUG
+  func demoWorth(_ w: [Worth]) { worth = w }
+  #endif
 
   private func save() {
     guard !Demo.on else { return }
     if let d = try? JSONEncoder().encode(owned) { try? d.write(to: file, options: .atomic) }
+    record()
   }
 
   /// The whole collection as a spreadsheet file.

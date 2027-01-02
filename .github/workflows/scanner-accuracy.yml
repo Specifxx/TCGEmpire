@@ -8,7 +8,7 @@ on:
       seed: { description: "Repeat the cards of an earlier run (blank: new ones)", default: "" }
   push:
     branches: ["claude/**"]
-    paths: ["scanner-ios/Sources/**", "src/lib/scan/read.ts", "scanner-ios/scripts/build-packs.mjs", "scanner-ios/scripts/seller-photos.mjs", ".github/workflows/scanner-accuracy.yml"]
+    paths: ["scanner-ios/Sources/**", "!scanner-ios/Sources/ScanCore/Extras.swift", "src/lib/scan/read.ts", "scanner-ios/scripts/seller-photos.mjs"]
 permissions:
   contents: read
 concurrency:

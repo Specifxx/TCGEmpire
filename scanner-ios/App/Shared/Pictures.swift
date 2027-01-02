@@ -42,3 +42,13 @@ struct CardPicture: View {
     }
   }
 }
+
+/// A product photo.
+struct WebPicture: View {
+  let url: URL?
+  @State private var image: UIImage?
+  var body: some View {
+    ZStack { RoundedRectangle(cornerRadius: 8).fill(.white); if let image { Image(uiImage: image).resizable().scaledToFit().padding(3) } }
+      .accessibilityHidden(true).task(id: url) { image = await Pictures.shared.image(url) }
+  }
+}

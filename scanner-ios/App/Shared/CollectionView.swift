@@ -47,6 +47,7 @@ struct CollectionView: View {
     VStack(alignment: .leading, spacing: 2) {
       Text(Money.text(model.total, model.currency)).font(.system(size: 40, weight: .bold, design: .rounded)).monospacedDigit()
       Text("\(model.copies) \(model.copies == 1 ? "card" : "cards"), prices of \(model.pack?.day ?? "")").font(.subheadline).foregroundStyle(.secondary)
+      WorthChart(points: model.worthShown, currency: model.currency).padding(.top, 8)
     }.frame(maxWidth: .infinity, alignment: .leading)
   }
 

@@ -12,7 +12,9 @@ struct Scanned: Identifiable, Equatable {
   /// How many of `others` are this very card with a stamp or another finish, which a photo cannot always tell.
   var versions = 0
   var kept = false
-  static func == (a: Scanned, b: Scanned) -> Bool { a.id == b.id && a.card == b.card && a.kept == b.kept && a.sure == b.sure }
+  /// The second reader is at it.
+  var looking = false
+  static func == (a: Scanned, b: Scanned) -> Bool { a.id == b.id && a.card == b.card && a.kept == b.kept && a.sure == b.sure && a.looking == b.looking }
 }
 
 struct ScanView: View {
@@ -25,6 +27,9 @@ struct ScanView: View {
   @State private var photo: PhotosPickerItem?
   @State private var picking: Scanned?
   @State private var opened: Card?
+  /// A scan waiting for the one question about the second look.
+  @State private var waiting: (scan: Scanner.Scan, photo: CIImage?, item: UUID?)?
+  @AppStorage(SecondLook.key) private var secondLook = ""
   let visible: Bool
 
   var body: some View {
@@ -43,11 +48,15 @@ struct ScanView: View {
       .toolbar(.hidden, for: .navigationBar)
       .navigationDestination(item: $opened) { CardView(card: $0) }
       .sheet(item: $picking) { item in WhichOne(item: item) { chosen in choose(item, chosen) } }
+      .alert("Want a second look when your phone isn't sure?", isPresented: Binding(get: { waiting != nil }, set: { if !$0 { waiting = nil } })) {
+        Button("Yes, use it") { secondLook = "yes"; if let w = waiting { Task { await lookAgain(w.scan, photo: w.photo, item: w.item) } } }
+        Button("No, stay on my phone", role: .cancel) { secondLook = "no"; if waiting?.item == nil { message = Self.nothing } }
+      } message: { Text("The picture of that one card goes to our server, where an AI service (Claude, by Anthropic) reads its name and number. We do not keep it. You can change this under Prices, About.") }
     }
     .onAppear { camera.found = { scan in Task { await take(scan) } }; camera.use(model.scanner) }
     .onChange(of: model.pack?.day) { camera.use(model.scanner) }
     .onChange(of: photo) { _, p in Task { await read(p) } }
-    .onChange(of: picking != nil || opened != nil) { _, covered in camera.pause(covered) }
+    .onChange(of: picking != nil || opened != nil || waiting != nil) { _, covered in camera.pause(covered) }
     .task(id: visible && phase == .active) { if visible && phase == .active && Demo.photo == nil { await camera.start() } else { camera.stop() } }
     .task(id: model.scanner != nil) { if let demo = Demo.photo, let s = model.scanner, tray.isEmpty { await read(demo, s) } }
   }
@@ -90,7 +99,9 @@ struct ScanView: View {
     }
   }
 
-  private func take(_ scan: Scanner.Scan) async {
+  private static let nothing = "No card found in that photo. Try one with the whole card in view."
+
+  private func take(_ scan: Scanner.Scan, photo: CIImage? = nil) async {
     guard let scanner = model.scanner else { return }
     var done = scan
     if scan.result.needsPictures { busy = true; done = await scanner.settle(scan) { await Pictures.shared.image($0.imageURL())?.cgImage }; busy = false }
@@ -99,8 +110,41 @@ struct ScanView: View {
     let others = (done.result.versions + done.result.cards.dropFirst()).map { pack.cards[$0] }
     UIImpactFeedbackGenerator(style: .medium).impactOccurred()
     message = nil
-    tray.insert(Scanned(card: pack.cards[first], others: others, sure: done.result.certainty == .sure, versions: done.result.versions.count), at: 0)
+    let item = Scanned(card: pack.cards[first], others: others, sure: done.result.certainty == .sure, versions: done.result.versions.count)
+    tray.insert(item, at: 0)
     UIAccessibility.post(notification: .announcement, argument: pack.cards[first].name)
+    if Scanner.wantsSecondLook(done) { await second(done, photo: photo, item: item.id) }
+  }
+
+  /// Asks first, once. True when a second look is under way or the question is on the screen.
+  @discardableResult private func second(_ scan: Scanner.Scan, photo: CIImage?, item: UUID?) async -> Bool {
+    switch SecondLook.choice {
+    case "yes": await lookAgain(scan, photo: photo, item: item); return true
+    case "": waiting = (scan, photo, item); return true
+    default: return false
+    }
+  }
+
+  /// The card stays on the screen meanwhile; what the reader adds replaces it only if nobody chose or kept it by then.
+  private func lookAgain(_ scan: Scanner.Scan, photo: CIImage?, item: UUID?) async {
+    guard let scanner = model.scanner else { return }
+    let at = { tray.firstIndex { $0.id == item } }
+    if let i = at() { tray[i].looking = true } else { busy = true }
+    defer { if let i = at() { tray[i].looking = false } else { busy = false } }
+    let jpeg = await Task.detached { scanner.picture(of: scan, photo: photo) }.value
+    guard let jpeg, let said = await SecondLook.ask(jpeg) else { if item == nil { message = Self.nothing }; return }
+    let done = await scanner.combine(scan, said) { await Pictures.shared.image($0.imageURL())?.cgImage }
+    let pack = scanner.matcher.pack
+    guard done.result.certainty != .none, let first = done.result.cards.first else { if item == nil { message = Self.nothing }; return }
+    let others = (done.result.versions + done.result.cards.dropFirst()).map { pack.cards[$0] }
+    let sure = done.result.certainty == .sure, versions = done.result.versions.count
+    if let i = at() {
+      guard !tray[i].kept, !tray[i].sure else { return }
+      tray[i].card = pack.cards[first]; tray[i].others = others; tray[i].sure = sure; tray[i].versions = versions
+    } else if item == nil {
+      message = nil
+      tray.insert(Scanned(card: pack.cards[first], others: others, sure: sure, versions: versions), at: 0)
+    }
   }
 
   private func read(_ item: PhotosPickerItem?) async {
@@ -115,7 +159,9 @@ struct ScanView: View {
     let upright = UIGraphicsImageRenderer(size: i.size).image { _ in i.draw(at: .zero) }
     let scan = await Task.detached { upright.cgImage.flatMap { scanner.quick(CIImage(cgImage: $0)) } }.value
     busy = false
-    if let scan, scan.result.certainty != .none { await take(scan) } else { message = "No card found in that photo. Try one with the whole card in view." }
+    let whole = upright.cgImage.map { CIImage(cgImage: $0) }
+    guard let scan else { message = Self.nothing; return }
+    if scan.result.certainty != .none { await take(scan, photo: whole) } else if await !second(scan, photo: whole, item: nil) { message = Self.nothing }
   }
 
   private func keep(_ item: Scanned, kind: String?) {
@@ -169,7 +215,8 @@ private struct ResultCard: View {
         }
         Spacer(minLength: 0)
       }
-      if !item.sure { Button { picking = item } label: { Label("This card has look-alikes. Check it is the right one.", systemImage: "exclamationmark.triangle").font(.subheadline).frame(maxWidth: .infinity, alignment: .leading) }.tint(.orange) }
+      if item.looking { Label { Text("Having a second look") } icon: { ProgressView() }.font(.subheadline).frame(maxWidth: .infinity, alignment: .leading) }
+      else if !item.sure { Button { picking = item } label: { Label("This card has look-alikes. Check it is the right one.", systemImage: "exclamationmark.triangle").font(.subheadline).frame(maxWidth: .infinity, alignment: .leading) }.tint(.orange) }
       else if item.versions > 0 { Button { picking = item } label: { Label("Has a stamp or a special foil? Pick that version, its price differs.", systemImage: "seal").font(.subheadline).frame(maxWidth: .infinity, alignment: .leading) }.tint(.secondary) }
       HStack(spacing: 10) {
         Button { keep(item, kind) } label: { Label(item.kept ? "Add another" : "Add to collection", systemImage: item.kept ? "checkmark" : "plus").frame(maxWidth: .infinity).padding(.vertical, 4) }

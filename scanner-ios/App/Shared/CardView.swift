@@ -25,6 +25,7 @@ struct CardView: View {
       if Site.current.regional, let shops, !shops.isEmpty {
         Section("Shops with it in stock") { ForEach(shops) { s in LabeledContent { Text(Money.text(s.cents, s.currency)).monospacedDigit().foregroundStyle(.primary) } label: { Text(s.name); if !s.condition.isEmpty { Text(s.condition) } } } }
       }
+      WatchSection(card: card)
       Section {
         Stepper { LabeledContent("In your collection", value: "\(model.copies(of: card))") } onIncrement: { model.add(card) } onDecrement: { if let o = model.owned.first(where: { $0.card == card.id }) { model.change(o, by: -1) } }
         if let set { Link(destination: Site.current.cardURL(card, set)) { Label("Compare shops on \(Site.current.name)", systemImage: "arrow.up.right.square") } }

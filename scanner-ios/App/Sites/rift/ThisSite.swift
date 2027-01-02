@@ -9,5 +9,6 @@ extension Site {
     extraTab: .sets, collection: .gallery, priceNote: "Cheapest shop price found by RiftCompare. Postage is extra.", regional: true,
     hint: "Hold a Riftbound card in front of the camera",
     notice: "RiftCompare was created under Riot Games' \"Legal Jibber Jabber\" policy using assets owned by Riot Games. Riot Games does not endorse or sponsor this project.",
+    sealedFirst: true, up: Color(red: 0.35, green: 0.86, blue: 0.55), down: Color(red: 1, green: 0.50, blue: 0.48),
     cardPath: { card, _ in "/card/\(card.slug)" })
 }

@@ -21,6 +21,8 @@ targetTemplates:
       - path: App/Sites/${site}
       - path: App/Packs/${site}.tsv
         buildPhase: resources
+      - path: App/Packs/${site}-extras.json
+        buildPhase: resources
     dependencies:
       - package: ScanCore
     settings:
@@ -35,7 +37,9 @@ targetTemplates:
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         UILaunchScreen: {}
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
-        NSCameraUsageDescription: The camera reads the card in front of it to find its price. Pictures stay on your phone.
+        NSCameraUsageDescription: The camera reads the card in front of it to find its price. Your phone reads it; a picture is only sent for a second look if you say yes.
+        BGTaskSchedulerPermittedIdentifiers: [prices.daily]
+        UIBackgroundModes: [fetch]
         ITSAppUsesNonExemptEncryption: false
 targets:
   RiftScanner:
