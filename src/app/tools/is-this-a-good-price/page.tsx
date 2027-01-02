@@ -4,6 +4,7 @@ import Link from "next/link";
 import { SITE_URL } from "@/lib/site";
 import { pageAlternates, siteOpenGraph } from "@/lib/seo";
 import { LinkChecker } from "@/components/LinkChecker";
+import { RegionLine } from "@/components/RegionLine";
 
 // /tools/is-this-a-good-price (2026-11-08, the competitor scan's gap #7; the same checker runs on every sister site): a
 // visitor pastes a store's link to a Riftbound single or sealed product and sees how its price compares with every store
@@ -69,6 +70,7 @@ export default function IsThisAGoodPricePage() {
           Paste the link to a Riftbound single or sealed product at any store and see how its price compares with the cheapest and the typical in-stock price at every other store we read.
         </p>
       </div>
+      <RegionLine />
       <InlineAds at="top" pageType="tools-is-this-a-good-price" className="mt-4" />
 
       <LinkChecker />

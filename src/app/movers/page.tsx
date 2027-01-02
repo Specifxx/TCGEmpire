@@ -27,6 +27,7 @@ import { RelatedGuides } from "@/components/RelatedGuides";
 import { guidesForTool } from "@/lib/content/tool-guides";
 import { InlineSignupPrompt } from "@/components/InlineSignupPrompt";
 import { ShareButton } from "@/components/ShareButton";
+import { RegionLine } from "@/components/RegionLine";
 
 // ISR: the price history gains one snapshot a day, and it reaches the site with
 // each daily release (the files in data/price-history, lib/price-history-store.ts),
@@ -237,6 +238,7 @@ export default async function MoversPage() {
             <RisersShop cards={movers.spiking.slice(0, 3).map((m) => m.card)} />
           </div>
         )}
+        <RegionLine />
         <InlineAds at="top" pageType="movers" className="mt-4" />
       </div>
 

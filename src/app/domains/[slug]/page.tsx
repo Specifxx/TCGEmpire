@@ -16,6 +16,7 @@ import { SITE_URL } from "@/lib/site";
 import { pageAlternates, siteOpenGraph } from "@/lib/seo";
 import { RelatedGuides } from "@/components/RelatedGuides";
 import { guidesForTool } from "@/lib/content/tool-guides";
+import { RegionLine } from "@/components/RegionLine";
 
 // AU baseline server render (country-neutral copy); card tiles localise the price
 // client-side from the per-market price columns, like the set pages.
@@ -169,6 +170,7 @@ export default async function DomainPage({ params }: { params: { slug: string } 
         <DatabaseFan cards={cards} />
         </div>
       </div>
+      <RegionLine />
       <InlineAds at="top" pageType="domains" />
 
       {/* Card grid */}

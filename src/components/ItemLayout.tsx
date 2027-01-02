@@ -1,5 +1,6 @@
 import { PremiumLine } from "@/components/plans/PremiumLine";
 import type { ReactNode } from "react";
+import { RegionLine } from "@/components/RegionLine";
 
 /**
  * The card page's and the sealed page's top (owner, 2026-12-30: "I want that structure for our item pages as well"; DECISIONS.md), in the
@@ -19,6 +20,7 @@ export function ItemLayout({ head, tcg, actions, ebay, history, rows, promo = tr
         <div data-item="ebay" className="order-3 min-w-0 empty:hidden xl:order-1">{ebay}</div>
         <div data-item="history" className="order-4 min-w-0 scroll-mt-header empty:hidden xl:order-2">{history}</div>
         <div data-item="rows" className="order-6 min-w-0">
+          <RegionLine place="prices" className="mb-3" />
           {rows}
           {promo && <PremiumLine at="item" />}
         </div>

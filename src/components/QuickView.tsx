@@ -61,6 +61,7 @@ import { PriceDropAlertCta } from "./PriceDropAlertCta";
 import { FreeLimitPanel } from "./FreeLimitPanel";
 import { FREE_LIMIT_STATUS, parseFreeLimit, type FreeLimitBody } from "@/lib/free-limits";
 import { visitStep } from "@/lib/visit-signals";
+import { RegionSelect } from "./RegionLine";
 
 interface RetailerPrice {
   id: string;
@@ -802,7 +803,10 @@ function QuickViewModal({
               return featured ? <FeaturedListingBox listing={featured} className="mt-3" pageType="quickview" /> : null;
             })()}
 
-              <div className="mb-1 text-xs font-semibold uppercase tracking-wide text-slate-400">Price comparison</div>
+              <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2">
+                <div className="text-xs font-semibold uppercase tracking-wide text-slate-400">Price comparison</div>
+                <RegionSelect place="quickview" />
+              </div>
               {priceError ? (
                 <div className="py-4 text-sm text-slate-500">
                   <a href={href} data-quickview-fullpage className="btn-ghost min-h-11 text-sm">See every store on the full card page →</a>

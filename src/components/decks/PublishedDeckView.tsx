@@ -8,6 +8,7 @@ import { OutboundLink } from "../OutboundLink";
 import { ShareButton } from "../ShareButton";
 import { pickPrice, type Country } from "@/lib/country";
 import { changeSincePublished, totalFor, type MarketTotals, type PricedCard } from "@/lib/published-decks";
+import { RegionLine } from "@/components/RegionLine";
 
 export interface BestStore {
   retailer: string;
@@ -144,6 +145,7 @@ export function PublishedDeckView(props: {
           </Link>
         </div>
       </header>
+      <RegionLine />
       <InlineAds at="top" pageType="decks-published" className="mt-4" />
 
       <ul className="card-surface mt-4 divide-y divide-ink-800 overflow-hidden">
