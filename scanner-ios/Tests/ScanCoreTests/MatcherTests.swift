@@ -34,6 +34,12 @@ final class MatcherTests: XCTestCase {
   C\t6\t3\tSeason of Loss\t112\tloss-pre\t\tM\tN:1200
   C\t7\t4\tOptimus Prime - Darksteel Colossus\t1081\toptimus\t\tM\tN:2000
   C\t8\t4\tDarksteel Colossus\t57\tcolossus\t\tM\tN:800
+  S\tvisions\tVisions\tVIS\t1997-02-03
+  S\tportal\tPortal\tPOR\t1997-05-01
+  S\tlist\tThe List Reprints\tLIST\t2020-09-25
+  C\t9\t5\tMan-o'-War\t\tmow\t\tC\tN:100
+  C\t10\t6\tMan-o'-War\t\tmow-por\t\tC\tN:100
+  C\t11\t7\tMan-o'-War (VIS)\t\tmow-list\t\tC\tN:100
   """))
   let rift = Matcher(pack: try! Pack(text: """
   V\t1\trift\t2027-01-01
@@ -123,5 +129,15 @@ final class MatcherTests: XCTestCase {
     let r = rift.decide(rift.rank([at("JAYCE", 0.3, 0.6), at("DEFENDER", 0.3, 0.64), at("OGN 304x/298", 0.05, 0.96)]).ranked)
     XCTAssertEqual(r.certainty, .check)
     XCTAssertEqual(r.cards.map { rift.pack.cards[$0].id }, ["e", "f"])
+  }
+  func testAnUnnumberedListCopyIsAVersionOfItsOwnPrintingOnly() {
+    let at = { (id: String) in self.mtg.pack.cards.firstIndex { $0.id == id }! }
+    XCTAssertTrue(mtg.sameCard(at("9"), at("11")))
+    XCTAssertFalse(mtg.sameCard(at("10"), at("11")))
+    XCTAssertFalse(mtg.sameCard(at("9"), at("10")))
+  }
+  func testAStarReadAsADegreeSign() {
+    let r = id(rift, [at("JAYCE", 0.3, 0.6), at("DEFENDER", 0.3, 0.64), at("OGN 304°/298", 0.05, 0.96)])
+    XCTAssertEqual(r.0, "f"); XCTAssertEqual(r.1, .sure)
   }
 }

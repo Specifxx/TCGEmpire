@@ -78,8 +78,8 @@ public final class Matcher: @unchecked Sendable {
       // Magic's crossover cards print a flavour name over the real one; our lists join them with a dash.
       let halves = rules.site == "mtg" ? printed.components(separatedBy: " - ") : []
       if halves.count == 2 { forms += halves }
-      // A basic energy prints only the word ENERGY beside its symbol.
-      if rules.site == "dex", printed.wholeMatch(of: /(Basic )?(Grass|Fire|Water|Lightning|Psychic|Fighting|Darkness|Metal|Fairy) Energy/) != nil { forms.append("Energy") }
+      // An energy's own word is art or a symbol more often than print: ENERGY alone is what gets read.
+      if rules.site == "dex", printed.hasSuffix(" Energy") { forms.append("Energy") }
       for (n, form) in forms.enumerated() {
         let key = Text.key(form)
         guard key.count >= (n == 0 ? 1 : 4) else { continue }
@@ -112,7 +112,8 @@ public final class Matcher: @unchecked Sendable {
       if !key.isEmpty, seen.insert(n).inserted { r.numbers.append(n) }
     }
     for l in lines where rules.numberBand.contains(l.midY) {
-      let text = l.text.replacingOccurrences(of: "\u{2217}", with: "*")
+      // The small star of a signed card is often read as a degree sign: "233°/219".
+      let text = l.text.replacing(/[\u{2217}\u{B0}\u{BA}\u{2DA}]/, with: "*")
       for m in text.matches(of: /([A-Z]{0,4})\s?([0-9OoIlSBZ]{1,4})([a-zA-Z*]{0,2})\s*[\/|]\s*([A-Z]{0,3})([0-9OoIlSBZ]{2,4})/) {
         let (_, prefix, num, suffix, tPrefix, total) = m.output
         // A Magic creature's "3/3" sits at the right edge; a printed collector number never does.
@@ -273,7 +274,15 @@ public final class Matcher: @unchecked Sendable {
     let x = pack.cards[a], y = pack.cards[b], n = numberKeys[a], m = numberKeys[b]
     guard n.key == m.key, Text.key(Text.printedName(x.name)) == Text.key(Text.printedName(y.name)) else { return false }
     if x.set == y.set { return !n.key.isEmpty || x.name == y.name }
+    // No number on either: only a reprint that adds nothing but a stamp counts, a Prize Pack card or The List's own "(VIS)" copy.
+    if n.key.isEmpty { return onlyStamps(a, over: b) || onlyStamps(b, over: a) }
     return !n.key.isEmpty && (n.total == m.total || n.total == nil || m.total == nil) && (stamped[x.set] || stamped[y.set])
+  }
+
+  private func onlyStamps(_ a: Int, over b: Int) -> Bool {
+    let set = pack.sets[pack.cards[a].set].name.lowercased()
+    // Prize Packs began with the Sword & Shield cards.
+    return (set.contains("prize pack") && (pack.sets[pack.cards[b].set].year ?? 0) >= 2020) || (set.contains("the list") && pack.cards[a].name.contains("(\(abbr(b)))"))
   }
 
   public static let tie = 0.12
@@ -316,7 +325,7 @@ public final class Matcher: @unchecked Sendable {
   }
 
   /// The cards whose pictures are worth fetching when the text left a tie.
-  public func pictureCandidates(_ ranked: [Ranked], limit: Int = 60) -> [Int] {
+  public func pictureCandidates(_ ranked: [Ranked], limit: Int = 150) -> [Int] {
     guard let top = ranked.first else { return [] }
     var out: [Int] = []
     let reach = self.reach(top)
