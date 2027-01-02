@@ -1,0 +1,41 @@
+name: Giveaway Instagram check
+
+# Weekly: reads the comments on the giveaway's Instagram post and gives +500 tickets to each entrant who tagged a friend and wrote their
+# RiftCompare username (lib/giveaway-ig.ts, DECISIONS.md 2027-01-02). Likes and followers can't be read by Instagram's API: they are
+# looked at by eye on /admin/giveaway. Two more runs after the close on 14 Feb 2027 (12:59 UTC), before the draw job's 18:41 run, so a
+# comment from the last week counts. The log prints counts only: this repository is public.
+
+on:
+  schedule:
+    - cron: "11 0 * * 1"
+    - cron: "9 13,15 14 2 *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run: read and answer, write nothing"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: giveaway-instagram
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/giveaway-instagram.mjs
+          sparse-checkout-cone-mode: false
+      - name: Read the comments and add the tickets
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          IG_ACCESS_TOKEN_RIFT: ${{ secrets.IG_ACCESS_TOKEN_RIFT }}
+          IG_USER_ID_RIFT: ${{ secrets.IG_USER_ID_RIFT }}
+          DRY: ${{ inputs.dry_run && '1' || '0' }}
+        run: node scripts/giveaway-instagram.mjs

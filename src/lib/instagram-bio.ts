@@ -21,6 +21,7 @@ export function igItems(day: string): Item[] {
     { title: "This week's movers", what: "The singles rising and falling most", href: "/movers", slot: "movers" },
     { title: "Price alerts", what: "We email you when a card drops below your price", href: "/alerts", slot: "alerts" },
     ...(day <= "2026-12-14" ? [{ title: "Win a Miss Fortune, Captain alt art", what: "Free to enter, closes 14 Dec", href: "/giveaway", slot: "giveaway" }] : []),
+    ...(day >= "2026-12-15" && day <= "2027-02-14" ? [{ title: "Win a Lee Sin, Centered promo", what: "Free to enter, closes 14 Feb", href: "/giveaway", slot: "giveaway" }] : []),
     { title: "Legacy pre-orders", what: "Every store's price on the next set", href: "/legacy-preorders", slot: "preorders" },
   ];
 }

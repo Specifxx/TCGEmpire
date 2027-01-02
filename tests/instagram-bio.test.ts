@@ -20,5 +20,7 @@ test("the deals link follows the season", () => {
 
 test("the giveaway link goes when the giveaway closes", () => {
   assert.ok(igItems("2026-12-14").some((l) => l.slot === "giveaway"));
-  assert.ok(!igItems("2026-12-15").some((l) => l.slot === "giveaway"));
+  assert.match(igItems("2026-12-15").find((l) => l.slot === "giveaway")!.title, /Lee Sin/);
+  assert.ok(igItems("2027-02-14").some((l) => l.slot === "giveaway"));
+  assert.ok(!igItems("2027-02-15").some((l) => l.slot === "giveaway"));
 });

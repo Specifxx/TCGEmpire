@@ -435,6 +435,8 @@ longer lands on its entry.
   real average with its count and the approved reviews, never in JSON-LD; the home pages show neither
   ([2026-12-26](../DECISIONS.md#2026-12-26-no-star-rating-on-the-home-page-owner)).
   [2026-10-26](../DECISIONS.md#L19772)
+- **Instagram post bonus (+500 giveaway points):** follow, like and tag a friend with your username on the round's post (`igPost`), once; comments read weekly,
+  likes and follows looked at by eye ([2027-01-02](../DECISIONS.md#2027-01-02-500-tickets-for-the-steps-on-the-lee-sin-instagram-post)).
 - **eBay purchase bonus (50 giveaway points):** built, off for members until eBay approves it in writing; on only for eBay's
   reviewer at /giveaway/review ([2026-12-22](../DECISIONS.md#2026-12-22-the-ebay-purchase-bonus-is-built-and-off-until-ebay-approves-it)). TCGplayer and Amazon purchases are never rewarded.
 - **Member rewards and invites:** daily check-ins compound (1, 2, 3 … up to 10 a day; a missed Sydney day starts at 1) from the

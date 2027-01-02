@@ -69,6 +69,8 @@ export interface Giveaway {
   checkinRule?: CheckinRule;
   /** The free / Premium bonus this round scores (BONUS_POINTS when absent; the December 2026 rounds keep DEC_BONUS_POINTS). */
   bonusPoints?: number;
+  /** The round's Instagram post (its permalink): follow, like and tag a friend there for IG_STEPS_POINTS (lib/giveaway-ig.ts). */
+  igPost?: string;
 }
 
 export type CheckinRule = "flat" | "streak";
@@ -222,6 +224,7 @@ export const GIVEAWAYS: Giveaway[] = [
     opensAt: NEXT_OPEN,
     closesAt: NEXT_CLOSE,
     drawOn: "15 February 2027",
+    igPost: "https://www.instagram.com/p/DhsArool10k/",
   },
   {
     key: "dex-charizard-ex-2027-02",
@@ -660,6 +663,8 @@ export interface PointsInput {
   shares?: number;
   /** Said they follow us on Instagram this round (IG_FOLLOW_POINTS). */
   igFollow?: boolean;
+  /** Points for all the steps on the round's Instagram post (lib/giveaway-ig.ts IG_STEPS_POINTS). */
+  igSteps?: number;
   /** The round's weights (weightsOf); the current ones when absent. */
   weights?: RoundWeights;
   /** Points from confirmed eBay purchases (lib/ebay-bonus.ts purchasePoints). */
@@ -685,6 +690,8 @@ export interface Points {
   share: number;
   /** Instagram follow (IG_FOLLOW_POINTS), or 0. */
   igFollow: number;
+  /** All the steps on the Instagram post (IG_STEPS_POINTS), or 0. */
+  igSteps: number;
   /** Confirmed eBay purchases (lib/ebay-bonus.ts), or 0. */
   ebay: number;
   /** Crowd bonus tickets (crowdBonus), or 0. */
@@ -714,7 +721,8 @@ export function entryPoints(p: PointsInput): Points {
   const igFollow = p.igFollow ? w.igFollow : 0;
   const crowd = Math.max(0, Math.floor(p.crowd ?? 0));
   const ebay = Math.max(0, Math.floor(p.ebay ?? 0));
-  return { points: entry + bonus + checkin + referral + contribution + app + discord + share + igFollow + crowd + ebay, crowd, ebay, entry, bonus, bonusVia, checkin, referral, contribution, app, discord, share, igFollow, referralsCounted, starCounted, reason: bonusVia ?? "base" };
+  const igSteps = Math.max(0, Math.floor(p.igSteps ?? 0));
+  return { points: entry + bonus + checkin + referral + contribution + app + discord + share + igFollow + igSteps + crowd + ebay, igSteps, crowd, ebay, entry, bonus, bonusVia, checkin, referral, contribution, app, discord, share, igFollow, referralsCounted, starCounted, reason: bonusVia ?? "base" };
 }
 
 // ---------------------------------------------------------------------------------------------------------------
