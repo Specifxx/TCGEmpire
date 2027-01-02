@@ -5,6 +5,7 @@ import Link from "next/link";
 import { CONTACT_EMAIL, SITE_NAME, SITE_URL, TIER_NAMES } from "@/lib/site";
 import { STATIC_PAGE_DATES, staticPageDateLabel } from "@/lib/static-page-dates";
 import { pageAlternates } from "@/lib/seo";
+import { TIKTOK_PIXEL_ID } from "@/lib/tiktok-pixel";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -240,6 +241,22 @@ export default function PrivacyPage() {
             advertising policies and the same opt-out controls linked above.
           </p>
         </section>
+
+        {TIKTOK_PIXEL_ID && (
+          <section id="tiktok" className="scroll-mt-header space-y-2">
+            <h2 className="text-lg font-bold text-white">If you came from our TikTok ad</h2>
+            <p>
+              When you open RiftCompare from one of our ads on TikTok, and only then, we load TikTok&rsquo;s tracking code for that visit. It tells TikTok the pages you
+              open here, and that you opened a product, used the search box or pressed a buy button, together with your IP address, your browser type and the ad you came from, so
+              TikTok can show the ad to people who are likely to shop. It sets TikTok cookies. We never send it your name, email or what you
+              typed. It stays off if your browser sends a Global Privacy Control signal, and in Europe. How TikTok uses it:{" "}
+              <a href="https://www.tiktok.com/legal/page/us/privacy-policy/en" className="text-brand-400 hover:underline" target="_blank" rel="noopener noreferrer">
+                TikTok&rsquo;s privacy policy
+              </a>
+              .
+            </p>
+          </section>
+        )}
 
         <section className="space-y-2">
           <h2 className="text-lg font-bold text-white">Affiliate links</h2>
