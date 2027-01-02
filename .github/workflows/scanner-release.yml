@@ -10,11 +10,12 @@ on:
       what: { description: "Send a build, or fill the store page", type: choice, options: [build, page], default: build }
       screens_run: { description: "page: the Scanner apps run whose pictures to use (its number in the address)", default: "" }
       version: { description: "Version people see", default: "1.0", required: true }
+      mac: { description: "GitHub Mac to build on (macos-26 when xcode-27 Macs are all busy)", type: choice, options: [xcode-27, macos-26], default: xcode-27 }
 permissions:
   contents: read
   actions: read
 concurrency:
-  group: scanner-release-${{ inputs.app }}
+  group: scanner-release-${{ inputs.app }}-${{ inputs.mac }}
   cancel-in-progress: false
 jobs:
   page:
@@ -35,7 +36,7 @@ jobs:
         run: python3 scanner-ios/scripts/store-page.py "$APP" /tmp/screens
   upload:
     if: inputs.what != 'page'
-    runs-on: xcode-27
+    runs-on: ${{ inputs.mac }}
     timeout-minutes: 45
     env:
       SCHEME: ${{ inputs.app == 'mtg' && 'MTGScanner' || inputs.app == 'dex' && 'DexScanner' || 'RiftScanner' }}
