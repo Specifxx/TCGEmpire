@@ -82,7 +82,7 @@ public final class Matcher: @unchecked Sendable {
       // Magic's crossover cards print a flavour name over the real one; our lists join them with a dash.
       var halves = rules.site == "mtg" ? printed.components(separatedBy: " - ") : []
       // "Reshiram & Charizard GX" is printed over two lines, and the GX is a drawing.
-      if rules.site == "dex", printed.contains(" & ") { halves = printed.replacing(/ (GX|ex|EX|V)$/, with: "").components(separatedBy: " & ") }
+      if rules.site == "dex", printed.contains(" & ") { halves = printed.replacing(/\s(GX|ex|EX|V)$/, with: "").components(separatedBy: " & ") }
       if halves.count == 2 { forms += halves }
       // An energy's own word is art or a symbol more often than print: ENERGY alone is what gets read.
       if rules.site == "dex", printed.hasSuffix(" Energy") { forms.append("Energy") }
