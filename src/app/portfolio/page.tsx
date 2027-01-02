@@ -1,3 +1,4 @@
+import { InlineAds } from "@/components/InlineAds";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -249,6 +250,7 @@ export default async function PortfolioPage() {
         )}
         </div>
       </div>
+      <InlineAds at="top" pageType="portfolio" />
 
       {/* Collector 2026 Wrapped (owner, 2026-12-14; lib/wrapped-card.ts): only while it runs, 18 Dec to 5 Jan, and only with
           cards in the binder to make it from. */}

@@ -1,3 +1,4 @@
+import { InlineAds } from "@/components/InlineAds";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -82,6 +83,7 @@ export default async function LegendDecksPage({ params }: { params: { legend: st
           Every {champ.name} card and price →
         </Link>
       </p>
+      <InlineAds at="top" pageType="decks-legend" className="mt-4" />
       {rows.length === 0 ? (
         <section className="card-surface mt-6 p-8 text-center">
           <h2 className="text-lg font-bold text-white">No {champ.name} decks yet</h2>

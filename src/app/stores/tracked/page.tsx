@@ -1,3 +1,4 @@
+import { InlineAds } from "@/components/InlineAds";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { RETAILER_LIST } from "@/lib/retailers";
@@ -106,6 +107,7 @@ export default function TrackedStoresPage() {
           ))}
         </nav>
       </div>
+      <InlineAds at="top" pageType="stores-tracked" />
 
       {byMarket.map((m) => (
         // scroll-mt-header: the header-aware anchor offset (globals.css), so a

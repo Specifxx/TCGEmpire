@@ -1,5 +1,6 @@
 "use client";
 
+import { InlineAds } from "@/components/InlineAds";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { useCountry } from "../CountryProvider";
@@ -143,6 +144,7 @@ export function PublishedDeckView(props: {
           </Link>
         </div>
       </header>
+      <InlineAds at="top" pageType="decks-published" className="mt-4" />
 
       <ul className="card-surface mt-4 divide-y divide-ink-800 overflow-hidden">
         {priced.map(({ l, unit, swapped }) => {

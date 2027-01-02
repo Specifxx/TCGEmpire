@@ -1,3 +1,4 @@
+import { InlineAds } from "@/components/InlineAds";
 import type { Metadata } from "next";
 import { CHANGES, changeDate } from "@/lib/changelog";
 import { pageAlternates, siteOpenGraph } from "@/lib/seo";
@@ -20,6 +21,7 @@ export default function ChangelogPage() {
       <p className="mt-2 text-sm leading-relaxed text-slate-400">
         Every change you can see, newest first. When a visitor asked for it, we say so.
       </p>
+      <InlineAds at="top" pageType="changelog" className="mt-4" />
       <ol className="mt-6 space-y-4">
         {CHANGES.map((c, i) => (
           <li key={i} className="rounded-xl border border-white/10 bg-white/[0.03] p-4">

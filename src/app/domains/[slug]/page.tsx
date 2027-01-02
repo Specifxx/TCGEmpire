@@ -1,3 +1,4 @@
+import { InlineAds } from "@/components/InlineAds";
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import { notFoundMetadata } from "@/lib/not-found-metadata";
@@ -168,6 +169,7 @@ export default async function DomainPage({ params }: { params: { slug: string } 
         <DatabaseFan cards={cards} />
         </div>
       </div>
+      <InlineAds at="top" pageType="domains" />
 
       {/* Card grid */}
       {cards.length === 0 ? (

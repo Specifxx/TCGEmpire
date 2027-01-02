@@ -1,3 +1,4 @@
+import { InlineAds } from "@/components/InlineAds";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -44,6 +45,7 @@ export default async function ProfilePage() {
         photoFallback={user.avatarUrl}
         actions={<LogoutButton />}
       />
+      <InlineAds at="top" pageType="profile" className="mt-4" />
 
       {/* Renders nothing once dismissed, no longer eligible, or all three
           steps are done — see its own comment. */}

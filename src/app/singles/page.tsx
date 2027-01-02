@@ -1,3 +1,4 @@
+import { InlineAds } from "@/components/InlineAds";
 import type { Metadata } from "next";
 import { Fragment } from "react";
 import Link from "next/link";
@@ -150,6 +151,7 @@ export default async function SinglesPage() {
           <EbayBuyCta className="mt-5 max-w-2xl" />
         </div>
       </section>
+      <InlineAds at="top" pageType="singles" />
 
       {/* The singles people search for most, with today's price: the answer to "where do I buy it now". */}
       {wanted.length > 0 && (

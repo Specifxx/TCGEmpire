@@ -1,3 +1,4 @@
+import { InlineAds } from "@/components/InlineAds";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SITE_URL } from "@/lib/site";
@@ -57,6 +58,7 @@ export default function TcgPriceComparisonPage() {
         own currency, so you can see where a card or a booster box costs least before you buy. Pick your game below, or search
         any card or product.
       </p>
+      <InlineAds at="top" pageType="tcg-price-comparison" className="mt-4" />
       <section className="card-surface mt-6 p-4">
         <h2 className="text-lg font-extrabold text-white">Search any game</h2>
         <FamilySearchForm sites={games.map(({ key, name, game, search }) => ({ key, name, game, search }))} />

@@ -1,3 +1,4 @@
+import { InlineAds } from "@/components/InlineAds";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -188,6 +189,7 @@ export default async function CreatorsPage() {
           ))}
         </div>
       </header>
+      <InlineAds at="top" pageType="creators" className="mt-4" />
 
       {/* Featured creators */}
       <section id="featured" className="mt-10 scroll-mt-header">

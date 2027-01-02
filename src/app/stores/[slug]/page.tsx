@@ -1,3 +1,4 @@
+import { InlineAds } from "@/components/InlineAds";
 import { cache } from "react";
 import { OutboundLink } from "@/components/OutboundLink";
 import { affiliateUrl } from "@/lib/affiliate";
@@ -215,6 +216,7 @@ export default async function StorePage({ params }: { params: { slug: string } }
           )}
         </p>
       </div>
+      <InlineAds at="top" pageType="stores" />
 
       {count > 0 && min != null && max != null && (
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">

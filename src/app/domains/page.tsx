@@ -1,3 +1,4 @@
+import { InlineAds } from "@/components/InlineAds";
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import Link from "next/link";
@@ -40,6 +41,7 @@ export default async function DomainsIndexPage() {
           you&apos;re building.
         </p>
       </div>
+      <InlineAds at="top" pageType="domains" />
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {DOMAIN_PAGES.map((d) => {

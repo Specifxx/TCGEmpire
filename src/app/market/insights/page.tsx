@@ -1,3 +1,4 @@
+import { InlineAds } from "@/components/InlineAds";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Link from "next/link";
@@ -217,6 +218,7 @@ export default async function InsightsPage({ searchParams }: { searchParams: { m
         </div>
         <MarketSwitcher value={market} basePath="/market/insights" />
       </div>
+      <InlineAds at="top" pageType="market-insights" className="mt-4" />
       <p className="mt-3 max-w-3xl text-sm leading-relaxed text-slate-400">
         Three signals read every day from {c.adjective} independent stores&rsquo; own prices and stock, each shown with how it did when we replayed it on this market&rsquo;s
         history. Store prices only, in {c.currency}: never TCGplayer, eBay or Amazon.

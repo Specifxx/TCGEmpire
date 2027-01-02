@@ -1,6 +1,7 @@
 // The beta forum (docs/forum.md). Threads are in the HTML from the page's cached
 // copy of forum.json (six hours, like every page buyers act on); the browser then
 // fetches the newest copy from GitHub itself. No database read.
+import { InlineAds } from "@/components/InlineAds";
 import type { Metadata } from "next";
 import { ForumApp } from "@/components/forum/Forum";
 import "@/components/forum/forum.css";
@@ -24,7 +25,7 @@ export default async function ForumPage() {
   const forum = await readForum(FORUM_SITE, revalidate);
   return (
     <div className="mx-auto max-w-6xl">
-      <ForumApp site={FORUM_SITE} initial={forum} now={Date.now()} />
+      <ForumApp site={FORUM_SITE} initial={forum} now={Date.now()} ad={<InlineAds at="top" pageType="forum" className="mt-4" />} />
     </div>
   );
 }

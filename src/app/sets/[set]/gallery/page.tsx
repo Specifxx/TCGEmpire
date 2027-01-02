@@ -1,3 +1,4 @@
+import { InlineAds } from "@/components/InlineAds";
 import { GoogleFavorite } from "@/components/GoogleFavorite";
 import { CopyCredit } from "@/components/CopyCredit";
 import type { Metadata } from "next";
@@ -427,6 +428,7 @@ export default async function SetGalleryPage({ params }: { params: { set: string
           </div>
         </div>
       </section>
+      <InlineAds at="top" pageType="sets-gallery" />
 
       {total === 0 ? (
         <div className="card-surface grid place-items-center p-16 text-center text-slate-400">

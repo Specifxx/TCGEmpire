@@ -1,3 +1,4 @@
+import { InlineAds } from "@/components/InlineAds";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { unstable_cache } from "next/cache";
@@ -152,6 +153,7 @@ export default async function AllCardsPage() {
       <p className="mt-1 font-mono text-xs text-slate-500">
         {cards.length.toLocaleString()} cards · {groups.length} {groups.length === 1 ? "set" : "sets"}
       </p>
+      <InlineAds at="top" pageType="cards-all" className="mt-4" />
 
       {/* Editorial context. A page of links and nothing else is the definition of
           a low-value page, and this one is indexable, so it has to answer what a

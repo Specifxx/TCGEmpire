@@ -1,3 +1,4 @@
+import { InlineAds } from "@/components/InlineAds";
 import type { Metadata } from "next";
 import { notFoundMetadata } from "@/lib/not-found-metadata";
 import Link from "next/link";
@@ -152,6 +153,7 @@ export default async function KeywordPage({ params }: { params: { slug: string }
           </a>
         )}
       </div>
+      <InlineAds at="top" pageType="keywords" />
 
       {explain &&
         kw.sections.map((sec) => (

@@ -31864,3 +31864,15 @@ row were simply not drawn.
 - `ebaySearchTiles`: with no listing stored, the eBay block is filled with tagged searches (this card, its foil, the set's popular products). No API call, no price claimed.
 - One label, "View deal". TCGplayer, eBay and Amazon are green (`btn-buy`), every other store grey (`btn-store`), all from `lib/buy-button-class.ts`.
 - Amazon's row is on single cards too now, never with a number of ours. None in Singapore, where we have no Amazon programme.
+
+## 2027-01-02: No page draws its TCGplayer and eBay strip at the bottom any more
+
+Owner: "why is the tcgplayer ad still at the bottom for some pages".
+
+Cause: on 30 December the strip went under the title page by page, on lists, sets, guides and tools. A page not given it still fell back to the layout's block under the
+content (`InlineAdsZone`): the binder, the watchlist, the shortlist, domains, keywords, stores, the forum, pull rates and about 40 more.
+
+- Each of those pages has the strip right under its title (`<InlineAds at="top">`), and `InlineAdsZone` is deleted, so nothing can fall back to the bottom.
+- No strip, because their words come first: articles, legal and trust pages, sign-in, forms, email links, partner and store pages, and the plans. The list is in
+  `tests/phone-tcg-ads.test.ts`, which fails on any new page that has neither the strip nor a place on it.
+- Home, card and sealed pages are unchanged: they lead with TCGplayer's and eBay's own listings.

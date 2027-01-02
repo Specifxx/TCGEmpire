@@ -1,3 +1,4 @@
+import { InlineAds } from "@/components/InlineAds";
 import { STREAK_CAP } from "@/lib/streak";
 import { SHARER_FROM, SHARER_PRIZE, TASK_COLLECTION_MIN, TASK_POINTS } from "@/lib/giveaway";
 import type { Metadata } from "next";
@@ -133,6 +134,7 @@ export default function GiveawayPage() {
           </div>
         </div>
       </section>
+      <InlineAds at="top" pageType="giveaway" className="mt-4" />
 
       {/* The Winners spotlight: every closed round's winner by the name they chose (owner, 2026-12-03). */}
       <section id="winners" className="mt-10 scroll-mt-20" aria-labelledby="winners-h">

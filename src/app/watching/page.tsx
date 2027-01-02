@@ -1,3 +1,4 @@
+import { InlineAds } from "@/components/InlineAds";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -129,6 +130,7 @@ export default async function WatchingPage() {
           </li>
         </ul>
       </div>
+      <InlineAds at="top" pageType="watching" className="mt-4" />
 
       <Watchlist />
 

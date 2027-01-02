@@ -1,3 +1,4 @@
+import { InlineAds } from "@/components/InlineAds";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { prisma } from "@/lib/db";
@@ -58,6 +59,7 @@ export default async function GradedGuidePage() {
         These are <strong className="text-slate-200">asking prices</strong> of live eBay listings, not sales, in US dollars
         {!answer && checked ? <>, checked {checked}</> : null}.
       </p>
+      <InlineAds at="top" pageType="graded" className="mt-4" />
       <AffiliateDisclosure partner="ebay" className="mt-2" />
 
       {rows.length === 0 ? (

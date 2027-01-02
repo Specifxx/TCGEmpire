@@ -1,3 +1,4 @@
+import { InlineAds } from "@/components/InlineAds";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageTrail } from "@/components/PageTrail";
@@ -218,6 +219,7 @@ export default async function LearnPage() {
           <Link href="/riftle" className="btn-ghost">Play today&apos;s Riftle</Link>
         </div>
       </header>
+      <InlineAds at="top" pageType="learn" />
 
       {/* The shape of a game — interactive stepper */}
       <section>

@@ -1,3 +1,4 @@
+import { InlineAds } from "@/components/InlineAds";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -65,6 +66,7 @@ export default async function SetChecklistIndex() {
           fits, and nobody loses cards they already have.
         </p>
       </div>
+      <InlineAds at="top" pageType="portfolio-sets" />
 
       {failed && (
         <p role="alert" className="rounded-xl border border-amber-500/30 bg-amber-500/5 px-4 py-3 text-sm text-amber-200">

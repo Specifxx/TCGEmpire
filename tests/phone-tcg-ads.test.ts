@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 // The phone TCGplayer strip (owner, 2026-12-08): under the rails' width, the in-page mounts show sealed TCGplayer picks, most popular first.
@@ -58,7 +58,6 @@ test("the strip sits under the page's title, never above it (owner, 2026-12-21: 
   assert.match(code("src/components/browse/BrowseView.tsx"), /<InlineAds [^>]*at="top"/);
   assert.match(code("src/components/HubIntro.tsx"), /<InlineAds at="top"/, "every hub page with an intro");
   assert.doesNotMatch(code("src/app/layout.tsx"), /at="top"/);
-  assert.match(code("src/components/InlineAdsZone.tsx"), /lead \? "bottom"/, "no second one below the content");
 });
 
 test("a home page's rails start under its hero and shop ads", () => {
@@ -74,4 +73,28 @@ test("card and sealed pages place it after their prices and before the reading m
   };
   after("src/app/card/[id]/page.tsx", "<PriceHistoryChart", 'id="about-card"');
   after("src/app/sealed/[slug]/page.tsx", "<SealedProductView", 'aria-labelledby="sealed-faq"');
+});
+
+// 2 Jan 2027 (owner: "why is the tcgplayer ad still at the bottom for some pages"): a page without the strip fell back to the layout's
+// block under the content (the binder, the watchlist, the forum, stores, domains). The fallback is gone, so a page says here if it has none.
+test("every page has the strip under its title, its own places, or is on the no-ad list", () => {
+  const OWN = /^((au|uk|ca|eu|sg)|card\/\[id\]|sealed\/\[slug\]|admin(\/.*)?|pokemon(\/.*)?|games(\/.*)?|riftle)?$/;
+  // Words first: articles (Mediavine's), legal and trust pages, sign-in, forms, email links, partners and stores' own pages, and the plans.
+  const NO_AD = /^((blog|guides)(\/.*)?|about|authors(\/.*)?|contact|support|feedback|editorial-policy|methodology|privacy|terms|how-we-pick-stores|our-sites|advertise|android|embed|ig|api\/docs|login(\/.*)?|verify|unsubscribe|(newsletter|user-digest|announcements)\/.*|watch-digest\/stop|alerts\/.+|creators\/(apply|edit\/.*)|giveaway\/(claim|proof|review)|partners(\/.*)?|stores|stores\/(account|partners|report|suggest)|premium|premium\/(claim|plans|start|welcome))$/;
+  const draws = (file: string, depth = 0): boolean => {
+    const c = code(file);
+    if (/<InlineAds [^>]*at="top"|<HubIntro\b/.test(c)) return true;
+    if (depth > 2) return false;
+    return [...c.matchAll(/from "((?:@\/components|\.{1,2})\/[^"]+)"/g)].some(([, from]) => {
+      const next = from.startsWith("@/") ? `src/${from.slice(2)}.tsx` : `${join(dirname(file), from)}.tsx`;
+      return !/\/(HubIntro|InlineAds)\.tsx$/.test(next) && existsSync(join(ROOT, next)) && draws(next, depth + 1);
+    });
+  };
+  const bare = readdirSync(join(ROOT, "src/app"), { recursive: true, encoding: "utf8" })
+    .filter((f) => /(^|\/)page\.tsx$/.test(f))
+    .map((f) => ({ f, route: f.replace(/\/?page\.tsx$/, "").replace(/\([^)]*\)\/?/g, "") }))
+    .filter(({ route }) => !OWN.test(route) && !NO_AD.test(route))
+    .filter(({ f }) => !(/redirect\(/i.test(code(`src/app/${f}`)) && !code(`src/app/${f}`).includes("return (")) && !draws(`src/app/${f}`))
+    .map(({ route }) => route);
+  assert.deepEqual(bare, []);
 });
