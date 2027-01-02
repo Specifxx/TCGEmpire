@@ -31908,6 +31908,26 @@ Owner: "can we please have a section to keep track of our active subscriptions o
 - Found while building it: every domain but riftcompare.com has auto-renew off. The ops check `site:domains` warns 45 days before one of our sites' domains lapses and is red at 14.
   The check's log is public, so it names our sites' domains only.
 
+### The home page shows the rest of the site in moving tiles
+
+2027-01-02. Owner: "can we also copy some of the homepage animations that https://dextcg.com/#features and put it on our card engine for all our tcg websites?"
+Only the idea is taken (feature tiles whose pictures move as you scroll): no code, picture or wording of theirs.
+
+- `components/home/MovingTiles.tsx` (the same file on the eleven card sites) sits under the price story, low on the page: two drifting rows of real products, an
+  alert on a real box, a collection filling up, the same box in each country at its own price, and a card under the scanner. Every picture and price is today's data.
+- The pictures follow the scroll (CSS view timelines, transform and opacity only), so a fast scroll plays them faster and skips none. Without support for that, or
+  under reduced motion, every tile simply stands finished. No words are ever hidden. `tests/moving-tiles.test.ts`.
+
+### A card scanner page (/card-scanner)
+
+2027-01-02. Owner: "can we have a page for our card scanners on each website and make it cool and scroll animations just like how https://dextcg.com/#pricing does it".
+It is on the three sites that have a scanner app: RiftCompare, DexCompare and MTG Compare.
+
+- `components/scanner/*` is the same on the three; the words, cards and links of each are in `scanner-site.ts`. The screens are our own app's.
+- It says "Coming to iPhone" until the app's number is in `lib/app-store.ts`; then the App Store badge takes its place. It never claims an accuracy figure.
+- The pinned phone uses the home page's stage (`use-moving-stage.ts`): a fast scroll plays the steps quicker and leaves none out. `tests/scanner-page.test.ts`.
+- The cards in the drifting rows are real ones with no price on them. When the app changes, take new screens (`public/img/scanner`).
+
 ## 2027-01-02: The shared price alerts accept Korea
 
 DexCompare has a four-week Korea test from today (US stores that post there, in US$; its DECISIONS.md). Its "Email me when the price drops" form was refused, because

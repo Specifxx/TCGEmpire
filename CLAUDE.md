@@ -195,6 +195,16 @@ Replaces every older line on button words and colours, "an empty block is not dr
 cases, a box between each (`lib/case-first.ts`, the same file on every card site). A box's page and quick view offer the same set's sealed case between the
 price history and the rows (`components/CaseBuy.tsx`): TCGplayer, then eBay (owner, 2027-01-02). Never guess a case's box count. The home, the cases list and set pages open with cases too. `tests/case-first.test.ts`.
 
+## The home page's moving tiles (owner, 2027-01-02)
+
+`components/home/MovingTiles.tsx` (the same file on all eleven card sites: change every one) sits under the price story, never above an ad or a product row. Real products
+and today's prices only; motion follows the scroll and no words are hidden. `tests/moving-tiles.test.ts`.
+
+## The card scanner page (owner, 2027-01-02)
+
+`/card-scanner`: `components/scanner/*` is the same on Rift, Dex and MTG, words in `scanner-site.ts`. "Coming to iPhone" until `lib/app-store.ts` has the app's number; no
+accuracy claims. `tests/scanner-page.test.ts`.
+
 ## Checks
 
 ```
