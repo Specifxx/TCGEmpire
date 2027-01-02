@@ -392,6 +392,40 @@ export default function ReleaseDatesPage() {
         </div>
       )}
 
+      {/* What is still to come as one timeline, soonest first (owner, 2027-01-02). */}
+      {upcoming.length > 0 && (
+        <div className="mt-10">
+          <h2 className="mb-3 text-lg font-extrabold text-white">Coming up</h2>
+          <ol className="tl text-brand-400">
+            {upcoming.map((e) => {
+              const href = releaseHref(e);
+              const cards = cardCountLabel(e);
+              const pre = preorderRouteForSet(e.code);
+              return (
+                <li key={e.name} className="card-surface p-4">
+                  <p className="text-sm font-semibold text-slate-300">{releaseWhenLabel(e)}</p>
+                  <p className="mt-0.5 text-lg font-extrabold text-white">
+                    {href ? (
+                      <Link href={href} className="hover:underline">
+                        {e.name}
+                      </Link>
+                    ) : (
+                      e.name
+                    )}
+                    {cards && <span className="ml-2 text-sm font-normal text-slate-400">{cards}</span>}
+                  </p>
+                  {pre && (
+                    <Link href={pre} className="tap-link mt-1 inline-block text-sm font-semibold text-brand-300 hover:underline">
+                      Compare {e.name} pre-orders
+                    </Link>
+                  )}
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+      )}
+
       <div className="mt-10">
         <h2 className="mb-3 text-lg font-extrabold text-white">Every Riftbound release, in order</h2>
         {/* Capped height with its own scroll, not the page's — the calendar
