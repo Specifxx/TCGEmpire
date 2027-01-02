@@ -21,6 +21,7 @@ struct CardView: View {
           if let k = model.pack?.kind(p.kind) { LabeledContent(k.name) { Text(Money.text(p.cents, k.currency)).monospacedDigit().fontWeight(.semibold).foregroundStyle(.primary) } }
         }
         if card.prices.isEmpty { Text("No price yet").foregroundStyle(.secondary) }
+        if let set { SiteLink(card: card, set: set).listRowSeparator(.hidden) }
       } header: { Text("Price") } footer: { Text("\(Site.current.priceNote) Prices of \(model.pack?.day ?? "").") }
       if Site.current.regional, let shops, !shops.isEmpty {
         Section("Shops with it in stock") { ForEach(shops) { s in LabeledContent { Text(Money.text(s.cents, s.currency)).monospacedDigit().foregroundStyle(.primary) } label: { Text(s.name); if !s.condition.isEmpty { Text(s.condition) } } } }
@@ -28,7 +29,6 @@ struct CardView: View {
       WatchSection(card: card)
       Section {
         Stepper { LabeledContent("In your collection", value: "\(model.copies(of: card))") } onIncrement: { model.add(card) } onDecrement: { if let o = model.owned.first(where: { $0.card == card.id }) { model.change(o, by: -1) } }
-        if let set { Link(destination: Site.current.cardURL(card, set)) { Label("Compare shops on \(Site.current.name)", systemImage: "arrow.up.right.square") } }
       }
       let more = printings
       if !more.isEmpty { Section("Other printings") { ScrollView(.horizontal, showsIndicators: false) { HStack(alignment: .top, spacing: 12) { ForEach(more) { c in NavigationLink(value: c) { Tile(card: c).frame(width: 104) }.buttonStyle(.plain) } } } } }
@@ -42,6 +42,15 @@ struct CardView: View {
   private var printings: [Card] {
     guard let pack = model.pack, let m = model.scanner?.matcher else { return [] }
     return m.printings(of: card).prefix(20).map { pack.cards[$0] }
+  }
+}
+
+/// To the card's own page on the site, where every price row is: how the free app earns its keep.
+struct SiteLink: View {
+  let card: Card, set: CardSet
+  var body: some View {
+    Link(destination: Site.current.cardURL(card, set)) { Label("See where to buy on \(Site.current.name)", systemImage: "arrow.up.right").frame(maxWidth: .infinity).padding(.vertical, 4) }
+      .buttonStyle(.bordered).tint(Site.current.accent)
   }
 }
 

@@ -31805,11 +31805,15 @@ Compare, Apple first.
 - The card lists come from our own committed data, published every evening to the `scanner-packs` branch (`scanner-packs.yml`, ops check
   `job:scanner-packs`). An app that cannot reach it keeps the list it has.
 - **A second look, built and switched OFF (same day; owner: "we have a working card scanner on tcgprices.app so we can use that to help build a more accurate one").**
-  The phone reads first. Only a card it is not sure of goes to `/api/scan/app` (one Haiku read, about US$0.0003; 60 a visitor and 1,000 a day; off unless
-  `APP_SCAN=1`), which answers with the printed words, never with a card: the phone's matcher still decides. The app would ask once and
-  name Anthropic (Apple 5.1.2(i)). Never measured: the repository secret `SCAM_AI_KEY` is refused (401 since 21 December or earlier), so every read in the
-  test went unanswered. Until a run shows it finds more cards without more sure mistakes, `SecondLook.on` stays false and no picture leaves the phone. To
-  switch it on: both switches, the three privacy pages, the store descriptions and `PrivacyInfo.xcprivacy`, together.
+  The phone reads first. Only a card it is not sure of goes to `/api/scan/app` (one Haiku read, about US$0.0003; 60 a visitor and 1,000 a day), which answers with the printed words, never with a card: the phone's matcher still decides. The app would ask once and
+  name Anthropic (Apple 5.1.2(i)). It stayed off until a run could measure it, because the first key was refused.
+- **The second look is ON (later the same day; owner: "for now I'm fine making it free").** Measured with a working key, phone alone then with it: Pokémon 94.8% to
+  97.4% right, Magic 94.2% to 95.0%, Riftbound 96.2% both ways on simulated photos and 87.3% to 96.7% on 150 real seller photos. Sure mistakes did not move,
+  except one Riftbound scan: two spellings of the same card, which now count as versions of one card (`sameCard`: one plain number in one Riftbound set).
+  It is asked for about 1 card in 11 (Pokémon), 1 in 8 (Magic) and 1 in 4 (Riftbound). The cap of 1,000 reads a day keeps all three apps under about US$9 a month.
+  The app asks the person first, once. Server off switch: `APP_SCAN=0` on Vercel. `SecondLook.on`, the three privacy pages, the store descriptions, the App Privacy answers and
+  `PrivacyInfo.xcprivacy` say the same thing: change them together.
+- **Every scan links to the card's page on the site**, where its price rows are (owner: "sending people to MTG Compare where you have the price rows"). No price of one shop is named.
 - **The phone alone, 2 January (120 cards a game, three simulated photos each):** Magic 94.4% and Riftbound 96.3% right, 0.0% wrong while sure; 150 real
   Riftbound seller photos 87.3% right, 1.3% wrong while sure. Pokémon 95.5% right, 1.7% wrong while sure: half of those took a number whose
   total did not fit ("4/135" as 4/10), which is never sure now. Not yet tried on a real iPhone.

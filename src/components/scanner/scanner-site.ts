@@ -32,7 +32,7 @@ export const SCANNER: ScannerSite = {
   ],
   cardsTitle: "Real shop prices, in six markets",
   cardsBody: "The US, Australia, the UK, Europe, Canada and Singapore. Every price stays in the shop's own currency.",
-  free: ["Unlimited scans", "No account and no subscription", "Your whole collection, with its value", "Progress on every set", "Spreadsheet export", "Cards are read on your phone, and pictures never leave it"],
+  free: ["Unlimited scans", "No account and no subscription", "Your whole collection, with its value", "Progress on every set", "Spreadsheet export", "Cards are read on your phone; a picture is sent for a second look only if you say yes"],
   faq: [
     ["When can I get it?", "The iPhone app is built and is not in the App Store yet. The download button will show on this page the day it is. It is for iPhone only for now."],
     ["Can I scan a card today?", "Yes, in your browser, on any phone. The web scanner reads five cards a day with a free RiftCompare account. The app will have no limit and no account."],

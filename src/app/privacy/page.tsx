@@ -390,7 +390,7 @@ export default function PrivacyPage() {
             <li>
               <strong className="text-white">Anthropic</strong> — only when you use the card scanner: your photo is sent to
               Anthropic&rsquo;s Claude model at the moment you scan, to read the card&rsquo;s name and number. The same read
-              serves the scanner on our sister site TCG Singles DB, sent from your browser there. We do not keep the photo.
+              serves the scanner on our sister site TCG Singles DB, sent from your browser there, and our iPhone scanner apps when you have allowed a second look. We do not keep the photo.
             </li>
           </ul>
         </section>
@@ -398,10 +398,14 @@ export default function PrivacyPage() {
         <section id="scanner-app" className="space-y-2">
           <h2 className="text-lg font-bold text-white">The RiftCompare Card Scanner app</h2>
           <p>
-            The iPhone app reads cards on your phone. Camera pictures and photos you pick are never sent to us or anyone else, there is no account,
-            and your collection and the cards you watch are stored only on your phone: deleting the app deletes them. The app has no ads, analytics or trackers. It downloads
-            the card list from GitHub, card and product pictures from TCGplayer and shops and live shop prices from RiftCompare; those servers see your IP address, as any
-            website does. Links in the app open this Site, where the rest of this policy applies.
+            The iPhone app reads cards on your phone. There is no account, and your collection and the cards you watch are stored only on your phone:
+            deleting the app deletes them. When the phone is not sure which card it sees, the app can ask our server for a second look. It does so only
+            if you said yes when it asked, and you can switch it off in the app under Prices, About. The picture of that one card then goes to
+            riftcompare.com, where Anthropic&rsquo;s Claude model reads the name and number. We do not keep the picture and do not link it to you, and
+            Anthropic deletes it within 30 days unless it has to keep it by law or to stop misuse; we count reads a day against a scrambled form of your
+            IP address, to stop misuse. Switched off, pictures never leave your phone. The app has no ads, analytics or trackers. It downloads the card
+            list and prices from GitHub, card and product pictures from TCGplayer and shops, and live shop prices from RiftCompare; those servers see
+            your IP address, as any website does. Links in the app open this Site, where the rest of this policy applies.
           </p>
         </section>
 
