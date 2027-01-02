@@ -31922,3 +31922,16 @@ content (`InlineAdsZone`): the binder, the watchlist, the shortlist, domains, ke
 
 - It is a record. Never refresh its figures; January gets its own post, and only if January has a finding.
 - It gives the two ends and a few days between them, not the chart: history past a week is Premium (30 December).
+
+## 2027-01-02: The earnings dashboard lists every active subscription and domain
+
+Owner: "can we please have a section to keep track of our active subscriptions on our earnings dashboard e.g. vercel, resend, apple, renewed domains".
+
+- One card on the overview (`components/admin/earnings/SubscriptionsCard.tsx`, sums in `lib/earnings/subscriptions.ts`): each running subscription, its monthly share, what it
+  is charged and when next; then every domain with the day it runs out, whether it renews by itself and what a year costs.
+- It is a view, not a second ledger. A subscription IS a repeating cost entry still running (Setup, "Costs"), so adding or stopping one there is all it takes, and nothing is counted
+  twice. Vercel and the Anthropic API are metered, so they show their last 30 days. A Vercel invoice entry the billing API already covers is left out.
+- Domains are read from Vercel with the billing token by the three-hourly refresh (`lib/earnings/domains.ts`, stored like the costs, read-only). Another team's domains come from
+  their "Domain x.com (purchase)" cost: a year from that day, auto-renew "not known". Their yearly price stays out of the monthly total because most will not renew by themselves.
+- Found while building it: every domain but riftcompare.com has auto-renew off. The ops check `site:domains` warns 45 days before one of our sites' domains lapses and is red at 14.
+  The check's log is public, so it names our sites' domains only.

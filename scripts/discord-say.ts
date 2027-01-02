@@ -6,6 +6,9 @@ export const ROOMS: Record<string, { id: string; publish: boolean }> = {
   announcements: { id: "1564578305166803054", publish: false },
   giveaways: { id: "1573095082104590346", publish: false },
   general: { id: "1564578154453147700", publish: false },
+  welcome: { id: "1573094931805773835", publish: false },
+  "bot-help": { id: "1564578247679672401", publish: false },
+  feedback: { id: "1564578314524557312", publish: false },
   pokemon: { id: "1573095127163998399", publish: true },
   "one-piece": { id: "1573095173410390159", publish: true },
   riftbound: { id: "1573095221007487037", publish: true },
@@ -36,6 +39,14 @@ async function main() {
   if (!t.ok) throw new Error(`text refused: ${t.why}`);
   if (!token) return console.log("discord-say: no bot token, nothing posted");
   const h = { authorization: `Bot ${token}`, "content-type": "application/json" };
+  // EDIT=<message id>: rewrite one of the bot's own posts in that room in place (an out-of-date pinned post), never post anew.
+  const edit = (process.env.EDIT ?? "").trim();
+  if (edit) {
+    if (!/^\d{15,22}$/.test(edit)) throw new Error("edit must be a message id");
+    const e = await fetch(`https://discord.com/api/v10/channels/${room.id}/messages/${edit}`, { method: "PATCH", headers: h, body: JSON.stringify({ content: t.text, embeds: [], allowed_mentions: { parse: [] } }) });
+    if (!e.ok) throw new Error(`Discord edit: HTTP ${e.status} ${(await e.text()).slice(0, 200)}`);
+    return console.log(`discord-say: edited https://discord.com/channels/1564578153534591006/${room.id}/${edit}`);
+  }
   const r = await fetch(`https://discord.com/api/v10/channels/${room.id}/messages`, { method: "POST", headers: h, body: JSON.stringify({ content: t.text, allowed_mentions: { parse: [] } }) });
   if (!r.ok) throw new Error(`Discord post: HTTP ${r.status} ${(await r.text()).slice(0, 200)}`);
   const m = (await r.json()) as { id: string };

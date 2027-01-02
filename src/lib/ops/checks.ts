@@ -1411,6 +1411,8 @@ export interface SiteSelfReport {
   abCuts?: string[];
   /** Visit signals that stopped arriving (lib/analytics/signals.ts signalProblems). Absent on an older site. */
   signals?: string[];
+  /** Our sites' domains that run out within 45 days and will not renew by themselves (lib/earnings/subscriptions.ts). Absent on an older site. */
+  domains?: { name: string; daysLeft: number }[];
   /** Vercel Web Analytics API budget (lib/analytics/vercel-budget.ts): this hour's queries and the last 429. Absent on an older site. */
   analytics?: { used: number; budget: number; blockedUntil: string | null; last429At: string | null };
 }
@@ -1514,6 +1516,20 @@ export async function siteSelfChecks(d: OpsDeps): Promise<CheckResult[]> {
           ? `Failing: ${broken.map((e) => `${e.key} (${e.detail ?? "error"})`).join("; ")}.`
           : `All connected sources answer.${off.length ? ` Not set up: ${off.join(", ")}.` : ""}`,
         action: broken.length ? "Open /admin/earnings to see the error, and check that source's API keys in Vercel. Or tell Claude: \"the earnings dashboard has an error\"." : undefined,
+      }),
+    );
+  }
+  // A site's domain about to lapse (2027-01-02): nearly all have auto-renew off, and a lapsed domain takes the site down.
+  if (rep.domains) {
+    const soon = rep.domains;
+    out.push(
+      result(d, {
+        id: "site:domains",
+        area: "site",
+        title: "Domains running out",
+        severity: soon.some((x) => x.daysLeft <= 14) ? "crit" : soon.length ? "warn" : "ok",
+        summary: soon.length ? `${soon.map((x) => `${x.name} in ${x.daysLeft} day${x.daysLeft === 1 ? "" : "s"}`).join(", ")}; auto-renew is off.` : "No site's domain runs out in the next 45 days without renewing.",
+        action: soon.length ? "The owner renews it in Vercel, Domains, or turns auto-renew on there. It costs money, so ask him first." : undefined,
       }),
     );
   }

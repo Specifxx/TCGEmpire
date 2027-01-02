@@ -311,6 +311,8 @@ longer lands on its entry.
   Clicks and visitors are the same graph (`SplitCard.tsx`, `lib/earnings/traffic.ts`); `/admin/analytics` redirects to the Visitors view. [2026-12-22](../DECISIONS.md)
   Since 2026-12-27 the earnings graph opens **by source**, and `?view=profit` shows each day's profit: its earnings less the average
   daily cost of the last 30 days, every bill included (`lib/earnings/daily-profit.ts`, the one place that sum is made). [2026-12-27](../DECISIONS.md)
+  Since 2027-01-02 the overview lists active subscriptions and domains (`lib/earnings/subscriptions.ts`): a subscription is a running repeating cost entry, never a second
+  ledger, and `site:domains` warns before a site's domain lapses. [2027-01-02](../DECISIONS.md)
 - **Earnings dashboard (2026-10-24):** `/admin/earnings` shows Stripe, TCGplayer
   (Impact API), eBay Partner Network (Performance by Day report), AdSense
   (Management API) and Mediavine (entered by hand) for today / 7 / 30 / 90 days /

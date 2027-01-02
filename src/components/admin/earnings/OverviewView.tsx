@@ -4,24 +4,26 @@ import { AMAZON_READ_STORES } from "@/lib/earnings/amazon";
 import { amazonStoreCoverage } from "@/lib/earnings/amazon-coverage";
 import { earningsBoard } from "@/lib/earnings/board";
 import { addDays, forecastQuarters, type RangeKey } from "@/lib/earnings/core";
+import { loadDomains } from "@/lib/earnings/domains";
 import { LAG_DAYS, TARGETS_KEY, checkpointView, earningsFlags, ebayWaiting, headline, sumDays, type EarningsTarget } from "@/lib/earnings/overview";
 import { STORED_SOURCES } from "@/lib/earnings/sources";
 import { readStored } from "@/lib/earnings/stored";
 import { OverviewBoard } from "./OverviewBoard";
 import type { SplitKey } from "./split";
+import { SubscriptionsCard } from "./SubscriptionsCard";
 import { Card, Change, Fold, Tile, shortDay, wholeMoney, type EarningsCtx } from "./ui";
 
 // The dashboard's first screen (2026-12-22): what needs a look, the four numbers, the next checkpoint, then the board
 // (OverviewBoard) whose range and split switch in the browser. Nothing here waits on an analytics query.
 
-/** What only the overview reads: the private checkpoint targets and how far each Amazon store's figures reach. */
-export const loadOverview = () =>
-  Promise.all([readStored<EarningsTarget[]>([TARGETS_KEY]).then((m) => m.get(TARGETS_KEY) ?? null), amazonStoreCoverage()]);
+/** What only the overview reads: the private checkpoint targets, how far each Amazon store's figures reach, and the domains. */
+export const loadOverview = (fresh = false) =>
+  Promise.all([readStored<EarningsTarget[]>([TARGETS_KEY]).then((m) => m.get(TARGETS_KEY) ?? null), amazonStoreCoverage(), loadDomains(fresh)]);
 
 export async function OverviewView({ ctx, split, own }: { ctx: EarningsCtx; split: SplitKey; own: ReturnType<typeof loadOverview> }) {
   const { live, costs, today, display } = ctx;
   const money = wholeMoney(display);
-  const [targets, coverage] = await own;
+  const [targets, coverage, domains] = await own;
 
   const flags = earningsFlags({ sources: ctx.sources, costs, amazon: coverage, stored: STORED_SOURCES, today, now: Date.now(), shortDay });
   if (live.some((s) => s.key === "tcgplayer" && /Bonus invoices could not be read|refuses invoice reads/.test(s.detail ?? "")))
@@ -115,6 +117,8 @@ export async function OverviewView({ ctx, split, own }: { ctx: EarningsCtx; spli
       )}
 
       <OverviewBoard board={earningsBoard({ sources: ctx.sources, live, costs, today, display })} display={display} range={ctx.range} split={split} sitesHref={ctx.href({ view: "sites" })} costsHref={`${ctx.href({ view: "setup" })}#costs`} />
+
+      <SubscriptionsCard ctx={ctx} stored={domains} />
 
       <Fold title="Forecast: all earned so far, and four quarters ahead" data-earnings-forecast="">
         {forecast ? <EarningsForecast forecast={forecast} money={money} shortDay={shortDay} /> : <p className="text-sm text-slate-500">Needs at least 30 days of earnings to project.</p>}
