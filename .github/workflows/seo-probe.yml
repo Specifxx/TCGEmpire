@@ -1,0 +1,20 @@
+# One-off (2 Jan 2027): read only, how Google lists our sitemaps. Branch only, never merged; removed when done.
+name: SEO probe
+on:
+  push:
+    branches: [claude/project-thread-x67fqf]
+permissions:
+  contents: read
+jobs:
+  resend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - env:
+          GSC_SA_KEY: ${{ secrets.GSC_SA_KEY }}
+          SITES: dexcompare.io,mtgcompare.app,riftcompare.com,gundamcompare.com,ygocompare.com,lorcanacompare.com,cyberpunkcompare.com,tcgprices.app,fabcompare.app,swucompare.com,opcompare.app,brickcompare.app,camcompare.app,compareempire.com,scentcompare.app,wargamecompare.com,figurecompare.com
+        run: node probe.mjs
