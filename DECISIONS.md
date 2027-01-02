@@ -31789,3 +31789,18 @@ Owner: "don't make fetch TCG like a priority price row. It shouldn't be at the v
   and the quick view. It reaches the top of the shop rows only when it is the cheapest. TCGplayer, eBay and Amazon stay first.
 - It keeps its small Ad tag, its referral link and its click count. The methodology page says it sits in price order.
 - Turn the pin back on only when the owner asks.
+
+## 2027-01-02: iPhone card scanner apps, read on the phone
+
+Owner: "We need to make three apps that are like card scanners ... But once again, the scanner must like really work", for RiftCompare, DexCompare and MTG
+Compare, Apple first.
+
+- Native Swift in `scanner-ios/`: one engine, three apps. Apple's Vision reads the card on the phone and a card list inside the app names it, so a scan costs
+  nothing, works offline and sends no picture anywhere. The websites' AI scanner was not reused: it costs per scan, Pokémon failed its test (93.0% found, 1.2%
+  wrong) and Magic was never tested.
+- When two printings cannot be told apart the app asks. It never shows a guess as certain.
+- The three differ on purpose, because Apple refuses copies of one app (guideline 4.3): Rift has live shop prices in six markets, Dex a nine-pocket binder and
+  set checklists, MTG a ledger and a deck check. They go to review one at a time.
+- Free, no account, no purchase, no ads in the app: Wizards' Fan Content Policy and Riot's developer rules both ask for free access. Shop links open the site.
+- The card lists come from our own committed data, published every evening to the `scanner-packs` branch (`scanner-packs.yml`, ops check
+  `job:scanner-packs`). An app that cannot reach it keeps the list it has.

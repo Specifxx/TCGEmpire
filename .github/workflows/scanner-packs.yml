@@ -1,0 +1,42 @@
+# The card lists and prices the three iPhone scanner apps download once a day (scanner-ios/, DECISIONS.md 2027-01-02).
+# Built from the sites' own committed public data and force-pushed to the `scanner-packs` branch: no secret, no store read, no deploy.
+# An app that cannot reach it keeps the list it has.
+name: Scanner card lists
+on:
+  schedule:
+    - cron: "10 23 * * *" # after the evening card prices of Rift, Dex and MTG (21:30 to 22:30 UTC)
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: scanner-packs
+  cancel-in-progress: false
+jobs:
+  packs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scanner-ios/scripts
+            data/public/cards.json
+            data/public/meta.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        with: { repository: Specifxx/CompareEmpire, path: .sites/dex, sparse-checkout: apps/dexcompare-sealed/data/card-prices }
+      - uses: actions/checkout@v4
+        with: { repository: Specifxx/mtgcompare, path: .sites/mtg, sparse-checkout: data/cards }
+      - run: node scanner-ios/scripts/build-packs.mjs --rift . --dex .sites/dex/apps/dexcompare-sealed --mtg .sites/mtg --out /tmp/packs
+      - name: Refuse a short list
+        run: |
+          for want in rift:1700 dex:27000 mtg:100000; do
+            n=$(grep -c '^C' "/tmp/packs/${want%%:*}.tsv"); echo "${want%%:*} $n cards"
+            [ "$n" -ge "${want##*:}" ] || { echo "::error::${want%%:*} has only $n cards"; exit 1; }
+          done
+      - name: Publish
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          cd /tmp/packs && git init -q -b scanner-packs && git add ./*.tsv
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "scanner card lists: $(date -u +%F)"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" scanner-packs

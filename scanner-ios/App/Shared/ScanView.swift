@@ -139,9 +139,15 @@ private struct ResultCard: View {
   let keep: (Scanned, String?) -> Void
   @State private var kind: String?
 
+  /// The picked finish's price, else the plain one's.
+  private func shown(_ card: Card) -> (PriceKind, Int)? {
+    if let kind, let p = card.prices.first(where: { $0.kind == kind }), let k = model.pack?.kind(kind) { return (k, p.cents) }
+    return model.price(card).map { ($0.kind, $0.cents) }
+  }
+
   var body: some View {
     let card = item.card
-    let price = kind.flatMap { k in card.prices.first { $0.kind == k } }.flatMap { p in model.pack?.kind(p.kind).map { ($0, p.cents) } } ?? model.price(card).map { ($0.kind, $0.cents) }
+    let price = shown(card)
     VStack(spacing: 12) {
       HStack(alignment: .top, spacing: 14) {
         Button { opened = card } label: { CardPicture(card: card).frame(width: 84) }

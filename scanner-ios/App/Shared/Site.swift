@@ -1,6 +1,9 @@
 import SwiftUI
 import ScanCore
 
+/// Ours, not Foundation's text scanner.
+typealias Scanner = ScanCore.Scanner
+
 /// What makes one app different from the next. Each app's own is in App/Sites/<site>/Site.swift.
 struct Site {
   enum ExtraTab { case sets, deck }

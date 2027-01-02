@@ -1,0 +1,26 @@
+{
+  "rift": {
+    "name": "RiftCompare Card Scanner",
+    "subtitle": "Shop prices in six markets",
+    "category": "Shopping",
+    "keywords": "riftbound,tcg,card,scanner,price,checker,value,collection,foil,trading,cards,shops,deck,binder",
+    "promo": "Point your phone at a Riftbound card and see what shops near you charge for it today.",
+    "description": "Point your iPhone at a Riftbound card. It reads the card, finds the exact printing and shows today's shop price.\n\nREAL SHOP PRICES\nSee which shops have the card in stock and what each one charges, in the US, Australia, the UK, Europe, Canada and Singapore. Every price stays in the shop's own currency.\n\nSCAN A WHOLE PILE\nCards are read one after another, with a running total at the top. Showcase, alternate art and plain printings are told apart, and when two look alike the app asks you instead of guessing.\n\nFINISH YOUR SETS\nSee how much of each set you own, which cards are missing and what they would cost today.\n\nYOUR COLLECTION\nKeep count of your copies, see what they are worth and export the list as a spreadsheet.\n\nPRIVATE AND FREE\nCards are read on your phone. Pictures never leave it. No account, no subscription, no limit on scans.\n\nPrices come from RiftCompare.\n\nRiftCompare was created under Riot Games' \"Legal Jibber Jabber\" policy using assets owned by Riot Games. Riot Games does not endorse or sponsor this project."
+  },
+  "dex": {
+    "name": "DexCompare Card Scanner",
+    "subtitle": "Card prices and a binder",
+    "category": "Reference",
+    "keywords": "tcg,card,scanner,price,checker,value,binder,collection,holo,reverse,trading,cards,set,tracker",
+    "promo": "Scan a card, pick its finish and slip it into a nine-pocket binder that always knows what it is worth.",
+    "description": "Point your iPhone at a card. It reads the name and number, finds the exact printing and shows what it has been selling for.\n\nEVERY FINISH PRICED\nNormal, holo, reverse holo and 1st Edition each have their own price. Pick the one in your hand.\n\nA BINDER THAT ADDS UP\nYour cards sit in nine-pocket pages you can flick through, with today's total on top.\n\nFINISH YOUR SETS\nMore than 200 sets. See what you own, what is missing and what the rest would cost.\n\nIT ASKS WHEN IT IS NOT SURE\nReprints can look the same. When two printings are too close to call, the app shows you both instead of guessing.\n\nPRIVATE AND FREE\nCards are read on your phone. Pictures never leave it. No account, no subscription, no limit on scans. Export your binder as a spreadsheet any time.\n\nPrices are TCGplayer market prices in US dollars, from DexCompare.\n\nDexCompare is an independent price guide. It is not affiliated with, endorsed or sponsored by Nintendo, Creatures, GAME FREAK or The Pokémon Company."
+  },
+  "mtg": {
+    "name": "MTG Compare Card Scanner",
+    "subtitle": "Prices, and what decks cost",
+    "category": "Utilities",
+    "keywords": "magic,card,scanner,price,checker,decklist,commander,collection,foil,etched,trading,cards,value,tcg",
+    "promo": "Scan what you own, paste a decklist and see what the missing cards cost at their cheapest printing.",
+    "description": "Point your iPhone at a Magic card. It finds the printing and shows what it has been selling for.\n\nDECK CHECK\nPaste a decklist from any deck builder. The app ticks off the cards you own and adds up the ones you are missing, each at its cheapest printing.\n\nMORE THAN 100,000 PRINTINGS\nNormal, foil and etched prices for each one. When a card was printed many times and the picture is the same, the app shows you the choices instead of guessing.\n\nA LEDGER OF WHAT YOU OWN\nCopies, finish and value, line by line. Export it as a spreadsheet any time.\n\nPRIVATE AND FREE\nCards are read on your phone. Pictures never leave it. No account, no subscription, no limit on scans.\n\nPrices are TCGplayer market prices in US dollars, from MTG Compare.\n\nMTG Compare is unofficial Fan Content permitted under the Fan Content Policy. Not approved/endorsed by Wizards. Portions of the materials used are property of Wizards of the Coast. ©Wizards of the Coast LLC."
+  }
+}

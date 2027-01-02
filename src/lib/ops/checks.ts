@@ -576,6 +576,8 @@ export const JOBS: { file: string; title: string; staleH: number; scheduledSince
   // Hourly (2026-11-26): the QA guard walks every live site's core journeys after each release (scripts/qa-guard/).
   // Red here means the guard itself broke; a broken SITE is a `qa-guard` issue the daily fix session works.
   { file: "qa-guard.yml", title: "QA guard (live site journeys)", staleH: 30, scheduledSince: "2026-11-26T01:00:00Z" },
+  // Daily (2027-01-02): the card lists and prices the iPhone scanner apps download (scanner-ios/, the scanner-packs branch).
+  { file: "scanner-packs.yml", title: "Scanner app card lists job", staleH: 50, scheduledSince: "2027-01-02T23:10:00Z" },
   // 2026-12-22 (Bill: cut 95% of email): the weekly price-drop, watch-starter and checkout-recovery jobs lost their schedules.
 ];
 
