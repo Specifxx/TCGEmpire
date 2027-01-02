@@ -3,6 +3,34 @@
 export type ArticlePhoto = { src: string; alt: string };
 
 export const ARTICLE_PHOTOS: Record<string, ArticlePhoto[]> = {
+  "riftbound-at-target-walmart-best-buy-gamestop": [
+    {
+      "src": "https://tcgplayer-cdn.tcgplayer.com/product/635460_in_1000x1000.jpg",
+      "alt": "Proving Grounds box set: product photo"
+    },
+    {
+      "src": "https://tcgplayer-cdn.tcgplayer.com/product/711365_in_1000x1000.jpg",
+      "alt": "Radiance booster box: product photo"
+    },
+    {
+      "src": "https://tcgplayer-cdn.tcgplayer.com/product/693380_in_1000x1000.jpg",
+      "alt": "Vendetta booster box: product photo"
+    }
+  ],
+  "riftbound-at-hmv-and-game-uk": [
+    {
+      "src": "https://tcgplayer-cdn.tcgplayer.com/product/711365_in_1000x1000.jpg",
+      "alt": "Radiance booster box: product photo"
+    },
+    {
+      "src": "https://tcgplayer-cdn.tcgplayer.com/product/661934_in_1000x1000.jpg",
+      "alt": "Spirit Forged booster box: product photo"
+    },
+    {
+      "src": "https://tcgplayer-cdn.tcgplayer.com/product/678150_in_1000x1000.jpg",
+      "alt": "Unleashed booster box: product photo"
+    }
+  ],
   "riftbound-msrp-list-prices": [
     {
       "src": "https://tcgplayer-cdn.tcgplayer.com/product/711365_in_1000x1000.jpg",
