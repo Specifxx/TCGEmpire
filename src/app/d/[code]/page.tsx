@@ -1,3 +1,4 @@
+import { InlineAds } from "@/components/InlineAds";
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { prisma } from "@/lib/db";
@@ -40,6 +41,7 @@ export default async function SharedDeckPage({ params }: { params: { code: strin
         <h1 className="font-display text-2xl font-extrabold text-white sm:text-3xl">{row.title ?? "A Riftbound deck"}</h1>
         <p className="mt-1 text-sm text-slate-400">Edit it freely: your changes stay in your browser, and Share code gives your version its own code.</p>
       </header>
+      <InlineAds at="top" pageType="d" className="mt-4" />
       <VisualDeckBuilder initialList={row.list} initialTitle={row.title} sharedCode={row.code} />
     </div>
   );

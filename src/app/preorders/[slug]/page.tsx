@@ -1,3 +1,4 @@
+import { InlineAds } from "@/components/InlineAds";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
@@ -190,6 +191,7 @@ export default async function AutoPreorderPage({ params }: Params) {
           </dl>
         )}
       </header>
+      <InlineAds at="top" pageType="preorders" className="mt-4" />
 
       {listed.length > 0 ? (
         <div className="mt-4">

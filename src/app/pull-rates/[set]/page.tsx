@@ -1,3 +1,4 @@
+import { InlineAds } from "@/components/InlineAds";
 import { withThe } from "@/lib/format";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -107,6 +108,7 @@ export default async function SetPullRates({ params }: { params: { set: string }
           ))}
         </nav>
       </header>
+      <InlineAds at="top" pageType="pull-rates" />
 
       <section className="space-y-3">
         <PullRateTable code={set.code} tally={t} />

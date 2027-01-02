@@ -1,3 +1,4 @@
+import { InlineAds } from "@/components/InlineAds";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SITE_URL, PLUS_ON_SALE, ENTRY_TIER_NAME } from "@/lib/site";
@@ -158,6 +159,7 @@ export default function AlertsPage() {
       <Breadcrumbs trail={[{ name: "Price alerts", href: CANONICAL }]} />
 
       <h1 className="text-2xl font-extrabold text-white sm:text-3xl">Riftbound price alerts &amp; watchlists</h1>
+      <InlineAds at="top" pageType="alerts" className="mt-4" />
 
       <AnswerBox>
         <p>

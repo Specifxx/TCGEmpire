@@ -1,3 +1,4 @@
+import { InlineAds } from "@/components/InlineAds";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -79,6 +80,7 @@ export default async function DeckBuilderPage() {
           six-character code to share it. Pasting a list to price instead? Use the <Link href="/deck" className="text-brand-300 hover:underline">deck pricer</Link>.
         </p>
       </header>
+      <InlineAds at="top" pageType="deck-builder" className="mt-4" />
 
       <VisualDeckBuilder legends={legends} />
 

@@ -1,3 +1,4 @@
+import { InlineAds } from "@/components/InlineAds";
 import { InlineSignupPrompt } from "@/components/InlineSignupPrompt";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -164,6 +165,7 @@ export async function HolidaySalePage({ event }: { event: SaleEvent }) {
         </p>
         <p className="mt-1 text-xs text-slate-500">Paid links: we may earn a commission, at no cost to you.</p>
       </header>
+      <InlineAds at="top" pageType="sale" className="mt-4" />
 
       <div className="mt-4">
         <SaleNav

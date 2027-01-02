@@ -1,3 +1,4 @@
+import { InlineAds } from "@/components/InlineAds";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -58,6 +59,7 @@ export default async function PullRatesHub() {
           .
         </p>
       </header>
+      <InlineAds at="top" pageType="pull-rates" />
 
       <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {PULL_RATE_SETS.map((s) => {

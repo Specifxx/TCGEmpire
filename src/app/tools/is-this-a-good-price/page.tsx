@@ -1,3 +1,4 @@
+import { InlineAds } from "@/components/InlineAds";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SITE_URL } from "@/lib/site";
@@ -68,6 +69,7 @@ export default function IsThisAGoodPricePage() {
           Paste the link to a Riftbound single or sealed product at any store and see how its price compares with the cheapest and the typical in-stock price at every other store we read.
         </p>
       </div>
+      <InlineAds at="top" pageType="tools-is-this-a-good-price" className="mt-4" />
 
       <LinkChecker />
 

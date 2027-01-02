@@ -1,3 +1,4 @@
+import { InlineAds } from "@/components/InlineAds";
 import { CopyCredit } from "@/components/CopyCredit";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -104,6 +105,7 @@ export function LegacyGalleryPage({ gallery }: { gallery: LegacyGallery }) {
           </p>
         )}
       </header>
+      <InlineAds at="top" pageType="sets-gallery" />
 
       <section aria-label="Legacy cards">
         <LaunchGallery

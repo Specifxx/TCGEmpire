@@ -1,3 +1,4 @@
+import { InlineAds } from "@/components/InlineAds";
 import { withThe } from "@/lib/format";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -70,6 +71,7 @@ export default async function SetChecklistPage({ params }: { params: { set: stri
             : `What your binder is missing from ${set.name}, and the cheapest listing for each card in ${info.place} (${info.currency}).`}
         </p>
       </div>
+      <InlineAds at="top" pageType="portfolio-sets" />
 
       {failed ? (
         <p role="alert" className="card-surface p-6 text-center text-sm text-amber-200">

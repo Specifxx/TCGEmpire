@@ -93,7 +93,6 @@ const GiveawayPrompt = dynamic(() => import("@/components/giveaway/GiveawayPromp
 // reason the rest of the site's ad units are: an AdSense reviewer or crawler
 // fetching raw HTML must still see it. Only the JS is split out of the
 // initial hydration bundle.
-const InlineAdsZone = dynamic(() => import("@/components/InlineAdsZone").then((m) => m.InlineAdsZone));
 // Both render nothing on the web (NativeShell no-ops outside the Capacitor
 // native app; ReferralCapture is a pure side-effect that writes a cookie) —
 // ssr:false costs nothing content-wise and keeps their JS out of the bundle
@@ -476,10 +475,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   <AndroidBetaStrip />
                   <main id="main-content" className="container-app min-h-[100svh] min-w-0 py-6">
                     {children}
-                    {/* The two ad banners sit BELOW every page's own content (owner, 2026-11-19: "all the ads that can negatively
-                        impact our indexing let's remove and have more strategically placed ads"), on pages that do not place them
-                        themselves; policy and trust pages carry none. Client country context, so the layout stays cacheable. */}
-                    <InlineAdsZone />
+                    {/* No ad block under the content (owner, 2027-01-02: "why is the tcgplayer ad still at the bottom for some pages"):
+                        each page has the strip under its own title (tests/phone-tcg-ads.test.ts lists the few without one). */}
                     {/* "Rate us" at the end of every page's content: in the
                         page, never a pop-up; gone once this browser rated. */}
                     <RateUsStrip />

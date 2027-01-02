@@ -1,3 +1,4 @@
+import { InlineAds } from "@/components/InlineAds";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { prisma } from "@/lib/db";
@@ -183,6 +184,7 @@ export async function FacetPageBody({
         <DatabaseFan cards={cards} />
         </div>
       </div>
+      <InlineAds at="top" pageType="cards-facet" />
 
       {(() => {
         const rows = cards

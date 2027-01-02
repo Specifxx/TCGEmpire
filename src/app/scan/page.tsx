@@ -1,3 +1,4 @@
+import { InlineAds } from "@/components/InlineAds";
 import type { Metadata } from "next";
 import { CardScanner } from "@/components/scan/CardScanner";
 
@@ -30,6 +31,7 @@ export default function ScanPage() {
           Point your phone at a Riftbound card: the exact printing, today&apos;s price and where to buy it, then one tap to your collection.
         </p>
       </div>
+      <InlineAds at="top" pageType="scan" className="mt-4" />
       <CardScanner />
       <h2 className="mt-10 text-sm font-semibold uppercase tracking-wide text-slate-400">How it works</h2>
       <ol className="mt-3 grid grid-cols-3 gap-2">

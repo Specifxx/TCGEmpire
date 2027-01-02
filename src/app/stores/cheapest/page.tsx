@@ -1,3 +1,4 @@
+import { InlineAds } from "@/components/InlineAds";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { COUNTRIES, type Country } from "@/lib/country";
@@ -75,6 +76,7 @@ export default function CheapestStoresPage() {
           </nav>
         )}
       </div>
+      <InlineAds at="top" pageType="stores-cheapest" />
 
       {markets.length === 0 && <p className="text-sm text-slate-400">The first month is still being recorded.</p>}
 

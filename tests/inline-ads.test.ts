@@ -58,10 +58,6 @@ test("one block per page: where it sits, and never on an article, a quick view o
   assert.doesNotMatch(code("src/app/sets/[set]/page.tsx"), /<(EbayPicks|TcgplayerPicks)\b/);
   assert.match(code("src/components/browse/BrowseView.tsx"), /<InlineAds\b/);
   for (const f of ["src/components/QuickView.tsx", "src/components/SealedQuickView.tsx", "src/components/ArticleView.tsx"]) assert.doesNotMatch(code(f), /<InlineAds\b/, `${f}: no block here`);
-  // The footer zone (InlineAdsZone) places it only where the page has none and never under Mediavine (articles, guides).
-  const { inlineAdsAllowed } = await import("../src/lib/ad-routes");
-  for (const p of ["/", "/au", "/card/jinx", "/sealed/some-box", "/sets/origins", "/browse", "/blog/some-post", "/guides/some-guide", "/admin"]) assert.equal(inlineAdsAllowed(p), false, p);
-  for (const p of ["/sealed", "/movers", "/trade"]) assert.equal(inlineAdsAllowed(p), true, p);
 });
 
 test("the card page's banners sit below the content, never above the price table or beside a buy button (2026-11-19)", () => {
@@ -74,6 +70,5 @@ test("the card page's banners sit below the content, never above the price table
   assert.ok(sealed.indexOf(B) > sealed.indexOf("<header"), "the sealed page's block follows its own header and prices");
   const set = code("src/app/sets/[set]/page.tsx");
   assert.ok(set.indexOf('at="bottom"') > set.indexOf("<SetMarketBoard"), "the set page's block follows its price board");
-  const layout = read("src/app/layout.tsx");
-  assert.ok(layout.indexOf("<InlineAdsZone />") > layout.indexOf("{children}"), "the layout's zone follows the page");
+  assert.doesNotMatch(code("src/app/layout.tsx"), /InlineAds/, "no block under the content (owner, 2027-01-02)");
 });

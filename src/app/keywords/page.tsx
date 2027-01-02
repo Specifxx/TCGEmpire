@@ -1,3 +1,4 @@
+import { InlineAds } from "@/components/InlineAds";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ALL_KEYWORD_NAMES, KEYWORDS, keywordSlug } from "@/lib/keywords";
@@ -72,6 +73,7 @@ export default function KeywordsIndexPage() {
           a full guide for the deckbuilding detail.
         </p>
       </div>
+      <InlineAds at="top" pageType="keywords" />
 
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
         {sorted.map((name) => {

@@ -1,3 +1,4 @@
+import { InlineAds } from "@/components/InlineAds";
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -137,6 +138,7 @@ export async function SaleSeasonPage({ slug, lead }: { slug: SaleSlug; lead?: Re
         </p>
         <p className="mt-1 text-xs text-slate-500">Paid links: we may earn a commission, at no cost to you.</p>
       </header>
+      <InlineAds at="top" pageType="sale" className="mt-4" />
 
       <section aria-labelledby="deals-h" className="mt-4">
         <h2 id="deals-h" className="sr-only">Riftbound sealed deals by product</h2>

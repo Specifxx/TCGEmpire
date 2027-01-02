@@ -1,3 +1,4 @@
+import { InlineAds } from "@/components/InlineAds";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { pageAlternates } from "@/lib/seo";
@@ -56,6 +57,7 @@ export default function CoinsPage() {
           ))}
         </div>
       </header>
+      <InlineAds at="top" pageType="coins" />
 
       <CoinCollection />
     </div>

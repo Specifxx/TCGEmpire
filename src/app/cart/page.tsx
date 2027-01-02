@@ -1,3 +1,4 @@
+import { InlineAds } from "@/components/InlineAds";
 import type { Metadata } from "next";
 import { CartListView } from "@/components/cart/CartListView";
 
@@ -22,6 +23,7 @@ export default function CartPage() {
       <p className="mt-2 text-sm text-slate-400">
         Store prices you saved from any card or sealed page. RiftCompare sells nothing: you buy at each store on its own site, store by store. Your shortlist stays in this browser.
       </p>
+      <InlineAds at="top" pageType="cart" className="mt-4" />
       <CartListView />
     </div>
   );

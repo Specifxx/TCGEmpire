@@ -37,15 +37,6 @@ export { AD_FREE_GAME_ROUTES };
 // Premium, so /premium carries them like any page and this list is empty on purpose (tests/ads-every-visitor.test.ts).
 export const SALES_ROUTES = [] as readonly string[];
 
-// Pages that carry the in-page ad block themselves (homes, set hubs, card and sealed product pages, browse), the Mediavine articles
-// (/blog and /guides: no new block there, never next to a Mediavine unit), and pages that are not for shopping. Every other page gets
-// the one block above the banners (owner, 2026-11-13: one horizontal native block, replacing the side rails and the small strips).
-const OWN_BLOCK = [/^\/$/, /^\/(au|uk|ca|eu|sg)\/?$/, /^\/sets\/[^/]+\/?$/, /^\/card\//, /^\/sealed\/[^/]+/, /^\/browse(\/|$)/, /^\/(blog|guides)(\/|$)/, /^\/admin(\/|$)/];
-
-export function inlineAdsAllowed(pathname: string | null): boolean {
-  return !!pathname && !OWN_BLOCK.some((r) => r.test(pathname));
-}
-
 export function adBlockAllowed(pathname: string | null): boolean {
   if (!pathname) return true;
   const under = (r: string) => pathname === r || pathname.startsWith(`${r}/`);

@@ -10,7 +10,7 @@
 // A thread the page's copy doesn't know yet opens at <base>#t=<id>.
 // Styling: plain fm-* classes in ./forum.css, coloured by the site's --fm-*
 // variables (set in its globals.css), so it reads as part of each site.
-import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 import {
   ago,
   findThread,
@@ -366,7 +366,7 @@ function ReportPost({ thread, p }: { thread: string; p: ForumPost }) {
   );
 }
 
-function ThreadView({ site, thread, now, onBack, onUpdate }: { site: ForumSiteProps; thread: ForumThread; now: number; onBack: (() => void) | null; onUpdate: (t: ForumThread) => void }) {
+function ThreadView({ site, thread, now, onBack, onUpdate, ad }: { ad: ReactNode; site: ForumSiteProps; thread: ForumThread; now: number; onBack: (() => void) | null; onUpdate: (t: ForumThread) => void }) {
   const cat = catOf(site.categories, thread.category);
   const n = replyCount(thread);
   return (
@@ -385,6 +385,7 @@ function ThreadView({ site, thread, now, onBack, onUpdate }: { site: ForumSitePr
       <p className="fm-meta">
         {n === 0 ? "No replies yet" : `${n} ${n === 1 ? "reply" : "replies"}`} · started {ago(thread.at, now)}
       </p>
+      {ad}
       <ol className="fm-posts">
         {thread.posts.map((p, i) => (
           <li key={p.id} id={`p-${p.id}`} className={`fm-card fm-post${i === 0 ? " fm-op" : ""}`}>
@@ -464,7 +465,7 @@ function Rules({ site }: { site: ForumSiteProps }) {
   );
 }
 
-export function ForumApp({ site, initial, threadId = null, now: serverNow }: { site: ForumSiteProps; initial: ForumFile; threadId?: string | null; now: number }) {
+export function ForumApp({ site, initial, threadId = null, now: serverNow, ad = null }: { site: ForumSiteProps; initial: ForumFile; threadId?: string | null; now: number; /** The site's ad strip, drawn under the title. */ ad?: ReactNode }) {
   const [data, setData] = useState<ForumFile>(initial);
   const [loaded, setLoaded] = useState(false);
   const [cat, setCat] = useState<string>("");
@@ -524,6 +525,7 @@ export function ForumApp({ site, initial, threadId = null, now: serverNow }: { s
                       }
                 }
                 onUpdate={update}
+                ad={ad}
               />
             ) : loaded ? (
               <div className="fm-card">
@@ -566,6 +568,7 @@ export function ForumApp({ site, initial, threadId = null, now: serverNow }: { s
           </button>
         )}
       </header>
+      {ad}
 
       <div className="fm-chips" role="tablist" aria-label="Topics">
         <button type="button" role="tab" aria-selected={!cat} className={`fm-chip${!cat ? " fm-on" : ""}`} onClick={() => setCat("")}>

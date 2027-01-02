@@ -1,3 +1,4 @@
+import { InlineAds } from "@/components/InlineAds";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -95,6 +96,7 @@ export default async function PullTrackerPage({ params }: { params: { set: strin
           })}
         </nav>
       </header>
+      <InlineAds at="top" pageType="tools-pull-tracker" />
 
       {cards.length ? (
         <PullTracker set={{ slug: set.slug, code: set.code, name: set.name }} cards={cards} boxPriceCents={boxPrices} />

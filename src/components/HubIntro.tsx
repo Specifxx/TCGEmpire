@@ -36,8 +36,7 @@ import { InlineAds } from "./InlineAds";
 // `lead` opens the first paragraph: today's price, store and day on /sealed (2026-12-22), inside the same clamped lines, so it
 // adds no height and nothing moves when the visitor's own market replaces it.
 //
-// The page's TCGplayer strip follows the intro (owner, 2026-12-30: "higher up"): browser only, hidden where the side rails show; the block
-// under the content (InlineAdsZone) then stays away. `ad={false}`: the intro is far down the page, which places the strip under its title itself.
+// The page's TCGplayer strip follows the intro (owner, 2026-12-30: "higher up"): browser only. `ad={false}`: the intro is far down the page, which places the strip under its title itself.
 export function HubIntro({ path, className, lead, ad = true }: { path: string; className?: string; lead?: ReactNode; ad?: boolean }) {
   const paragraphs = hubIntro(path);
   if (!paragraphs.length) return null;

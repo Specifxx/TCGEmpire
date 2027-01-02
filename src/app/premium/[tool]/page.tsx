@@ -1,3 +1,4 @@
+import { InlineAds } from "@/components/InlineAds";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { MarketSwitcher } from "@/components/MarketSwitcher";
@@ -39,6 +40,7 @@ export default function GoldToolPage({ params, searchParams }: Props) {
       marketLabel={COUNTRIES[market].label}
       preview={file && previewOf(t.id, file)}
       through={file?.through ?? null}
+      ad={<InlineAds at="top" pageType="premium-tool" className="mb-5" />}
       switcher={<MarketSwitcher value={market} basePath={`/premium/${t.id}`} label="Choose the market" />}
     />
   );

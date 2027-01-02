@@ -1,3 +1,4 @@
+import { InlineAds } from "@/components/InlineAds";
 import { championPrices } from "@/lib/champion-prices";
 import type { Metadata } from "next";
 import { notFoundMetadata } from "@/lib/not-found-metadata";
@@ -280,6 +281,7 @@ export default async function ChampionPage({ params }: { params: { slug: string 
         <DatabaseFan cards={cards} />
         </div>
       </div>
+      <InlineAds at="top" pageType="champions" />
 
       {/* Price stats — the commercial angle riftdecks shows in its snippet, but
           computed from our own multi-store data rather than a single reference. */}
