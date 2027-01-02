@@ -31799,3 +31799,15 @@ Owner, 2 January: one TikTok ad each for DexCompare, RiftCompare and MTG Compare
 - A buy button is sent as `InitiateCheckout`, an opened product as `ViewContent`. No price, name or search words. The same pixel as Dex: one ad account.
 - Undo: empty `TIKTOK_PIXEL_ID`. `tests/tiktok-pixel.test.ts`.
 - The earnings dashboard has a row for each of the three ads (`lib/earnings/ad-tests.ts`): A$20 a day each from 2 January, inside the A$490 already booked.
+
+## 2027-01-02: The earnings dashboard shows what Vercel invoices
+
+Owner: "make sure you validate like exactly how much we're spending on in Vercel, because sometimes it changes."
+
+- Checked against three invoices. Usage from the billing API, without the Pro row, plus 10% tax gives the 11 December invoice (US$263.11), the
+  11 November one (US$191.41) and the 11 October one (US$53.47) to within a cent or two.
+- The dashboard was wrong three ways: it left out the 10% tax, it counted the US$20 Pro fee without the US$20 credit that cancels it, and it
+  rounded every billing row to a cent before adding, which lost about US$0.45 a day. The last cycle read US$250.16 instead of US$263.11.
+- `vercelCharges` now leaves the Pro row out, adds the tax and rounds after adding. The stored 120 days correct themselves at the next refresh.
+- Still separate: domains and the On Devil team are hand entries; Australian dollars use the site's reference rate, not the bank's.
+- The daily spend check (`scripts/vercel-spend-check.mjs`) is unchanged: before tax, Pro fee included, for the US$6 cap.
