@@ -119,7 +119,7 @@ export default async function EarningsPage({ searchParams }: { searchParams: Sea
 type Frame = Omit<EarningsCtx, "sources" | "live" | "costs">;
 
 async function Figures({ frame, view, split, fresh }: { frame: Frame; view: ViewKey; split: SplitKey; fresh: boolean }) {
-  const own = view === "overview" ? loadOverview() : null;
+  const own = view === "overview" ? loadOverview(fresh) : null;
   const [sources, costs] = await Promise.all([loadEarnings(fresh), loadCosts(fresh), own]);
   const ctx: EarningsCtx = { ...frame, sources, costs, live: sources.filter((s) => s.status !== "not-configured" || s.days.length) };
   const oldest = Math.min(...sources.map((s) => s.fetchedAt));
