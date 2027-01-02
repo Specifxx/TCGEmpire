@@ -4,6 +4,8 @@ import { randomUUID } from "node:crypto";
 import { prisma } from "./db";
 import { isSeedEmail } from "./premium";
 import { announcementUnsubUrls } from "./premium-offer";
+import { activityOf, claimPace, loadPace } from "./marketing-pace";
+import { marketingStop } from "./marketing-health";
 import { getLastEmailError, isBrevoEnabled, sendEmailBrevo } from "./email";
 import { fetchFeed } from "./sister-alerts/feed";
 import { sisterSite } from "./sister-alerts/sites";
@@ -47,6 +49,10 @@ export interface StarterResult {
   /** Accounts already emailed that now watch, alert or collect anything (any route, email or site). */
   sentNowWatching?: number;
   unsupported?: number;
+  /** No visit in 30 days: left alone. */
+  quiet?: number;
+  /** Had another marketing email from us within the week. */
+  tooSoon?: number;
   pending?: number;
   bySite?: Record<string, number>;
   picks?: Record<string, { name: string; price: number }[]>;
@@ -133,12 +139,13 @@ export async function runWatchStarter(opts: { mode: "dry" | "send" | "test"; lim
   const limit = opts.limit && opts.limit > 0 ? Math.min(opts.limit, MAX_BATCH) : DEFAULT_BATCH;
   if (mode !== "dry" && !isBrevoEnabled()) return { ok: false, mode, error: "BREVO_API_KEY is not set in this environment, so nothing would send" };
   const now = new Date();
-  const [users, sentRows, opted, watching, tapped] = await Promise.all([
-    prisma.user.findMany({ select: { id: true, email: true, displayName: true, isAdmin: true, emailVerified: true, signupSource: true, preferredCountry: true, createdAt: true } }),
+  const [users, sentRows, opted, watching, tapped, tooSoonFor] = await Promise.all([
+    prisma.user.findMany({ select: { id: true, email: true, displayName: true, isAdmin: true, emailVerified: true, signupSource: true, preferredCountry: true, createdAt: true, lastActiveAt: true, lastLoginAt: true } }),
     prisma.counter.findMany({ where: { key: { startsWith: STARTER_COUNTER_PREFIX } }, select: { key: true } }),
     prisma.announcementOptOut.findMany({ where: { optedOutAt: { not: null } }, select: { email: true } }),
     watchingSets(),
     prisma.counter.count({ where: { key: { startsWith: STARTER_TAP_PREFIX } } }),
+    loadPace(prisma, now),
   ]);
   const sentIds = new Set(sentRows.map((r) => r.key.slice(STARTER_COUNTER_PREFIX.length)));
   let sentNowWatching = 0;
@@ -151,7 +158,11 @@ export async function runWatchStarter(opts: { mode: "dry" | "send" | "test"; lim
     isSeed: isSeedEmail,
     now: now.getTime(),
   });
-  const pending = opts.site ? a.pending.filter((r) => r.site === opts.site) : a.pending;
+  // Only people who still come, and nobody who had another marketing email this week (lib/marketing-pace.ts).
+  const visits = new Map(users.map((u) => [u.id, u]));
+  const live = a.pending.filter((r) => activityOf(visits.get(r.user.id)!, now.getTime()) === "active");
+  const free = live.filter((r) => !tooSoonFor(r.user.email));
+  const pending = opts.site ? free.filter((r) => r.site === opts.site) : free;
 
   // Picks for every (site, region) the batch needs; a site whose data cannot be read is skipped this run, never guessed.
   const want = new Map<StarterSite, Set<string>>();
@@ -184,6 +195,8 @@ export async function runWatchStarter(opts: { mode: "dry" | "send" | "test"; lim
     tapped,
     sentNowWatching,
     unsupported: a.unsupported,
+    quiet: a.pending.length - live.length,
+    tooSoon: live.length - free.length,
     pending: pending.length,
     bySite: a.bySite,
     picks: picksOut,
@@ -230,6 +243,9 @@ export async function runWatchStarter(opts: { mode: "dry" | "send" | "test"; lim
     return { ...base, sent: ok ? 1 : 0, failed: ok ? 0 : 1, ...(ok ? {} : { errors: [getLastEmailError() ?? "no picks or send refused"] }) };
   }
 
+  const why = await marketingStop(now);
+  if (why) return { ...base, ok: false, error: `Marketing mail is stopped: ${why}`, sent: 0, failed: 0, remaining: pending.length };
+
   let sent = 0;
   let failed = 0;
   let skipped = 0;
@@ -239,12 +255,15 @@ export async function runWatchStarter(opts: { mode: "dry" | "send" | "test"; lim
       skipped++;
       continue;
     }
+    const giveBack = await claimPace(prisma, r.user.email, now);
+    if (!giveBack) continue;
     const ok = await sendTo(r.user.email, r.user.id, r.user.displayName, r.site, r.region);
     if (ok) {
       sent++;
       await prisma.counter.create({ data: { key: starterCounterKey(r.user.id), value: Math.floor(now.getTime() / 1000) } }).catch(() => {});
     } else {
       failed++;
+      await giveBack();
       if (errors.size < 5) errors.add(getLastEmailError() ?? "the mail provider returned false");
     }
     await new Promise((res) => setTimeout(res, 250));

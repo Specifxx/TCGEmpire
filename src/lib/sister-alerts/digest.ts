@@ -57,7 +57,7 @@ export const MAX_DROP_PCT = 60;
 export const MAX_DROPS = 10;
 export const MIN_DROPS = 3;
 /** Digests may claim a send only while the day's counter is at or under this, so confirmations and alerts keep the rest. */
-export const DIGEST_MAIL_CEILING = SISTER_DAILY_MAIL_CAP - 10;
+export const DIGEST_MAIL_CEILING = SISTER_DAILY_MAIL_CAP - 20;
 
 export type PriceSnapshot = Record<string, Partial<Record<SisterRegion, number>>>;
 export interface Drop {

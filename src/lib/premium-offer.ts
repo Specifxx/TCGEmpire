@@ -34,6 +34,8 @@
 // registered-account audience, so a blast to every account can't eat the
 // Resend quota that verification, password-reset and price-alert email depend
 // on. `via: "resend"` is available for a small audience or if Brevo is down.
+import { activityOf, claimPace } from "./marketing-pace";
+import { marketingStop } from "./marketing-health";
 import { randomUUID } from "node:crypto";
 import { prisma } from "./db";
 import { PRICE_DROP_CAMPAIGN, PRICE_DROP_SRC, getLastEmailError, isBrevoEnabled, isEmailEnabled, sendPremiumOfferEmail, type PremiumEmailDeal, type PremiumOfferEmailOpts, type PremiumOfferSubjectArm } from "./email";
@@ -61,11 +63,12 @@ import { SITE_URL } from "./site";
 //
 // 2026-12-26: the campaign is the PLANS email (owner: "lets update our premium email to include more features and send a batch of
 // 100 to the most recent users"). A stamp from before PREMIUM_OFFER_SINCE belongs to the November email. ONE batch only: marketing
-// mail has been off since 2026-12-22 and this is the owner's single exception, so once PREMIUM_OFFER_CAP accounts carry this
-// campaign's stamp nothing more is sent, by the workflow, the admin button or a re-send. Raising it needs the owner's own yes.
+// mail was off then, so once PREMIUM_OFFER_CAP accounts carry this campaign's stamp nothing more is sent, by the workflow, the admin
+// button or a re-send. 2027-01-02 (owner: "advertise our premium"): the same campaign goes on to the members who have not had it, once
+// each, in the week of the New Year offer, only to accounts active in the last 30 days and inside the once-a-week limit.
 export const PREMIUM_OFFER_CAMPAIGN = "premium-plans-2026-12";
 export const PREMIUM_OFFER_SINCE = new Date("2026-12-26T00:00:00Z");
-export const PREMIUM_OFFER_CAP = 100;
+export const PREMIUM_OFFER_CAP = 600;
 
 export type PremiumOfferProvider = "brevo" | "resend";
 
@@ -78,6 +81,8 @@ export interface PremiumOfferResult {
   paying?: number; // excluded: currently Plus/Premium (isPremium)
   admins?: number; // excluded: admin accounts
   suppressed?: number; // excluded: opted out of announcements
+  quiet?: number; // excluded: no visit in 30 days
+  tooSoon?: number; // skipped this run: had another marketing email this week
   audienceSize?: number; // in scope after dedupe + exclusions
   alreadySent?: number; // of those, stamped by an earlier run
   pending?: number;
@@ -91,8 +96,7 @@ export interface PremiumOfferResult {
   errors?: string[];
 }
 
-// Brevo's free tier caps at 300 sends/day; Resend's at 100/day. The batch
-// default sits under the smaller provider's daily cap so a run can never burn
+// Brevo's free tier caps at 300 sends/day. The batch default sits well under it so a run can never burn
 // a day's allowance on its own, and the throttle keeps well inside ~2 req/s.
 export const DEFAULT_BATCH = 90;
 const THROTTLE_MS = 600;
@@ -108,6 +112,9 @@ export interface PriceDropUserRow {
   premiumTier: string | null;
   premiumTierFloor: string | null;
   priceDropEmailSentAt: Date | null;
+  createdAt?: Date | null;
+  lastActiveAt?: Date | null;
+  lastLoginAt?: Date | null;
 }
 
 export interface PriceDropRecipient {
@@ -122,6 +129,8 @@ export interface PriceDropAudience {
   admins: number;
   seeds: number;
   suppressed: number;
+  /** No visit in 30 days: never sent a Premium email. */
+  quiet: number;
   audience: PriceDropRecipient[];
   pending: PriceDropRecipient[];
 }
@@ -137,7 +146,7 @@ export interface PriceDropAudience {
 export function priceDropAudience(
   rows: PriceDropUserRow[],
   optedOut: Set<string>,
-  opts: { only?: Set<string> | null; resend?: boolean; since?: Date } = {},
+  opts: { only?: Set<string> | null; resend?: boolean; since?: Date; now?: number } = {},
 ): PriceDropAudience {
   const since = opts.since ?? PREMIUM_OFFER_SINCE;
   const only = opts.only && opts.only.size ? opts.only : null;
@@ -146,6 +155,8 @@ export function priceDropAudience(
   let admins = 0;
   let seeds = 0;
   let suppressed = 0;
+  let quiet = 0;
+  const now = opts.now ?? Date.now();
   const suppressedKeys = new Set<string>();
   const byEmail = new Map<string, PriceDropRecipient>();
   for (const u of rows) {
@@ -175,6 +186,10 @@ export function priceDropAudience(
       continue;
     }
     if (byEmail.has(key)) continue;
+    if (activityOf(u, now) !== "active") {
+      quiet++;
+      continue;
+    }
     byEmail.set(key, {
       id: u.id,
       email: u.email,
@@ -184,7 +199,7 @@ export function priceDropAudience(
   }
   const audience = [...byEmail.values()];
   const pending = audience.filter((r) => resend || !r.alreadySent);
-  return { paying, admins, seeds, suppressed, audience, pending };
+  return { paying, admins, seeds, suppressed, quiet, audience, pending };
 }
 
 // ── The run ──────────────────────────────────────────────────────────────────
@@ -203,6 +218,10 @@ export interface PriceDropDeps {
   sleep(ms: number): Promise<void>;
   /** Today's Deal Finder rows for the email's snippet; read once per run. */
   loadDeals?(): Promise<PremiumEmailDeal[]>;
+  /** Takes this address's once-a-week marketing slot (lib/marketing-pace.ts): null = too soon. Returns how to give it back. */
+  claim?(email: string): Promise<(() => Promise<void>) | null>;
+  /** Why marketing must stop today, or null (lib/marketing-health.ts). */
+  stop?(): Promise<string | null>;
 }
 
 export const prismaPriceDropDeps: PriceDropDeps = {
@@ -219,6 +238,9 @@ export const prismaPriceDropDeps: PriceDropDeps = {
         premiumTier: true,
         premiumTierFloor: true,
         priceDropEmailSentAt: true,
+        createdAt: true,
+        lastActiveAt: true,
+        lastLoginAt: true,
       },
     }),
   loadOptedOut: async () => {
@@ -239,6 +261,8 @@ export const prismaPriceDropDeps: PriceDropDeps = {
   lastError: () => getLastEmailError(),
   sleep: (ms) => new Promise((r) => setTimeout(r, ms)),
   loadDeals: () => loadEmailDeals(),
+  claim: (email) => claimPace(prisma, email, new Date()),
+  stop: () => marketingStop(),
 };
 
 // The email's Deal Finder snippet: the top rows of the US "vs TCGplayer" list,
@@ -268,6 +292,9 @@ export async function loadEmailDeals(take = 3): Promise<PremiumEmailDeal[]> {
     return [];
   }
 }
+
+/** Where a reader picks "once a month" (or weekly again), by the same unguessable token as the opt-out. */
+export const howOftenUrl = (token: string) => `${SITE_URL}/announcements/how-often?token=${encodeURIComponent(token)}`;
 
 export function announcementUnsubUrls(token: string): { unsubUrl: string; oneClickUrl: string } {
   const t = encodeURIComponent(token);
@@ -318,6 +345,7 @@ export async function runPremiumOfferBlast(opts: PremiumOfferOpts, deps: PriceDr
     paying: a.paying,
     admins: a.admins,
     suppressed: a.suppressed,
+    quiet: a.quiet,
     audienceSize: a.audience.length,
     alreadySent: a.audience.length - a.pending.length,
     pending: a.pending.length,
@@ -326,9 +354,14 @@ export async function runPremiumOfferBlast(opts: PremiumOfferOpts, deps: PriceDr
 
   if (dryRun) return { ...base, sent: 0, failed: 0, remaining: a.pending.length };
 
-  const batch = a.pending.slice(0, Math.min(limit, room));
+  const why = await deps.stop?.();
+  if (why) return { ...base, ok: false, error: `Marketing mail is stopped: ${why}`, sent: 0, failed: 0, remaining: a.pending.length };
+
+  const most = Math.min(limit, room);
+  const batch = a.pending;
+  let tooSoon = 0;
   // One snippet for the whole run, so every email in a batch shows the same deals.
-  const deals = batch.length && deps.loadDeals ? await deps.loadDeals().catch(() => [] as PremiumEmailDeal[]) : [];
+  const deals = most && batch.length && deps.loadDeals ? await deps.loadDeals().catch(() => [] as PremiumEmailDeal[]) : [];
   let sent = 0;
   let failed = 0;
   const errors = new Set<string>();
@@ -336,6 +369,7 @@ export async function runPremiumOfferBlast(opts: PremiumOfferOpts, deps: PriceDr
     if (errors.size < 5) errors.add(reason);
   };
   for (const r of batch) {
+    if (sent + failed >= most) break;
     // Mint (or reuse) the announcement opt-out token BEFORE sending, so the
     // unsubscribe link is live the moment the email lands.
     const key = r.email.trim().toLowerCase();
@@ -345,6 +379,12 @@ export async function runPremiumOfferBlast(opts: PremiumOfferOpts, deps: PriceDr
     });
     if (!token) {
       failed++;
+      continue;
+    }
+
+    const giveBack = deps.claim ? await deps.claim(key) : async () => {};
+    if (!giveBack) {
+      tooSoon++;
       continue;
     }
 
@@ -359,9 +399,10 @@ export async function runPremiumOfferBlast(opts: PremiumOfferOpts, deps: PriceDr
       await deps.stamp(r.id).catch(() => {});
     } else {
       failed++;
+      await giveBack();
       noteError(deps.lastError() ?? "the mail provider returned false with no recorded reason");
     }
-    if (batch.length > 1) await deps.sleep(THROTTLE_MS);
+    if (most > 1 && batch.length > 1) await deps.sleep(THROTTLE_MS);
   }
 
   return {
@@ -369,6 +410,7 @@ export async function runPremiumOfferBlast(opts: PremiumOfferOpts, deps: PriceDr
     room: room - sent,
     sent,
     failed,
+    tooSoon,
     remaining: a.pending.length - sent,
     ...(errors.size ? { errors: [...errors] } : {}),
   };
@@ -414,7 +456,7 @@ export function premiumOfferArmRead(rows: Pick<PremiumOfferAudienceRow, "id" | "
 
 // ── Admin console support ────────────────────────────────────────────────────
 
-export type PremiumOfferStatus = "pending" | "sent" | "paying" | "optedOut";
+export type PremiumOfferStatus = "pending" | "sent" | "paying" | "optedOut" | "quiet";
 
 export interface PremiumOfferAudienceRow {
   id: string;
@@ -449,6 +491,8 @@ export async function listPremiumOfferAudience(opts?: { take?: number }): Promis
         premiumTier: true,
         premiumTierFloor: true,
         priceDropEmailSentAt: true,
+        lastActiveAt: true,
+        lastLoginAt: true,
       },
     }),
     prismaPriceDropDeps.loadOptedOut(),
@@ -465,7 +509,7 @@ export async function listPremiumOfferAudience(opts?: { take?: number }): Promis
   return users.map((u) => {
     const a = priceDropAudience([u], optedOut);
     const sentNow = u.priceDropEmailSentAt != null && u.priceDropEmailSentAt >= PREMIUM_OFFER_SINCE;
-    const status: PremiumOfferStatus = a.paying ? "paying" : a.suppressed ? "optedOut" : sentNow ? "sent" : "pending";
+    const status: PremiumOfferStatus = a.paying ? "paying" : a.suppressed ? "optedOut" : sentNow ? "sent" : a.quiet ? "quiet" : "pending";
     return {
       id: u.id,
       email: u.email,

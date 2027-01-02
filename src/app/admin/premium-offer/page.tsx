@@ -91,7 +91,7 @@ export default async function PremiumOfferAdminPage({ searchParams }: { searchPa
         <em>&ldquo;{premiumOfferSubject("b", deals)}&rdquo;</em>. It shows today&apos;s top Deal Finder rows (real US store prices
         below TCGplayer market, read when the batch sends), lists the nine Gold tools and what Silver includes, and offers Silver at {PREMIUM_PRICE_AMOUNT}/month
         or {PREMIUM_ANNUAL_AMOUNT}/year, each button opening checkout for that plan. No trial and no affiliate links. This campaign stops for good at {PREMIUM_OFFER_CAP} accounts. Never emailed,
-        whatever is ticked: paying accounts, admins, seed accounts and anyone who opted out of announcements. Accounts that got an
+        whatever is ticked: paying accounts, admins, seed accounts, anyone who opted out of announcements, anyone with no visit in 30 days and anyone who had another marketing email this week. Accounts that got an
         earlier campaign can get this one, once.
       </p>
       <p className="mt-2 max-w-3xl text-sm text-slate-400">

@@ -21,10 +21,10 @@ export interface ConsoleRow {
   premiumUntil: string | null;
   sentAt: string | null;
   clickedAt: string | null;
-  status: "pending" | "sent" | "paying" | "optedOut";
+  status: "pending" | "sent" | "paying" | "optedOut" | "quiet";
 }
 
-type Filter = "pending" | "sent" | "clicked" | "paying" | "optedOut" | "all";
+type Filter = "pending" | "sent" | "clicked" | "paying" | "optedOut" | "quiet" | "all";
 
 interface RunResult {
   ok: boolean;
@@ -48,6 +48,7 @@ const FILTERS: { id: Filter; label: string }[] = [
   { id: "clicked", label: "Clicked a link" },
   { id: "paying", label: "Paying now" },
   { id: "optedOut", label: "Opted out" },
+  { id: "quiet", label: "No visit in 30 days" },
   { id: "all", label: "Everyone" },
 ];
 
@@ -80,7 +81,7 @@ export function PremiumOfferConsole({
   const [testTo, setTestTo] = useState(adminEmail);
 
   const counts = useMemo(() => {
-    const c = { pending: 0, sent: 0, clicked: 0, paying: 0, optedOut: 0, all: rows.length };
+    const c = { pending: 0, sent: 0, clicked: 0, paying: 0, optedOut: 0, quiet: 0, all: rows.length };
     for (const r of rows) {
       c[r.status]++;
       if (r.clickedAt) c.clicked++;
@@ -319,6 +320,8 @@ export function PremiumOfferConsole({
                       <span className="chip bg-brand-500/15 text-brand-300">✓ paying until {fmt(r.premiumUntil)}</span>
                     ) : r.status === "optedOut" ? (
                       <span className="chip bg-rose-500/15 text-rose-300">opted out</span>
+                    ) : r.status === "quiet" ? (
+                      <span className="chip bg-ink-800 text-slate-500">no visit in 30 days</span>
                     ) : r.status === "sent" ? (
                       <span className="chip bg-ink-800 text-slate-400">emailed</span>
                     ) : (

@@ -5,7 +5,7 @@
 // RetailerPrice rows, exactly as in production: `price` (or `us`) on a row is
 // shorthand for one fresh, in-stock, Near-Mint store listing of that card in
 // the row's market at that price; `stores` supplies any other rows.
-import { runPriceAlerts, type AlertRunDeps, type AlertScope } from "../../src/lib/price-alerts";
+import { ALERT_DAILY_BUDGET, runPriceAlerts, type AlertRunDeps, type AlertScope } from "../../src/lib/price-alerts";
 import type { PriceDropItem } from "../../src/lib/email";
 import type { AlertPriceRow } from "../../src/lib/alert-price";
 import type { TcgMarketRef } from "../../src/lib/arbitrage";
@@ -236,7 +236,7 @@ export function harness(rows: (Row & { _price?: number | null })[], opts: Harnes
       tcgCalls.push({ country, ids });
       return new Map(Object.entries(opts.tcg ?? {}).filter(([id]) => ids.includes(id)));
     },
-    dailyBudget: opts.dailyBudget ?? 50,
+    dailyBudget: opts.dailyBudget ?? ALERT_DAILY_BUDGET,
   };
   const writeFor = (id: string) => writes.find((w) => w.id === id)?.data;
   const items = () => sent.flatMap((s) => s.items);
