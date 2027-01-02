@@ -1,0 +1,17 @@
+import crypto from "node:crypto";
+const k=JSON.parse(process.env.GSC_SA_KEY);const b=s=>Buffer.from(s).toString("base64url");const now=Math.floor(Date.now()/1000);
+const i=b('{"alg":"RS256","typ":"JWT"}')+"."+b(JSON.stringify({iss:k.client_email,scope:"https://www.googleapis.com/auth/webmasters.readonly",aud:"https://oauth2.googleapis.com/token",iat:now,exp:now+3000}));
+const jwt=i+"."+crypto.createSign("RSA-SHA256").update(i).sign(k.private_key).toString("base64url");
+const t=(await(await fetch("https://oauth2.googleapis.com/token",{method:"POST",body:new URLSearchParams({grant_type:"urn:ietf:params:oauth:grant-type:jwt-bearer",assertion:jwt})})).json()).access_token;
+const H={authorization:"Bearer "+t,"content-type":"application/json"};
+const sites=((await(await fetch("https://www.googleapis.com/webmasters/v3/sites",{headers:H})).json()).siteEntry||[]).map(s=>s.siteUrl).filter(s=>/tcgprices|tcgsingles/.test(s));
+console.log(sites);
+const site=sites.find(s=>s.startsWith("sc-domain:tcgprices.app"))||sites.find(s=>s.includes("tcgprices.app"));
+for(const u of ["/","/about","/sealed","/sealed/booster-box","/sealed/case","/price-report","/singles","/the-spread","/blog","/games/pokemon"]){const r=await(await fetch("https://searchconsole.googleapis.com/v1/urlInspection/index:inspect",{method:"POST",headers:H,body:JSON.stringify({inspectionUrl:"https://tcgprices.app"+u,siteUrl:site})})).json();const x=r.inspectionResult?.indexStatusResult;console.log(u,x?JSON.stringify({v:x.verdict,c:x.coverageState,l:x.lastCrawlTime,gc:x.googleCanonical,uc:x.userCanonical,ref:x.referringUrls,sm:x.sitemap}):JSON.stringify(r).slice(0,300));}
+const q=async(body)=>((await(await fetch(`https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(site)}/searchAnalytics/query`,{method:"POST",headers:H,body:JSON.stringify({startDate:"2026-11-14",endDate:"2027-01-01",rowLimit:200,...body})})).json()).rows||[]);
+const f=[{groupType:"and",filters:[{dimension:"query",operator:"includingRegex",expression:"tcg ?price"}]}];
+console.log("BRAND q");for(const r of await q({dimensions:["query"],dimensionFilterGroups:f}))console.log(r.keys[0],r.clicks,r.impressions,r.position.toFixed(1));
+console.log("BRAND q/day/page");for(const r of await q({dimensions:["date","query","page","country"],dimensionFilterGroups:f,dataState:"all"}))console.log(r.keys.join(" | "),r.clicks,r.impressions,r.position.toFixed(1));
+console.log("HOME by day");for(const r of await q({dimensions:["date"],dataState:"all",dimensionFilterGroups:[{filters:[{dimension:"page",operator:"equals",expression:"https://tcgprices.app/"}]}]}))console.log(r.keys[0],r.clicks,r.impressions,r.position.toFixed(1));
+console.log("SITE by day");for(const r of await q({dimensions:["date"],dataState:"all"}))console.log(r.keys[0],r.clicks,r.impressions,r.position.toFixed(1));
+for(const u of ["https://tcgprices.app/","https://www.tcgprices.app/","http://tcgprices.app/","https://tcgprices.com.au/","https://www.tcgprices.com.au/","https://tcgprices.com/"]){try{const r=await fetch(u,{redirect:"manual"});const h=await r.text();console.log(u,r.status,r.headers.get("location"),r.headers.get("x-robots-tag"),h.length,(h.match(/<title>.*?<\/title>/s)||[])[0],(h.match(/<meta name="(robots|googlebot)[^>]*>/g)||[]).join(),(h.match(/<link rel="canonical"[^>]*>/)||[])[0],(h.match(/<h1.*?<\/h1>/s)||[])[0]?.slice(0,300));}catch(e){console.log(u,String(e.cause||e))}}
