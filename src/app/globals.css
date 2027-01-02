@@ -3045,7 +3045,7 @@ div.ha-browse { position: relative; z-index: 20; width: 100%; margin-block: 0; }
 /* story:start (owner, 2026-12-29: "when you scroll down, it visually like shows you like what our website does ... like the price rows and
    everything"). One real product on one still stage (components/home/PriceStory.tsx): typed, compared, put in order, charted. `data-step` says
    which of the four; the page's scroll sets it (use-moving-stage.ts). Only opacity and transform move, never a blur or a photo's size. */
-.ps { --ps-ink: var(--ink); --ps-muted: var(--muted); --ps-surface: var(--surface); --ps-line: var(--line); --ps-brand: var(--brand); --ps-good: var(--open); --ps-ease: cubic-bezier(0.16, 1, 0.3, 1);
+.ps, .mt, .cs { --ps-ink: var(--ink); --ps-muted: var(--muted); --ps-surface: var(--surface); --ps-line: var(--line); --ps-brand: var(--brand); --ps-good: var(--open); --ps-ease: cubic-bezier(0.16, 1, 0.3, 1);
   position: relative; }
 .ps-pin[data-pin="on"] > .ps-stage { position: sticky; top: var(--mv-top, 5rem); }
 .ps-pin[data-pin="on"] > .ps-run { height: calc(var(--n) * 56svh); }
@@ -3197,8 +3197,105 @@ div.ha-browse { position: relative; z-index: 20; width: 100%; margin-block: 0; }
 .tries button:focus-visible { outline: 2px solid rgb(var(--tries-brand, var(--brand))); outline-offset: 2px; }
 @media (max-width: 767px) { .tries { justify-content: flex-start; margin-inline: -1rem; padding-left: 1rem; } .tries > div { padding-right: 1rem; } .tries button { min-height: 2.75rem; } }
 /* story:end */
+/* tiles:start (owner, 2027-01-02: "copy some of the homepage animations ... for all our tcg websites"). What else the site does
+   (components/home/MovingTiles.tsx), after the scroll story. Each tile is its own view timeline, so its motion is the scroll's: as fast as the
+   visitor goes, and back again. Only opacity and transform move. The words stand still, and with no timeline support every tile is finished. */
+.mt { margin-top: 4rem; }
+.mt > h2 { font-size: clamp(1.5rem, 3vw, 2.5rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.03em; text-wrap: balance; color: rgb(var(--ps-ink)); }
+.mt-grid { display: grid; grid-template-columns: repeat(var(--t), minmax(0, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+@media (max-width: 1023.98px) {
+  .mt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* Three tiles under the wide one: the last takes the row. */
+  .mt-wide ~ .mt-tile:last-child:nth-child(even) { grid-column: 1 / -1; }
+}
+.mt-tile { position: relative; display: flex; flex-direction: column; min-width: 0; overflow: hidden; border-radius: 1.5rem; color: rgb(var(--ps-ink)); background: rgb(var(--ps-surface)); box-shadow: inset 0 0 0 1px rgb(var(--ps-ink) / 0.09); }
+.mt-wide { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); align-items: center; gap: 1rem; }
+.mt-words { padding: 1.25rem 1.4rem 1.1rem; }
+.mt-wide .mt-words { padding: 1.5rem 0.5rem 1.5rem 1.75rem; }
+.mt-words h3 { font-size: 1.1875rem; font-weight: 700; line-height: 1.25; letter-spacing: -0.015em; text-wrap: balance; }
+.mt-wide .mt-words h3 { font-size: 1.5rem; }
+.mt-words p { margin-top: 0.4rem; font-size: 0.9375rem; line-height: 1.5; color: rgb(var(--ps-muted)); }
+.mt-words a { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 2.75rem; margin-top: 0.15rem; font-size: 0.9375rem; font-weight: 600; color: rgb(var(--ps-brand)); }
+.mt-words a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.mt-words a:focus-visible { outline: 2px solid rgb(var(--ps-brand)); outline-offset: 2px; border-radius: 0.4rem; }
+.mt-scene { position: relative; display: grid; place-items: center; height: 14rem; overflow: hidden; background: linear-gradient(150deg, rgb(var(--ps-brand) / 0.16), rgb(var(--ps-good) / 0.09)); }
+.mt img { display: block; object-fit: contain; }
+.mt-rows { display: grid; gap: 0.75rem; min-width: 0; padding: 1.1rem 0; overflow: hidden; background: linear-gradient(90deg, transparent, rgb(var(--ps-brand) / 0.1)); }
+.mt-row { display: flex; gap: 0.75rem; width: max-content; }
+.mt-row:last-child { margin-left: -7rem; }
+.mt-pic, .mt-big { flex: none; display: grid; place-items: center; width: 7.5rem; height: 7.5rem; border-radius: 1rem; background: #fff; box-shadow: 0 0 0 1px rgb(var(--ps-ink) / 0.08); }
+.mt-pic img { width: 6.5rem; height: 6.5rem; }
+.mt-big { width: 9rem; height: 9rem; margin-bottom: 2.6rem; border-radius: 1.25rem; }
+.mt-big img { width: 7.75rem; height: 7.75rem; }
+.mt-note { position: absolute; left: 1rem; right: 1rem; bottom: 1rem; display: flex; align-items: center; gap: 0.75rem; border-radius: 1.1rem; padding: 0.7rem 0.9rem; font-size: 0.8125rem; line-height: 1.35; color: rgb(var(--ps-muted)); background: rgb(var(--ps-surface)); box-shadow: 0 0 0 1px rgb(var(--ps-ink) / 0.09), 0 14px 24px -14px rgb(0 0 0 / 0.5); }
+.mt-note svg { flex: none; color: rgb(var(--ps-brand)); }
+.mt-note > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mt-note b { display: block; font-size: 0.9375rem; font-weight: 700; font-variant-numeric: tabular-nums; color: rgb(var(--ps-ink)); }
+.mt-binder { grid-template-columns: repeat(3, 4.1rem); grid-auto-rows: 4.1rem; align-content: center; justify-content: center; gap: 0.45rem; }
+.mt-pocket { position: relative; width: 100%; height: 100%; border-radius: 0.7rem; background: rgb(var(--ps-surface) / 0.55); box-shadow: inset 0 0 0 1.5px rgb(var(--ps-ink) / 0.1); }
+.mt-pocket img { width: 100%; height: 100%; padding: 0.25rem; border-radius: 0.7rem; background: #fff; }
+.mt-places { grid-template-columns: minmax(0, 1fr); align-content: center; gap: 0.4rem; padding: 0 1rem; }
+.mt-place { display: flex; align-items: center; gap: 0.6rem; width: 100%; height: 2.3rem; border-radius: 0.7rem; padding: 0 0.8rem 0 0.35rem; font-size: 0.875rem; background: rgb(var(--ps-surface)); box-shadow: 0 0 0 1px rgb(var(--ps-ink) / 0.07); }
+.mt-place img { flex: none; width: 1.7rem; height: 1.7rem; border-radius: 0.4rem; background: #fff; }
+.mt-place i { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-style: normal; font-weight: 500; }
+.mt-place b { font-weight: 700; font-variant-numeric: tabular-nums; }
+.mt-card { position: relative; width: 8rem; margin-bottom: 1.6rem; }
+.mt-card img { width: 100%; height: auto; aspect-ratio: 5 / 7; border-radius: 0.5rem; }
+.mt-beam { position: absolute; left: -12%; right: -12%; top: 0; height: 100%; opacity: 0; border-bottom: 3px solid rgb(var(--ps-brand)); background: linear-gradient(transparent 55%, rgb(var(--ps-brand) / 0.35)); }
+.mt-corners { position: absolute; inset: -0.6rem; border-radius: 0.9rem; color: rgb(var(--ps-brand));
+  background: linear-gradient(currentColor 0 0) 0 0 / 1.3rem 3px, linear-gradient(currentColor 0 0) 0 0 / 3px 1.3rem, linear-gradient(currentColor 0 0) 100% 0 / 1.3rem 3px, linear-gradient(currentColor 0 0) 100% 0 / 3px 1.3rem,
+    linear-gradient(currentColor 0 0) 0 100% / 1.3rem 3px, linear-gradient(currentColor 0 0) 0 100% / 3px 1.3rem, linear-gradient(currentColor 0 0) 100% 100% / 1.3rem 3px, linear-gradient(currentColor 0 0) 100% 100% / 3px 1.3rem; background-repeat: no-repeat; }
+.mt-read { position: absolute; bottom: 0.75rem; max-width: calc(100% - 2rem); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border-radius: 999px; padding: 0.35rem 0.9rem; font-size: 0.875rem; font-weight: 600; background: rgb(var(--ps-surface)); box-shadow: 0 0 0 1px rgb(var(--ps-ink) / 0.09); }
+@media (max-width: 767px) {
+  .mt { margin-top: 2.5rem; }
+  .mt-grid { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
+  .mt-wide { display: flex; gap: 0; }
+  .mt-wide .mt-words { padding: 1.1rem 1.1rem 0.4rem; }
+  .mt-wide .mt-words h3 { font-size: 1.1875rem; }
+  .mt-rows { align-self: stretch; gap: 0.5rem; }
+  .mt-pic { width: 5.25rem; height: 5.25rem; border-radius: 0.8rem; }
+  .mt-pic img { width: 4.5rem; height: 4.5rem; }
+  /* The scene beside the words: four tiles are two screens, not four. */
+  .mt-tile:not(.mt-wide) { flex-direction: row; }
+  .mt-tile:not(.mt-wide) > .mt-words { flex: 1; min-width: 0; padding: 1rem; align-self: center; }
+  .mt-scene { flex: none; order: 1; width: 9.25rem; height: auto; min-height: 10.5rem; }
+  .mt-big { width: 6rem; height: 6rem; margin-bottom: 2.4rem; }
+  .mt-big img { width: 5rem; height: 5rem; }
+  .mt-note { left: 0.5rem; right: 0.5rem; bottom: 0.6rem; gap: 0.4rem; padding: 0.5rem; font-size: 0; }
+  .mt-note svg { width: 1rem; height: 1rem; }
+  .mt-note b { font-size: 0.75rem; }
+  .mt-note b { white-space: normal; line-height: 1.25; }
+  .mt-binder { grid-template-columns: repeat(3, 2.45rem); grid-auto-rows: 2.45rem; gap: 0.3rem; }
+  .mt-pocket, .mt-pocket img { border-radius: 0.45rem; }
+  .mt-places { gap: 0.3rem; padding: 0 0.5rem; }
+  .mt-place { height: 1.85rem; padding: 0 0.5rem 0 0.25rem; font-size: 0.75rem; gap: 0.35rem; }
+  .mt-place img { display: none; }
+  .mt-card { width: 5.25rem; }
+  .mt-read { max-width: calc(100% - 1rem); bottom: 0.5rem; padding: 0.25rem 0.6rem; font-size: 0.75rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: entry 0% cover 40%) {
+    .mt-tile { view-timeline: --mt block; }
+    .mt-row, .mt-big, .mt-note, .mt-pocket img, .mt-place, .mt-beam, .mt-read { animation: linear both; animation-timeline: --mt; }
+    .mt-row { animation-name: mt-drift; animation-range: cover 0% cover 100%; }
+    .mt-row:last-child { animation-direction: reverse; }
+    .mt-big { animation-name: mt-settle; animation-range: entry 10% cover 40%; }
+    .mt-note { animation-name: mt-land; animation-range: cover 28% cover 42%; }
+    .mt-pocket img { animation-name: mt-slot; animation-range: cover calc(14% + var(--i) * 3%) cover calc(24% + var(--i) * 3%); }
+    .mt-place { animation-name: mt-line; animation-range: cover calc(14% + var(--i) * 4%) cover calc(28% + var(--i) * 4%); }
+    .mt-beam { animation-name: mt-sweep; animation-range: cover 18% cover 48%; }
+    .mt-read { animation-name: mt-land; animation-range: cover 40% cover 50%; }
+  }
+}
+@keyframes mt-drift { from { transform: translateX(0); } to { transform: translateX(-24%); } }
+@keyframes mt-settle { from { transform: translateY(2.5rem) scale(0.82) rotate(-5deg); } to { transform: none; } }
+@keyframes mt-land { from { opacity: 0; transform: translateY(1.75rem) scale(0.94); } to { opacity: 1; transform: none; } }
+@keyframes mt-slot { from { opacity: 0; transform: translateY(-1.1rem) scale(1.25); } to { opacity: 1; transform: none; } }
+@keyframes mt-line { from { opacity: 0; transform: translateX(2.5rem); } to { opacity: 1; transform: none; } }
+@keyframes mt-sweep { 0% { opacity: 0; transform: translateY(-100%); } 12%, 88% { opacity: 1; } 100% { opacity: 0; transform: translateY(0); } }
+/* tiles:end */
 /* story:site The story's colours in this site's own tokens. */
-.ps { --ps-ink: var(--c-white); --ps-muted: var(--c-slate-400); --ps-surface: var(--c-ink-900); --ps-line: var(--c-ink-700); --ps-brand: var(--c-brand-400); --ps-good: var(--c-up); }
+.ps, .mt, .cs { --ps-ink: var(--c-white); --ps-muted: var(--c-slate-400); --ps-surface: var(--c-ink-900); --ps-line: var(--c-ink-700); --ps-brand: var(--c-brand-400); --ps-good: var(--c-up); }
 .tries { --tries-ink: var(--c-white); --tries-muted: var(--c-slate-400); --tries-surface: var(--c-ink-900); --tries-brand: var(--c-brand-400); }
 
 /* Item pages on computers (owner, 2026-12-30): a name that takes two lines, not four, so TCGplayer's listings under it show without a scroll. */
