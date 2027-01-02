@@ -10,3 +10,5 @@ that ships inside the app, and shows that site's own prices. No server call, no 
 - `store/listings.json`: the App Store texts.
 
 On a Mac: `node scripts/build-packs.mjs --rift .. --dex <CompareEmpire>/apps/dexcompare-sealed --mtg <mtgcompare> --out App/Packs`, then `xcodegen`.
+
+When Apple puts an app live: set its number as `APP_STORE_ID` in that site's `src/lib/app-store.ts`. Apple's badge and Safari's app banner show from that site's next release.

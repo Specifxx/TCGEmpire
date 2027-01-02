@@ -1,3 +1,5 @@
+import { AppStoreBadge } from "@/components/AppStoreBadge";
+import { APP_STORE_ID } from "@/lib/app-store";
 import { SponsorAds } from "@/components/advertise/SponsorAds";
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
@@ -233,6 +235,8 @@ export const metadata: Metadata = {
   // (GAPageViewTracker already records the external referrer), and
   // .github/workflows/bing-coverage.yml once BING_API_KEY exists. Do not cite it
   // as fact until one of those has run.
+  // Safari's own "open in the App Store" banner on an iPhone, once the scanner app is live (lib/app-store.ts).
+  itunes: APP_STORE_ID ? { appId: APP_STORE_ID } : undefined,
   verification: {
     google:
       process.env.GOOGLE_SITE_VERIFICATION ??
@@ -537,6 +541,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               now that no rail lists them (and on a phone, where none ever did). 4 columns
               on desktop, collapsible accordions on mobile — see FooterNav /
               nav-groups.ts's FOOTER_GROUPS for the re-bucketing. */}
+          <AppStoreBadge place="footer" className="mb-6" />
           <FooterNav />
           {/* The share band ("Find RiftCompare useful? Send it to someone…", five buttons on every page) left the
               footer on 2026-11-13 (owner: "cull the features that we show"). Sharing stays where it is asked for:
