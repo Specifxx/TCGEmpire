@@ -7,6 +7,8 @@ import { liveRoute } from "@/lib/public-data/live-route";
 import { prisma } from "@/lib/db";
 import { earningsHealth, loadEarnings } from "@/lib/earnings/sources";
 import { costsHealth, loadCosts } from "@/lib/earnings/costs";
+import { domainsHealth, loadDomains } from "@/lib/earnings/domains";
+import { domainsRunningOut } from "@/lib/earnings/subscriptions";
 import { loadReportedClicks, networkClicksHealth } from "@/lib/earnings/network-clicks";
 import { dayIn } from "@/lib/earnings/core";
 import { experimentCuts, loadExperiments } from "@/lib/earnings/experiments";
@@ -45,9 +47,10 @@ async function handleGET(req: Request) {
   // 30-minute memo as the dashboard, so this adds at most one read per source.
   // Capped at 20 s (this route has 30): a slow source leaves the earnings line out
   // rather than costing the rest of the report.
+  const domainList = loadDomains();
   const earnings = await Promise.race([
-    Promise.all([earningsHealth(), costsHealth(), networkClicksHealth()])
-      .then(([e, c, n]) => [...e, ...c, ...n])
+    Promise.all([earningsHealth(), costsHealth(), networkClicksHealth(), domainList])
+      .then(([e, c, n, d]) => [...e, ...c, ...n, domainsHealth(d)])
       .catch(() => undefined),
     new Promise<undefined>((r) => setTimeout(() => r(undefined), 20_000)),
   ]);
@@ -62,7 +65,9 @@ async function handleGET(req: Request) {
   const signals = await loadSignals()
     .then((d) => signalProblems(d, Date.now()))
     .catch(() => undefined);
-  return NextResponse.json({ ...(await siteSelfReport(process.env, { storePlanSubscriptions })), earnings, analytics, abCuts, signals });
+  // Our sites' domains about to run out with auto-renew off (lib/earnings/subscriptions.ts). No other domain is named.
+  const domains = await domainList.then((d) => domainsRunningOut(d.domains, dayIn(Date.now()))).catch(() => undefined);
+  return NextResponse.json({ ...(await siteSelfReport(process.env, { storePlanSubscriptions })), earnings, analytics, abCuts, signals, domains });
 }
 
 const MAX_BODY = 300_000;

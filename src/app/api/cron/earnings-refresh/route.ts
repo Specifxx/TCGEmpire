@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { loadEarnings } from "@/lib/earnings/sources";
 import { loadCosts } from "@/lib/earnings/costs";
+import { loadDomains } from "@/lib/earnings/domains";
 import { storeAmazonClicks } from "@/lib/earnings/amazon-clicks";
 import { storeSearchTest } from "@/lib/earnings/search-test";
 import { storeAbTest } from "@/lib/earnings/ab-test";
@@ -50,7 +51,7 @@ async function handleGET(req: Request) {
   };
   // The API-key readers (Stripe, Impact, EPN…) in parallel as before; the Web Analytics readers one after another so
   // the hourly budget is shared out in order (the owner's analytics page first) instead of raced for.
-  const apis = Promise.all([loadEarnings(true), loadCosts(true)]);
+  const apis = Promise.all([loadEarnings(true), loadCosts(true), loadDomains(true)]);
   // The visit signals (lib/analytics/signals.ts) go first: 25 queries, at most once in 20 hours. Behind the big readers they found
   // the hour's budget spent (23 Dec 18:40 and 21:40 UTC) and their day was not read.
   const signals = await storeSignals().catch(() => ({ status: "error" as const }));
@@ -59,7 +60,7 @@ async function handleGET(req: Request) {
   const search = due("searchTest") ? ran("searchTest", await storeSearchTest()) : idle;
   const xpRun = due("experiments") ? ran("experiments", await storeExperiments().catch(() => ({ status: "error" as const }))) : idle;
   await writeStored(LAST_KEY, last);
-  const [[sources, costs], ab, topClicks, productClicks, netClicks, place] = await Promise.all([
+  const [[sources, costs, domains], ab, topClicks, productClicks, netClicks, place] = await Promise.all([
     apis,
     storeAbTest(),
     storeTopClicks().catch(() => ({ status: "error" as const })),
@@ -68,7 +69,7 @@ async function handleGET(req: Request) {
     // The placement table (lib/earnings/placements.ts, boxes and cases plan W1): at most once in 20 hours.
     storePlacements().catch(() => ({ status: "error" as const })),
   ]);
-  const status = [...sources.map((s) => ({ key: s.key, status: s.status })), ...costs.filter((c) => !c.entry).map((c) => ({ key: c.key, status: c.status })), { key: "amazon-clicks", status: clicks.status }, { key: "search-test", status: search.status }, { key: "ab-test", status: ab.status }, { key: "top-clicks", status: topClicks.status }, { key: "product-clicks", status: productClicks.status }, { key: "network-clicks", status: netClicks.status }, { key: "experiments", status: xpRun.status }, { key: "web-analytics", status: analyticsRun.status }, { key: "placements", status: place.status }, { key: "signals", status: signals.status }];
+  const status = [...sources.map((s) => ({ key: s.key, status: s.status })), ...costs.filter((c) => !c.entry).map((c) => ({ key: c.key, status: c.status })), { key: "domains", status: domains.status }, { key: "amazon-clicks", status: clicks.status }, { key: "search-test", status: search.status }, { key: "ab-test", status: ab.status }, { key: "top-clicks", status: topClicks.status }, { key: "product-clicks", status: productClicks.status }, { key: "network-clicks", status: netClicks.status }, { key: "experiments", status: xpRun.status }, { key: "web-analytics", status: analyticsRun.status }, { key: "placements", status: place.status }, { key: "signals", status: signals.status }];
   return NextResponse.json({ ok: status.every((s) => s.status !== "error"), seconds: Math.round((Date.now() - started) / 1000), status });
 }
 
