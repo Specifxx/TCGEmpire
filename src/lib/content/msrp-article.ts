@@ -57,7 +57,7 @@ export const MSRP_ARTICLES: Article[] = [
         { src: 693380, alt: "Riftbound Vendetta booster box", href: "/sets/vendetta" },
         { src: 711365, alt: "Riftbound Radiance booster box", href: "/sets/radiance" },
       ]),
-      storyBars("Cheapest in-stock booster box at a US store on 2 January 2027. Pale bar: the US$120 list price.", [
+      storyBars("Cheapest in-stock booster box at a US store on 2 January 2027. A pale end shows how far under the US$120 list price it is.", [
         { label: "Spirit Forged", value: 149.95, show: "US$149.95", before: 120, beforeShow: "US$120 list price", note: "25% over" },
         { label: "Unleashed", value: 139.99, show: "US$139.99", before: 120, beforeShow: "US$120 list price", note: "17% over" },
         { label: "Origins", value: 138.5, show: "US$138.50", before: 120, beforeShow: "US$120 list price", note: "15% over" },
@@ -77,17 +77,19 @@ This page has every Riftbound list price that somebody has published, and nothin
 | Product | US MSRP | UK RRP |
 | --- | --- | --- |
 | Booster pack | US$4.99 | £4.99 |
-| Booster box (24 packs), every set so far | US$120 | £119.76* |
-| Vault Bundle (Unleashed, Vendetta, Radiance, Legacy) | US$34.99 | £34.99 |
+| Booster box, 24 packs | US$120 | £119.76* |
+| Vault Bundle | US$34.99 | £34.99 |
 | Proving Grounds | US$39.99 | £39.99 |
-| Radiance Showdown Decks: Evelynn vs Seraphine | US$34.99 | not published |
-| Gift of the Rift Bundle | US$109 | £99.99 |
-| Arcane Box Set | US$69.99 | not published |
-| Worlds Bundle 2025 | US$99.99 | not published |
-| Worlds 2026 Edition | US$80 | not published |
-| K/DA Couture Collection | US$150 | not published |
-| T1 Player Bundle | US$70 | not published |
-| T1 Signature Edition | US$360 | not published |
+| Showdown Decks | US$34.99 | – |
+| Gift of the Rift | US$109 | £99.99 |
+| Arcane Box Set | US$69.99 | – |
+| Worlds Bundle 2025 | US$99.99 | – |
+| Worlds 2026 Edition | US$80 | – |
+| K/DA Couture | US$150 | – |
+| T1 Player Bundle | US$70 | – |
+| T1 Signature Edition | US$360 | – |
+
+The box price holds for every set so far, and the Vault price for Unleashed, Vendetta, Radiance and Legacy. The Showdown Decks are Radiance's Evelynn vs Seraphine. A dash means we found no published price.
 
 *24 packs at the £4.99 list price. The UK distributor lists the pack and not the box. The Legacy box and Vault have a US list price only so far.
 
@@ -99,14 +101,14 @@ The list price of a box has not changed since Origins. What changes is how many 
 
 [[story:1]]
 
-| Box | US list | Cheapest US store | US stores with stock | Cheapest UK store |
-| --- | --- | --- | --- | --- |
-| [Origins](/sets/origins) | US$120 | US$138.50 | 39 | £150.00 |
-| [Spirit Forged](/sets/spiritforged) | US$120 | US$149.95 | 14 | £89.99 |
-| [Unleashed](/sets/unleashed) | US$120 | US$139.99 | 16 | £104.95 |
-| [Vendetta](/sets/vendetta) | US$120 | US$99.00 | 39 | £74.99 |
-| [Radiance](/sets/radiance) | US$120 | US$84.95 | 60 | £74.99 |
-| [Legacy](/sets/legacy), pre-order | US$120 | US$119.99 | 11 | £104.95 |
+| Box | Cheapest US store | US stores | Cheapest UK store |
+| --- | --- | --- | --- |
+| [Origins](/sets/origins) | US$138.50 | 39 | £150.00 |
+| [Spirit Forged](/sets/spiritforged) | US$149.95 | 14 | £89.99 |
+| [Unleashed](/sets/unleashed) | US$139.99 | 16 | £104.95 |
+| [Vendetta](/sets/vendetta) | US$99.00 | 39 | £74.99 |
+| [Radiance](/sets/radiance) | US$84.95 | 60 | £74.99 |
+| [Legacy](/sets/legacy), pre-order | US$119.99 | 11 | £104.95 |
 
 These are the cheapest in-stock prices at independent stores on 2 January 2027, before shipping, each in the store's own currency. Marketplaces are left out.
 
