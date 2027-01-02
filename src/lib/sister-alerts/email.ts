@@ -14,8 +14,8 @@ import { REGION_CURRENCY, sisterSite, type SisterAlertSite, type SisterRegion } 
 import { resolvePath, type FeedDeal } from "./feed";
 import { RESTOCK_TARGET_CENTS } from "./evaluate";
 
-export const LOCALE: Record<SisterRegion, string> = { US: "en-US", UK: "en-GB", CA: "en-CA", AU: "en-AU", NZ: "en-NZ", EU: "en-IE", SG: "en-SG" };
-export const REGION_LABEL: Record<SisterRegion, string> = { US: "US", UK: "UK", CA: "Canadian", AU: "Australian", NZ: "NZ", EU: "EU", SG: "Singapore" };
+export const LOCALE: Record<SisterRegion, string> = { US: "en-US", UK: "en-GB", CA: "en-CA", AU: "en-AU", NZ: "en-NZ", EU: "en-IE", SG: "en-SG", KR: "en-US" };
+export const REGION_LABEL: Record<SisterRegion, string> = { US: "US", UK: "UK", CA: "Canadian", AU: "Australian", NZ: "NZ", EU: "EU", SG: "Singapore", KR: "US" };
 
 export function money(cents: number, region: SisterRegion): string {
   const cur = REGION_CURRENCY[region];

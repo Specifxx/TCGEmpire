@@ -31936,3 +31936,42 @@ Owner: "can we please have a section to keep track of our active subscriptions o
   their "Domain x.com (purchase)" cost: a year from that day, auto-renew "not known". Their yearly price stays out of the monthly total because most will not renew by themselves.
 - Found while building it: every domain but riftcompare.com has auto-renew off. The ops check `site:domains` warns 45 days before one of our sites' domains lapses and is red at 14.
   The check's log is public, so it names our sites' domains only.
+
+## 2027-01-02: 67 more UK and EU shops
+
+Owner: "can we get some more eu and UK stores on our websitre please?"
+
+RiftCompare gains 47 UK and 20 EU shops (`src/lib/sealed-stores.ts`), from one sweep of about 1,500 shops for all the card sites. Each was asked through this site's own
+reader and had at least three products of ours in stock, in pounds or euros.
+
+- Left out: shops under three months old, under a year old with no second sign of life, with no contact details, that take crypto only, that only hand
+  over at a counter, or that are a second address of a shop we list. A shop that refused us was not asked again.
+- English product only, as before. A euro-priced shop whose unmarked titles mostly mean German, French, Spanish or Italian boxes was left out of this
+  site: our readers can't tell those from English ones. No matching rule was changed.
+- Two sell singles too: Face to Face Games NL is new, and Sit and Game by My-Tradingcards moved from sealed only to the full list (`retailers.ts`). Their postage is
+  an estimate until the shipping probe measures it.
+
+### The home page shows the rest of the site in moving tiles
+
+2027-01-02. Owner: "can we also copy some of the homepage animations that https://dextcg.com/#features and put it on our card engine for all our tcg websites?"
+Only the idea is taken (feature tiles whose pictures move as you scroll): no code, picture or wording of theirs.
+
+- `components/home/MovingTiles.tsx` (the same file on the eleven card sites) sits under the price story, low on the page: two drifting rows of real products, an
+  alert on a real box, a collection filling up, the same box in each country at its own price, and a card under the scanner. Every picture and price is today's data.
+- The pictures follow the scroll (CSS view timelines, transform and opacity only), so a fast scroll plays them faster and skips none. Without support for that, or
+  under reduced motion, every tile simply stands finished. No words are ever hidden. `tests/moving-tiles.test.ts`.
+
+### A card scanner page (/card-scanner)
+
+2027-01-02. Owner: "can we have a page for our card scanners on each website and make it cool and scroll animations just like how https://dextcg.com/#pricing does it".
+It is on the three sites that have a scanner app: RiftCompare, DexCompare and MTG Compare.
+
+- `components/scanner/*` is the same on the three; the words, cards and links of each are in `scanner-site.ts`. The screens are our own app's.
+- It says "Coming to iPhone" until the app's number is in `lib/app-store.ts`; then the App Store badge takes its place. It never claims an accuracy figure.
+- The pinned phone uses the home page's stage (`use-moving-stage.ts`): a fast scroll plays the steps quicker and leaves none out. `tests/scanner-page.test.ts`.
+- The cards in the drifting rows are real ones with no price on them. When the app changes, take new screens (`public/img/scanner`).
+
+## 2027-01-02: The shared price alerts accept Korea
+
+DexCompare has a four-week Korea test from today (US stores that post there, in US$; its DECISIONS.md). Its "Email me when the price drops" form was refused, because
+`SISTER_REGIONS` did not know `KR`. Added in US$, and the emails say "US stores", which is what they are. DexCompare's UAE form is refused the same way, still.

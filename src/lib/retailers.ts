@@ -3563,7 +3563,26 @@ export const RETAILERS: Record<string, RetailerInfo> = {
     shippingNote: "est. €4.95 · free over €60",
     country: "EU",
   }, // EU sweep 2026-11-26: 450 in-stock singles match, cur=EUR (NL)
-
+  mytradingcards: {
+    key: "mytradingcards",
+    name: "Sit and Game by My-Tradingcards",
+    base: "https://my-tradingcards.de",
+    collections: ["riftbound", "riftbound-single", "weitere-riftbound-produkte", "riftbound-booster-displays"],
+    shippingFlatCents: 495,
+    freeOverCents: 6000,
+    shippingNote: "est. €4.95 · free over €60",
+    country: "EU",
+  }, // UK and EU sweep 2027-01-02: 318 in-stock singles match, cur=EUR (DE); was sealed only
+  facetofacegamesnl: {
+    key: "facetofacegamesnl",
+    name: "Face to Face Games NL",
+    base: "https://facetofacegames.nl",
+    collections: ["riftbound", "riftbound-single"],
+    shippingFlatCents: 495,
+    freeOverCents: 6000,
+    shippingNote: "est. €4.95 · free over €60",
+    country: "EU",
+  }, // UK and EU sweep 2027-01-02: 1,020 in-stock singles match, cur=EUR (NL)
 };
 
 export const RETAILER_LIST = Object.values(RETAILERS);

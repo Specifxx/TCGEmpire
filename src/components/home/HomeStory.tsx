@@ -8,6 +8,7 @@ import { isStoreRow } from "@/lib/sealed-answer";
 import { getSealedGroups, type SealedGroup } from "@/lib/sealed-import";
 import { offerStock } from "@/lib/sealed-offers";
 import { sealedPath } from "@/lib/sealed-slug";
+import { MovingTiles, type TilePic } from "./MovingTiles";
 import { PriceStory } from "./PriceStory";
 
 const DAY = 86_400_000;
@@ -44,6 +45,19 @@ function storyOf(groups: SealedGroup[], m: Country, seen: ReadonlyMap<string, nu
   );
 }
 
+/** The products that drift past in the tiles: the newest of each kind in turn, so a case, a box, a pack and a deck are all there. */
+function tilePics(groups: SealedGroup[]): TilePic[] {
+  const at = (g: SealedGroup) => (g.setCode && NEWEST.includes(g.setCode) ? NEWEST.indexOf(g.setCode) : NEWEST.length);
+  const kinds = new Map<string, SealedGroup[]>();
+  for (const g of groups.filter((x) => x.imageUrl && openOffers(x).length > 0).sort((a, b) => at(a) - at(b))) kinds.set(g.productType, [...(kinds.get(g.productType) ?? []), g]);
+  const lists = [...kinds.values()];
+  return Array.from({ length: 18 }, (_, i) => lists.map((l) => l[i]))
+    .flat()
+    .filter((g): g is SealedGroup => !!g)
+    .slice(0, 18)
+    .map((g) => ({ name: g.name, img: productThumb(g.imageUrl!, 200) }));
+}
+
 /**
  * The scroll story under the ads (owner, 2026-12-29): what the site does, on one real product a market. The sealed groups are the cached ones
  * /sealed and the hero's first line read, and the history is the files shipped with the release: no query of its own.
@@ -57,15 +71,29 @@ export async function HomeStory({ lockCountry }: { lockCountry?: Country }) {
     /* no history: the scene ends on the prices */
   }
   const stories: Partial<Record<Country, Story>> = {};
+  const groups: Partial<Record<string, SealedGroup[]>> = {};
   await Promise.all(
     COUNTRY_LIST.filter((c) => !lockCountry || c.code === lockCountry).map(async ({ code }) => {
-      const story = storyOf(await getSealedGroups(code).catch(() => []), code, seen, now);
+      const story = storyOf((groups[code] = await getSealedGroups(code).catch(() => [])), code, seen, now);
       if (story) stories[code] = story;
     }),
   );
   const first = stories.US ? "US" : Object.keys(stories)[0];
   if (!first) return null;
-  return <PriceStory stories={stories} only={lockCountry} first={first} site="RiftCompare" hint="Type a card, a set or a box. Matches show before you press Enter." />;
+  return (
+    <div>
+      <PriceStory stories={stories} only={lockCountry} first={first} site="RiftCompare" hint="Type a card, a set or a box. Matches show before you press Enter." />
+      <MovingTiles
+        stories={stories}
+        only={lockCountry}
+        first={first}
+        pics={tilePics(groups[first] ?? [])}
+        browse={{ href: "/sealed", label: "Browse everything" }}
+        collection={{ href: "/portfolio", label: "Start a collection" }}
+        scan={{ href: "/card-scanner", label: "See the scanner", img: "/collab-cards/ahri-nine-tailed-fox-kdc-001-005-k-da-couture.webp", name: "Ahri, Nine-Tailed Fox", note: "Point your phone at a card and see today's shop price. Our iPhone app is on its way." }}
+      />
+    </div>
+  );
 }
 
 /** The searches to try under the hero's box: the newest set, two of the cards people open most and a kind of product. */
