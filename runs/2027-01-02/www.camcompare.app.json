@@ -1,0 +1,1445 @@
+{
+  "origin": "https://www.camcompare.app",
+  "at": "2027-01-02T01:37:13.812Z",
+  "home": {
+    "status": 200,
+    "final": "https://www.camcompare.app/",
+    "chain": []
+  },
+  "robots": {
+    "status": 200,
+    "sitemaps": [
+      "https://www.camcompare.app/sitemap.xml"
+    ]
+  },
+  "reach": {
+    "browser": 200,
+    "GPTBot": 200,
+    "OAI-SearchBot": 200,
+    "ChatGPT-User": 200,
+    "ClaudeBot": 200,
+    "Claude-SearchBot": 200,
+    "PerplexityBot": 200,
+    "Perplexity-User": 200,
+    "Googlebot": 200,
+    "bingbot": 200,
+    "Applebot-Extended": 200,
+    "meta-externalagent": 200,
+    "DuckAssistBot": 200
+  },
+  "llms": {
+    "status": 200,
+    "type": "text/plain; charset=utf-8",
+    "kb": 8,
+    "links": 40
+  },
+  "llmsFull": 404,
+  "alias": {
+    "host": "camcompare.vercel.app",
+    "status": 308,
+    "location": "https://www.camcompare.app/"
+  },
+  "entity": {
+    "about": 200,
+    "contact": 200
+  },
+  "geoSite": {
+    "methodology": 200,
+    "pricesJson": 404,
+    "vsPages": 257
+  },
+  "sitemap": {
+    "urls": 723,
+    "files": 1,
+    "status": {},
+    "groups": {
+      "/compare": 254,
+      "/cameras": 212,
+      "/lenses": 130,
+      "/guides": 27,
+      "/brands": 26,
+      "/world": 26,
+      "/mounts": 15,
+      "/cameras-for": 7,
+      "/*/compare-camera-prices": 4,
+      "/": 1,
+      "/finder": 1,
+      "/deals": 1,
+      "/boxing-day": 1,
+      "/january-sales": 1,
+      "/used": 1,
+      "/releases": 1,
+      "/digicams": 1,
+      "/viral-cameras": 1,
+      "/drones": 1,
+      "/smart-glasses": 1,
+      "/compare-camera-prices": 1,
+      "/uk": 1,
+      "/eu": 1,
+      "/au": 1,
+      "/sg": 1,
+      "/compare-canon-camera-prices": 1,
+      "/compare-sony-camera-prices": 1,
+      "/about": 1,
+      "/how-we-pick-stores": 1,
+      "/is-this-a-good-price": 1,
+      "/price-report": 1
+    }
+  },
+  "robotsBlocked": {},
+  "pages": [
+    {
+      "url": "https://www.camcompare.app/",
+      "final": "https://www.camcompare.app/",
+      "title": "CamCompare: Camera prices and specs, side by side",
+      "description": "The best camera and lens deals in the US: used and new prices against the RRP, plus specs side by side, at retailers we check every day.",
+      "canonical": "https://www.camcompare.app",
+      "selfCanonical": true,
+      "noindex": false,
+      "braveDrops": false,
+      "h1": 1,
+      "h1Text": "Camera & lens prices, compared. Best deals first.",
+      "kb": 669,
+      "mainStartsAtKb": 47,
+      "textChars": 12354,
+      "priceInHtml": true,
+      "answer": " Cheapest store price for a new Ricoh GR IV in the US on January 1, 2027: $1,596.95, in stock at 4 stores.",
+      "answerAge": 1,
+      "ldTypes": [
+        "Organization",
+        "WebSite",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 16,
+        "tagged": 16,
+        "ebay": [
+          16,
+          16
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 4,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "CamCompare",
+        "orgName": "CamCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://www.camcompare.app/compare/fujifilm-x-t6-vs-nikon-z70",
+      "final": "https://www.camcompare.app/compare/fujifilm-x-t6-vs-nikon-z70",
+      "title": "Fujifilm X-T6 vs Nikon Z70: specs and prices compared | CamCompare",
+      "description": "Fujifilm X-T6 (40.2 MP APS-C) or Nikon Z70 (41 MP APS-C)? Which to buy, the key differences, every spec side by side and today's lowest new and used prices.",
+      "canonical": "https://www.camcompare.app/compare/fujifilm-x-t6-vs-nikon-z70",
+      "selfCanonical": true,
+      "noindex": false,
+      "braveDrops": false,
+      "h1": 1,
+      "h1Text": "Fujifilm X-T6 vs Nikon Z70",
+      "kb": 152,
+      "mainStartsAtKb": 45,
+      "textChars": 3749,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 2,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "CamCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://www.camcompare.app/compare/canon-powershot-v1-vs-sony-zv-1-ii",
+      "final": "https://www.camcompare.app/compare/canon-powershot-v1-vs-sony-zv-1-ii",
+      "title": "Canon PowerShot V1 vs Sony ZV-1 II: specs and prices compared | CamCompare",
+      "description": "Canon PowerShot V1 (22.3 MP 1.4\") or Sony ZV-1 II (20.1 MP 1\")? Which to buy, the key differences, every spec side by side and today's lowest new and used prices.",
+      "canonical": "https://www.camcompare.app/compare/canon-powershot-v1-vs-sony-zv-1-ii",
+      "selfCanonical": true,
+      "noindex": false,
+      "braveDrops": false,
+      "h1": 1,
+      "h1Text": "Canon PowerShot V1 vs Sony ZV-1 II",
+      "kb": 157,
+      "mainStartsAtKb": 45,
+      "textChars": 3886,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 2,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "CamCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://www.camcompare.app/compare/leica-m10-monochrom-vs-leica-m11-monochrom",
+      "final": "https://www.camcompare.app/compare/leica-m10-monochrom-vs-leica-m11-monochrom",
+      "title": "Leica M10 Monochrom vs Leica M11 Monochrom: specs and prices compared | CamCompare",
+      "description": "Leica M10 Monochrom (40.9 MP Full frame) or Leica M11 Monochrom (60.3 MP Full frame)? Which to buy, the key differences, every spec side by side and today's lowest new and used prices.",
+      "canonical": "https://www.camcompare.app/compare/leica-m10-monochrom-vs-leica-m11-monochrom",
+      "selfCanonical": true,
+      "noindex": false,
+      "braveDrops": false,
+      "h1": 1,
+      "h1Text": "Leica M10 Monochrom vs Leica M11 Monochrom",
+      "kb": 159,
+      "mainStartsAtKb": 45,
+      "textChars": 3991,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 2,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "CamCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://www.camcompare.app/cameras",
+      "final": "https://www.camcompare.app/cameras",
+      "title": "All cameras: filter by sensor, budget and features | CamCompare",
+      "description": "Every mirrorless, DSLR, compact, action and cinema camera we track, with today's lowest prices in United States.",
+      "canonical": "https://www.camcompare.app/cameras",
+      "selfCanonical": true,
+      "noindex": false,
+      "braveDrops": false,
+      "h1": 1,
+      "h1Text": "Cameras",
+      "kb": 545,
+      "mainStartsAtKb": 44,
+      "textChars": 10873,
+      "priceInHtml": true,
+      "answer": " Cheapest store price for a new Ricoh GR IV in the US on January 1, 2027: $1,596.95, in stock at 4 stores.",
+      "answerAge": 1,
+      "ldTypes": [
+        "ItemList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "CamCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://www.camcompare.app/cameras/nikon-z50-ii",
+      "final": "https://www.camcompare.app/cameras/nikon-z50-ii",
+      "title": "Nikon Z50II price 2027: from $956.95, 4 stores | CamCompare",
+      "description": "Nikon Z50II price in the US: new from $956.95 at 4 stores. 20.9 MP aps-c mirrorless, announced 2024. Full specs, price history and side-by-side comparisons.",
+      "canonical": "https://www.camcompare.app/cameras/nikon-z50-ii",
+      "selfCanonical": true,
+      "noindex": false,
+      "braveDrops": false,
+      "h1": 1,
+      "h1Text": "Nikon Z50II",
+      "kb": 476,
+      "mainStartsAtKb": 44,
+      "textChars": 15832,
+      "priceInHtml": true,
+      "answer": " Cheapest store price for a new Nikon Z50II body in the US on January 1, 2027: $956.95, in stock at 4 stores.",
+      "answerAge": 1,
+      "ldTypes": [
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "Offer",
+        "Organization",
+        "WebSite",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 10,
+        "tagged": 10,
+        "ebay": [
+          10,
+          10
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "CamCompare",
+        "orgName": "Abt",
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://www.camcompare.app/cameras/insta360-x3",
+      "final": "https://www.camcompare.app/cameras/insta360-x3",
+      "title": "Insta360 X3 price 2027 & specs | CamCompare",
+      "description": "Insta360 X3 price in the US: no store we compare has it in stock today. 72 MP 1/2\" 360° camera, announced 2022. Specs and price history.",
+      "canonical": "https://www.camcompare.app/cameras/insta360-x3",
+      "selfCanonical": true,
+      "noindex": false,
+      "braveDrops": false,
+      "h1": 1,
+      "h1Text": "Insta360 X3",
+      "kb": 315,
+      "mainStartsAtKb": 44,
+      "textChars": 8736,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 7,
+        "tagged": 7,
+        "ebay": [
+          7,
+          7
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "CamCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://www.camcompare.app/lenses",
+      "final": "https://www.camcompare.app/lenses",
+      "title": "All lenses: filter by mount, focal length and aperture | CamCompare",
+      "description": "Lenses for every major mount, from the makers and from Sigma, Tamron, Samyang, Viltrox and more, with prices in United States.",
+      "canonical": "https://www.camcompare.app/lenses",
+      "selfCanonical": true,
+      "noindex": false,
+      "braveDrops": false,
+      "h1": 1,
+      "h1Text": "Lenses",
+      "kb": 751,
+      "mainStartsAtKb": 44,
+      "textChars": 22293,
+      "priceInHtml": true,
+      "answer": " Cheapest store price for a new Sony FE 24-70mm F2.8 GM II in the US on January 1, 2027: $2,348, in stock at 9 stores.",
+      "answerAge": 1,
+      "ldTypes": [
+        "ItemList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "CamCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://www.camcompare.app/lenses/sigma-35mm-f1-2-dg-art-ii",
+      "final": "https://www.camcompare.app/lenses/sigma-35mm-f1-2-dg-art-ii",
+      "title": "Sigma 35mm F1.2 DG II | Art price: from $1,549 | CamCompare",
+      "description": "Sigma 35mm F1.2 DG II | Art price in the US: new from $1,549 at 6 stores, used from $1,471.95. 35mm f/1.2 full frame lens for Sony E-mount, L-Mount.",
+      "canonical": "https://www.camcompare.app/lenses/sigma-35mm-f1-2-dg-art-ii",
+      "selfCanonical": true,
+      "noindex": false,
+      "braveDrops": false,
+      "h1": 1,
+      "h1Text": "Sigma 35mm F1.2 DG II | Art",
+      "kb": 372,
+      "mainStartsAtKb": 44,
+      "textChars": 10338,
+      "priceInHtml": true,
+      "answer": " Cheapest store price for a new Sigma 35mm F1.2 DG II | Art in the US on January 1, 2027: $1,549, in stock at 5 stores.",
+      "answerAge": 1,
+      "ldTypes": [
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "Offer",
+        "Organization",
+        "WebSite",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 9,
+        "tagged": 9,
+        "ebay": [
+          9,
+          9
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "CamCompare",
+        "orgName": "Focus Camera",
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://www.camcompare.app/lenses/hasselblad-xcd-3-2-4-5-20-35e",
+      "final": "https://www.camcompare.app/lenses/hasselblad-xcd-3-2-4-5-20-35e",
+      "title": "Hasselblad XCD 3,2-4,5/20-35E price from $5,929 | CamCompare",
+      "description": "Hasselblad XCD 3,2-4,5/20-35E price in the US: new from $5,929 at 4 stores. 20–35mm f/3.2–4.5 medium format lens for Hasselblad XCD. Specs and price history.",
+      "canonical": "https://www.camcompare.app/lenses/hasselblad-xcd-3-2-4-5-20-35e",
+      "selfCanonical": true,
+      "noindex": false,
+      "braveDrops": false,
+      "h1": 1,
+      "h1Text": "Hasselblad XCD 3,2-4,5/20-35E",
+      "kb": 290,
+      "mainStartsAtKb": 44,
+      "textChars": 7331,
+      "priceInHtml": true,
+      "answer": " Cheapest store price for a new Hasselblad XCD 3,2-4,5/20-35E in the US on January 1, 2027: $5,929, in stock at 4 stores.",
+      "answerAge": 1,
+      "ldTypes": [
+        "Product",
+        "Brand",
+        "AggregateOffer",
+        "Offer",
+        "Organization",
+        "WebSite",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 6,
+        "tagged": 6,
+        "ebay": [
+          6,
+          6
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "CamCompare",
+        "orgName": "Camera West",
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://www.camcompare.app/guides",
+      "final": "https://www.camcompare.app/guides",
+      "title": "Camera blog and buying guides | CamCompare",
+      "description": "The best cameras, drones and lenses of 2026 with today's prices, plus plain-language guides to sensor sizes, lens mounts, buying used and when prices drop.",
+      "canonical": "https://www.camcompare.app/guides",
+      "selfCanonical": true,
+      "noindex": false,
+      "braveDrops": false,
+      "h1": 1,
+      "h1Text": "Blog and buying guides",
+      "kb": 211,
+      "mainStartsAtKb": 45,
+      "textChars": 5626,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "CamCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://www.camcompare.app/guides/best-full-frame-camera-under-2000",
+      "final": "https://www.camcompare.app/guides/best-full-frame-camera-under-2000",
+      "title": "Best full-frame cameras under $2,000 in 2026 | CamCompare",
+      "description": "Every full-frame camera you can buy new for under $2,000 today, cheapest first, from the Canon EOS R8 to the Nikon Z5 II, Sony A7 IV and Nikon Zf.",
+      "canonical": "https://www.camcompare.app/guides/best-full-frame-camera-under-2000",
+      "selfCanonical": true,
+      "noindex": false,
+      "braveDrops": false,
+      "h1": 1,
+      "h1Text": "Best full-frame cameras under $2,000 in 2026",
+      "kb": 196,
+      "mainStartsAtKb": 44,
+      "textChars": 5026,
+      "priceInHtml": true,
+      "answer": "(price and date near the top, not in one sentence) 2026-10-30",
+      "answerAge": 64,
+      "ldTypes": [
+        "Article",
+        "Organization",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 9,
+        "tagged": 9,
+        "ebay": [
+          9,
+          9
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": null,
+        "orgName": "CamCompare",
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://www.camcompare.app/guides/full-frame-vs-aps-c",
+      "final": "https://www.camcompare.app/guides/full-frame-vs-aps-c",
+      "title": "Full frame vs APS-C: what you actually gain | CamCompare",
+      "description": "Full frame vs APS-C compared on light, depth of field, lens size and cost, telephoto reach, used prices and which mounts each camera brand offers.",
+      "canonical": "https://www.camcompare.app/guides/full-frame-vs-aps-c",
+      "selfCanonical": true,
+      "noindex": false,
+      "braveDrops": false,
+      "h1": 1,
+      "h1Text": "Full frame vs APS-C: what you actually gain",
+      "kb": 136,
+      "mainStartsAtKb": 44,
+      "textChars": 7566,
+      "priceInHtml": false,
+      "answer": null,
+      "answerAge": 77,
+      "ldTypes": [
+        "Article",
+        "Organization",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": null,
+        "orgName": "CamCompare",
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://www.camcompare.app/brands",
+      "final": "https://www.camcompare.app/brands",
+      "title": "Camera and lens brands | CamCompare",
+      "description": "Every camera and lens maker we track, with prices in United States.",
+      "canonical": "https://www.camcompare.app/brands",
+      "selfCanonical": true,
+      "noindex": false,
+      "braveDrops": false,
+      "h1": 1,
+      "h1Text": "Brands",
+      "kb": 131,
+      "mainStartsAtKb": 43,
+      "textChars": 572,
+      "priceInHtml": false,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "CamCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://www.camcompare.app/brands/laowa",
+      "final": "https://www.camcompare.app/brands/laowa",
+      "title": "Laowa lens prices US – new from $359 | CamCompare",
+      "description": "Compare 15 lenses from Laowa (US). New from $359 (Laowa 25mm f/2.8 2.5-5X Ultra Macro). Used from $160 (Laowa 9mm f/2.8 Zero-D).",
+      "canonical": "https://www.camcompare.app/brands/laowa",
+      "selfCanonical": true,
+      "noindex": false,
+      "braveDrops": false,
+      "h1": 1,
+      "h1Text": "Laowa",
+      "kb": 394,
+      "mainStartsAtKb": 44,
+      "textChars": 11831,
+      "priceInHtml": true,
+      "answer": " Cheapest store price for a new Laowa 10mm f/2.8 Zero-D FF in the US on January 1, 2027: $799, in stock at 4 stores.",
+      "answerAge": 1,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "CamCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://www.camcompare.app/brands/samyang",
+      "final": "https://www.camcompare.app/brands/samyang",
+      "title": "Samyang lens prices US – new from $324.95 | CamCompare",
+      "description": "Compare 3 lenses from Samyang (US). New from $324.95 (Samyang 14mm F2.8 ED AS IF UMC). Used from $153.95 (Samyang AF 24mm F2.8 FE).",
+      "canonical": "https://www.camcompare.app/brands/samyang",
+      "selfCanonical": true,
+      "noindex": false,
+      "braveDrops": false,
+      "h1": 1,
+      "h1Text": "Samyang",
+      "kb": 143,
+      "mainStartsAtKb": 44,
+      "textChars": 1847,
+      "priceInHtml": true,
+      "answer": " A used Samyang 14mm F2.8 ED AS IF UMC typically costs $199.99 in the US (asking prices, January 1, 2027).",
+      "answerAge": 1,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "CamCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://www.camcompare.app/world",
+      "final": "https://www.camcompare.app/world",
+      "title": "Camera and lens prices around the world | CamCompare",
+      "description": "US list prices against today's lowest new prices in the UK, Europe, Australia and Singapore, converted into one currency, by product line: Sony G Master, Canon L, Nikon S-Line, Fujifilm GF, DJI and more.",
+      "canonical": "https://www.camcompare.app/world",
+      "selfCanonical": true,
+      "noindex": false,
+      "braveDrops": false,
+      "h1": 1,
+      "h1Text": "Prices around the world",
+      "kb": 163,
+      "mainStartsAtKb": 45,
+      "textChars": 5828,
+      "priceInHtml": true,
+      "answer": "(price and date near the top, not in one sentence) 2026-12-31",
+      "answerAge": 2,
+      "ldTypes": [],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "CamCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://www.camcompare.app/world/insta360",
+      "final": "https://www.camcompare.app/world/insta360",
+      "title": "Insta360 prices around the world | CamCompare",
+      "description": "Insta360 US list prices against today's lowest new prices in the UK, Europe, Australia and Singapore, converted into one currency, line by line.",
+      "canonical": "https://www.camcompare.app/world/insta360",
+      "selfCanonical": true,
+      "noindex": false,
+      "braveDrops": false,
+      "h1": 1,
+      "h1Text": "Insta360: global price comparison",
+      "kb": 129,
+      "mainStartsAtKb": 45,
+      "textChars": 3414,
+      "priceInHtml": true,
+      "answer": "(price and date near the top, not in one sentence) 2026-12-31",
+      "answerAge": 2,
+      "ldTypes": [],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "CamCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://www.camcompare.app/world/nikon/z",
+      "final": "https://www.camcompare.app/world/nikon/z",
+      "title": "Nikon Z mirrorless cameras: global price comparison | CamCompare",
+      "description": "16 Nikon z mirrorless cameras: US list price against today's lowest new price in the UK, Europe, Australia and Singapore, converted into one currency, with the biggest saving.",
+      "canonical": "https://www.camcompare.app/world/nikon/z",
+      "selfCanonical": true,
+      "noindex": false,
+      "braveDrops": false,
+      "h1": 1,
+      "h1Text": "Nikon Z mirrorless cameras: global price comparison",
+      "kb": 137,
+      "mainStartsAtKb": 45,
+      "textChars": 4063,
+      "priceInHtml": true,
+      "answer": "(price and date near the top, not in one sentence) 2026-12-31",
+      "answerAge": 2,
+      "ldTypes": [],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "CamCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://www.camcompare.app/mounts",
+      "final": "https://www.camcompare.app/mounts",
+      "title": "Camera systems and lens mounts | CamCompare",
+      "description": "Every lens mount we track, with its bodies and lenses and prices in United States.",
+      "canonical": "https://www.camcompare.app/mounts",
+      "selfCanonical": true,
+      "noindex": false,
+      "braveDrops": false,
+      "h1": 1,
+      "h1Text": "Camera systems",
+      "kb": 119,
+      "mainStartsAtKb": 43,
+      "textChars": 808,
+      "priceInHtml": false,
+      "answer": null,
+      "answerAge": null,
+      "ldTypes": [],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "CamCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://www.camcompare.app/mounts/nikon-z",
+      "final": "https://www.camcompare.app/mounts/nikon-z",
+      "title": "Nikon Z cameras and lenses | CamCompare",
+      "description": "The Nikon Z system: every camera body and lens we track for it, native and third-party, with prices in United States.",
+      "canonical": "https://www.camcompare.app/mounts/nikon-z",
+      "selfCanonical": true,
+      "noindex": false,
+      "braveDrops": false,
+      "h1": 1,
+      "h1Text": "Nikon Z",
+      "kb": 501,
+      "mainStartsAtKb": 43,
+      "textChars": 17337,
+      "priceInHtml": true,
+      "answer": " Cheapest store price for a new Nikon Z5IIC body in the US on January 1, 2027: $1,296.95, in stock at 8 stores.",
+      "answerAge": 1,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "CamCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://www.camcompare.app/mounts/micro-four-thirds",
+      "final": "https://www.camcompare.app/mounts/micro-four-thirds",
+      "title": "Micro Four Thirds cameras and lenses | CamCompare",
+      "description": "The Micro Four Thirds system: every camera body and lens we track for it, native and third-party, with prices in United States.",
+      "canonical": "https://www.camcompare.app/mounts/micro-four-thirds",
+      "selfCanonical": true,
+      "noindex": false,
+      "braveDrops": false,
+      "h1": 1,
+      "h1Text": "Micro Four Thirds",
+      "kb": 448,
+      "mainStartsAtKb": 44,
+      "textChars": 16021,
+      "priceInHtml": true,
+      "answer": " Cheapest store price for a new OM System OM-5 body in the US on January 1, 2027: $899, in stock at 5 stores.",
+      "answerAge": 1,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "CamCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://www.camcompare.app/cameras-for/everyday",
+      "final": "https://www.camcompare.app/cameras-for/everyday",
+      "title": "Best cameras for everyday & travel: 12 picks with today's prices | CamCompare",
+      "description": "12 cameras for everyday & travel (light, versatile, good in low light), picked by the specs that matter, with today's new and used prices at the stores we track in United States.",
+      "canonical": "https://www.camcompare.app/cameras-for/everyday",
+      "selfCanonical": true,
+      "noindex": false,
+      "braveDrops": false,
+      "h1": 1,
+      "h1Text": "Best cameras for everyday & travel",
+      "kb": 187,
+      "mainStartsAtKb": 44,
+      "textChars": 4340,
+      "priceInHtml": true,
+      "answer": " Top picks for everyday & travel in the US on January 1, 2027: OM System PEN, $999.99; OM System OM-5 Mark II, $1,049.99.",
+      "answerAge": 1,
+      "ldTypes": [],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "CamCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://www.camcompare.app/cameras-for/action-sports",
+      "final": "https://www.camcompare.app/cameras-for/action-sports",
+      "title": "Best cameras for sports & kids: 12 picks with today's prices | CamCompare",
+      "description": "12 cameras for sports & kids (fast bursts and subject-tracking autofocus), picked by the specs that matter, with today's new and used prices at the stores we track in United States.",
+      "canonical": "https://www.camcompare.app/cameras-for/action-sports",
+      "selfCanonical": true,
+      "noindex": false,
+      "braveDrops": false,
+      "h1": 1,
+      "h1Text": "Best cameras for sports & kids",
+      "kb": 189,
+      "mainStartsAtKb": 44,
+      "textChars": 4672,
+      "priceInHtml": true,
+      "answer": " Top picks for sports & kids in the US on January 1, 2027: Canon EOS R8 Mark II, $1,899; OM System PEN, $999.99.",
+      "answerAge": 1,
+      "ldTypes": [],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "CamCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://www.camcompare.app/cameras-for/landscape",
+      "final": "https://www.camcompare.app/cameras-for/landscape",
+      "title": "Best cameras for landscape & studio: 12 picks with today's prices | CamCompare",
+      "description": "12 cameras for landscape & studio (resolution and a sealed body), picked by the specs that matter, with today's new and used prices at the stores we track in United States.",
+      "canonical": "https://www.camcompare.app/cameras-for/landscape",
+      "selfCanonical": true,
+      "noindex": false,
+      "braveDrops": false,
+      "h1": 1,
+      "h1Text": "Best cameras for landscape & studio",
+      "kb": 187,
+      "mainStartsAtKb": 44,
+      "textChars": 4546,
+      "priceInHtml": true,
+      "answer": " Top picks for landscape & studio in the US on January 1, 2027: Leica SL3-P, $6,690; Sony α7R VI, $4,469.",
+      "answerAge": 1,
+      "ldTypes": [],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": false,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "CamCompare",
+        "orgName": null,
+        "orgLogo": false,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    }
+  ],
+  "dupTitles": [],
+  "homeSchema": {
+    "types": [
+      "Organization",
+      "WebSite",
+      "FAQPage",
+      "Question",
+      "Answer"
+    ],
+    "sameAs": false
+  },
+  "score": 87,
+  "notes": [
+    "home schema has no sameAs",
+    "17 of 24 pages carry no Product/ItemList/Article/FAQ schema",
+    "2 pages show an answer date older than 3 days"
+  ],
+  "geoScore": 53,
+  "geoNotes": [
+    "21 of 24 pages have no question heading or FAQ to quote",
+    "3 of 3 product pages have no FAQPage",
+    "3 of 3 product answer lines don't name the store (\"$X at Store\")",
+    "home Organization has no sameAs (needs real profiles: Instagram, Reddit, X, Discord)",
+    "no open data (/prices.json or Dataset schema)"
+  ],
+  "agentLinks": {
+    "total": 57,
+    "tagged": 57,
+    "pct": 100
+  }
+}

@@ -1,6 +1,6 @@
 {
   "origin": "https://www.camcompare.app",
-  "at": "2027-01-01T23:48:15.423Z",
+  "at": "2027-01-02T01:37:13.812Z",
   "home": {
     "status": 200,
     "final": "https://www.camcompare.app/",
@@ -99,9 +99,9 @@
       "braveDrops": false,
       "h1": 1,
       "h1Text": "Camera & lens prices, compared. Best deals first.",
-      "kb": 668,
+      "kb": 669,
       "mainStartsAtKb": 47,
-      "textChars": 12359,
+      "textChars": 12354,
       "priceInHtml": true,
       "answer": " Cheapest store price for a new Ricoh GR IV in the US on January 1, 2027: $1,596.95, in stock at 4 stores.",
       "answerAge": 1,
@@ -316,7 +316,7 @@
       "h1Text": "Cameras",
       "kb": 545,
       "mainStartsAtKb": 44,
-      "textChars": 10882,
+      "textChars": 10873,
       "priceInHtml": true,
       "answer": " Cheapest store price for a new Ricoh GR IV in the US on January 1, 2027: $1,596.95, in stock at 4 stores.",
       "answerAge": 1,
@@ -534,7 +534,7 @@
       "h1Text": "Sigma 35mm F1.2 DG II | Art",
       "kb": 372,
       "mainStartsAtKb": 44,
-      "textChars": 10341,
+      "textChars": 10338,
       "priceInHtml": true,
       "answer": " Cheapest store price for a new Sigma 35mm F1.2 DG II | Art in the US on January 1, 2027: $1,549, in stock at 5 stores.",
       "answerAge": 1,
@@ -700,9 +700,9 @@
       "braveDrops": false,
       "h1": 1,
       "h1Text": "Best full-frame cameras under $2,000 in 2026",
-      "kb": 197,
+      "kb": 196,
       "mainStartsAtKb": 44,
-      "textChars": 5044,
+      "textChars": 5026,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 2026-10-30",
       "answerAge": 64,
@@ -716,11 +716,11 @@
       "schemaProblems": [],
       "sameAs": false,
       "buyLinks": {
-        "total": 10,
-        "tagged": 10,
+        "total": 9,
+        "tagged": 9,
         "ebay": [
-          10,
-          10
+          9,
+          9
         ],
         "tcgplayer": [
           0,
@@ -968,7 +968,7 @@
       "h1Text": "Prices around the world",
       "kb": 163,
       "mainStartsAtKb": 45,
-      "textChars": 5813,
+      "textChars": 5828,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 2026-12-31",
       "answerAge": 2,
@@ -1068,7 +1068,7 @@
       "h1Text": "Nikon Z mirrorless cameras: global price comparison",
       "kb": 137,
       "mainStartsAtKb": 45,
-      "textChars": 4068,
+      "textChars": 4063,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 2026-12-31",
       "answerAge": 2,
@@ -1221,7 +1221,7 @@
       "h1Text": "Micro Four Thirds",
       "kb": 448,
       "mainStartsAtKb": 44,
-      "textChars": 15953,
+      "textChars": 16021,
       "priceInHtml": true,
       "answer": " Cheapest store price for a new OM System OM-5 body in the US on January 1, 2027: $899, in stock at 5 stores.",
       "answerAge": 1,
@@ -1324,7 +1324,7 @@
       "h1Text": "Best cameras for sports & kids",
       "kb": 189,
       "mainStartsAtKb": 44,
-      "textChars": 4681,
+      "textChars": 4672,
       "priceInHtml": true,
       "answer": " Top picks for sports & kids in the US on January 1, 2027: Canon EOS R8 Mark II, $1,899; OM System PEN, $999.99.",
       "answerAge": 1,
@@ -1374,7 +1374,7 @@
       "h1Text": "Best cameras for landscape & studio",
       "kb": 187,
       "mainStartsAtKb": 44,
-      "textChars": 4549,
+      "textChars": 4546,
       "priceInHtml": true,
       "answer": " Top picks for landscape & studio in the US on January 1, 2027: Leica SL3-P, $6,690; Sony α7R VI, $4,469.",
       "answerAge": 1,
@@ -1438,8 +1438,8 @@
     "no open data (/prices.json or Dataset schema)"
   ],
   "agentLinks": {
-    "total": 58,
-    "tagged": 58,
+    "total": 57,
+    "tagged": 57,
     "pct": 100
   }
 }
