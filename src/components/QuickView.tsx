@@ -838,8 +838,8 @@ function QuickViewModal({
                   const qvStoresList = (() => {
                     const pin = pinMarketplaces(inStock);
                     const lead = (pin.tcgFirst ? [pin.tcgplayer, pin.ebay] : [pin.ebay, pin.tcgplayer]).filter((p): p is (typeof inStock)[number] => p != null);
-                    // Fetch TCG pays us now (owner, 2026-12-14): its AU rows close the pinned block, under eBay and TCGplayer, as on the card page.
-                    // Unpinned since 2026-12-16 (FETCH_PINNED false, owner: not until it earns): each Fetch row goes before the first store that costs more.
+                    // Fetch TCG (Australia only): not pinned since 2027-01-02 (FETCH_PINNED false, owner: "It shouldn't be at the very top if it's not cheap"):
+                    // each row goes before the first store that costs more, as on the card page.
                     if (!FETCH_PINNED) {
                       const rowsOut: ({ p: (typeof inStock)[number]; pinned: boolean } | { fetch: number })[] = lead.map((p) => ({ p, pinned: true }));
                       const placed = new Set<number>();
