@@ -21,7 +21,7 @@ const SECTION = "card-surface mt-6 p-4 sm:p-5";
 const H2 = "font-display text-lg font-extrabold text-white sm:text-xl";
 const SUB = "mt-1 text-xs leading-relaxed text-slate-400";
 const ROW = "flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-white/5 py-2.5 first:border-t-0";
-const EBAY_BTN = "inline-flex min-h-9 items-center rounded-lg bg-[#0064d2]/15 px-3 text-xs font-bold text-[#8ec5ff] transition-colors hover:bg-[#0064d2]/30";
+const EBAY_BTN = "inline-flex min-h-9 items-center rounded-lg bg-buy px-3 text-xs font-bold text-ink-950 transition-colors hover:bg-buy-400";
 
 export async function SalePriceWatch({ country, currency, pageType, source }: { country: Country; currency: string; pageType: string; source: string }) {
   const data = await getPriceWatch(country, source);
@@ -105,7 +105,7 @@ export async function SalePriceWatch({ country, currency, pageType, source }: { 
                     positionInList={i + 1}
                     className={EBAY_BTN}
                   >
-                    Search eBay
+                    Check on eBay →
                   </OutboundLink>
                 )}
               </li>
@@ -170,7 +170,7 @@ export async function SalePriceWatch({ country, currency, pageType, source }: { 
                     positionInList={i + 1}
                     className={EBAY_BTN}
                   >
-                    Search eBay
+                    Check on eBay →
                   </OutboundLink>
                 )}
               </li>

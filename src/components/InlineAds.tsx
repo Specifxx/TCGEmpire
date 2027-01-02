@@ -300,7 +300,7 @@ function PhoneTopStrip({ tiles, pageType, className, country }: { tiles: StripTi
               </span>
               <span className="mt-1 block h-[14px] truncate text-[10px] font-semibold leading-[14px] text-slate-200 group-hover:text-white">{t.name}</span>
               <span className="num block h-4 truncate text-xs font-bold leading-4 text-white">{t.price}</span>
-              <span className={`mt-0.5 block h-[14px] shrink-0 truncate rounded-sm text-center text-[10px] font-bold leading-[14px] ${t.shop === "TCGplayer" ? "bg-[#1f6fe5] text-[#ffffff]" : "border border-ink-700 text-slate-200"}`}>{t.shop}</span>
+              <span className={`mt-0.5 block h-[14px] shrink-0 truncate rounded-sm text-center text-[10px] font-bold leading-[14px] bg-buy text-ink-950`}>{t.shop}</span>
             </OutboundLink>
           </li>
         ))}

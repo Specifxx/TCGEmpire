@@ -1,3 +1,4 @@
+import { buyButtonClass } from "@/lib/buy-button-class";
 import { DiscordCta } from "@/components/DiscordCta";
 import Link from "next/link";
 import { OutboundLink } from "@/components/OutboundLink";
@@ -77,7 +78,7 @@ export function RealDrops({ rows, country, currency, page }: { rows: DropRow[]; 
                 inStock
                 pageType={page.replace(/^\//, "").replace(/-/g, "_")}
                 surface="bf_drops"
-                className="btn-primary px-3 py-1.5 text-xs"
+                className={`${buyButtonClass(row.offer.retailer)} px-3 py-1.5 text-xs`}
               >
                 View deal
               </OutboundLink>
@@ -91,7 +92,7 @@ export function RealDrops({ rows, country, currency, page }: { rows: DropRow[]; 
                 surface="bf_drops"
                 className="btn-ebay-ghost px-3 py-1.5 text-xs"
               >
-                eBay
+                Check on eBay
               </OutboundLink>
             </span>
           </li>

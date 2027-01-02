@@ -161,12 +161,11 @@ test("pre-order table: open TCGplayer, then eBay lead each product; stores follo
   assert.match(ebayRow, />\+46%</);
 });
 
-test("pre-order table: an open eBay row reads 'View on eBay' with the stores' ghost button (owner, 2026-11-01); stores unchanged", () => {
+test("pre-order table: open rows say View deal, eBay's green and a store's grey (owner, 2027-01-02)", () => {
   const box = section(render(), "RAD|Booster Box");
   const li = (store: string) => box.match(new RegExp(`<li data-stock="\\w+"[^>]*>(?:(?!</li>)[\\s\\S])*?>${store}<[\\s\\S]*?</li>`))?.[0] ?? "";
-  assert.match(li("ebay_us"), /class="btn-ghost px-2\.5 py-1 text-xs[^"]*"[^>]*>View on eBay</);
-  assert.doesNotMatch(li("ebay_us"), /class="btn-ebay /, "never the one FILLED button in a ghost list");
-  assert.match(li("gamenerdz"), /class="btn-ghost px-2\.5 py-1 text-xs[^"]*"[^>]*>Pre-order</);
+  assert.match(li("ebay_us"), /class="btn-buy px-2\.5 py-1 text-xs[^"]*"[^>]*>View deal →</);
+  assert.match(li("gamenerdz"), /class="btn-store px-2\.5 py-1 text-xs[^"]*"[^>]*>View deal →</);
   assert.doesNotMatch(li("manyrealms"), /btn-/, "sold-out rows keep no button emphasis");
 });
 
@@ -191,13 +190,13 @@ test("pre-order table: the per-product eBay search sits right under TCGplayer's 
   const line = box.slice(search, ulStart);
   assert.doesNotMatch(line, />Paid link</);
   assert.match(line, /bg-sky-500\/10 px-4 py-2\.5/, "a row's shape, eBay's tint");
-  assert.match(line, /Search eBay for Radiance Booster Box/);
+  assert.match(line, />Check on eBay →</);
   assert.match(line, /eBay may have a lower price/);
   assert.doesNotMatch(line, /US\$\d/, "a search names no price");
   const href = line.match(/href="([^"]+)"/)?.[1] ?? "";
   assert.equal(nkw(href), "Riftbound Radiance Booster (box,display)");
   assert.match(customid(href), /preorders-product/);
-  assert.match(line, /class="btn-ebay-ghost shrink-0/);
+  assert.match(line, /class="btn-buy shrink-0/);
   const pack = section(render(), "RAD|Booster Pack");
   assert.match(pack, /Sold out everywhere/);
   assert.equal(nkw(pack.slice(pack.indexOf("data-ebay-search")).match(/href="([^"]+)"/)?.[1] ?? ""), "Riftbound Radiance Booster Pack");
@@ -475,7 +474,7 @@ test("released PreorderPriceTable labels open rows in stock, never pre-order", (
     createElement(PreorderPriceTable, { groups: [BOX, PACK], country: "US", currency: "USD", now: NOW, released: true }),
   );
   assert.match(html, /In stock/);
-  assert.match(html, />Buy</);
+  assert.match(html, />View deal →</);
   assert.doesNotMatch(html, /Pre-order open|taking pre-orders|>Pre-order</);
   assert.doesNotMatch(html, /manyrealms/, "sold-out stores stay out");
 });

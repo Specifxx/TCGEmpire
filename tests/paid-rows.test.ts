@@ -33,12 +33,11 @@ test("Fetch TCG is a paid row (owner, 2026-12-14), not pinned since 2027-01-02 (
   for (const { p, s } of files) assert.doesNotMatch(s, /Fetch TCG<\/span>\s*<span[^>]*>Marketplace/, `${p}: Fetch wears the Ad tag`);
 });
 
-test("Amazon has no search-link row: the slot draws nothing without a real price", () => {
+test("the live Amazon slot draws nothing without a real price; the unpriced row is MarketCheckRow (owner, 2027-01-02)", () => {
   const slot = readFileSync(new URL("../src/components/AmazonLiveSlot.tsx", import.meta.url), "utf8");
   assert.match(slot, /if \(!live\) return null;/);
   assert.doesNotMatch(slot, /Check Amazon →/);
   for (const { p, s } of files) {
-    assert.doesNotMatch(s, /surface="amazon_search"/, `${p}: an unpriced Amazon link row`);
     assert.doesNotMatch(s, /Also on Amazon: we don/, p);
   }
 });
@@ -48,7 +47,7 @@ test("Check on Amazon: an affiliated row at the top, under eBay, on the sealed p
   assert.match(q, /const checkRow = amazonStore && amazonHref \? \(\s+<AmazonCheckRow/);
   assert.match(q, /\{checkRow\}/);
 
-  assert.match(q, /lookup=\{source === "sealed-page"\}/);
+  assert.match(q, /lookup=\{amazonPriced\}/);
   const slot = readFileSync(new URL("../src/components/AmazonLiveSlot.tsx", import.meta.url), "utf8");
   assert.doesNotMatch(slot, /amazon_also/);
 });

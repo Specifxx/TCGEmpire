@@ -4,10 +4,9 @@ import { GradedPriceHistory } from "./GradedPriceHistory";
 import { useEffect, useState } from "react";
 import { EbayTabs, type EbayTab } from "./EbayTabs";
 import type { AdListing } from "./EbayAdCarouselLive";
-import { QUICK_EBAY_MAX, QuickEbayListings, type QuickEbayTile } from "./QuickAds";
+import { QUICK_EBAY_MAX, QuickEbayListings, ebaySearchTiles, useSetTcgPicks, type QuickEbayTile } from "./QuickAds";
 import { ebaySearchUrl, riftboundEbayQuery } from "@/lib/affiliate";
 import { EbayGradedLive, type GradedRow } from "./EbayGradedLive";
-import { EbayBuyCta } from "./EbayBuyCta";
 import { AffiliateDisclosure } from "./AffiliateDisclosure";
 import { useCountry } from "./CountryProvider";
 
@@ -47,6 +46,9 @@ export function EbayCardPanelLive({
   graded,
   className,
   preRelease = false,
+  name,
+  image,
+  setCode,
 }: {
   cardId: string;
   query: string;
@@ -56,6 +58,10 @@ export function EbayCardPanelLive({
   className?: string;
   /** The card's set has not released yet (isPreorderSetCode on the page). */
   preRelease?: boolean;
+  /** For the search tiles a card with no stored listing gets (owner, 2027-01-02). */
+  name: string;
+  image: string | null;
+  setCode: string;
 }) {
   const { country } = useCountry();
 
@@ -72,6 +78,9 @@ export function EbayCardPanelLive({
     .slice(0, QUICK_EBAY_MAX)
     .map((l) => ({ key: `ad-${l.rank}`, title: l.title, imageUrl: l.imageUrl, priceCents: l.priceCents, currency: l.currency, shippingCents: l.shippingCents, href: l.url }));
   const listingsHere = tiles.length > 0;
+  const setPicks = useSetTcgPicks(setCode);
+  // Cheap cards are never looked up on eBay, so they get tagged searches: no price, no API call.
+  const searches = listingsHere ? [] : ebaySearchTiles({ name, query, image, foil: !preRelease, more: setPicks ?? [], country, source: "card-tile" });
 
   // null until the visitor picks a tab, and their pick is permanent from then
   // on. Controlled rather than relying on SegmentedTabs' uncontrolled default,
@@ -86,11 +95,9 @@ export function EbayCardPanelLive({
     {
       key: "listings",
       label: "Listings",
-      // The quick view's own row of listings (owner, 2026-12-30: the item page has the quick view's format); with none here, the search.
-      content: listingsHere ? (
-        <QuickEbayListings tiles={tiles} searchHref={ebaySearchUrl(country, riftboundEbayQuery(query), "card-panel")} country={country} pageType="card_detail" />
-      ) : (
-        <EbayBuyCta query={query} bare pageType="card_detail" source="card-panel" preRelease={preRelease} />
+      // The quick view's own row of listings (owner, 2026-12-30: the item page has the quick view's format); with none here, tagged searches.
+      content: (
+        <QuickEbayListings tiles={listingsHere ? tiles : searches} searchHref={ebaySearchUrl(country, riftboundEbayQuery(query), "card-panel")} country={country} pageType="card_detail" />
       ),
     },
   ];

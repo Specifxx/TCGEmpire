@@ -14,7 +14,9 @@ import { StoreCodeChip } from "./StoreCodeChip";
 import { ReportPriceButton } from "./ReportPriceButton";
 import { AffiliateDisclosure } from "./AffiliateDisclosure";
 import { useCountry } from "./CountryProvider";
-import { affiliateUrl, ebaySearchUrl, isPaidLink, riftboundEbayQuery } from "@/lib/affiliate";
+import { buyButtonClass, buyButtonLabel } from "@/lib/buy-button-class";
+import { MarketCheckRow } from "./MarketCheckRow";
+import { affiliateUrl, ebayLabel, ebaySearchUrl, isPaidLink, riftboundEbayQuery } from "@/lib/affiliate";
 import { bestTreatment } from "@/lib/best-price";
 import { BestPriceTag, BestPriceNote } from "./BestPriceTag";
 import { formatMoney } from "@/lib/format";
@@ -25,7 +27,7 @@ import { headlineOffer, offerStock, offerStockLabel, rankOffers, staleMarketplac
 import { TCGPLAYER_AU_NOTE, isPreorderSetCode } from "@/lib/constants";
 import { COUNTRIES } from "@/lib/country";
 import { EMPTY_SEALED_QUICK, type SealedQuick, type SealedTcgUsd } from "@/lib/sealed-quick";
-import { QuickEbayListings, QuickTcgListings, type QuickEbayTile, type QuickTcgTile } from "./QuickAds";
+import { QuickEbayListings, QuickTcgListings, ebaySearchTiles, type QuickEbayTile, type QuickTcgTile } from "./QuickAds";
 import { QuickHistory } from "./QuickHistory";
 import { QuickCheapest, QuickHead, QuickLayout } from "./QuickLayout";
 import { SealedWatchButton } from "./SealedWatchButton";
@@ -158,6 +160,8 @@ function SealedQuickViewModal({ group, currency, onClose }: { group: SealedGroup
     ...(ownEbay ? [{ key: slug, title: group.name, imageUrl: group.imageUrl, priceCents: ownEbay.priceCents, currency, shippingCents: null, href: affiliateUrl(ownEbay.url, ownEbay.retailer, page) }] : []),
     ...(extra?.ebay ?? []).map((l) => ({ key: l.slug, title: l.name, imageUrl: l.imageUrl, priceCents: l.priceCents, currency: COUNTRIES[country].currency, shippingCents: null, href: affiliateUrl(l.url, "ebay", page) })),
   ];
+  // No stored listing: tagged searches of this product and its set's others, with no price (owner, 2027-01-02).
+  if (extra && ebayTiles.length === 0) ebayTiles.push(...ebaySearchTiles({ name: group.name, query: group.name, image: group.imageUrl, more: extra.more, country, source: "sealed-qv-tile" }));
   useLooked(
     extra && { key: slug, name: group.name, image: group.imageUrl, page, kind: "sealed", country, ebay: ownEbay, ebayQuery: riftboundEbayQuery(group.name), tcg: extra.tcg },
   );
@@ -303,19 +307,21 @@ export function SealedOffers({ group, currency, amazon = false, source = "sealed
   const shownFallbacks = [fallbackEbay, fallbackTcgplayer].filter((l): l is (typeof listings)[number] => l != null);
   const lead = (pin.tcgFirst ? [pin.tcgplayer, pin.ebay] : [pin.ebay, pin.tcgplayer]).filter((l): l is (typeof listings)[number] => l != null);
 
-  const amazonStore = amazon && amazonSellsSealed(group) ? amazonFor(country) : null;
+  const amazonStore = amazon ? amazonFor(country) : null;
+  // Amazon's own price is asked for only where it sells the product; every other product still has the row, as a search (owner, 2027-01-02).
+  const amazonPriced = source === "sealed-page" && amazonSellsSealed(group);
   const amazonHref = amazonStore ? amazonSearchUrl(country, riftboundEbayQuery(group.name), `${source}-amazon`) : null;
   const amazonRow =
-    amazonStore && amazonHref ? (
+    amazonStore && amazonHref && amazonPriced ? (
       <li key="amazon" data-amazon-row className={`-mx-2 flex items-center gap-3 px-2 py-2.5 empty:hidden ${PIN_OUTLINE.amazon}`}>
-        {/* Amazon's own price from the Creators API where this store's account has access (owner, 2026-11-05), else the search. */}
-        <AmazonLiveSlot country={country} slug={sealedSlug(group.groupKey)} label={amazonStore.label} searchHref={amazonHref} cart={{ title: group.name, currency, image: group.imageUrl }} priced={source === "sealed-page"} />
+        {/* Amazon's own price from the Creators API where this store's account has access (owner, 2026-11-05). */}
+        <AmazonLiveSlot country={country} slug={sealedSlug(group.groupKey)} label={amazonStore.label} searchHref={amazonHref} cart={{ title: group.name, currency, image: group.imageUrl }} priced />
       </li>
     ) : null;
 
-  // The unpriced "Check on Amazon" row (2026-11-17), now at the top with the other affiliated rows (owner, 2026-11-17): right after the Amazon row.
+  // Its "Check on Amazon" row until (and unless) there is a live price.
   const checkRow = amazonStore && amazonHref ? (
-    <AmazonCheckRow country={country} slug={sealedSlug(group.groupKey)} name={group.name} label={amazonStore.label} href={amazonHref} lookup={source === "sealed-page"} currency={currency} image={group.imageUrl} />
+    <AmazonCheckRow key="amazon-check" country={country} slug={sealedSlug(group.groupKey)} name={group.name} label={amazonStore.label} href={amazonHref} lookup={amazonPriced} image={group.imageUrl} />
   ) : null;
 
   const isMarketplace = (l: (typeof listings)[number]) => l.retailer.startsWith("ebay") || l.retailer.startsWith("tcgplayer");
@@ -355,22 +361,20 @@ export function SealedOffers({ group, currency, amazon = false, source = "sealed
       </button>
     </li>
   );
-  const ebaySearchRow = (
-          <li className={`-mx-2 flex items-center gap-3 px-2 py-2.5 ${PIN_OUTLINE.ebay}`}>
-            <div className="min-w-0 flex-1">
-              <div className="flex min-w-0 items-center gap-1.5">
-                <span className="truncate text-sm font-semibold text-white">eBay</span>
-              </div>
-              <div className="flex flex-wrap items-center gap-x-2 text-xs text-slate-500">
-                <span>Search current listings</span>
-                <PaidLinkTag />
-              </div>
-            </div>
-            <CartAddButton href={ebayHref} productUrl={ebayHref} storeName="eBay" title={group.name} detail="Search results" priceCents={0} currency={currency} image={group.imageUrl} className="text-slate-300" />
-            <OutboundLink href={ebayHref} retailer="ebay_sealed_search" country={country} kind="sealed" pageType="sealed" surface="ebay_pinned" className="btn-buy px-3 py-1.5 text-xs">
-              Search →
-            </OutboundLink>
-          </li>
+  // The three top rows are always drawn, TCGplayer, eBay, Amazon (owner, 2027-01-02): a missing price leaves a tagged "Check on …" search.
+  const checkProps = { country, title: group.name, image: group.imageUrl, sealed: true, pageType: "sealed" } as const;
+  const ebaySearchRow = <MarketCheckRow key="ebay-check" {...checkProps} shop="ebay" label={ebayLabel(country)} note="See what eBay sellers ask now." href={ebayHref} surface="ebay_pinned" retailer="ebay_sealed_search" />;
+  const tcgSearchRow = (
+    <MarketCheckRow
+      key="tcg-check"
+      {...checkProps}
+      shop="tcgplayer"
+      label="TCGplayer"
+      note="See TCGplayer's listings."
+      href={affiliateUrl(`https://www.tcgplayer.com/search/riftbound-league-of-legends-trading-card-game/product?q=${encodeURIComponent(group.name)}`, "tcgplayer", "/sealed")}
+      surface="tcg_fallback"
+      retailer="tcgplayer"
+    />
   );
 
   // A stale marketplace row, kept visible with its last price and last-checked
@@ -405,9 +409,9 @@ export function SealedOffers({ group, currency, amazon = false, source = "sealed
         kind="sealed"
         pageType="sealed"
         surface="sealed_stale"
-        className="px-4 py-2 text-sm btn-buy"
+        className="btn-buy px-3 py-1.5 text-xs"
       >
-        {checkout ? "Go to checkout" : "View →"}
+        {checkout ? "Go to checkout" : buyButtonLabel(l.retailer)}
       </OutboundLink>
     </li>
     );
@@ -430,7 +434,7 @@ export function SealedOffers({ group, currency, amazon = false, source = "sealed
       <div className="num text-right text-sm font-bold text-white">{formatMoney(tcgUsd.priceCents, "USD")}</div>
       <CartAddButton href={affiliateUrl(tcgUsd.url, "tcgplayer", "/sealed")} productUrl={tcgUsd.url} storeName="TCGplayer" title={group.name} priceCents={tcgUsd.priceCents} currency="USD" image={group.imageUrl} className="hidden text-slate-300 sm:inline-flex" />
       <OutboundLink href={affiliateUrl(tcgUsd.url, "tcgplayer", "/sealed")} retailer="tcgplayer" country={country} kind="sealed" pageType="sealed" surface="sealed_pinned" className="btn-buy px-3 py-1.5 text-xs">
-        View →
+        {buyButtonLabel("tcgplayer")}
       </OutboundLink>
     </li>
   ) : null;
@@ -519,11 +523,11 @@ export function SealedOffers({ group, currency, amazon = false, source = "sealed
                 surface={pinned ? "sealed_pinned" : "sealed_row"}
                 className={
                   isOpen
-                    ? `${big ? "px-4 py-2 text-sm" : "px-3 py-1.5 text-xs"} ${isBest && !pinned ? "btn-accent" : "btn-buy"}`
+                    ? `${big ? "px-4 py-2 text-sm" : "px-3 py-1.5 text-xs"} ${buyButtonClass(l.retailer)}`
                     : "px-3 py-1.5 text-xs text-slate-500 underline-offset-2 hover:underline"
                 }
               >
-                {checkout ? "Go to checkout" : "View →"}
+                {checkout ? "Go to checkout" : buyButtonLabel(l.retailer)}
               </OutboundLink>
             </li>
           );
@@ -535,13 +539,7 @@ export function SealedOffers({ group, currency, amazon = false, source = "sealed
     {listings.length === 0 ? (
       <div className="p-4 text-center text-sm text-slate-400">
         <p>No store is listing this right now.</p>
-        <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
-          <CartAddButton href={ebayHref} productUrl={ebayHref} storeName="eBay" title={group.name} detail="Search results" priceCents={0} currency={currency} image={group.imageUrl} className="text-slate-300" />
-          <OutboundLink href={ebayHref} retailer="ebay_sealed_search" country={country} kind="sealed" pageType="sealed" surface="ebay_search" className="btn-buy inline-flex text-xs">
-            Search on eBay →
-          </OutboundLink>
-        </div>
-        {(tcgUsdRow || amazonRow || checkRow) && <ul className="mt-3 border-t border-ink-800 text-left empty:hidden">{tcgUsdRow}{amazonRow}{checkRow}</ul>}
+        <ul className="mt-3 divide-y divide-ink-800 border-t border-ink-800 text-left">{tcgUsdRow ?? tcgSearchRow}{ebaySearchRow}{amazonRow}{checkRow}</ul>
       </div>
     ) : (
       <ul className="divide-y divide-ink-800">
@@ -550,7 +548,7 @@ export function SealedOffers({ group, currency, amazon = false, source = "sealed
             then Amazon, then every store in price order, in one list with no separate label. This reverses the BUG-02 order
             (stores first, a "Sponsored" block below). "Best price" stays on the cheapest row, whoever it is. */}
         {tcgUsdRow}
-        {!pin.tcgplayer && fallbackTcgplayer && fallbackRow(fallbackTcgplayer, "TCGplayer")}
+        {!pin.tcgplayer && (fallbackTcgplayer ? fallbackRow(fallbackTcgplayer, "TCGplayer") : !tcgUsdRow && tcgSearchRow)}
         {lead.map((l) => renderRow(l))}
         {!pin.ebay && fallbackEbay ? fallbackRow(fallbackEbay, "eBay") : !pin.ebay && ebaySearchRow}
         {amazonRow}

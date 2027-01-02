@@ -54,12 +54,12 @@ test("a Legacy article opens with the box's own price rows: TCGplayer, eBay, the
     return renderToStaticMarkup(h(AppRouterContext.Provider, { value: router }, h(CountryProvider, { initial: "US", children: view })));
   };
   const withoutEbay = draw([row("tcgplayer", "TCGplayer", 10876, true), row("a", "Store A", 11999), row("b", "Store B", 12495)], 12);
-  assert.ok(withoutEbay.indexOf("TCGplayer") < withoutEbay.indexOf("Search eBay"), "TCGplayer first, eBay as a search right under it (owner, 2027-01-02)");
-  assert.ok(withoutEbay.indexOf("Search eBay") < withoutEbay.indexOf("Store A"));
+  assert.ok(withoutEbay.indexOf("TCGplayer") < withoutEbay.indexOf("Check on eBay"), "TCGplayer first, eBay as a search right under it (owner, 2027-01-02)");
+  assert.ok(withoutEbay.indexOf("Check on eBay") < withoutEbay.indexOf("Store A"));
   assert.match(withoutEbay, /See all 12 box prices/);
-  assert.equal((withoutEbay.match(/Pre-order<\/a>/g) ?? []).length, 3);
+  assert.equal((withoutEbay.match(/View deal →<\/a>/g) ?? []).length, 3);
   const withEbay = draw([row("ebay_us", "eBay", 12999, true), row("a", "Store A", 11999)], 2);
-  assert.doesNotMatch(withEbay, /Search eBay|See all/);
+  assert.doesNotMatch(withEbay, /Check on eBay|See all/);
   assert.doesNotMatch(withoutEbay + withEbay, /cheapest|best price/i);
 });
 
@@ -74,7 +74,7 @@ test("the card gallery and the pack opener draw the same rows, each counted on i
   assert.ok(opener.indexOf("<Rip") < opener.indexOf("<BoxRows") && opener.includes("Compare sealed prices"));
 });
 
-test("a released set's rows say Buy, a coming one's Pre-order, and none is called the cheapest", async () => {
+test("every priced row says View deal, released or coming, Amazon's search stands third, and none is called the cheapest", async () => {
   const { BoxRows } = await import("../src/components/BoxRows");
   const { CountryProvider } = await import("../src/components/CountryProvider");
   const { AppRouterContext } = await import("next/dist/shared/lib/app-router-context.shared-runtime");
@@ -86,9 +86,11 @@ test("a released set's rows say Buy, a coming one's Pre-order, and none is calle
     renderToStaticMarkup(h(AppRouterContext.Provider, { value: router }, h(CountryProvider, { initial: "US", children: h(BoxRows, { box, setName: "Radiance", outOn, surface: "pack_sim_box_rows", pageType: "pack_sim", moreHref: "/sealed?set=RAD" }) })));
   const out = draw(null);
   assert.match(out, /Radiance booster box prices/);
-  assert.match(out, />Buy<\/a>/);
+  assert.match(out, />View deal →<\/a>/);
   assert.match(out, /See all 9 box prices/);
-  assert.match(draw("29 January"), />Pre-order<\/a>/);
+  const order = ["Check on TCGplayer", "eBay", "Check on Amazon", "Store A"].map((x) => out.indexOf(x));
+  assert.ok(order.every((n, i) => n > 0 && (!i || n > order[i - 1])), order.join());
+  assert.match(draw("29 January"), />View deal →<\/a>/);
   assert.doesNotMatch(out, /cheapest|best price|Pre-order/i);
 });
 
@@ -118,8 +120,8 @@ test("every Legacy page a reader lands on has the shelf: case, box, bundle, deck
   const { renderToStaticMarkup } = await import("react-dom/server");
   const router = { refresh() {}, push() {}, replace() {}, prefetch() {}, back() {}, forward() {} };
   const html = renderToStaticMarkup(h(AppRouterContext.Provider, { value: router }, h(CountryProvider, { initial: "US", children: h(PreorderShelf, { shelves: { US: shelfFor(markets, "US", "LGC", now) }, setName: "Legacy", outOn: "29 January 2027", moreHref: "/legacy-preorders", page: "/blog", pageType: "article" }) })));
-  assert.equal((html.match(/>eBay<\/span>/g) ?? []).length, 3);
-  assert.ok(html.indexOf(">TCGplayer</span>") < html.indexOf(">eBay</span>"));
+  assert.equal((html.match(/>Check on eBay<\/span>/g) ?? []).length, 3);
+  assert.ok(html.indexOf(">TCGplayer</span>") < html.indexOf(">Check on eBay</span>"));
   assert.match(html, /US\$826\.88|\$826\.88/);
   assert.match(html, />Ad</);
   assert.doesNotMatch(html, /cheapest|best price|amazon\./i);

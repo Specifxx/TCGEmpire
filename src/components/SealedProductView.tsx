@@ -14,7 +14,7 @@ import { CaseBuy } from "./CaseBuy";
 import type { CaseBuyData } from "@/lib/case-buy";
 import { ItemLayout } from "./ItemLayout";
 import { AffiliateDisclosure } from "./AffiliateDisclosure";
-import { QuickEbayListings, QuickTcgListings, type QuickEbayTile, type QuickTcgTile } from "./QuickAds";
+import { QuickEbayListings, QuickTcgListings, ebaySearchTiles, type QuickEbayTile, type QuickTcgTile } from "./QuickAds";
 import { QuickHistory } from "./QuickHistory";
 import { StoreSpotlight } from "./advertise/StoreSpotlight";
 import { SealedWatchButton } from "./SealedWatchButton";
@@ -94,6 +94,8 @@ export function SealedProductView({
     ...(ownEbay ? [{ key: slug, title: group.name, imageUrl: group.imageUrl, priceCents: ownEbay.priceCents, currency, shippingCents: null, href: affiliateUrl(ownEbay.url, ownEbay.retailer, page) }] : []),
     ...(extra?.ebay ?? []).map((l) => ({ key: l.slug, title: l.name, imageUrl: l.imageUrl, priceCents: l.priceCents, currency: COUNTRIES[country].currency, shippingCents: null, href: affiliateUrl(l.url, "ebay", page) })),
   ];
+  // No stored listing: tagged searches of this product and its set's others, with no price (owner, 2027-01-02).
+  if (extra && ebayTiles.length === 0) ebayTiles.push(...ebaySearchTiles({ name: group.name, query: group.name, image: group.imageUrl, more: extra.more, country, source: "sealed-page-tile" }));
   const tcgUsd = extra?.tcg ?? sealedTcgUsd(byMarket.US);
   const tcgTiles: QuickTcgTile[] = [
     ...(tcgUsd ? [{ key: slug, name: group.name, imageUrl: group.imageUrl, priceCents: tcgUsd.priceCents, href: affiliateUrl(tcgUsd.url, "tcg_item", page), sealed: true }] : []),
