@@ -695,6 +695,43 @@ export function manualBonusDays(manual: readonly DayAmount[], invoiceDays: reado
   return mergeDays(manual.filter((d) => !covered.has(d.day.slice(0, 7))).map((d) => ({ day: d.day, currency: d.currency, cents: d.cents })));
 }
 
+// The bonus on the dashboard's first screen (owner, 2027-01-02: "add the tcgplayer bonus into the dashboard"). The bonus was
+// counted inside TCGplayer but named nowhere there, and a busy report at Impact put up "bonuses can't be read automatically"
+// although every month was already held in the ledger.
+export interface BonusLine {
+  /** The month the bonus rewards, "2026-12". */
+  month: string;
+  native: Record<string, number>;
+  cents: number;
+  pending: boolean;
+}
+
+/** Each month's TCGplayer bonus, newest first, from the source's counted bonus checks. */
+export function bonusLines(source: Pick<SourceResult, "checks"> | undefined, display: string): BonusLine[] {
+  const months = new Map<string, BonusLine>();
+  for (const c of source?.checks ?? []) {
+    if (!c.counted || !/bonus/i.test(c.label)) continue;
+    for (const d of c.days) {
+      if (!d.cents) continue;
+      const month = d.day.slice(0, 7);
+      const line = months.get(month) ?? { month, native: {}, cents: 0, pending: false };
+      line.native[d.currency] = (line.native[d.currency] ?? 0) + d.cents;
+      line.cents += toDisplay(d.cents, d.currency, display);
+      line.pending ||= (d.pendingCents ?? 0) > 0;
+      months.set(month, line);
+    }
+  }
+  return [...months.values()].sort((a, b) => b.month.localeCompare(a.month));
+}
+
+/** True only when the bonus read failed AND last month's bonus is not held: Impact posts it on the 1st, so from the 4th. */
+export function bonusNeedsTyping(source: Pick<SourceResult, "checks" | "detail"> | undefined, today: string): boolean {
+  if (!/Bonus invoices could not be read|refuses invoice reads/.test(source?.detail ?? "")) return false;
+  if (today.slice(8) < "04") return false;
+  const lastMonth = addDays(`${today.slice(0, 8)}01`, -1).slice(0, 7);
+  return !bonusLines(source, "USD").some((b) => b.month === lastMonth);
+}
+
 /** Why the invoice read failed, in words for the dashboard (never the key). */
 export function invoiceFailureNote(message: string): string {
   if (/^40[13]\b/.test(message))

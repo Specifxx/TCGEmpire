@@ -32004,3 +32004,12 @@ carries its address (`igPost`), and only a round with one has the bonus (`src/li
   (buttons on /admin/giveaway), a missing step takes it back, and the winner is checked before the prize is posted.
 - A half-read comment list stops the job, so nobody loses tickets to an Instagram error. A drawn round never changes. The log is public and prints counts only.
 - Free, like every other way to earn points: still no purchase necessary.
+
+## 2027-01-02: TCGplayer's bonus has its own card on the earnings dashboard
+
+Bill: "add the tcgplayer bonus into the dashboard". It was already counted (October US$125.72, November US$319.55, December US$222.93, the last checked against
+Impact's Pending page) but only inside TCGplayer's total, and the first screen said "bonuses can't be read automatically. Add them": Impact's report had answered
+503 "currently busy", the reader fell back to invoices, and those are always refused.
+
+- The overview lists each month's bonus (`bonusLines`, `lib/earnings/core.ts`), paid or not, and says it is already in the total above.
+- The warning shows only when a read failed AND last month's bonus is not held, from the 4th (`bonusNeedsTyping`). `tests/earnings-impact-bonus.test.ts`.
