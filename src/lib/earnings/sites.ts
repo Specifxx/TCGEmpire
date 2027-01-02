@@ -9,7 +9,7 @@ import { addDays, mergeDays, tagGroup, TAG_NAMES, toDisplay, type DayAmount, typ
 // Stripe, AdSense and Mediavine are RiftCompare's alone. Vercel cost per site
 // comes from Vercel's FOCUS billing export (GET /v1/billing/charges), which tags
 // every usage charge with the project it belongs to. A charge with no project
-// (the Premium plan itself, seats, tax) and every other cost line is "Shared".
+// (seats, add-ons) and every other cost line is "Shared".
 //
 // PURE: costs.ts fetches the charges; this parses and adds them up.
 
@@ -21,11 +21,19 @@ export interface ProjectCharge {
   cents: number;
 }
 
+/** Vercel adds 10% Australian GST to every invoice; the billing API leaves it out. */
+export const VERCEL_TAX = 1.1;
+
 /**
  * Parse the billing API's JSONL into per-project, per-day charges. Domain
  * purchases and renewals are skipped: those are entered by hand on the
  * dashboard (docs/earnings-dashboard-setup.md, Part 5), and counting them here
  * too would add them twice.
+ *
+ * The total is what Vercel invoices (2027-01-02, checked against 5ZMDVEAX-0042 to the cent: usage $239.19, less the
+ * plan's $20 credit, plus the $20 Pro fee, plus $23.93 tax = $263.11). EffectiveCost is usage before the credit, and the
+ * credit equals the Pro fee, so the Pro row is left out and tax is added. Costs are summed unrounded: most rows are under
+ * half a cent, and rounding each one first lost about US$0.45 a day. (A team using under $20 a month would read low.)
  */
 export function vercelCharges(jsonl: string): ProjectCharge[] {
   const m = new Map<string, ProjectCharge>();
@@ -42,8 +50,9 @@ export function vercelCharges(jsonl: string): ProjectCharge[] {
     if (/domain/i.test(service)) continue;
     const day = String(r.ChargePeriodStart ?? "").slice(0, 10);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) continue;
-    // EffectiveCost includes the plan credit; BilledCost reads about $0 since the cycle reset on 10 Nov (2026-12-16).
-    const cents = Math.round(Number(r.EffectiveCost ?? r.BilledCost ?? 0) * 100);
+    if (r.ServiceName === "Pro") continue;
+    // BilledCost reads about $0 in the first days of a cycle, while the credit lasts; EffectiveCost is even.
+    const cents = Number(r.EffectiveCost ?? r.BilledCost ?? 0) * 100 * VERCEL_TAX;
     if (!Number.isFinite(cents) || !cents) continue;
     const tags = (r.Tags && typeof r.Tags === "object" ? r.Tags : {}) as Record<string, unknown>;
     const project = String(tags.ProjectName ?? tags.ProjectId ?? "").trim();
@@ -53,7 +62,9 @@ export function vercelCharges(jsonl: string): ProjectCharge[] {
     if (p) p.cents += cents;
     else m.set(k, { day, project, currency, cents });
   }
-  return [...m.values()].sort((a, b) => a.day.localeCompare(b.day) || a.project.localeCompare(b.project));
+  // Hundredths of a cent are kept, so small projects are not rounded away either.
+  const rows = [...m.values()].map((p) => ({ ...p, cents: Math.round(p.cents * 100) / 100 })).filter((p) => p.cents);
+  return rows.sort((a, b) => a.day.localeCompare(b.day) || a.project.localeCompare(b.project));
 }
 
 export const projectDays = (rows: readonly ProjectCharge[]): DayAmount[] => mergeDays(rows.map(({ day, currency, cents }) => ({ day, currency, cents })));

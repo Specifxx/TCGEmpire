@@ -13,16 +13,26 @@ test("the billing export becomes one charge per project and day; domains are lef
   const jsonl = [
     focus({ ChargePeriodStart: "2026-10-28T00:00:00Z", BilledCost: 1.25, Tags: { ProjectId: "prj_1", ProjectName: "riftcompare" } }),
     focus({ ChargePeriodStart: "2026-10-28T00:00:00Z", BilledCost: "0.75", SkuId: "edge", Tags: { ProjectName: "riftcompare" } }),
-    focus({ ChargePeriodStart: "2026-10-28T00:00:00Z", BilledCost: 20, ChargeCategory: "Purchase", ServiceName: "Premium plan" }),
+    focus({ ChargePeriodStart: "2026-10-28T00:00:00Z", BilledCost: 20, ChargeCategory: "Purchase", ServiceName: "Additional Team Seats" }),
     focus({ ChargePeriodStart: "2026-10-28T00:00:00Z", BilledCost: 13, ServiceName: "Domains", SkuId: "domain-renewal" }),
     focus({ ChargePeriodStart: "2026-10-29T00:00:00Z", BilledCost: 0, Tags: { ProjectName: "kaeyoung" } }),
     "not json",
     "",
   ].join("\n");
   assert.deepEqual(vercelCharges(jsonl), [
-    { day: "2026-10-28", project: "", currency: "USD", cents: 2000 },
-    { day: "2026-10-28", project: "riftcompare", currency: "USD", cents: 200 },
+    { day: "2026-10-28", project: "", currency: "USD", cents: 2200 },
+    { day: "2026-10-28", project: "riftcompare", currency: "USD", cents: 220 },
   ]);
+});
+
+test("the total is Vercel's invoice: the Pro fee is the credit's twin, tax is added, and tiny rows are not rounded away", () => {
+  const day = { ChargePeriodStart: "2026-12-01T00:00:00Z" };
+  const sum = (rows: string[]) => vercelCharges(rows.join("\n")).reduce((t, c) => t + c.cents, 0);
+  // Invoice 5ZMDVEAX-0042: usage 239.19, credit -20, Pro 20, tax 23.93 (Vercel rounds its own unrounded 239.187) = 263.11.
+  assert.equal(Math.round(sum([focus({ ...day, EffectiveCost: 239.187 }), focus({ ...day, EffectiveCost: 20, ServiceName: "Pro", SkuId: "pro" })])), 26311);
+  // 1,000 rows of US$0.004 are US$4.00 plus tax, not nothing.
+  const tiny = Array.from({ length: 1000 }, (_, i) => focus({ ...day, EffectiveCost: 0.004, SkuId: `s${i}`, Tags: { ProjectName: "tcgprices" } }));
+  assert.equal(sum(tiny), 440);
 });
 
 test("every Vercel project name maps to its site's tag prefix", () => {

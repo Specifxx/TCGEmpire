@@ -204,7 +204,7 @@ function SitesBody({ ctx, counts }: { ctx: EarningsCtx; counts: Counts | null })
         </div>
         <p className="mt-2 text-xs text-slate-500">
           {vercelCost?.status === "ok"
-            ? `Hosting is Vercel's billing API per project (last 120 days; earlier invoices count on the shared row). All time is since ${EARNINGS_SINCE}.`
+            ? `Hosting is Vercel's billing API per project, 10% tax included, as invoiced (last 120 days; earlier invoices count on the shared row). All time is since ${EARNINGS_SINCE}.`
             : `Vercel per project is not connected yet (see Setup), so hosting shows only on the shared row. All time is since ${EARNINGS_SINCE}.`}
         </p>
       </Card>
