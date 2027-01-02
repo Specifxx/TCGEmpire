@@ -44,8 +44,9 @@ cards="" shot 6-first-run -demoTab 1
 # Moving cards through the live scanner (Live.swift); its answers go in the log.
 cp -R /tmp/sample/live "$data/Documents/live"
 xcrun simctl terminate "$id" "$bundle" 2>/dev/null || true
-xcrun simctl launch --stdout="$out/9-live.log" --stderr="$out/9-live.log" "$id" "$bundle" -demoTab 0 -demoCards "" -demoLive "$data/Documents/live" >/dev/null
-for _ in $(seq 25); do sleep 10; grep -q "LIVE DONE" "$out/9-live.log" && break; done
-xcrun simctl io "$id" screenshot "$out/9-live.png" >/dev/null 2>&1; grep LIVE "$out/9-live.log" || { echo "the live scan said nothing"; exit 1; }
+live="$data/Documents/live.log"
+xcrun simctl launch "$id" "$bundle" -demoTab 0 -demoCards "" -demoLive "$data/Documents/live" >/dev/null
+for _ in $(seq 25); do sleep 10; grep -qs "LIVE DONE" "$live" && break; done
+xcrun simctl io "$id" screenshot "$out/9-live.png" >/dev/null 2>&1; grep -s LIVE "$live" || { echo "the live scan said nothing"; exit 1; }
 xcrun simctl shutdown "$id"; xcrun simctl delete "$id"
 ls -la "$out"

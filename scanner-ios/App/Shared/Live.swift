@@ -19,6 +19,8 @@ import SwiftUI
   static func play(_ camera: Camera, _ pack: Pack) async {
     guard let folder, !started else { return }
     started = true
+    // simctl keeps --stdout inside the simulator, so the answers go to a file beside the pictures.
+    freopen(folder.deletingLastPathComponent().appendingPathComponent("live.log").path, "w", stdout)
     setvbuf(stdout, nil, _IOLBF, 0)
     let files = ((try? FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)) ?? []).filter { $0.pathExtension == "jpg" }.sorted { $0.path < $1.path }
     var right = 0, listed = 0, sureWrong = 0, extra = 0, none = 0, times: [Double] = []
