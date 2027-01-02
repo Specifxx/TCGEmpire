@@ -63,11 +63,11 @@ export function sisterSite(key: string): SisterAlertSite | null {
   return SISTER_ALERT_SITES.find((s) => s.key === key) ?? null;
 }
 
-/** Every region any sister site prices in; the feed decides which a product has. */
-export const SISTER_REGIONS = ["US", "UK", "CA", "AU", "NZ", "EU", "SG"] as const;
+/** Every region any sister site prices in; the feed decides which a product has. KR (DexCompare, 2027-01-02) is US stores that post to Korea, in US$. */
+export const SISTER_REGIONS = ["US", "UK", "CA", "AU", "NZ", "EU", "SG", "KR"] as const;
 export type SisterRegion = (typeof SISTER_REGIONS)[number];
 
-export const REGION_CURRENCY: Record<SisterRegion, string> = { US: "USD", UK: "GBP", CA: "CAD", AU: "AUD", NZ: "NZD", EU: "EUR", SG: "SGD" };
+export const REGION_CURRENCY: Record<SisterRegion, string> = { US: "USD", UK: "GBP", CA: "CAD", AU: "AUD", NZ: "NZD", EU: "EUR", SG: "SGD", KR: "USD" };
 
 /**
  * The origins allowed to call the signup API from a browser: each site's

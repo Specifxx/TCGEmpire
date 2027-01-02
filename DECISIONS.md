@@ -31907,3 +31907,8 @@ Owner: "can we please have a section to keep track of our active subscriptions o
   their "Domain x.com (purchase)" cost: a year from that day, auto-renew "not known". Their yearly price stays out of the monthly total because most will not renew by themselves.
 - Found while building it: every domain but riftcompare.com has auto-renew off. The ops check `site:domains` warns 45 days before one of our sites' domains lapses and is red at 14.
   The check's log is public, so it names our sites' domains only.
+
+## 2027-01-02: The shared price alerts accept Korea
+
+DexCompare has a four-week Korea test from today (US stores that post there, in US$; its DECISIONS.md). Its "Email me when the price drops" form was refused, because
+`SISTER_REGIONS` did not know `KR`. Added in US$, and the emails say "US stores", which is what they are. DexCompare's UAE form is refused the same way, still.
