@@ -39,7 +39,7 @@ const STATIC_PAGE_DATES: Record<string, string> = {
   "/resources": "2026-10-26",
   "/contact": "2026-09-26",
   "/support": "2026-09-26",
-  "/privacy": "2026-11-20",
+  "/privacy": "2027-01-02",
   "/editorial-policy": "2026-11-20",
   "/methodology": "2026-10-15",
   "/how-we-pick-stores": "2026-11-02",

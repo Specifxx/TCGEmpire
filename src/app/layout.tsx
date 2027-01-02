@@ -103,6 +103,9 @@ const ReferralCapture = dynamic(() => import("@/components/ReferralCapture").the
   ssr: false,
 });
 
+// Loads nothing unless the visit came from our own TikTok ad (lib/tiktok-pixel.ts).
+const TikTokPixel = dynamic(() => import("@/components/TikTokPixel").then((m) => m.TikTokPixel), { ssr: false });
+
 // Emulates the official Riftbound site's typographic DNA (a Roman titling serif
 // for every heading over a clean sans for body/UI) using free, properly-licensed
 // fonts. Riot's actual "Beaufort for LoL" (headings) and "TT Norms Premium Compact"
@@ -671,6 +674,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <NativeShell />
         {/* Stashes an inbound ?ref=<userId> into a cookie for referral credit. */}
         <ReferralCapture />
+        <TikTokPixel />
         {/* Vercel Analytics, held until the same consent signal
             the ad tags use resolves (Consent Mode v2 defaults everything denied).
             Outside the consent message's scope this mounts after a short grace

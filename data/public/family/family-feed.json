@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "rift",
- "generatedAt": "2027-01-01T21:35:22.818Z",
+ "generatedAt": "2027-01-02T01:50:18.203Z",
  "links": {
   "US": {
    "deals": "https://riftcompare.com/black-friday",
@@ -322,7 +322,7 @@
    "currency": "EUR",
    "store": "La Gilda di Busto",
    "image": "https://cdn.shopify.com/s/files/1/0663/5736/2928/files/booster_display_24x_cd443aa4-5b6b-4fff-8ac0-9b548566178f.png?v=1744471069",
-   "refCents": 24997,
+   "refCents": 24999,
    "refLabel": "median store price",
    "savingPct": 32
   },

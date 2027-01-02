@@ -28,7 +28,7 @@
       "CA": 109999,
       "EU": 71400,
       "UK": 71999,
-      "US": 82667
+      "US": 80955
     },
     "LGC|Booster Pack": {
       "AU": 999,
@@ -45,7 +45,7 @@
       "US": 3499
     },
     "LGC|Bundle Case": {
-      "US": 79773
+      "US": 79771
     },
     "LGC|Champion Deck": {
       "AU": 3600,
@@ -98,7 +98,7 @@
     "LGC|Pre-Rift Kit": {
       "CA": 3999,
       "EU": 3790,
-      "US": 6983
+      "US": 6480
     },
     "LGC|Proving Grounds 2nd Edition": {
       "CA": 3999,
@@ -401,7 +401,7 @@
       "EU": 385,
       "SG": 1497,
       "UK": 600,
-      "US": 626
+      "US": 590
     },
     "SFD|Pre-Rift Event Kit": {
       "US": 130000
@@ -495,7 +495,7 @@
       "US": 549
     },
     "UNL|Pre-Rift Event Kit": {
-      "US": 57497
+      "US": 69369
     },
     "UNL|Pre-Rift Kit": {
       "AU": 6900,
@@ -519,7 +519,7 @@
     },
     "VEN|Booster Box": {
       "AU": 17495,
-      "CA": 12999,
+      "CA": 13900,
       "EU": 8000,
       "SG": 12002,
       "UK": 7499,
@@ -761,7 +761,7 @@
       "CA": 22000,
       "EU": 10500,
       "UK": 7999,
-      "US": 13400
+      "US": 13989
     },
     "t1worldschampionsignatureeditionbundle": {
       "US": 598501

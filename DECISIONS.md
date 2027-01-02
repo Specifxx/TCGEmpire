@@ -31804,3 +31804,13 @@ Compare, Apple first.
 - Free, no account, no purchase, no ads in the app: Wizards' Fan Content Policy and Riot's developer rules both ask for free access. Shop links open the site.
 - The card lists come from our own committed data, published every evening to the `scanner-packs` branch (`scanner-packs.yml`, ops check
   `job:scanner-packs`). An app that cannot reach it keeps the list it has.
+
+## 2027-01-02: TikTok's tracking code and ad tests for RiftCompare and MTG Compare (owner)
+
+Owner, 2 January: one TikTok ad each for DexCompare, RiftCompare and MTG Compare instead of three for Dex ("Yes, all three, same budget").
+
+- `lib/tiktok-pixel.ts` and `TikTokPixel.tsx` are DexCompare's: TikTok's script loads only in a tab that landed from a paid TikTok link. Nobody else's page
+  changes, and it is off under Global Privacy Control and in European time zones. The privacy page says so while it is on.
+- A buy button is sent as `InitiateCheckout`, an opened product as `ViewContent`. No price, name or search words. The same pixel as Dex: one ad account.
+- Undo: empty `TIKTOK_PIXEL_ID`. `tests/tiktok-pixel.test.ts`.
+- The earnings dashboard has a row for each of the three ads (`lib/earnings/ad-tests.ts`): A$20 a day each from 2 January, inside the A$490 already booked.

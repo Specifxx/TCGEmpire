@@ -45,7 +45,9 @@ export const AD_TESTS: readonly AdTest[] = [
   { id: "cyberpunk-test-2026-11", name: "Cyberpunk Compare 7-day Meta test", site: "cyberpunk", siteLabel: "Cyberpunk Compare", network: "Meta", mark: "fbad", utmCampaign: "cyberpunk-test-2026-11", countries: "US, CA, UK", start: "2026-11-14", end: "2026-11-21", budgetCents: 3500, currency: "AUD" },
   { id: "dex-bing-2026-12", name: "DexCompare 9-day Bing search test", site: "dex", siteLabel: "DexCompare", network: "Microsoft Ads", mark: "msad", utmCampaign: "dex-bing-2026-12", countries: "US", start: "2026-11-30", end: "2026-12-08", budgetCents: 14850, currency: "AUD" },
   { id: "mtg-bing-2026-12", name: "MTG Compare 8-day Bing search test", site: "mtg", siteLabel: "MTG Compare", network: "Microsoft Ads", mark: "msad", utmCampaign: "mtg-bing-2026-12", countries: "US", start: "2026-12-01", end: "2026-12-08", budgetCents: 15000, currency: "AUD" },
-  { id: "dex-tiktok-2027-01", name: "DexCompare 7-day TikTok test", site: "dex", siteLabel: "DexCompare", network: "TikTok", mark: "paidad", utmCampaign: "dex-tiktok-2027-01", countries: "US", start: "2027-01-01", end: "2027-01-08", budgetCents: 49000, currency: "AUD" },
+  { id: "dex-tiktok-2027-01", name: "DexCompare 7-day TikTok test", site: "dex", siteLabel: "DexCompare", network: "TikTok", mark: "paidad", utmCampaign: "dex-tiktok-2027-01", countries: "US", start: "2027-01-01", end: "2027-01-09", budgetCents: 21000, currency: "AUD" },
+  { id: "rift-tiktok-2027-01", name: "RiftCompare 7-day TikTok test", site: "rc", siteLabel: "RiftCompare", network: "TikTok", mark: "paidad", utmCampaign: "rift-tiktok-2027-01", countries: "US", start: "2027-01-02", end: "2027-01-09", budgetCents: 14000, currency: "AUD" },
+  { id: "mtg-tiktok-2027-01", name: "MTG Compare 7-day TikTok test", site: "mtg", siteLabel: "MTG Compare", network: "TikTok", mark: "paidad", utmCampaign: "mtg-tiktok-2027-01", countries: "US", start: "2027-01-02", end: "2027-01-09", budgetCents: 14000, currency: "AUD" },
 ];
 
 /** The ad network's and Vercel's figures for one test, as last posted. */
