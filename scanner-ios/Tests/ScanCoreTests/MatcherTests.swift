@@ -43,6 +43,8 @@ final class MatcherTests: XCTestCase {
   C\ta\t0\tJinx, Demolitionist\t030/298\tjinx\tx\tRare\tUS:10
   C\tb\t0\tJinx, Demolitionist\t030a/298\tjinx-a\tx\tShowcase\tUS:900
   C\tc\t1\tJinx, Rebel\t030/221\tjinx-r\tx\tRare\tUS:20
+  C\te\t0\tJayce, Defender\t304/298\tjayce\tx\tShowcase\tUS:90
+  C\tf\t0\tJayce, Defender\t304*/298\tjayce-s\tx\tShowcase\tUS:900
   C\td\t0\tOrder Rune\tR06a\trune\tx\tRare\tUS:20
   """))
 
@@ -98,6 +100,9 @@ final class MatcherTests: XCTestCase {
     XCTAssertEqual(id(rift, [at("JINX", 0.3, 0.6), at("DEMOLITIONIST", 0.3, 0.64), at("OGN • 030a/298", 0.05, 0.96)]).0, "b")
     XCTAssertEqual(id(rift, [at("ORDER RUNE", 0.3, 0.6), at("OGN • R06a", 0.05, 0.96)]).0, "d")
   }
+  func testNumberAndSetCodeWithoutAnEnglishName() {
+    XCTAssertEqual(id(mtg, [at("M 0112", 0.05, 0.93), at("BLB • JP", 0.05, 0.96)]).0, "5")
+  }
   func testNothing() { XCTAssertEqual(id(mtg, [at("Grocery list", 0.1, 0.05)]).1, .none) }
   func testSearch() {
     XCTAssertEqual(dex.search("charizard 199").map { dex.pack.cards[$0].id }, ["1"])
@@ -113,5 +118,10 @@ final class MatcherTests: XCTestCase {
   }
   func testMisreadLetterAfterTheNumberStaysPossible() {
     XCTAssertEqual(id(rift, [at("JINX", 0.3, 0.6), at("REBEL", 0.3, 0.64), at("SFD 030x/221", 0.05, 0.96)]).0, "c")
+  }
+  func testASmudgedMarkLeavesTheSignedPrintingInTheList() {
+    let r = rift.decide(rift.rank([at("JAYCE", 0.3, 0.6), at("DEFENDER", 0.3, 0.64), at("OGN 304x/298", 0.05, 0.96)]).ranked)
+    XCTAssertEqual(r.certainty, .check)
+    XCTAssertEqual(r.cards.map { rift.pack.cards[$0].id }, ["e", "f"])
   }
 }

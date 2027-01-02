@@ -105,7 +105,7 @@ public final class CardReader: @unchecked Sendable {
 /// How alike two straightened cards look, 0...1: for printings that share a name, where the frame, art or border decides.
 public final class PictureCheck: @unchecked Sendable {
   /// Same printing: at least this alike, and ahead of the next by `margin`. Set from the accuracy test, not by feel.
-  public static let same = 0.35
+  public static let same = 0.62
   public static let margin = 0.08
   private static let w = 40, h = 56
   private let context = CIContext(options: [.cacheIntermediates: false])
@@ -154,9 +154,15 @@ public final class Scanner: @unchecked Sendable {
     for place in reader.findCards(photo).prefix(thorough ? 3 : 1) {
       guard let found = place() else { continue }
       for turn in thorough ? [CGImagePropertyOrientation.up, .down, .right, .left] : [.up, .down] {
-        guard let image = turn == .up ? found.image : reader.turned(found.image, turn) else { continue }
-        let lines = reader.text(image)
-        let (_, ranked) = matcher.rank(lines)
+        guard var image = turn == .up ? found.image : reader.turned(found.image, turn) else { continue }
+        var lines = reader.text(image)
+        var (_, ranked) = matcher.rank(lines)
+        // Vision reads upside-down print too: when the lines only make sense turned around, the card is the wrong way up.
+        let flipped = lines.map { TextLine($0.text, x: 1 - $0.x - $0.width, y: 1 - $0.y - $0.height, width: $0.width, height: $0.height) }
+        let (_, other) = matcher.rank(flipped)
+        if (other.first?.score ?? 0) > (ranked.first?.score ?? 0) + 0.15, let upright = reader.turned(image, .down) {
+          image = upright; lines = flipped + reader.text(upright); ranked = matcher.rank(lines).ranked
+        }
         let result = matcher.decide(ranked)
         let scan = Scan(result: result, card: image, corners: found.corners, lines: lines, ranked: ranked, likeness: [:])
         if best == nil || (ranked.first?.score ?? 0) > (best?.ranked.first?.score ?? 0) { best = scan }

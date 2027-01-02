@@ -165,7 +165,7 @@ public final class Matcher: @unchecked Sendable {
     func note(_ id: Int, _ s: Double) { if s > (found[id] ?? 0) { found[id] = s } }
     for l in lines {
       // "Wizards of the Coast" is on every Magic card and is no card's name.
-      if l.midY > 0.8, l.text.lowercased().contains("wizards") { continue }
+      if l.midY > 0.8 || l.midY < 0.1, l.text.lowercased().contains(/wizards of|of the coast/) { continue }
       let inBand = rules.nameBand.contains(l.midY)
       let weight = inBand ? 1.0 : 0.7
       var words = l.text.split(whereSeparator: { $0 == " " }).map { Text.key(String($0)) }.filter { !$0.isEmpty }
@@ -216,7 +216,8 @@ public final class Matcher: @unchecked Sendable {
     var pool = Set<Int>()
     for (id, s) in seen where s >= 0.6 { for c in cardsOfName[id] { pool.insert(c) } }
     for n in reading.numbers where n.total != nil || n.setHint != nil || !reading.setCodes.isEmpty {
-      for c in cardsOfNumber[n.key] ?? [] where numberScore(c, [n]) >= 0.95 && (n.total != nil || setHit(c, reading, n)) { pool.insert(c) }
+      // A number printed without a total ("0124 SOA") is as good as a whole one once its set code was read too.
+      for c in cardsOfNumber[n.key] ?? [] where n.total != nil ? numberScore(c, [n]) >= 0.95 : numberScore(c, [n]) >= 0.75 && setHit(c, reading, n) { pool.insert(c) }
     }
     var out: [Ranked] = []
     out.reserveCapacity(pool.count)
@@ -238,7 +239,8 @@ public final class Matcher: @unchecked Sendable {
       if !reading.setCodes.isEmpty { score += reading.setCodes.contains(abbr(c)) ? 0.3 : -0.1 }
       if let y = reading.year, let sy = pack.sets[pack.cards[c].set].year { score += abs(y - sy) <= 1 ? 0.15 : -0.2 }
       if !reading.numbers.isEmpty && number == 0 { score -= 0.15 }
-      if lesser[c] { score -= 0.02 }
+      // The plain printing comes before the same card with a stamp: a stamp is rare, and often worth far more than the card in hand.
+      if lesser[c] || stamped[pack.cards[c].set] { score -= 0.02 }
       let clash = (!reading.numbers.isEmpty && number == 0) || (!reading.setCodes.isEmpty && !reading.setCodes.contains(abbr(c)))
       out.append(Ranked(card: c, score: score, name: name, number: number, clash: clash))
     }
@@ -256,7 +258,7 @@ public final class Matcher: @unchecked Sendable {
     // Only the plain number was read, and this is the same number with a letter or a star: the mark is tiny and easy to miss,
     // so the card stays a close second and its picture is compared.
     let plain = String(key.reversed().drop { $0 == "*" || $0 == "A" || $0 == "B" }.reversed())
-    if plain != key, !plain.isEmpty { for n in read where n.key == plain && n.total != nil && n.total == total && !n.weak { best = 0.9 } }
+    if plain != key, !plain.isEmpty { for n in read where n.key == plain && n.total != nil && n.total == total { best = max(best, n.weak ? 0.75 : 0.9) } }
     for n in read where n.key == key {
       if let hint = n.setHint { best = max(best, hint == abbr(c) ? 1 : 0.1); continue }
       if let a = n.total, let b = total { best = max(best, a == b ? (n.weak ? 0.8 : 1) : 0.35) } else if n.total != nil { best = max(best, 0.55) } else { best = max(best, total == nil ? 0.75 : 0.5) }
@@ -308,13 +310,13 @@ public final class Matcher: @unchecked Sendable {
     } else {
       let p = pictures[best.card] ?? 0
       let next = rivals.compactMap { pictures[$0.card] }.max() ?? -1
-      if p >= PictureCheck.same && p - next >= PictureCheck.margin && (best.name >= 0.72 || best.number >= 0.95) { certainty = .sure; why = "the picture settles it" } else { certainty = .check; why = "look-alike printings" }
+      if p >= PictureCheck.same && p - next >= PictureCheck.margin && (best.name >= 0.72 || best.number >= 0.75) { certainty = .sure; why = "the picture settles it" } else { certainty = .check; why = "look-alike printings" }
     }
     return MatchResult(certainty: certainty, cards: groups.prefix(24).map(\.card), versions: versions, why: why, needsPictures: pictures.isEmpty && certainty == .check)
   }
 
   /// The cards whose pictures are worth fetching when the text left a tie.
-  public func pictureCandidates(_ ranked: [Ranked], limit: Int = 30) -> [Int] {
+  public func pictureCandidates(_ ranked: [Ranked], limit: Int = 60) -> [Int] {
     guard let top = ranked.first else { return [] }
     var out: [Int] = []
     let reach = self.reach(top)

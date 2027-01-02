@@ -2,13 +2,13 @@
 # Installs one app in the simulator, opens each tab with sample cards and takes a picture: screens.sh <site> <bundle> <app> <out>
 set -euo pipefail
 site=$1 bundle=$2 app=$3 out=$4; mkdir -p "$out"
-type=$(xcrun simctl list devicetypes -j | python3 -c "
+# The newest iOS here and the biggest iPhone that iOS runs on (the newest phone of all can be too new for it).
+read -r runtime type < <(xcrun simctl list runtimes -j | python3 -c "
 import json,sys
-t=[d for d in json.load(sys.stdin)['devicetypes'] if 'Pro Max' in d['name']]
-print(t[-1]['identifier'])")
-runtime=$(xcrun simctl list runtimes -j | python3 -c "
-import json,sys
-print([r for r in json.load(sys.stdin)['runtimes'] if r.get('platform')=='iOS' and r['isAvailable']][-1]['identifier'])")
+r=[r for r in json.load(sys.stdin)['runtimes'] if r.get('platform')=='iOS' and r['isAvailable']][-1]
+t=[d for d in r['supportedDeviceTypes'] if 'Pro Max' in d['name']]
+print(r['identifier'], t[-1]['identifier'])")
+echo "$runtime $type"
 id=$(xcrun simctl create scan "$type" "$runtime")
 xcrun simctl boot "$id"; xcrun simctl bootstatus "$id" -b >/dev/null
 xcrun simctl status_bar "$id" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4
