@@ -178,7 +178,7 @@ longer lands on its entry.
 - **The sister sites' price alerts run here (2026-11-02):** one shared service (`lib/sister-alerts/`): their form
   posts to `/api/sister-alerts` (exact-origin CORS, double opt-in), the daily `sister-alerts.yml` reads each site's own
   static `/alert-feed.json` from its CDN (never its repo or a database) and emails under the shared alert budget plus a
-  30-a-day cap (DexCompare's mail, sent through its own Brevo account, counts on its own 250-a-day lane since 2026-11-12). Private tables `SisterAlert`, `SisterAlertAddress`. KaeYoung, OP Compare, CamCompare and Compare Empire are not in it.
+  300-a-day cap since 2027-01-02, Resend Pro; 30 before (DexCompare's mail, sent through its own Brevo account, counts on its own 250-a-day lane since 2026-11-12). Private tables `SisterAlert`, `SisterAlertAddress`. KaeYoung, OP Compare, CamCompare and Compare Empire are not in it.
   [2026-11-02](../DECISIONS.md#L21386)
 - **DexCompare Premium is a RiftCompare Premium account (2026-11-10):** `/sister-premium/dex` signs a premium-session token the
   browser hands to Dex (fragment, 60 days); `/api/sister-premium/*` re-reads the account every call. Members get 200 alerts and
@@ -186,9 +186,12 @@ longer lands on its entry.
   [2026-11-10](../DECISIONS.md#L23131)
 - **The weekly watched-cards email on Rift (2026-11-18):** opt-in only, offered on `/watching` to half the accounts (`watchDigestArm`), the other half the control; `lib/watch-digest.ts`, `WatchDigestSub`, sent after the 07:00 alert run through Brevo, no affiliate links ([entry](../DECISIONS.md#2026-11-18-the-weekly-your-watched-cards-email-opt-in-tested-by-arm-retention-lever-3)).
 - **A member's sister-site collection follows them, with an opt-in weekly value email (2026-11-26):** `SisterStash` via `/api/sister-premium/stash` (premium-session token, compare-and-set on `rev`, `STASH_SITES`: TCG Prices, BrickCompare and, since [2026-12-28](../DECISIONS.md#2026-12-28--dexcompare-and-mtg-compare-collections-follow-their-members), DexCompare and MTG Compare), valued weekly from the site's feed, names and links from the feed only, inside the digest's 20 of 30 daily mails; stopping the email never deletes the list ([entry](../DECISIONS.md#2026-11-26--a-signed-in-members-collection-follows-them-and-a-weekly-stash-email)).
-- **Marketing mail is off, but for one capped batch of 100 (owner, 2026-12-26):** `MARKETING_ALLOWED` holds only `premium-offer`, stopped by `PREMIUM_OFFER_CAP` (DECISIONS.md, 2026-12-26).
-- **The weekly price-drop email, "TCG Price Drops" (2026-12-03):** the fourth campaign in `MARKETING_ALLOWED`; accounts and newsletter subscribers who have not opted out (never alert-only addresses), real drops only from the card sites and Rift movers, links to our own pages tagged `utm_source=weekly-drop` (no eBay or Amazon link in email), one-click opt-out, at most 240 a day, live since 2026-12-12 (owner) unless repository variable `WEEKLY_DROP_LIVE` is set to `off` ([go-live](../DECISIONS.md#2026-12-12-the-weekly-price-drop-email-goes-live)) ([entry](../DECISIONS.md#2026-12-03-the-weekly-price-drop-email-tcg-price-drops-to-the-owned-list)).
-- **"Pick one to watch" (2026-12-11):** the sixth campaign in `MARKETING_ALLOWED`; ONE email per account that watches nothing on any site, three most-clicked products of its own site with signed one-tap Watch links (GET shows a button, POST adds the watch), one-click opt-out, no eBay or Amazon link, dispatch only through `watch-starter-send.yml`, at most 200 a batch ([entry](../DECISIONS.md#2026-12-11-pick-one-to-watch-one-email-to-accounts-that-set-up-nothing)).
+- **Marketing mail is back, slowly (owner, 2027-01-02; reverses 2026-12-22):** `MARKETING_ALLOWED` holds `weekly-drop`, `watch-starter` and `premium-offer`. One marketing email a week at most
+  per address over all three (`lib/marketing-pace.ts`; once a month when the reader picks it), only to people who visited in the last 30 days, one last issue to those quiet 30 to 90 days, then
+  nothing. `lib/marketing-health.ts` stops all three on spam reports, bounces or opt-outs. They go through Brevo; Resend carries only mail people asked for. Any other campaign needs the owner ([entry](../DECISIONS.md#2027-01-02-more-member-email-once-a-week-at-most-and-only-to-people-who-still-visit)).
+- **Sister sites' alerts come from their own address (2027-01-02):** `OWN_SENDER_DOMAINS` (`lib/sister-alerts/email.ts`), only domains Resend shows Verified; a refusal falls back to RiftCompare's sender.
+- **The weekly price-drop email, "TCG Price Drops" (2026-12-03):** Wednesday to Sunday from 2027-01-06 (off 22 December to then); accounts and newsletter subscribers who have not opted out (never alert-only addresses), real drops only from the card sites and Rift movers, links to our own pages tagged `utm_source=weekly-drop` (no eBay or Amazon link in email), one-click opt-out, at most 240 a day, live since 2026-12-12 (owner) unless repository variable `WEEKLY_DROP_LIVE` is set to `off` ([go-live](../DECISIONS.md#2026-12-12-the-weekly-price-drop-email-goes-live)) ([entry](../DECISIONS.md#2026-12-03-the-weekly-price-drop-email-tcg-price-drops-to-the-owned-list)).
+- **"Pick one to watch" (2026-12-11):** Mondays from 2027-01-04, at most 80; ONE email per account that watches nothing on any site, three most-clicked products of its own site with signed one-tap Watch links (GET shows a button, POST adds the watch), one-click opt-out, no eBay or Amazon link, sent only through `watch-starter-send.yml` ([entry](../DECISIONS.md#2026-12-11-pick-one-to-watch-one-email-to-accounts-that-set-up-nothing)).
 - **A weekly biggest-drops email for the sister sites (2026-11-08):** opt-in only (an unticked box on their alert form,
   a button on the manage page, or since 2026-11-12 the sites' own "weekly price drops" box, `kind: "weekly"`), double opt-in, one edition a week per site from its feed (8–60% drops, three or
   more), links only to the site (no eBay or Amazon), inside 20 of the service's 30 daily mails. `SisterDigest`, `SisterDigestEdition`.
@@ -480,8 +483,7 @@ longer lands on its entry.
   Premium email page: the showcase email (live Deal Finder snippet, feature list, Premium at its own
   prices, no trial, no affiliate links) to every non-paying account, newest first, plus the win-back console.
   [2026-11-21](../DECISIONS.md#2026-11-21-one-premium-email-page-the-showcase-email-with-a-live-deal-finder-snippet-newest-members-first)
-  It, the one-off dormant watchlist recap and the 3-day pass are the ONLY marketing sends let past `MARKETING_EMAIL_OFF` (`MARKETING_ALLOWED`); every other promotional
-  sender stays off. [2026-11-22](../DECISIONS.md#2026-11-22-the-premium-email-is-the-one-marketing-send-turned-back-on)
+  At most `PREMIUM_OFFER_CAP` (600) accounts ever get the December 2026 edition; which campaigns may send is the "Marketing mail is back" bullet above. [2026-11-22](../DECISIONS.md#2026-11-22-the-premium-email-is-the-one-marketing-send-turned-back-on)
   [2026-11-22](../DECISIONS.md#2026-11-22-the-watchlist-recap-is-let-through-the-owner-said-yes) `/premium/welcome` leads with
   watching a card until the account has one. [2026-10-12](../DECISIONS.md#L16934)
 - **Superseded 2026-10-12, kept for its mechanics: the $1 first month, no intro (2026-09-30, owner: "Can we do $1 free trial for both
@@ -1480,8 +1482,8 @@ longer lands on its entry.
   Targets re-arm above the line or on sell-out and re-fire only 10% further
   down; paid triggers have a 20h per-card cooldown; below-market needs ≥15%
   under TCGplayer market (`tcgMarketFor`, direct, never a `derived` row).
-  `ALERT_DAILY_BUDGET` 50 addresses per 20h window (env-overridable), the
-  free run at most 35. New watches are seeded from the alert price
+  `ALERT_DAILY_BUDGET` 500 addresses per 20h window (env-overridable; 50 until 2027-01-02), the
+  free run at most 400. New watches are seeded from the alert price
   (`alertBaselineSeed`, null when not priced), never `pickPrice`.
   [2026-09-25](../DECISIONS.md#L13128), [2026-09-25](../DECISIONS.md#L13394)
 - **Methodology breaks:** `METHODOLOGY_BREAKS` and `dropBreakWindow` live in

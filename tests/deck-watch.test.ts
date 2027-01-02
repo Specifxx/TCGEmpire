@@ -11,7 +11,7 @@ import {
   shouldEmailDeckTarget,
 } from "../src/lib/deck-watch";
 import { DECK_WATCH_LIMIT, deckWatchLimit } from "../src/lib/alert-limits";
-import { WATERMARK_TTL_MS } from "../src/lib/price-alerts";
+import { ALERT_DAILY_BUDGET, WATERMARK_TTL_MS } from "../src/lib/price-alerts";
 import { buildDeckWatchEmail, deckWatchCopy } from "../src/lib/watch-emails";
 import { verifyAlertAction } from "../src/lib/alert-actions";
 import { NOW, daysAgo, hoursAgo, deckHarness, deckRow, free, lapsed, plus, premium } from "./helpers/watch-harness";
@@ -209,8 +209,8 @@ test("paused addresses and the shared budget: deferred watches hold their baseli
   assert.equal(s1.paused, 1);
   assert.equal(paused.sent.length, 0);
 
-  // 50 other addresses already emailed today: only an address already counted may open an email.
-  const recent = Array.from({ length: 50 }, (_, i) => `r${i}@example.com`);
+  // A full day of other addresses already emailed today: only an address already counted may open an email.
+  const recent = Array.from({ length: ALERT_DAILY_BUDGET }, (_, i) => `r${i}@example.com`);
   const rows = [deckRow("w1", premium, { lastTotalCents: t * 2 }), deckRow("w2", premium, { lastTotalCents: t * 2, user: { ...premium, email: "r0@example.com" } })];
   const h = deckHarness(rows, { listings: LISTINGS, recent });
   const s2 = await h.run();

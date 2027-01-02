@@ -131,7 +131,9 @@ test("the confirmation email carries no text from the form, and alerts carry uns
   assert.match(m.html, /utm_source=alert-email/);
   assert.ok(!/ebay\./i.test(m.html), "no eBay links in email (EPN)");
   assert.equal(listUnsubscribeHeaders("t")["List-Unsubscribe-Post"], "List-Unsubscribe=One-Click");
-  assert.equal(fromFor(sisterSite("mtg")!, { EMAIL_FROM: "RiftCompare <noreply@riftcompare.com>" }), "MTG Compare alerts <noreply@riftcompare.com>");
+  const env = { EMAIL_FROM: "RiftCompare <noreply@riftcompare.com>" };
+  assert.equal(fromFor(sisterSite("mtg")!, env), "MTG Compare alerts <alerts@mtgcompare.app>", "a site with a verified domain sends from it");
+  assert.equal(fromFor(sisterSite("lorcana")!, env), "Lorcana Compare alerts <noreply@riftcompare.com>", "a site without one keeps the shared address");
   assert.equal(money(4999, "AU"), "A$49.99");
   assert.equal(resolvePath("/{r}/p/box", "UK"), "/uk/p/box");
   const regional = buildAlertEmail("mtg", [{ id: "x2", site: "mtg", name: "Box", path: "/{r}/p/box", region: "AU", priceCents: 100, targetCents: 200 }], "t", null);

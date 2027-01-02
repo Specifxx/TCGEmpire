@@ -153,15 +153,16 @@ export const RESTOCK_MIN_SOLDOUT_RUNS = 2;
 // time the window opens is NOT reported (the /alerts FAQ says so).
 export const MIN_DIGEST_INTERVAL_MS = 7 * 24 * 60 * 60 * 1000; // 1 week
 
-// THE SHARED ALERT BUDGET. Resend's 100/day is also what verification, reset,
-// welcome, trial and release-day mail use, so every alert run together may
+// THE SHARED ALERT BUDGET (ten times wider since 2 January 2027: the owner moved Resend to its paid
+// plan, 50,000 a month and no daily limit; it was 50 under the free 100 a day). It is now a guard against
+// a bug mailing everyone, not a ration: every alert run together may
 // email at most this many DISTINCT addresses per ALERT_BUDGET_WINDOW_MS — counted from
 // PriceAlert.lastNotifiedAt with one small query, because a paid run cannot
 // see the free run's rows. Override with the ALERT_DAILY_BUDGET env var (lower
 // it for release week). The free run may use at most ALL_RUN_SHARE, so the
 // paid triggers always keep room.
-export const ALERT_DAILY_BUDGET = 50;
-export const ALL_RUN_SHARE = 35;
+export const ALERT_DAILY_BUDGET = 500;
+export const ALL_RUN_SHARE = 400;
 // The budget's window: 20h, not 24h, for the same reason as PAID_COOLDOWN_MS —
 // yesterday's same-slot run must never fall a minute inside or outside it by
 // jitter (it swung the free run's share between 35 and 15). Every run still
@@ -177,21 +178,21 @@ export function alertDailyBudget(env: Record<string, string | undefined> = proce
 // run. Release day lists a whole set at once; the overflow is deferred with
 // its baseline held and re-detects next run. Joining a digest already going to
 // that address costs no extra email and is not counted.
-export const FIRST_PRICE_SEND_CAP = 25;
+export const FIRST_PRICE_SEND_CAP = 200;
 
 // Most NEW digests the paid triggers may open in one run, beside the budget —
 // a bug must not be able to spend the day's quota on one run.
-export const PAID_SEND_CAP = 30;
+export const PAID_SEND_CAP = 300;
 
 /** Digests a "cheaper on eBay / TCGplayer" item may open per run: it trickles out, it never floods. */
-export const CHEAPER_SEND_CAP = 10;
+export const CHEAPER_SEND_CAP = 60;
 
 // Most NEW drop digests one run may open to an address we have NEVER emailed
 // (review, 2026-09-25). /api/alerts/subscribe enrols any posted address with no
 // double opt-in, so a burst of those must be spread over days instead of
 // starving transactional mail. Keyed on "never emailed", not on userId
 // (tests/watchlist.test.ts: rows are never filtered by account).
-export const FIRST_CONTACT_SEND_CAP = 20;
+export const FIRST_CONTACT_SEND_CAP = 100;
 
 // Digests open in this order when a cap or the budget binds (defined beside
 // the email, which orders its rows and picks its subject by the same rule).

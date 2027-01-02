@@ -160,19 +160,23 @@ test("the route and the job are wired safely: secret-only, owner-chosen test add
   assert.match(route, /CRON_SECRET/);
   assert.match(route, /liveRoute\(handle\)/);
   const server = readFileSync("src/lib/weekly-drop-server.ts", "utf8");
-  assert.match(server, /ownerEmail\(\)/, "the test copy goes to the owner address chosen on the server");
+  assert.match(server, /const to = CONTACT_EMAIL/, "the test copy goes to the company inbox, chosen on the server");
+  assert.doesNotMatch(server, /ownerEmail/, "never to the owner (2026-12-27)");
+  const load = server.slice(server.indexOf("async function loadAudience"), server.indexOf("function fromAddress"));
+  assert.doesNotMatch(load, /\.catch\(/, "an opt-out list that cannot be read stops the run");
+  assert.match(server, /marketingStop\(now\)/);
+  assert.match(server, /claimPace\(prisma, r\.email, now\)/);
   assert.match(server, /campaign: "weekly-drop"/);
   assert.doesNotMatch(server, /searchParams|req\./, "no address ever comes from a request");
   const wf = readFileSync(".github/workflows/weekly-drop.yml", "utf8");
   assert.match(wf, /WEEKLY_DROP_LIVE/);
   assert.match(wf, /if \[ "\$LIVE" = "on" \] && .*; then MODE=send; LIMIT=240; else MODE=dry/);
-  // 16-26 Dec 2026: the Christmas and giveaway emails take Brevo's 300 a day, so no scheduled weekly-drop batch then.
-  assert.match(wf, /\[ "\$D" -lt 20261216 \] \|\| \[ "\$D" -gt 20261226 \]/);
+  assert.match(wf, /\[ "\$D" -ge 20270106 \]/, "the first issue is the week of 4 January 2027");
   // Owner 2026-12-12: live unless the variable says otherwise; "off" still stops it.
   assert.match(wf, /LIVE: \$\{\{ vars\.WEEKLY_DROP_LIVE \|\| 'on' \}\}/);
   assert.doesNotMatch(wf, /schedule:[\s\S]*\*\/\d/, "a schedule, never a tight loop");
-  // 2026-12-22 (Bill: cut 95% of email): no schedule, and the campaign is refused in lib/email.ts.
-  assert.doesNotMatch(wf, /^\s+schedule:/m, "the weekly price-drop email is off");
+  // Back on 2027-01-02 (Bill: email to retain users): one batch a day, Wednesday to Sunday.
+  assert.match(wf, /cron: "17 13 \* \* 3-7"/);
 });
 
 // ── Test lf1: "your game first" (weekly usage thread, 16 Dec 2026) ──
@@ -202,4 +206,47 @@ test("lf1: arms are fixed per address and roughly half and half", () => {
   let lead = 0;
   for (let i = 0; i < 2000; i++) if (lf1Arm(`p${i}@example.com`) === "lead") lead++;
   assert.ok(lead > 900 && lead < 1100, `lead ${lead}`);
+});
+
+// ── Only people who still come, once a week, one goodbye (2 Jan 2027) ──
+import { lastIssueKey, premiumLine } from "../src/lib/weekly-drop";
+
+test("active members get it, quiet ones one last issue, gone and brand-new ones none; a subscriber always counts as active", () => {
+  const now = Date.parse("2027-01-06T13:00:00Z");
+  const ago = (d: number) => new Date(now - d * 86_400_000);
+  const u = (email: string, created: number, active: number | null, premium = false) => ({ email, preferredCountry: "US", isAdmin: false, createdAt: ago(created), lastActiveAt: active === null ? null : ago(active), lastLoginAt: null, premium });
+  const input = {
+    users: [u("active@x.com", 200, 5), u("quiet@x.com", 200, 45), u("told@x.com", 200, 45), u("gone@x.com", 200, 120), u("new@x.com", 4, 1), u("soon@x.com", 200, 2), u("paid@x.com", 200, 2, true), u("sub@x.com", 300, 250)],
+    subscribers: [{ email: "sub@x.com", market: "US" }],
+    optedOut: new Set<string>(),
+    alreadyWeekly: new Set<string>(),
+    sentKeys: new Set<string>(),
+    edition: "2027-W01",
+    tooSoon: (e: string) => e === "soon@x.com",
+    lastKeys: new Set([lastIssueKey("told@x.com")]),
+    now,
+  };
+  const r = weeklyDropAudience(input);
+  assert.deepEqual(r.pending.map((p) => p.email).sort(), ["active@x.com", "paid@x.com", "quiet@x.com", "sub@x.com"]);
+  assert.deepEqual(r.pending.filter((p) => p.last).map((p) => p.email), ["quiet@x.com"]);
+  assert.equal(r.pending.at(-1)!.email, "quiet@x.com", "active readers go first");
+  assert.ok(r.pending.find((p) => p.email === "paid@x.com")!.premium);
+  assert.deepEqual([r.gone, r.tooSoon, r.lastIssues], [2, 2, 1]);
+});
+
+test("the issue: the goodbye, the monthly choice and one Premium line are drawn only when they apply", () => {
+  const issue = pickIssue({ region: "US", edition: "2027-W01", sister: { dex: [drop("a", "A", 10000, 8000), drop("b", "B", 5000, 4000), drop("c", "C", 9000, 6000)] }, rift: [] })!;
+  const base = { region: "US" as const, edition: "2027-W01", unsubUrl: "https://riftcompare.com/u", oneClickUrl: "https://riftcompare.com/o" };
+  const plain = buildIssue(issue, base);
+  assert.doesNotMatch(plain.html + plain.text, /last of these emails|See Premium|once a month/i);
+  const during = Date.parse("2027-01-08T00:00:00Z");
+  const full = buildIssue(issue, { ...base, last: true, howOftenUrl: "https://riftcompare.com/announcements/how-often?token=t", premium: premiumLine("2027-W01", "dex", during) });
+  for (const body of [full.html, full.text]) {
+    assert.match(body, /last of these emails/);
+    assert.match(body, /how-often\?token=t/);
+    assert.match(body, /https:\/\/dexcompare\.io\/premium\?utm_source=weekly-drop/);
+    assert.match(body, /20% off your first 12 months/);
+  }
+  assert.doesNotMatch(premiumLine("2027-W02", null, Date.parse("2027-01-12T00:00:00Z")).line, /New Year/, "the offer line ends with the offer");
+  assert.match(premiumLine("2027-W02", "rift", during).href, /^https:\/\/riftcompare\.com\/premium/);
 });

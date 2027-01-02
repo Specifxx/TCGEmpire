@@ -31,7 +31,7 @@ import { CONFIRMATION_CARD_ROWS, type AlertConfirmationCard } from "./email";
 // concurrent requests can't both read 29. Fails CLOSED: any error (including
 // the rare first-of-the-day insert race) sends nothing — a capped confirmation
 // costs only the courtesy email; the watch itself is already saved.
-export const CONFIRMATION_DAILY_CAP = 30;
+export const CONFIRMATION_DAILY_CAP = 150;
 
 export type ConfirmationDb = {
   counter: Pick<typeof prisma.counter, "upsert">;

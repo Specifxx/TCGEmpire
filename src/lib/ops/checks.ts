@@ -536,6 +536,9 @@ export const JOBS: { file: string; title: string; staleH: number; scheduledSince
   // Daily (2026-11-02): the sister sites' price alerts (lib/sister-alerts). Fails when a site
   // that has alerts could not be checked, so a broken feed shows here.
   { file: "sister-alerts.yml", title: "Sister-site price alerts job", staleH: 36 },
+  // Marketing mail (2027-01-02): Wednesday to Sunday, and Mondays. Each fails when it cannot send, or when lib/marketing-health.ts stopped it.
+  { file: "weekly-drop.yml", title: "Weekly price-drop email job", staleH: 96, scheduledSince: "2027-01-06T00:00:00Z" },
+  { file: "watch-starter-send.yml", title: "Pick-one-to-watch email job (weekly)", staleH: 200, scheduledSince: "2027-01-04T00:00:00Z" },
   // Every three hours (2026-12-26): the same check on a DexCompare launch day; otherwise it reads the feed and stops. Fails when the feed cannot be read.
   { file: "launch-day-alerts.yml", title: "Launch-day price alerts job", staleH: 36, scheduledSince: "2026-12-27T00:00:00Z" },
   // Twice a day (2026-12-21): web push notifications for DexCompare's MSRP and pre-order pages (lib/web-push). Fails when the site's feed cannot be read.
