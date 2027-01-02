@@ -30,11 +30,10 @@ test("no marketing workflow or Vercel cron is scheduled", () => {
   assert.doesNotMatch(vj, /cron\/(newsletter|user-digest)/);
 });
 
-test("no marketing campaign but the one approved Premium batch is let through (Bill, 2026-12-22: cut 95% of email, keep only the valuable)", async () => {
-  // One exception, one batch of 100 (Bill, 2026-12-26): held by PREMIUM_OFFER_CAP, tests/premium-offer.test.ts.
-  assert.deepEqual([...MARKETING_ALLOWED], ["premium-offer"]);
+test("only the three campaigns of the 2 January 2027 plan are let through (Bill: email to retain users and advertise Premium); every other stays refused", async () => {
+  assert.deepEqual([...MARKETING_ALLOWED], ["premium-offer", "weekly-drop", "watch-starter"]);
   delete process.env.BREVO_API_KEY;
-  for (const campaign of ["watch-recap", "premium-gift-pass", "weekly-drop", "premium-rise", "watch-starter", "checkout-recovery", "xmas-last-week", "giveaway-open", "popups-off"] as const) {
+  for (const campaign of ["watch-recap", "premium-gift-pass", "premium-rise", "checkout-recovery", "xmas-last-week", "giveaway-open", "popups-off"] as const) {
     assert.equal(await sendEmailBrevo("a@b.co", "s", "h", { marketing: true, campaign, unsubUrl: "https://riftcompare.com/u" }), false);
     assert.match(getLastEmailError() ?? "", /switched off/, campaign);
   }

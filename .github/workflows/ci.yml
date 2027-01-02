@@ -46,8 +46,12 @@ jobs:
       - name: Generate Prisma client
         run: npx prisma generate
 
+      # About 4,400 files: tsc uses 2.0 to 2.2 GB (2 Jan 2027), at Node's default
+      # limit on this runner, and ran out of memory on main and on PRs.
       - name: Typecheck
         run: npm run typecheck
+        env:
+          NODE_OPTIONS: --max-old-space-size=4096
 
       - name: Lint
         run: npm run lint

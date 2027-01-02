@@ -101,7 +101,7 @@ test("sendCap: a pass opens no more new addresses than the cap it is handed", as
   assert.equal(ss.newAddresses, 2);
   assert.equal(ss.deferred, 1);
   // The default is PAID_SEND_CAP when no cap is handed in.
-  assert.equal(PAID_SEND_CAP, 30);
+  assert.equal(PAID_SEND_CAP, 300);
 });
 
 test("the paid route hands each pass what the previous ones left of PAID_SEND_CAP", () => {

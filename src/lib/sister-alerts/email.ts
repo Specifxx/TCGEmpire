@@ -227,8 +227,29 @@ export function senderOf(_site: SisterAlertSite): string {
   return "our shared alert service";
 }
 
-/** "MTG Compare alerts <noreply@riftcompare.com>": the sister's name on RiftCompare's verified sender. */
+/**
+ * The sites with a sending domain of their own, verified in Resend on 2 January 2027 (owner: "we now get more domains … I'll let you
+ * decide"): the address in the sender line is then the site the reader signed up on, and each site's reputation is its own. Add one
+ * ONLY once Resend shows it Verified. A site not here (Lorcana's domain sits in another Resend team) keeps the shared address.
+ */
+export const OWN_SENDER_DOMAINS: Readonly<Record<string, string>> = {
+  dex: "dexcompare.io",
+  mtg: "mtgcompare.app",
+  tcgprices: "tcgprices.app",
+  ygo: "ygocompare.com",
+  cyberpunk: "cyberpunkcompare.com",
+  gundam: "gundamcompare.com",
+  brick: "brickcompare.app",
+};
+
+/** "MTG Compare alerts <alerts@mtgcompare.app>", or the sister's name on RiftCompare's sender for a site with no domain of its own. */
 export function fromFor(site: SisterAlertSite, env: Record<string, string | undefined> = process.env): string {
+  const own = OWN_SENDER_DOMAINS[site.key];
+  return own ? `${site.name} alerts <alerts@${own}>` : sharedFromFor(site, env);
+}
+
+/** The sister's name on RiftCompare's verified sender: what a refused own-domain send falls back to (send.ts). */
+export function sharedFromFor(site: SisterAlertSite, env: Record<string, string | undefined> = process.env): string {
   const raw = env.EMAIL_FROM ?? "noreply@riftcompare.com";
   const addr = /<([^>]+)>/.exec(raw)?.[1] ?? raw.trim();
   return `${site.name} alerts <${addr}>`;

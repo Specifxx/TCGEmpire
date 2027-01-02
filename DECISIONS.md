@@ -31811,3 +31811,25 @@ Owner: "make sure you validate like exactly how much we're spending on in Vercel
 - `vercelCharges` now leaves the Pro row out, adds the tax and rounds after adding. The stored 120 days correct themselves at the next refresh.
 - Still separate: domains and the On Devil team are hand entries; Australian dollars use the site's reference rate, not the bank's.
 - The daily spend check (`scripts/vercel-spend-check.mjs`) is unchanged: before tax, Pro fee included, for the US$6 cap.
+
+## 2027-01-02: More member email, once a week at most, and only to people who still visit
+
+Owner, on moving Resend to its paid plan: "now we have a lot of emails that we can send. So can we now upgrade our email strategy across all of our websites?
+... our emails should be a way for us to retain users ... advertise our premium, and also like show like price alerts ... deals, newsletters". On sending domains:
+"I'll let you decide". This partly reverses 2026-12-22 (about 95% cut) and ends 2026-12-26's one batch of 100.
+
+What we knew: the last weekly issue (W49) reached 1,022 inboxes with no hard bounce and no spam report, 19% opened it and 3% clicked. What hurt was volume: several
+campaigns in one December week, sent to everyone, and opt-outs went from 37 to 52 during one of them. 58% of accounts were only ever active on one day.
+
+- **One slot a week.** Every marketing email takes the address's slot in `lib/marketing-pace.ts` before it goes, whichever campaign it is. A reader can pick once a
+  month at `/announcements/how-often`. If the slots or opt-outs can't be read, nothing is sent.
+- **Only people who visited in the last 30 days.** Quiet for 30 to 90 days: one last weekly issue that says so. After 90 days: nothing.
+- **It stops itself** (`lib/marketing-health.ts`, over 14 days): spam reports above 0.1%, hard bounces above 4% or opt-outs above 4%, each with a small minimum count.
+- **What goes out:** "Pick one to watch" on Mondays (80), the weekly price drops Wednesday to Sunday (240 a day), the Premium email on 4 and 5 January only (200 a day, with the
+  New Year offer). The weekly issue has one Premium line for readers without it. New accounts get the starter first: the weekly issue begins at ten days old.
+- **Price alerts have room:** 500 addresses a day (was 50), sister sites 300 (was 30), confirmations 150 (was 30). These were limits of the free plan. They did not hold mail back in
+  the last runs, so the gain comes from more people setting alerts, not from the number.
+- **Two providers on purpose.** Resend's plan is for mail people asked for, and it sells marketing mail separately, so campaigns stay on Brevo's free 300 a day. No new cost.
+- **Own sending addresses** for Dex, MTG, TCG Prices, YGO, Cyberpunk, Gundam and Brick (`OWN_SENDER_DOMAINS`), so an alert comes from the site the reader signed up on. A refusal is sent
+  once more from RiftCompare's address. Lorcana's domain is held by another Resend team and keeps the shared address.
+- Undo: repository variable `WEEKLY_DROP_LIVE=off`, disable the workflow, or take a campaign out of `MARKETING_ALLOWED`. `tests/marketing-pace.test.ts`, `tests/own-sender.test.ts`.

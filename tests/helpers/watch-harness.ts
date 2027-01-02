@@ -1,6 +1,7 @@
 // Stubs for the deck price watch and sealed watch runs (lib/deck-watch.ts,
 // lib/sealed-watch.ts) — the same shape as alert-harness.ts, for the two new
 // tables. Not a test file itself.
+import { ALERT_DAILY_BUDGET } from "../../src/lib/price-alerts";
 import { runDeckWatches, type DeckWatchDb, type DeckWatchRunDeps } from "../../src/lib/deck-watch";
 import { runSealedWatches, type SealedWatchDb, type SealedWatchRunDeps } from "../../src/lib/sealed-watch";
 import type { DeckWatchItem, SealedWatchItem } from "../../src/lib/watch-emails";
@@ -133,7 +134,7 @@ export function deckHarness(rows: DeckRow[], opts: DeckHarnessOpts = {}) {
     db: db as unknown as DeckWatchDb,
     now,
     notifyUsers: false,
-    dailyBudget: opts.dailyBudget ?? 50,
+    dailyBudget: opts.dailyBudget ?? ALERT_DAILY_BUDGET,
     sendDeckWatchEmail: async (to, item) => {
       sent.push({ to, item });
       return opts.sendOk ?? true;
@@ -260,7 +261,7 @@ export function sealedHarness(rows: SealedRow[], opts: SealedHarnessOpts = {}) {
     db: db as unknown as SealedWatchDb,
     now,
     notifyUsers: false,
-    dailyBudget: opts.dailyBudget ?? 50,
+    dailyBudget: opts.dailyBudget ?? ALERT_DAILY_BUDGET,
     groups: async (market) => {
       groupCalls.push(`groups:${market}`);
       if (opts.groupsFail) throw new Error("db down");
