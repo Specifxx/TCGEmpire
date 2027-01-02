@@ -179,7 +179,7 @@ export function QuickTcgListings({
                   {t.market && <span className="ml-1 text-xs font-normal text-slate-400">market price</span>}
                 </span>
               </span>
-              <span className="qv-tcg-blue shrink-0 text-xs font-semibold" aria-hidden="true">
+              <span className="shrink-0 rounded-md bg-[#1f6fe5] px-3 py-1.5 text-xs font-bold text-[#ffffff]" aria-hidden="true">
                 View
               </span>
             </OutboundLink>

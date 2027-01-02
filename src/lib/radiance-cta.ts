@@ -94,12 +94,12 @@ export interface SetBoxRow {
 }
 export type SetBoxRows = Partial<Record<Country, { rows: SetBoxRow[]; offers: number }>>;
 
-/** How many stores a compact block draws under eBay and TCGplayer. */
+/** How many stores a compact block draws under TCGplayer and eBay. */
 export const COMPACT_STORES = 3;
 
 /**
- * The first rows of the pre-order table's booster box, per market, for a block inside an article (2026-12-31): open eBay, open
- * TCGplayer, then the cheapest open stores, in the table's own order. `offers` counts every open one, for the link to the rest.
+ * The first rows of the pre-order table's booster box, per market, for a block inside an article (2026-12-31): open TCGplayer, open
+ * eBay, then the cheapest open stores, in the table's own order. `offers` counts every open one, for the link to the rest.
  * Same self-caching loaders, never wrapped.
  */
 export async function getSetBoxRows(setCode: string, page: string): Promise<SetBoxRows> {

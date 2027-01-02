@@ -390,7 +390,7 @@ export default function MethodologyPage() {
             otherwise-equal prices, but it never demotes a store below a competitor just because that
             competitor&rsquo;s postage happens to be known upfront and theirs isn&rsquo;t. The headline
             &ldquo;Cheapest&rdquo; price at the top of the page is always the cheapest copy from anyone. The
-            Radiance pre-order table works the same way: open eBay listings first within each product, then
+            Radiance pre-order table works the same way: TCGplayer, then eBay, first within each product, then
             the stores. See our{" "}
             <Link href="/editorial-policy" className="text-brand-400 hover:underline">editorial &amp; pricing policy</Link>{" "}
             for how we make money and how it shapes this order.

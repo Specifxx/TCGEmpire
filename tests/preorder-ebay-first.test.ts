@@ -63,7 +63,7 @@ test("rendered: eBay leads, labelled on the row; the headline is still the cheap
   // The table's own top line says how it is ordered.
   // Stores taking orders, cheapest first, THEN the unconfirmed and sold-out ones
   // — "every store cheapest first" was inexact (final review, 2026-10-15).
-  assert.match(html, /in each, an eBay search, then open eBay and TCGplayer listings \(paid links\),\s+then stores taking pre-orders cheapest first/);
+  assert.match(html, /in each, TCGplayer, then eBay \(paid links\),\s+then stores taking pre-orders cheapest first/);
 });
 
 test("the row says what it IS; 'eBay may have a lower price' is on the SEARCH, where it is true", () => {

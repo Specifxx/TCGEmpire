@@ -220,7 +220,7 @@ export default async function AboutPage() {
         {/* Every revenue source, including the ones the old "How we stay free"
             left out: subscriptions. The neutrality
             sentence (which since 2026-10-15 names the one labelled exception,
-            the Radiance pre-order table pinning open eBay listings first) and
+            the Radiance pre-order table pinning TCGplayer and eBay first) and
             the eBay one after it are pinned by tests/ebay-clicks-funnel.test.ts. */}
         <section id="how-it-earns" className="scroll-mt-header space-y-2">
           <h2 className="text-lg font-bold text-white">How RiftCompare earns money</h2>
@@ -234,7 +234,7 @@ export default async function AboutPage() {
           </p>
           <p>
             With one labelled exception, none of that money buys a position. It never changes the prices we
-            show, and among the stores the cheapest always comes first. The exception: eBay and TCGplayer,
+            show, and among the stores the cheapest always comes first. The exception: TCGplayer and eBay,
             our affiliate partners, are shown first in every price comparison, marked as paid
             links, with the price beside them still showing how they
             compare. We

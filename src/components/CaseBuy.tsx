@@ -1,6 +1,6 @@
 "use client";
 // "Buy the case" (owner, 2026-12-31; lib/case-buy.ts): one slim band between a box's price history and its price rows, on its page and in
-// its quick view, for everyone. Its name opens our case page, where every store is listed; eBay then TCGplayer, each its own price in its
+// its quick view, for everyone. Its name opens our case page, where every store is listed; TCGplayer then eBay (owner, 2027-01-02), each its own price in its
 // own currency or "See price". Tagged ads (data-ad / data-tier); never "the cheapest", a store row, JSON-LD or the feed.
 import Link from "next/link";
 import { affiliateUrl, ebaySearchUrl, riftboundEbayQuery } from "@/lib/affiliate";
@@ -29,16 +29,16 @@ export function CaseBuy({ data, country, page, className = "" }: { data: CaseBuy
         </Link>
       </div>
       <div className="flex w-full gap-2 sm:w-auto">
-        <OutboundLink {...link} href={href} retailer="ebay" price={data.ebay ? data.ebay.priceCents / 100 : undefined} className={`${BTN} bg-[#0064d2] text-[#ffffff] hover:brightness-110`} aria-label={`${data.name} on eBay${price ? `, ${price}` : ""}`}>
-          <span>eBay</span>
-          <b className="num text-sm">{price ?? "See price"}</b>
-        </OutboundLink>
         {data.tcg && (
-          <OutboundLink {...link} href={affiliateUrl(data.tcg.url, `tcg_case_${page}`, at)} retailer="tcgplayer" price={data.tcg.priceCents / 100} className={`${BTN} border border-ink-700 text-white hover:border-[#1f6fe5]`} aria-label={`${data.name} on TCGplayer, ${adPriceUsd(data.tcg.priceCents)}`}>
+          <OutboundLink {...link} href={affiliateUrl(data.tcg.url, `tcg_case_${page}`, at)} retailer="tcgplayer" price={data.tcg.priceCents / 100} className={`${BTN} bg-[#1f6fe5] text-[#ffffff] hover:brightness-110`} aria-label={`${data.name} on TCGplayer, ${adPriceUsd(data.tcg.priceCents)}`}>
             <span>TCGplayer</span>
             <b className="num text-sm">{adPriceUsd(data.tcg.priceCents)}</b>
           </OutboundLink>
         )}
+        <OutboundLink {...link} href={href} retailer="ebay" price={data.ebay ? data.ebay.priceCents / 100 : undefined} className={`${BTN} border border-ink-700 text-white hover:border-[#0064d2]`} aria-label={`${data.name} on eBay${price ? `, ${price}` : ""}`}>
+          <span>eBay</span>
+          <b className="num text-sm">{price ?? "See price"}</b>
+        </OutboundLink>
       </div>
     </div>
   );

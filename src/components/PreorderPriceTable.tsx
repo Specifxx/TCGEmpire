@@ -44,34 +44,16 @@ import {
 // which put Many Realms' sold-out US$119.99 box at the top of the page.
 // lib/sealed-offers.ts holds the rules; this file only draws them.
 
-// eBay FIRST (2026-10-15, owner: "move all the eBay rows to the top, even though
-// it is the most expensive, and just say eBay may have a lower price"). This
-// REVERSES the 2026-09-26 rule below that "the ranking is untouched": within each
-// product, every OPEN eBay row now leads, cheapest eBay first, and the store rows
-// follow in their usual price-and-stock order (orderPreorderRows). What did NOT
-// change, and is what keeps the reversal honest:
-//  - the headline price is still the cheapest OPEN offer from anyone, so pinning
-//    a dearer eBay row never moves the number the product is sold on;
-//  - the "+N%" over that cheapest offer still shows on the eBay row, so the page
-//    never hides that it is dearer;
-//  - every pinned row carries its "Paid link" tag (the "Shown first" chip went
-//    on 2026-10-30: owner, no wording about the order),
-//    and the table's top line says open eBay listings come first — the pin is
-//    labelled WHERE IT HAPPENS, not only in the footnote below the last product;
-//  - the owner's "eBay may have a lower price" sits on the per-product "Search
-//    eBay" line, NOT on the eBay row. The row is already the cheapest valid
-//    listing the importer found (searchEbaySealed sorts by delivered cost and
-//    keeps the best), so "may be lower than this listing" would have been false
-//    there (strictly: it is the best by DELIVERED cost, and the table shows item
-//    price, so a lower item price behind dearer postage can exist — the point
-//    stands that the row was chosen for being the best). A SEARCH also covers
-//    auctions and listings posted since our last check, so "may" is true on it. The row itself says what it is: the listing
-//    at our last check, and that eBay prices change often;
-//  - the footnote, /editorial-policy, /about, /privacy, /terms, /methodology,
-//    and every "cheapest first" description of this page
-//    now say this table pins eBay first, instead of promising an order it no
-//    longer has.
-// A stale or sold-out eBay row is NOT pinned: a greyed "Unknown" at the very top
+// TCGplayer, then eBay, then the stores (owner, 2027-01-02: "number 1 TCG Player, number 2 would be eBay, and then number 3 would be Amazon";
+// it replaces the eBay-first pin of 2026-10-15). Within each product every OPEN TCGplayer row leads, then the "Search eBay" line, then open
+// eBay rows, then the store rows in their usual price-and-stock order (orderPreorderRows). What keeps it honest:
+//  - the headline price is still the cheapest OPEN offer from anyone, so a pin never moves the number the product is sold on;
+//  - the "+N%" over that cheapest offer still shows on a pinned row, so the page never hides that it is dearer;
+//  - every pinned row carries its "Paid link" tag, and the table's top line says what comes first;
+//  - "eBay may have a lower price" sits on the "Search eBay" line, never on the eBay row: that row is already the cheapest valid listing
+//    the importer found, and only a SEARCH also covers auctions and listings posted since our last check;
+//  - the footnote, /editorial-policy, /about, /privacy, /terms and /methodology say the same.
+// A stale or sold-out pinned row is NOT pinned: a greyed "Unknown" at the very top
 // of a product would be the worst first impression the table could make.
 //
 // eBay (2026-09-26, "Pushing eBay clicks" in DECISIONS.md). eBay is the site's
@@ -176,7 +158,7 @@ export function PreorderPriceTable({
     <div>
       <p className="text-xs text-slate-500">
         {shown.length} product{shown.length === 1 ? "" : "s"} · {storeCount} store{storeCount === 1 ? "" : "s"} {taking}
-        {" "}· open a product for every price · in each, an eBay search, then open eBay and TCGplayer listings (paid links),
+        {" "}· open a product for every price · in each, TCGplayer, then eBay (paid links),
         then stores {taking} cheapest first
       </p>
 
@@ -258,6 +240,8 @@ export function PreorderPriceTable({
               </li>
             );
           };
+          // Open TCGplayer rows, drawn above the eBay search line.
+          const lead = rows.filter((l, n) => n < pins && isTcgRetailer(l.retailer)).length;
           return (
             <section key={g.groupKey} id={productAnchor(g)} className="scroll-mt-header" data-group={g.groupKey}>
               <details className="group/product" open={i === 0 && rows.length > 0}>
@@ -284,7 +268,8 @@ export function PreorderPriceTable({
                     </span>
                   </span>
                 </summary>
-                {/* THE eBAY SEARCH, FIRST (2026-10-19, owner: "have the ebay link at
+                {lead > 0 && <ul className="divide-y divide-ink-800 border-t border-ink-800">{rows.slice(0, lead).map(row)}</ul>}
+                {/* TCGplayer's open row, then THE eBAY SEARCH (owner, 2027-01-02; 2026-10-19, owner: "have the ebay link at
                     the very top of the price rows and make it look similar to a
                     price row except different colour. And get rid of the Paid
                     link"). Shaped like a row, tinted eBay blue, and still a SEARCH:
@@ -312,7 +297,7 @@ export function PreorderPriceTable({
                     Search eBay
                   </OutboundLink>
                 </div>
-                <ul className="divide-y divide-ink-800">{rows.slice(0, cut).map(row)}</ul>
+                <ul className="divide-y divide-ink-800">{rows.slice(lead, cut).map((l, n) => row(l, lead + n))}</ul>
                 {cut < rows.length && (
                   <details className="group/more border-t border-ink-800">
                     <summary className="cursor-pointer list-none px-4 py-3 text-center text-sm font-semibold text-brand-400 transition-colors hover:bg-ink-800/40 focus-visible:-outline-offset-2 [&::-webkit-details-marker]:hidden">
@@ -357,9 +342,9 @@ export function PreorderPriceTable({
           disclosure for the eBay and TCGplayer links (2026-09-26). It also says
           what the eBay search lines are, since they sit inside each product. */}
       <p className="mt-2 text-[11px] leading-snug text-slate-400">
-        Links marked &ldquo;Paid link&rdquo;, and the blue &ldquo;Search eBay&rdquo; row at the top of each product,
+        Links marked &ldquo;Paid link&rdquo;, and the blue &ldquo;Search eBay&rdquo; row in each product,
         earn us a commission if you buy through them, at no extra cost to you.
-        Open eBay and TCGplayer listings are shown first in each product. They are paid links
+        Open TCGplayer and eBay listings are shown first in each product. They are paid links
         and are often not the cheapest, so compare the price beside each one. Every other row is sorted purely by
         price, whether it pays us or not, and only offers open at our last check are listed. The &ldquo;Search
         eBay&rdquo; rows are searches of eBay, not ranked results.

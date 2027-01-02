@@ -1,5 +1,5 @@
 "use client";
-// A coming set's case, box, bundle and decks, each with eBay then TCGplayer (owner, 2027-01-01; lib/preorder-shelf.ts). Ads, and labelled
+// A coming set's case, box, bundle and decks, each with TCGplayer then eBay (owner, 2027-01-02; lib/preorder-shelf.ts). Ads, and labelled
 // so: each button has that seller's own price in its own currency, or "See price". The last line opens every store's pre-orders.
 import Link from "next/link";
 import { affiliateUrl, ebaySealedQuery, ebaySearchUrl } from "@/lib/affiliate";
@@ -32,10 +32,10 @@ export function PreorderShelf({ shelves, setName, outOn, moreHref, page, pageTyp
   if (!items.length) return null;
   const source = `preorder-shelf-${pageType.replaceAll("_", "-")}`;
   return (
-    <aside aria-label={`${setName} pre-orders on eBay and TCGplayer`} id={id} data-ad="preorder-shelf" className={`scroll-mt-header not-prose ${className}`}>
+    <aside aria-label={`${setName} pre-orders on TCGplayer and eBay`} id={id} data-ad="preorder-shelf" className={`scroll-mt-header not-prose ${className}`}>
       <div className="card-surface overflow-hidden">
         <div className="flex items-baseline justify-between gap-3 border-b border-ink-800 px-4 py-3">
-          <p className="font-bold text-white">Pre-order {setName} on eBay{items.some((i) => i.tcg) ? " and TCGplayer" : ""}</p>
+          <p className="font-bold text-white">Pre-order {setName} on {items.some((i) => i.tcg) ? "TCGplayer and " : ""}eBay</p>
           <p className="shrink-0 text-xs text-slate-400">Ad</p>
         </div>
         <ul className="divide-y divide-ink-800">
@@ -47,30 +47,30 @@ export function PreorderShelf({ shelves, setName, outOn, moreHref, page, pageTyp
                 {item.img ? <img src={productThumb(item.img)} alt="" aria-hidden="true" width={48} height={48} loading="lazy" decoding="async" className="h-12 w-12 shrink-0 rounded-md bg-[#ffffff] object-contain p-1" /> : null}
                 <p className="line-clamp-2 min-w-0 flex-1 basis-40 text-sm font-semibold leading-5 text-white">{item.name}</p>
                 <div className="flex w-full gap-2 sm:w-auto">
-                  <OutboundLink
-                    {...link}
-                    href={item.ebay ? affiliateUrl(item.ebay.url, `ebay_${source}`, page) : ebaySearchUrl(country, ebaySealedQuery(item.name, item.productType), source)}
-                    retailer={item.ebay ? "ebay" : "ebay_search"}
-                    price={item.ebay ? item.ebay.priceCents / 100 : undefined}
-                    className={`${BTN} bg-[#0064d2] text-[#ffffff] hover:brightness-110`}
-                    aria-label={`${item.name} on eBay${ebay ? `, ${ebay}` : ""}`}
-                  >
-                    <span>eBay</span>
-                    <b className="num text-sm">{ebay ?? "See price"}</b>
-                  </OutboundLink>
                   {item.tcg && (
                     <OutboundLink
                       {...link}
                       href={affiliateUrl(item.tcg.url, `tcg_${source}`, page)}
                       retailer="tcgplayer"
                       price={item.tcg.priceCents / 100}
-                      className={`${BTN} border border-ink-700 text-white hover:border-[#1f6fe5]`}
+                      className={`${BTN} bg-[#1f6fe5] text-[#ffffff] hover:brightness-110`}
                       aria-label={`${item.name} on TCGplayer, ${adPriceUsd(item.tcg.priceCents)}`}
                     >
                       <span>TCGplayer</span>
                       <b className="num text-sm">{adPriceUsd(item.tcg.priceCents)}</b>
                     </OutboundLink>
                   )}
+                  <OutboundLink
+                    {...link}
+                    href={item.ebay ? affiliateUrl(item.ebay.url, `ebay_${source}`, page) : ebaySearchUrl(country, ebaySealedQuery(item.name, item.productType), source)}
+                    retailer={item.ebay ? "ebay" : "ebay_search"}
+                    price={item.ebay ? item.ebay.priceCents / 100 : undefined}
+                    className={`${BTN} border border-ink-700 text-white hover:border-[#0064d2]`}
+                    aria-label={`${item.name} on eBay${ebay ? `, ${ebay}` : ""}`}
+                  >
+                    <span>eBay</span>
+                    <b className="num text-sm">{ebay ?? "See price"}</b>
+                  </OutboundLink>
                 </div>
               </li>
             );

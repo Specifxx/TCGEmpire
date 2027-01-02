@@ -138,8 +138,9 @@ price rows. No best-price box, no jump links; an empty block is not drawn. `test
 "Why are the TCGPlayer ads listings at the bottom of every page. They should be higher up or on the sides." One strip right UNDER the page's title at every width
 (`<InlineAds at="top">`; `HubIntro` places it), never above it, and then no block below the content. `tests/phone-tcg-ads.test.ts`.
 **No side rails (owner, 2027-01-01: "are the ads on the sides doing anything? if not we can get rid of them"):** 4 of ~720 computer buy clicks on five sites.
-`GUTTER_ADS_ON` stays false. **eBay shares the strip (owner: "get more eBay ads more attention"):** the two take turns, eBay first; never TCGplayer alone while
-eBay has something to show. `tests/ebay-attention.test.ts`.
+`GUTTER_ADS_ON` stays false. **TCGplayer first, eBay second, Amazon third (owner, 2027-01-02: "number 1 TCG Player, number 2 would be
+eBay, and then number 3 would be Amazon"):** in every strip, ad, pinned row, listing block and buy button. The strip's tiles still take turns, TCGplayer's first. Replaces every older
+"eBay first" line. Computer item pages keep their two columns; on a phone TCGplayer's block comes before eBay's. `tests/ebay-attention.test.ts`.
 
 ## URL freeze, and no surprise navigation (owner, 2026-11-17; Grok growth report, items 5 and 9)
 
@@ -184,7 +185,7 @@ of deals on several products may name each row's store. `tests/no-price-spotligh
 
 "Cases first as well. Big ticket items"; "a big push for big ticket items worth $600+ like cases". Shop ads open with a sealed item at US$600 or more, then cheaper
 cases, a box between each (`lib/case-first.ts`, the same file on every card site). A box's page and quick view offer the same set's sealed case between the
-price history and the rows (`components/CaseBuy.tsx`): eBay, then TCGplayer. Never guess a case's box count. The home, the cases list and set pages open with cases too. `tests/case-first.test.ts`.
+price history and the rows (`components/CaseBuy.tsx`): TCGplayer, then eBay (owner, 2027-01-02). Never guess a case's box count. The home, the cases list and set pages open with cases too. `tests/case-first.test.ts`.
 
 ## Checks
 

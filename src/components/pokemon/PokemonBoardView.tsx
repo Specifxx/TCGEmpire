@@ -114,6 +114,8 @@ export function PokemonBoardView({
       ) : null}
       {(board.listings.length > 0 || tcgUsdRow) && (
         <ul className="divide-y divide-ink-800">
+          {/* TCGplayer first, then eBay (owner, 2027-01-02). */}
+          {tcgUsdRow}
           {board.listings.map((l) => {
             const state = offerStock(l);
             const open = state === "open";
@@ -166,8 +168,6 @@ export function PokemonBoardView({
               </li>
             );
           })}
-          {/* Australia's only ranked source is eBay, so this is the row right after it. */}
-          {tcgUsdRow}
         </ul>
       )}
 
