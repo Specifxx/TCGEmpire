@@ -7,8 +7,8 @@ import { lookedLinks } from "../src/lib/last-looked";
 const read = (f: string) => readFileSync(new URL(`../${f}`, import.meta.url), "utf8");
 const before = (s: string, a: string, b: string) => assert.ok(s.includes(a) && s.includes(b) && s.indexOf(a) < s.indexOf(b), `${a} comes before ${b}`);
 
-test("every eBay tile in the quick view and on the product page has a solid View on eBay button", () => {
-  assert.match(read("src/components/QuickAds.tsx"), /bg-\[#0064d2\][\s\S]*View on eBay/);
+test("every eBay tile in the quick view and on the product page has a solid green button (owner, 2027-01-02)", () => {
+  assert.match(read("src/components/QuickAds.tsx"), /checkButtonLabel\("ebay"\)/);
 });
 
 test("TCGplayer comes first in the home page's ads and in the last looked at bar", () => {
@@ -27,7 +27,7 @@ test("side rails: eBay on the left with a solid button, TCGplayer on the right; 
   const rails = read("src/components/GutterAds.tsx");
   before(rails, '<Rail side="left" shop={full ? "eBay" : "TCGplayer"}', '<Rail side="right" shop="TCGplayer"');
   assert.match(rails, /"ebay_gutter"/);
-  assert.match(rails, /View on eBay/);
+  assert.match(rails, /View deal/);
   const { topStripTiles } = await import("../src/components/InlineAds");
   const tcg = [1, 2, 3].map((n) => ({ cardId: `t${n}`, url: `https://www.tcgplayer.com/product/${n}`, imageUrl: "https://x/i.jpg", name: `Box ${n}`, priceCents: 1000 }));
   const ebay = [1, 2].map((n) => ({ cardId: `e${n}`, url: `https://www.ebay.com/itm/11111111111${n}`, imageUrl: "https://i.ebayimg.com/images/g/a/s-l225.jpg", cardName: `Card ${n}`, priceCents: 900, currency: "USD", country: "US" }));

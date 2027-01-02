@@ -81,7 +81,7 @@ export function SetUsBuyersRead({ setName, read }: { setName: string; read: UsSe
                   cheapestPrice={read.stores[0].priceCents / 100}
                   className={`${buyButtonClass(s.retailer)} shrink-0 justify-center`}
                 >
-                  Buy →
+                  View deal →
                 </OutboundLink>
               </li>
             ))}

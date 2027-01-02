@@ -1025,7 +1025,7 @@ export async function fetchtcgRow(d: OpsDeps): Promise<CheckResult> {
   const r = await d.fetch(`${SITE}/card/${slug}`, { headers: { "User-Agent": "RiftCompareOpsMonitor/1.0", Cookie: "country=AU" } });
   if (!r.ok) return unknown(d, id, area, title, `/card/${slug} answered HTTP ${r.status}.`);
   const html = await r.text();
-  if (html.includes("View on Fetch TCG")) return result(d, { id, area, title, severity: "ok", summary: `The Fetch TCG row is on /card/${slug}.` });
+  if (html.includes(">Fetch TCG<")) return result(d, { id, area, title, severity: "ok", summary: `The Fetch TCG row is on /card/${slug}.` });
   return result(d, {
     id, area, title, severity: "warn",
     summary: `/card/${slug} shows no Fetch TCG row: FETCH_TCG_API_KEY is missing in Vercel, the feed was not read at the last build, or Fetch has no stock of it today.`,

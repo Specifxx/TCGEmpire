@@ -3,11 +3,12 @@
 // The two ad blocks every quick view opens with (owner, 2026-12-28: "they should be at the very, very top of the quick view"):
 // eBay's live listings as a sideways row of large tiles (the right column's first block) and TCGplayer's as a list under the photo
 // (one sideways row on a phone). Listings we already hold only: a block with none is not drawn. No Amazon here, ever. Browser only.
-// Each tile ends in a solid "View on eBay" button (owner, 2026-12-30: "get more eBay ads more attention").
+// Each tile ends in the green button (owner, 2027-01-02: "View deal", or "Check on eBay" where a tile has no price).
 import { useEffect, useState } from "react";
 import { formatMoney } from "@/lib/format";
 import type { Country } from "@/lib/country";
-import { ebayLabel } from "@/lib/affiliate";
+import { ebayLabel, ebaySearchUrl, riftboundEbayQuery } from "@/lib/affiliate";
+import { DEAL_LABEL, checkButtonLabel } from "@/lib/buy-button-class";
 import type { TcgPick } from "./TcgplayerPicksLive";
 import { inlinePicksUrl } from "@/lib/inline-picks-url";
 import { CaseTag } from "./CaseTag";
@@ -19,7 +20,8 @@ export interface QuickEbayTile {
   key: string;
   title: string;
   imageUrl: string | null;
-  priceCents: number;
+  /** null = a tagged eBay search, not a listing: no price is drawn. */
+  priceCents: number | null;
   currency: string;
   /** Stated postage: 0 = free, null = not stated. */
   shippingCents: number | null;
@@ -47,6 +49,16 @@ export const QUICK_TCG_MAX = 6;
 const LABEL = "text-xs font-semibold text-slate-400";
 const HEAD_LINK = "inline-flex min-h-8 items-center text-xs font-semibold text-slate-300 underline-offset-2 hover:text-white hover:underline";
 
+/**
+ * eBay tiles for a product we hold no listing of (owner, 2027-01-02: "EVEN IF THE PRICE IS UNDER THE EBAY BARRIER, WE SHOULD STILL HAVE SOME
+ * EBAY ADS … JUST NOT USING THE API"): tagged searches of the product itself and of what goes with it. No price, no API call.
+ */
+export function ebaySearchTiles(o: { name: string; query: string; image: string | null; foil?: boolean; more?: readonly { name: string; imageUrl: string | null }[]; country: Country; source: string }): QuickEbayTile[] {
+  const own = [{ title: o.name, query: o.query, imageUrl: o.image }, ...(o.foil ? [{ title: `${o.name}, foil`, query: `${o.query} foil`, imageUrl: o.image }] : [])];
+  const more = (o.more ?? []).filter((m) => m.name !== o.name).map((m) => ({ title: m.name, query: m.name, imageUrl: m.imageUrl }));
+  return [...own, ...more].slice(0, 6).map((t, i) => ({ key: `search-${i}`, title: t.title, imageUrl: t.imageUrl, priceCents: null, currency: "", shippingCents: null, href: ebaySearchUrl(o.country, riftboundEbayQuery(t.query), o.source) }));
+}
+
 export function QuickEbayListings({
   tiles,
   loading = false,
@@ -73,7 +85,7 @@ export function QuickEbayListings({
           <span className="text-[#f5af02]">a</span>
           <span className="text-[#86b817]">y</span>
         </span>
-        <span className={LABEL}>Ad · live listings</span>
+        <span className={LABEL}>{tiles.length > 0 && tiles.every((t) => t.priceCents == null) ? "Ad" : "Ad · live listings"}</span>
         <OutboundLink href={searchHref} retailer="ebay" country={country} kind={kind} pageType={pageType} surface="ebay_carousel" className={`${HEAD_LINK} ml-auto`}>
           Search {ebayLabel(country)} →
         </OutboundLink>
@@ -99,7 +111,7 @@ export function QuickEbayListings({
                 retailer="ebay"
                 country={country}
                 kind={kind}
-                price={t.priceCents / 100}
+                price={t.priceCents == null ? undefined : t.priceCents / 100}
                 positionInList={i + 1}
                 pageType={pageType}
                 surface="ebay_carousel"
@@ -113,9 +125,9 @@ export function QuickEbayListings({
                   <CaseTag name={t.title} />
                 </span>
                 <span className="mt-1.5 line-clamp-2 min-h-8 text-xs leading-4 text-slate-300">{t.title}</span>
-                <span className="num mt-1 text-sm font-extrabold text-white">{formatMoney(t.priceCents, t.currency)}</span>
+                {t.priceCents != null ? <span className="num mt-1 text-sm font-extrabold text-white">{formatMoney(t.priceCents, t.currency)}</span> : <span className="mt-1 text-xs leading-5 text-slate-400">Live prices on eBay</span>}
                 <span className="min-h-4 text-xs leading-4 text-slate-400">{t.shippingCents === 0 ? "Free postage" : ""}</span>
-                <span className="mt-1.5 flex h-8 items-center justify-center whitespace-nowrap rounded-md bg-[#0064d2] text-xs font-bold text-[#ffffff]">View on eBay</span>
+                <span className="mt-1.5 flex h-8 items-center justify-center whitespace-nowrap rounded-md bg-buy text-xs font-bold text-ink-950">{t.priceCents != null ? DEAL_LABEL : checkButtonLabel("ebay")}</span>
               </OutboundLink>
             </li>
           ))}
@@ -179,8 +191,8 @@ export function QuickTcgListings({
                   {t.market && <span className="ml-1 text-xs font-normal text-slate-400">market price</span>}
                 </span>
               </span>
-              <span className="shrink-0 rounded-md bg-[#1f6fe5] px-3 py-1.5 text-xs font-bold text-[#ffffff]" aria-hidden="true">
-                View
+              <span className="shrink-0 rounded-md bg-buy px-2.5 py-1.5 text-xs font-bold text-ink-950" aria-hidden="true">
+                View deal
               </span>
             </OutboundLink>
           </li>

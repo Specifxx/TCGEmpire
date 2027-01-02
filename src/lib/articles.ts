@@ -18,6 +18,7 @@ import { BOX_CHOICE_ARTICLES } from "./content/box-choice-articles";
 import { BOXING_DAY_ARTICLES } from "./content/boxing-day-articles";
 import { YEAR_IN_BOXES_ARTICLES } from "./content/year-in-boxes-article";
 import { MSRP_ARTICLES } from "./content/msrp-article";
+import { CHAIN_STORE_ARTICLES } from "./content/chain-store-articles";
 import { monthYear } from "./content/month-year";
 import { REACTION_REMINDERS } from "./keywords";
 import { DECK_WATCH_LIMIT, SEALED_CHECK_CADENCE } from "./alert-limits";
@@ -3760,7 +3761,7 @@ We will not run Radiance speculation on any of them. When the reveals land, the 
       "Where to pre-order Riftbound Radiance in the US, UK, Europe, Australia, Canada and Singapore: stores, marketplaces and Riot's Merch Store draw.",
     author: "RiftCompare",
     date: "2026-09-24",
-    updated: "2026-10-10",
+    updated: "2027-01-02",
     readMins: 10,
     tags: ["radiance", "where to buy", "preorders", "sealed", "prices", "release"],
     hero: {
@@ -3772,7 +3773,7 @@ We will not run Radiance speculation on any of them. When the reveals land, the 
       "**Riot is not taking pre-orders.** Its Merch Store runs a **draw** for North America and Europe: sign up 25–30 September 2026, and selected entrants may buy one Booster Display each.",
       "**US distributor MSRP:** US$4.99 a pack, US$120 a 24-pack display, US$34.99 for the Vault Bundle and US$34.99 for the Seraphine vs. Evelynn Showdown Decks. Stores outside the US set their own prices.",
       "**Marketplaces cost more before release.** TCGplayer and eBay show sellers' asking prices for stock they have not received yet — on 24 September the cheapest English display on TCGplayer was about US$227 before shipping, against a US$120 MSRP.",
-      "**The big-box retailers do not have it.** As of 24 September we found no Radiance listing at Amazon, Target or Walmart. Radiance releases worldwide on **23 October 2026**.",
+      "**The big chains have it now.** None listed Radiance before release. By December 2026 [Best Buy and GameStop sold it at list price](/guides/riftbound-at-target-walmart-best-buy-gamestop).",
     ],
     faq: [
       {
@@ -3789,7 +3790,7 @@ We will not run Radiance speculation on any of them. When the reveals land, the 
       },
       {
         q: "Is Riftbound Radiance sold at Amazon, Target or Walmart?",
-        a: "Not as of 24 September 2026 — we found no Radiance listing at any of the three. Riftbound's earlier sets reached some big-box shelves after release, so that may change, but for a pre-order today it is a hobby store or a marketplace.",
+        a: "None of the three listed it before release. Since then Riftbound has reached the big US chains: on 23 December 2026 Best Buy had the Radiance booster box at US$119.99 and GameStop had Radiance packs at US$4.99. Target and Walmart sell Riftbound too, with fewer products in stock.",
       },
       {
         q: "Is the Radiance Vault the same as the Vault Bundle?",
@@ -3810,7 +3811,9 @@ We will not run Radiance speculation on any of them. When the reveals land, the 
       label: "Compare Radiance pre-order prices →",
       blurb: "Every tracked store in your market, in your currency — refreshed daily until release day.",
     },
-    body: `Riftbound: Radiance, the fifth Riftbound set, releases worldwide on **23 October 2026**, and it is already on sale — just not everywhere you would look first. This guide covers **where Radiance can actually be bought today** in each market we track, what each product is, how Riot's own Merch Store draw works, and where the marketplaces fit.
+    body: `**Update, 2 January 2027:** Radiance is out, and the big US chains now sell it. [Riftbound at Target, Walmart, Best Buy and GameStop](/guides/riftbound-at-target-walmart-best-buy-gamestop) has what each one stocks, and [Riftbound at HMV and GAME](/guides/riftbound-at-hmv-and-game-uk) covers the UK. The rest of this page is our guide from before release.
+
+Riftbound: Radiance, the fifth Riftbound set, releases worldwide on **23 October 2026**, and it is already on sale — just not everywhere you would look first. This guide covers **where Radiance can actually be bought today** in each market we track, what each product is, how Riot's own Merch Store draw works, and where the marketplaces fit.
 
 One thing to know before any of it: **stores are the whole market right now.** Riot is not taking pre-orders, Amazon, Target and Walmart had no listing when we checked on 24 September, and the marketplaces are selling stock their sellers have not received yet. The cheapest route to a Radiance box in every market we cover is a store pre-order — and the spread between stores is wide enough that comparing first is worth the minute it takes.
 
@@ -5720,6 +5723,7 @@ The US is the deepest Riftbound market by far — thousands of in-stock singles 
 
 - Switch the country to the **United States** and **[search the database](/browse)** for live USD prices across US stores, eBay US and major marketplaces.
 - Sealed product (booster boxes, cases, Proving Grounds) is on the **[sealed page](/sealed)**.
+- The big chains sell packs and boxes too: [Riftbound at Target, Walmart, Best Buy and GameStop](/guides/riftbound-at-target-walmart-best-buy-gamestop).
 - **Tip:** for high-value chase cards, condition matters — we surface Near-Mint English prices so you're comparing like for like, not a cheaper played or foreign-language copy.
 - **Prefer to buy in person?** [Find Riftbound card shops near you](https://yestcg.com/stores/riftbound) — YesTCG's locator covers local game stores across 190+ US metros and shows who has your card in stock before you drive over.
 
@@ -5729,6 +5733,7 @@ UK players can buy Riftbound singles in GBP from a growing list of British TCG r
 
 - Set the country to the **United Kingdom** and **[browse singles](/browse)** for live GBP prices across UK stores and eBay UK.
 - **[Sealed products](/sealed)** are listed too.
+- On the high street, [HMV and GAME sell Riftbound packs](/guides/riftbound-at-hmv-and-game-uk).
 - **Tip:** the UK singles market is still maturing, so for some cards a converted reference price is shown until a genuine in-stock GBP listing appears — always confirm on the retailer's page before buying.
 
 ## 🇸🇬 Buying Riftbound cards in Singapore
@@ -12411,6 +12416,7 @@ The numbered list as it fills, with filters, is on [the Legacy card list](/sets/
   ...COLLECTION_ARTICLES,
   ...TREND_ARTICLES,
   ...MSRP_ARTICLES,
+  ...CHAIN_STORE_ARTICLES,
   ...YEAR_IN_BOXES_ARTICLES,
   ...BOXING_DAY_ARTICLES,
   ...BOX_CHOICE_ARTICLES,

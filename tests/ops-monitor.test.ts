@@ -599,7 +599,7 @@ test("Fetch TCG row: ok when the card page shows it, warn when it does not, unkn
   const { fetchtcgRow } = await import("../src/lib/ops/checks");
   const page = (body: string, status = 200) => new Response(body, { status });
   const ask = (r: Response) => fetchtcgRow(deps({ fetch: fakeFetch({ "https://riftcompare.com/card/blazing-scorcher-ogn-001-298": r }).f }));
-  assert.equal((await ask(page("<a>View on Fetch TCG →</a>"))).severity, "ok");
+  assert.equal((await ask(page("<span>Fetch TCG</span><a>View deal →</a>"))).severity, "ok");
   assert.equal((await ask(page("<p>no row</p>"))).severity, "warn");
   assert.equal((await ask(page("", 503))).severity, "unknown");
   // The row is Australia-only and the monitor runs from the US: the check must ask for the AU market.

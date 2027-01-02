@@ -72,15 +72,15 @@ test("nothing the page's server render reaches reads the visitor (one CDN copy s
   assert.deepEqual(offenders, []);
 });
 
-test("Amazon is the second row, right under eBay; the quick view has its tagged link but never its price (owner, 2026-11-06)", () => {
+test("Amazon is the third row, always there; the quick view has its tagged link but never its price (owner, 2026-11-06)", () => {
   const qv = read("src/components/SealedQuickView.tsx");
   assert.match(qv, /\{amazonRow\}/, "Amazon sits with the marketplaces at the top of the one list (owner, 2026-12-02)");
 
-  assert.match(qv, /const amazonStore = amazon && amazonSellsSealed\(group\) \? amazonFor\(country\) : null;/, "only for set products Amazon sells (2026-11-12)");
+  assert.match(qv, /const amazonPriced = source === "sealed-page" && amazonSellsSealed\(group\);/, "its price is looked up only for products Amazon sells; the row is for all (owner, 2027-01-02)");
   assert.match(qv, /<AffiliateDisclosure partner="amazon" \/>/, "Amazon's statement beside its link");
   const modal = qv.slice(qv.indexOf("function SealedQuickViewModal"), qv.indexOf("export function SealedOffers"));
   assert.match(modal, /<SealedOffers group=\{group\} currency=\{currency\} amazon tcgUsd=/, "the quick view carries the Amazon link");
-  assert.match(qv, /priced=\{source === "sealed-page"\}/, "Amazon's price stays on the product page");
+  assert.match(qv, /amazonStore && amazonHref && amazonPriced \? \(/, "Amazon's price stays on the product page");
   assert.match(read("src/components/AmazonLiveSlot.tsx"), /if \(!priced\) return;/, "the quick view never asks for Amazon's price");
   assert.match(read("src/components/SealedProductView.tsx"), /<SealedOffers [^>]*amazon source="sealed-page"/);
   assert.doesNotMatch(qv, /priceCents[^\n]*amazon|amazon[^\n]*priceCents/i, "no Amazon price in the board's own code");

@@ -31866,3 +31866,26 @@ assistants ask "what is the MSRP of a Riftbound box", and our figures lived only
 - The store prices are the cheapest in-stock ones at independent stores on 2 January 2027 (`data/price-history/store-sealed`), dated in the text, with no store named.
 - It is one page, not one per product. When a new set's price sheet is out, add the line to `lib/msrp.ts` and to this article together.
 - `npx tsx scripts/article-photos.ts` rewrites hand-picked photos of other articles; its entry was added by hand instead.
+
+## 2027-01-02: TCGplayer, eBay and Amazon always open the price rows; green for them, grey for the rest
+
+Owner, with a screenshot of a US$2.38 card with no eBay row and no eBay listings: "even if there isnt any ebay price there should be a link - check on ebay"; "EVEN IF THE PRICE
+IS UNDER THE EBAY BARRIER, WE SHOULD STILL HAVE SOME EBAY ADS AND THE EBAY PRICE ROW - JUST NOT USING THE API".
+
+Cause: nothing was deleted. Commons, Uncommons and cheap cards are never looked up on eBay (`eBayWorthSearching`), and since 30 December an empty eBay block and a missing
+row were simply not drawn.
+
+- `MarketCheckRow`: the row a marketplace gets with no price of its own. A tagged search, "Check on TCGplayer / eBay / Amazon", no number. Card page, card quick view, sealed page, sealed quick view.
+- `ebaySearchTiles`: with no listing stored, the eBay block is filled with tagged searches (this card, its foil, the set's popular products). No API call, no price claimed.
+- One label, "View deal". TCGplayer, eBay and Amazon are green (`btn-buy`), every other store grey (`btn-store`), all from `lib/buy-button-class.ts`.
+- Amazon's row is on single cards too now, never with a number of ours. None in Singapore, where we have no Amazon programme.
+
+## 2027-01-02: Chain shop guides, a release timeline and set checklists
+
+Owner, on cardwatch.net, mydextcg.com, tcgcompare.com and pokeprice.gg: "I want you to implement all of these features in one pass and deploy it in one go."
+
+- **Two guides, one per country:** `riftbound-at-target-walmart-best-buy-gamestop` and `riftbound-at-hmv-and-game-uk` (`lib/content/chain-store-articles.ts`). Rules come from the
+  shops' own pages, prices from `data/price-history/store-sealed` and carry their day. A chain whose page could not be read is not described.
+- `/release-dates` opens its list with what is still to come as a timeline. The full table stays.
+- The set page's price guide has a checklist download, made in the browser from rows already on the page: no request and no database read. It holds no prices.
+- The market page, countdown, movers and set value these sites are known for were already here.

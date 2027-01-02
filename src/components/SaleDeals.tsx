@@ -8,6 +8,7 @@
 // ON A PHONE A ROW IS TWO LINES HIGH (2026-12-23): photo, name and price side by side, then the button. The tabs scroll sideways and
 // the filters share one line, so deals stand on the first screen. After the fifth row, one slim bar of alerts (Discord, Telegram).
 // Buy clicks carry the buy-click beacon's data-* attributes, surface "bf_list".
+import { buyButtonClass } from "@/lib/buy-button-class";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { trackEvent } from "@/lib/analytics";
@@ -209,7 +210,7 @@ function SaleRow({ row, view, fmt, page, country, position, alertBar, discordHre
             inStock
             pageType={pageType}
             surface="bf_list"
-            className="btn-primary min-h-11 min-w-0 flex-1 px-3 py-1.5 text-center text-sm leading-tight md:flex-none"
+            className={`${buyButtonClass(row.retailer)} min-h-11 min-w-0 flex-1 px-3 py-1.5 text-center text-sm leading-tight md:flex-none`}
             aria-label={`Buy ${row.name} at ${row.storeName}`}
           >
             View deal

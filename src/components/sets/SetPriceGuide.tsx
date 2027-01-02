@@ -4,6 +4,7 @@ import { formatMoney } from "@/lib/format";
 import { cardHref } from "@/lib/card-url";
 import { rarityInfo } from "@/lib/constants";
 import type { SetPriceGuideRow } from "@/lib/set-price-guide";
+import { ChecklistButton } from "./ChecklistButton";
 
 // Server-rendered price list for every card in a set, dearest first, under
 // the H2 "Riftbound {Set} price guide" (#price-guide). See lib/set-price-guide.ts.
@@ -35,6 +36,7 @@ export function SetPriceGuide({
           All {rows.length} {setName} cards, most expensive first — the cheapest in-stock price we track in {currency},
           from {adjective} stores or eBay ({priced} with a live price today). Updated twice a day.
         </p>
+        <ChecklistButton setName={setName} rows={rows} />
       </div>
       <div className="max-h-[70vh] overflow-auto">
         <table className="sg-t w-full text-left text-sm">

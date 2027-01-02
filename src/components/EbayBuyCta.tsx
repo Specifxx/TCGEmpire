@@ -135,9 +135,9 @@ export function EbayBuyCta({
             hex and white-on-eBay-blue is the brand's rule, not the theme's. The
             themed token is near-black in light: 3.44:1 here, against 5.59:1. */}
         <span
-          className={`shrink-0 rounded-lg bg-[#0064d2] font-bold text-[#ffffff] transition-colors group-hover:bg-[#0079e6] ${compact ? "px-3 py-1.5 text-xs" : "px-4 py-2 text-sm"}`}
+          className={`shrink-0 rounded-lg bg-buy font-bold text-ink-950 transition-colors group-hover:bg-buy-400 ${compact ? "px-3 py-1.5 text-xs" : "px-4 py-2 text-sm"}`}
         >
-          {preRelease || freeText ? "Search eBay →" : "Shop on eBay →"}
+          Check on eBay →
         </span>
       </OutboundLink>
       {/* Immediately beneath the CTA. This component is also the fallback the

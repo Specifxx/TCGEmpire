@@ -148,7 +148,7 @@ export function FeaturedListingBox({
           surface="featured_listing"
           className="btn-ebay hidden shrink-0 px-4 py-2 text-sm sm:inline-flex"
         >
-          {auction ? "Bid on eBay" : "View on eBay"}
+          {auction ? "Bid on eBay" : "View deal →"}
         </OutboundLink>
       </div>
       <div className="px-4 pb-3 sm:hidden">
@@ -163,7 +163,7 @@ export function FeaturedListingBox({
           surface="featured_listing"
           className="btn-ebay w-full px-4 py-2 text-sm"
         >
-          {auction ? "Bid on eBay" : "View on eBay"}
+          {auction ? "Bid on eBay" : "View deal →"}
         </OutboundLink>
       </div>
     </aside>

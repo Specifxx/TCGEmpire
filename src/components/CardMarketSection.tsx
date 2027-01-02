@@ -1,7 +1,9 @@
 "use client";
 
 import { StoreVote } from "./StoreVote";
-import { buyButtonClass } from "@/lib/buy-button-class";
+import { buyButtonClass, buyButtonLabel } from "@/lib/buy-button-class";
+import { MarketCheckRow } from "./MarketCheckRow";
+import { amazonFor, amazonSearchUrl } from "@/lib/amazon";
 import { cloneElement, useEffect, useMemo, useState, type ReactElement } from "react";
 import { useCountry } from "./CountryProvider";
 import { OutboundLink } from "./OutboundLink";
@@ -16,7 +18,7 @@ import { StoreCodeChip } from "./StoreCodeChip";
 import { COUNTRIES, COUNTRY_LIST, DEFAULT_COUNTRY } from "@/lib/country";
 import { normaliseCondition, CONDITIONS, cardmarketRetailerFor } from "@/lib/constants";
 import { tcgReferenceRows, tcgUsdNote } from "@/lib/tcg-reference";
-import { FETCH_PINNED, affiliateUrl, isPaidLink } from "@/lib/affiliate";
+import { FETCH_PINNED, affiliateUrl, isPaidLink, riftboundEbayQuery } from "@/lib/affiliate";
 import { bestTreatment } from "@/lib/best-price";
 import { BestPriceTag, BestPriceNote } from "./BestPriceTag";
 import { playedDiscounts, playedDiscountText } from "@/lib/played-discount";
@@ -57,13 +59,8 @@ export type EbaySearchMap = Record<string, { url: string; label: string } | null
 // mobile buy bar keep sharing one rule.
 // 2026-11-12 (owner: "make eBay and TCGplayer links stand out so more people click them"): the two paid marketplaces wear the
 // site's one orange filled button, other rows keep the green one. Position and ranking never change.
-export { buyButtonClass };
-
-export function buyButtonLabel(retailer: string): string {
-  if (retailer.startsWith("ebay")) return "Buy on eBay →";
-  if (retailer.startsWith("tcgplayer")) return "Buy on TCGplayer →";
-  return "View deal →";
-}
+// 2027-01-02 (owner): one wording, "View deal"; green for TCGplayer, eBay and Amazon, grey for every other store (lib/buy-button-class.ts).
+export { buyButtonClass, buyButtonLabel };
 
 function Metric({
   label,
@@ -375,6 +372,9 @@ export function CardPriceComparison({
   const lastEbay = m.hasEbay ? null : outOfStock.find((p) => p.retailer.startsWith("ebay")) ?? null;
   // TCGplayer's tagged search for this card: the pinned TCGplayer row when the market has no TCGplayer row or reference (2026-11-19).
   const tcgSearchHref = affiliateUrl(`https://www.tcgplayer.com/search/riftbound-league-of-legends-trading-card-game/product?q=${encodeURIComponent(displayName)}`, "tcgplayer", "/card");
+  const amazonStore = amazonFor(country);
+  const amazonHref = amazonSearchUrl(country, riftboundEbayQuery(displayName), "card-row");
+  const amazon = amazonStore && amazonHref ? { label: amazonStore.label, href: amazonHref } : null;
   const pin = useMemo(() => pinMarketplaces(prices), [prices]);
   const rest = pin.rest;
   // Long price lists (owner, 2026-12-09; lib/row-filter.ts): from FOLD_FROM in-stock store rows, the pinned eBay and TCGplayer rows
@@ -498,9 +498,9 @@ export function CardPriceComparison({
                     variant={r.finish === "Foil" ? "foil" : "nonfoil"}
                     condition={r.condition}
                     surface={FETCH_PINNED ? "table_pinned" : "table"}
-                    className="btn-buy flex-1 justify-center sm:flex-none xl:min-w-[11.25rem]"
+                    className="btn-store flex-1 justify-center sm:flex-none xl:min-w-[11.25rem]"
                   >
-                    View on Fetch TCG →
+                    View deal →
                   </OutboundLink>
                   </div>
                 </li>
@@ -710,9 +710,9 @@ export function CardPriceComparison({
           cardName={displayName}
           pageType="card_detail"
           surface="ebay_last_known"
-          className="btn-primary flex-1 justify-center sm:flex-none xl:min-w-[11.25rem]"
+          className="btn-buy flex-1 justify-center sm:flex-none xl:min-w-[11.25rem]"
         >
-          View on eBay →
+          View deal →
         </OutboundLink>
       </div>
     </li>
@@ -767,43 +767,7 @@ export function CardPriceComparison({
             {pin.tcgplayer
               ? renderRow(pin.tcgplayer, true)
               : !tcg?.href ? (
-                  <li className="flex flex-wrap items-center gap-x-3 gap-y-2 p-3 sm:flex-nowrap sm:p-4">
-                    <div className="w-5 shrink-0 sm:w-6" />
-                    <div className="min-w-0 flex-1">
-                      <div className="flex min-w-0 items-center gap-2">
-                        <span className="min-w-0 truncate font-semibold text-white">TCGplayer</span>
-                        <StoreVote url="https://www.tcgplayer.com" name="TCGplayer" className="shrink-0 text-slate-400" />
-                      </div>
-                      <p className="mt-0.5 text-xs text-slate-500">
-                        No TCGplayer price on file for this card. Search TCGplayer&apos;s listings. <PaidLinkTag />
-                      </p>
-                    </div>
-                    <div className="order-last flex w-full basis-full items-stretch gap-2 sm:order-none sm:w-auto sm:basis-auto">
-                    <CartAddButton
-                      href={tcgSearchHref}
-                      productUrl={tcgSearchHref}
-                      storeName="TCGplayer"
-                      title={displayName}
-                      detail="Search results"
-                      priceCents={0}
-                      currency={COUNTRIES[country].currency}
-                      image={image}
-                      className="text-slate-300"
-                    />
-                    <OutboundLink
-                      href={tcgSearchHref}
-                      retailer="tcgplayer"
-                      country={country}
-                      cardId={cardId}
-                      cardName={displayName}
-                      pageType="card_detail"
-                      surface="tcg_fallback"
-                      className="btn-buy flex-1 justify-center sm:flex-none xl:min-w-[11.25rem]"
-                    >
-                      Search TCGplayer →
-                    </OutboundLink>
-                    </div>
-                  </li>
+                  <MarketCheckRow size="page" shop="tcgplayer" label="TCGplayer" note="No TCGplayer price on file for this card. See its listings." href={tcgSearchHref} country={country} title={displayName} image={image} cardId={cardId} pageType="card_detail" surface="tcg_fallback" retailer="tcgplayer" />
                 ) : (
                   <li className="flex flex-wrap items-center gap-x-3 gap-y-2 p-3 sm:flex-nowrap sm:p-4">
                     <div className="w-5 shrink-0 sm:w-6" />
@@ -848,7 +812,7 @@ export function CardPriceComparison({
                         surface="table_pinned"
                         className="btn-buy flex-1 justify-center sm:flex-none xl:min-w-[11.25rem]"
                       >
-                        Buy on TCGplayer →
+                        View deal →
                       </OutboundLink>
                       </div>
                     )}
@@ -859,47 +823,25 @@ export function CardPriceComparison({
               : lastEbay
                 ? renderLastKnownRow(lastEbay)
                 : ebay && (
-                  <li className={`flex flex-wrap items-center gap-x-3 gap-y-2 p-3 sm:flex-nowrap sm:p-4 ${PIN_OUTLINE.ebay}`}>
-                    <div className="w-5 shrink-0 sm:w-6" />
-                    <div className="min-w-0 flex-1">
-                      <div className="flex min-w-0 items-center gap-2">
-                        <span className="min-w-0 truncate font-semibold text-white">{ebay.label}</span>
-                      </div>
-                      <p className="mt-0.5 text-xs text-slate-500">
-                        {preRelease
-                          ? "Not released yet: eBay sellers set their own dispatch dates, so check each listing."
-                          : "No eBay price on file for this card. Search eBay's current listings."}{" "}
-                        <PaidLinkTag />
-                      </p>
-                    </div>
-                    {/* Every price row has an Add to cart (owner, 2026-11-17), a search row too: the line opens this tagged search and says "See today's price". */}
-                    <div className="order-last flex w-full basis-full items-stretch gap-2 sm:order-none sm:w-auto sm:basis-auto">
-                    <CartAddButton
-                      href={ebay.url}
-                      productUrl={ebay.url}
-                      storeName={ebay.label}
-                      title={displayName}
-                      detail="Search results"
-                      priceCents={0}
-                      currency={COUNTRIES[country].currency}
-                      image={image}
-                      className="text-slate-300"
-                    />
-                    <OutboundLink
-                      href={ebay.url}
-                      retailer="ebay_no_listing"
-                      country={country}
-                      cardId={cardId}
-                      cardName={displayName}
-                      pageType="card_detail"
-                      surface="ebay_fallback"
-                      className="btn-primary flex-1 justify-center sm:flex-none xl:min-w-[11.25rem]"
-                    >
-                      Search {ebay.label} →
-                    </OutboundLink>
-                    </div>
-                  </li>
+                  <MarketCheckRow
+                    size="page"
+                    shop="ebay"
+                    label={ebay.label}
+                    note={preRelease ? "Not released yet: eBay sellers set their own dispatch dates, so check each listing." : "No eBay price on file for this card. See what sellers ask now."}
+                    href={ebay.url}
+                    country={country}
+                    title={displayName}
+                    image={image}
+                    cardId={cardId}
+                    pageType="card_detail"
+                    surface="ebay_fallback"
+                    retailer="ebay_no_listing"
+                  />
                 )}
+            {/* Amazon third, always without a price: a tagged search (never a number that is not Amazon's own). */}
+            {amazon && (
+              <MarketCheckRow size="page" shop="amazon" label={amazon.label} note="See what Amazon has for this card." href={amazon.href} country={country} title={displayName} image={image} cardId={cardId} pageType="card_detail" surface="amazon_search" retailer="amazon_card" />
+            )}
             {FETCH_PINNED && fetchItems.map((x) => x.node)}
           </ul>
         )}

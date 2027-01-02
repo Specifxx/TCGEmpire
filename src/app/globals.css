@@ -317,6 +317,8 @@ html {
 :root[data-theme="light"] .btn-buy,
 :root[data-theme="light"] .bg-brand-500.text-ink-950,
 :root[data-theme="light"] .bg-gold.text-ink-950,
+:root[data-theme="light"] .bg-buy.text-ink-950,
+:root[data-theme="light"] :is(.btn-amazon, .btn-tcg, .btn-ebay, .btn-ebay-ghost),
 :root[data-theme="light"] .bg-gold\/85.text-ink-950 {
   color: #0a0c10;
 }
@@ -337,12 +339,14 @@ html {
 /* .btn-primary's hover shade is brand-400, which the light palette darkens for
    link legibility — dark ink on burnt orange would be 3:1. Hover to the
    official lighter orange instead, as in the dark theme. */
-:root[data-theme="light"] .btn-tcg { color: #fff; }
 :root[data-theme="light"] .btn-primary:hover {
   background-color: #34d17e;
 }
 /* The buy button's light hover, as the green primary button had it. */
 :root[data-theme="light"] .btn-buy:hover {
+  background-color: #27b868;
+}
+:root[data-theme="light"] :is(.btn-amazon, .btn-tcg, .btn-ebay, .btn-ebay-ghost):hover {
   background-color: #27b868;
 }
 
@@ -466,33 +470,16 @@ html[data-bb="box"][data-bb-empty] .bb-slot {
   .btn-buy {
     @apply btn bg-buy text-ink-950 hover:bg-buy-400;
   }
-  /* Amazon's own action (owner, 2026-11-18): a calm amber with DARK ink in both themes, so the Amazon row is never mistaken for the
-     orange brand button, the green store button or the eBay and TCGplayer blues. Fixed hexes; tests/amazon-button.test.ts. */
-  .btn-amazon {
-    @apply btn border border-[#B7791F] bg-[#F5A524] text-[#111111] hover:bg-[#DC8A0B];
+  /* A store's "View deal" (owner, 2027-01-02: "ALL OTHER VIEW DEALS SHOULD BE GREY"): a filled grey, themed by the ink scale. */
+  .btn-store {
+    @apply btn border border-ink-600 bg-ink-700 text-white hover:bg-ink-600;
   }
-  /* TCGplayer's button (owner, 2026-11-12): blue, white text, so the marketplace row is picked out by its button alone. */
-  .btn-tcg {
-    @apply btn bg-[#1d4ed8] text-white hover:bg-[#2563eb];
+  /* TCGplayer's, eBay's and Amazon's buttons are the one green (same words of the owner): .btn-buy under three older names. */
+  .btn-amazon, .btn-tcg, .btn-ebay, .btn-ebay-ghost {
+    @apply btn bg-buy text-ink-950 hover:bg-buy-400;
   }
   .btn-ghost {
     @apply btn border border-ink-700 bg-ink-850 text-slate-200 hover:border-ink-600 hover:bg-ink-800;
-  }
-  /* eBay's own action (2026-09-26, "Pushing eBay clicks" in DECISIONS.md). eBay
-     is the site's main affiliate partner, so its buy buttons wear eBay blue
-     instead of the one green every other retailer shares. Position is never
-     touched: a comparison stays cheapest-first, this only changes the colour.
-     Fixed hexes in both themes — eBay blue takes white ink by eBay's brand rule,
-     and the themed `text-white` is near-black in light (tests/theme.test.ts). */
-  .btn-ebay {
-    @apply btn bg-[#0064d2] text-[#ffffff] hover:bg-[#0079e6];
-  }
-  /* The quiet version, for an eBay row inside a list whose other rows are
-     ghost buttons: the same weight as its neighbours, only the colour differs,
-     so a dearer paid row is never the one filled button in a neutral list.
-     sky-300 is palette-backed (darker in light), so it reads in both themes. */
-  .btn-ebay-ghost {
-    @apply btn border border-[#0064d2]/60 bg-[#0064d2]/10 text-sky-300 hover:border-[#0064d2] hover:bg-[#0064d2]/20;
   }
   /* Secondary "bright" action: flat near-white panel button with dark ink text. */
   .btn-accent {
@@ -3229,6 +3216,11 @@ div.ha-browse { position: relative; z-index: 20; width: 100%; margin-block: 0; }
   --rip-acc: #34d17e;
   --rip-acc-ink: #0a0c10;
 }
+
+/* The release timeline (/release-dates, 2027-01-02): one line down the side, a dot at each stop. */
+.tl { display: grid; gap: 0.75rem; margin-left: 0.4rem; padding-left: 1.1rem; border-left: 2px solid currentColor; }
+.tl > li { position: relative; }
+.tl > li::before { content: ""; position: absolute; left: calc(-1.1rem - 7px); top: 1.4rem; width: 12px; height: 12px; border-radius: 999px; background: currentColor; }
 
 @media (prefers-reduced-motion: reduce) {
   .gw-flash { animation: none; }
