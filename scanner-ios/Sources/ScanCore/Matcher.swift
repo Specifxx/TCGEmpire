@@ -14,6 +14,8 @@ public struct Ranked: Sendable {
   public var score: Double
   public let name: Double
   public let number: Double
+  /// A number or a set code was read, and it is not this card's.
+  public var clash = false
 }
 
 public enum Certainty: String, Sendable { case sure, check, none }
@@ -43,6 +45,10 @@ public final class Matcher: @unchecked Sendable {
   private var cardsOfNumber: [String: [Int]] = [:]
   private let abbrs: Set<String>
   private let lesser: [Bool]
+  /// Sets that reprint another set's card with its number kept and only a stamp added (prerelease, promo pack, The List, Prize Pack).
+  private let stamped: [Bool]
+  /// The names a card carries besides its first: "Optimus Prime - Darksteel Colossus" prints both.
+  private var bothNames: [Int: [Int]] = [:]
 
   public init(pack: Pack) {
     self.pack = pack
@@ -55,6 +61,9 @@ public final class Matcher: @unchecked Sendable {
       ["the list", "world championship", "foreign", "oversize", "jumbo", "art series", "collector's edition", "collectors edition", "international edition", "prize pack", "deck exclusives", "miscellaneous", "battle academy", "trick or trade", "mystery booster", "player rewards", "blister"].contains { s.name.lowercased().contains($0) }
     }
     lesser = pack.cards.map { oddSet[$0.set] || $0.name.contains("(") || $0.name.contains("[") }
+    stamped = pack.sets.enumerated().map { i, s in
+      oddSet[i] || ["prerelease", "promo", "league", "championship", "reprints", "stamped"].contains { s.name.lowercased().contains($0) }
+    }
     numberKeys.reserveCapacity(pack.cards.count)
     namesOfCard = [[Int]](repeating: [], count: pack.cards.count)
     for (i, c) in pack.cards.enumerated() {
@@ -66,6 +75,11 @@ public final class Matcher: @unchecked Sendable {
       // "Jinx, Demolitionist" and "Fire // Ice" are printed in two places on the card.
       if printed.contains(" // ") { forms += printed.components(separatedBy: " // ") }
       if rules.site == "rift", printed.contains(",") { forms += printed.components(separatedBy: ",") }
+      // Magic's crossover cards print a flavour name over the real one; our lists join them with a dash.
+      let halves = rules.site == "mtg" ? printed.components(separatedBy: " - ") : []
+      if halves.count == 2 { forms += halves }
+      // A basic energy prints only the word ENERGY beside its symbol.
+      if rules.site == "dex", printed.wholeMatch(of: /(Basic )?(Grass|Fire|Water|Lightning|Psychic|Fighting|Darkness|Metal|Fairy) Energy/) != nil { forms.append("Energy") }
       for (n, form) in forms.enumerated() {
         let key = Text.key(form)
         guard key.count >= (n == 0 ? 1 : 4) else { continue }
@@ -77,6 +91,7 @@ public final class Matcher: @unchecked Sendable {
           cardsOfName.append([])
           for t in Set(Self.grams(names[id])) { trigrams[t, default: []].append(Int32(id)) }
         }
+        if halves.count == 2, n > 0 { bothNames[i, default: []].append(id) }
         if !namesOfCard[i].contains(id) { namesOfCard[i].append(id); cardsOfName[id].append(i) }
       }
     }
@@ -149,6 +164,8 @@ public final class Matcher: @unchecked Sendable {
     var found: [Int: Double] = [:]
     func note(_ id: Int, _ s: Double) { if s > (found[id] ?? 0) { found[id] = s } }
     for l in lines {
+      // "Wizards of the Coast" is on every Magic card and is no card's name.
+      if l.midY > 0.8, l.text.lowercased().contains("wizards") { continue }
       let inBand = rules.nameBand.contains(l.midY)
       let weight = inBand ? 1.0 : 0.7
       var words = l.text.split(whereSeparator: { $0 == " " }).map { Text.key(String($0)) }.filter { !$0.isEmpty }
@@ -211,13 +228,19 @@ public final class Matcher: @unchecked Sendable {
         let parts = namesOfCard[c].dropFirst().compactMap { seen[$0] }
         if parts.count == namesOfCard[c].count - 1 { name = max(name, parts.reduce(0, +) / Double(parts.count)) }
       }
+      // Both printed names read: this is the crossover card, not the plain one.
+      if let two = bothNames[c] {
+        let read = two.compactMap { seen[$0] }
+        if read.count == 2 { name = max(name, 1.15 * (read[0] + read[1]) / 2) } else if let s = seen[two[0]] { name = max(name, s) }
+      }
       let number = numberScore(c, reading.numbers)
       var score = name + 0.9 * number
       if !reading.setCodes.isEmpty { score += reading.setCodes.contains(abbr(c)) ? 0.3 : -0.1 }
       if let y = reading.year, let sy = pack.sets[pack.cards[c].set].year { score += abs(y - sy) <= 1 ? 0.15 : -0.2 }
       if !reading.numbers.isEmpty && number == 0 { score -= 0.15 }
       if lesser[c] { score -= 0.02 }
-      out.append(Ranked(card: c, score: score, name: name, number: number))
+      let clash = (!reading.numbers.isEmpty && number == 0) || (!reading.setCodes.isEmpty && !reading.setCodes.contains(abbr(c)))
+      out.append(Ranked(card: c, score: score, name: name, number: number, clash: clash))
     }
     out.sort { $0.score != $1.score ? $0.score > $1.score : $0.card < $1.card }
     return (reading, out)
@@ -230,6 +253,10 @@ public final class Matcher: @unchecked Sendable {
     let (key, total) = numberKeys[c]
     guard !key.isEmpty else { return 0 }
     var best = 0.0
+    // Only the plain number was read, and this is the same number with a letter or a star: the mark is tiny and easy to miss,
+    // so the card stays a close second and its picture is compared.
+    let plain = String(key.reversed().drop { $0 == "*" || $0 == "A" || $0 == "B" }.reversed())
+    if plain != key, !plain.isEmpty { for n in read where n.key == plain && n.total != nil && n.total == total && !n.weak { best = 0.9 } }
     for n in read where n.key == key {
       if let hint = n.setHint { best = max(best, hint == abbr(c) ? 1 : 0.1); continue }
       if let a = n.total, let b = total { best = max(best, a == b ? (n.weak ? 0.8 : 1) : 0.35) } else if n.total != nil { best = max(best, 0.55) } else { best = max(best, total == nil ? 0.75 : 0.5) }
@@ -237,13 +264,19 @@ public final class Matcher: @unchecked Sendable {
     return best
   }
 
-  /// The same printing under another finish or stamp: same set, same number, same printed name.
-  func sameCard(_ a: Int, _ b: Int) -> Bool {
-    let x = pack.cards[a], y = pack.cards[b]
-    return x.set == y.set && numberKeys[a].key == numberKeys[b].key && (!numberKeys[a].key.isEmpty || x.name == y.name) && Text.key(Text.printedName(x.name)) == Text.key(Text.printedName(y.name))
+  /// The same print under another finish or stamp: same number and printed name, in the same set or in one that only adds a stamp.
+  /// A photo's text cannot tell these apart, so they are offered together as versions of one card.
+  public func sameCard(_ a: Int, _ b: Int) -> Bool {
+    if a == b { return true }
+    let x = pack.cards[a], y = pack.cards[b], n = numberKeys[a], m = numberKeys[b]
+    guard n.key == m.key, Text.key(Text.printedName(x.name)) == Text.key(Text.printedName(y.name)) else { return false }
+    if x.set == y.set { return !n.key.isEmpty || x.name == y.name }
+    return !n.key.isEmpty && (n.total == m.total || n.total == nil || m.total == nil) && (stamped[x.set] || stamped[y.set])
   }
 
   public static let tie = 0.12
+  /// How far behind the best a card may be and still be worth a look at its picture: further when what was read does not fit the best.
+  private func reach(_ top: Ranked) -> Double { top.score - (top.clash ? 0.4 : Self.tie) }
 
   /// `pictures`: how like the photo each candidate's own picture is (see PictureCheck), when it was asked.
   public func decide(_ ranked: [Ranked], pictures: [Int: Double] = [:]) -> MatchResult {
@@ -251,10 +284,10 @@ public final class Matcher: @unchecked Sendable {
     var list = ranked.filter { $0.score >= top.score - 0.5 }
     if !pictures.isEmpty {
       // Pictures only settle cards the text could not separate; they never lift a card the text ruled out.
-      let reach = top.score - Self.tie
+      let reach = self.reach(top)
       for i in list.indices where list[i].score >= reach {
         let like: Double = pictures[list[i].card] ?? -1
-        let handicap: Double = lesser[list[i].card] ? 0.004 : 0
+        let handicap: Double = (lesser[list[i].card] ? 0.004 : 0) + (list[i].number == 0.9 ? 0.02 : 0)
         list[i].score = top.score + like * 0.5 - handicap
       }
       list.sort { $0.score != $1.score ? $0.score > $1.score : $0.card < $1.card }
@@ -268,7 +301,8 @@ public final class Matcher: @unchecked Sendable {
     let certainty: Certainty
     let why: String
     if pictures.isEmpty {
-      if agree && rivals.isEmpty { certainty = .sure; why = "number and name agree" }
+      if best.clash { certainty = .check; why = "what was read does not fit this printing" }
+      else if agree && rivals.isEmpty { certainty = .sure; why = "number and name agree" }
       else if best.name >= 0.95 && rivals.isEmpty { certainty = .sure; why = "the only printing of this name that fits" }
       else { certainty = .check; why = rivals.isEmpty ? "only part of the card was read" : "\(rivals.count + 1) printings fit the text" }
     } else {
@@ -283,7 +317,8 @@ public final class Matcher: @unchecked Sendable {
   public func pictureCandidates(_ ranked: [Ranked], limit: Int = 30) -> [Int] {
     guard let top = ranked.first else { return [] }
     var out: [Int] = []
-    for r in ranked where r.score >= top.score - Self.tie && !out.contains(where: { sameCard($0, r.card) }) { out.append(r.card); if out.count == limit { break } }
+    let reach = self.reach(top)
+    for r in ranked where r.score >= reach && !out.contains(where: { sameCard($0, r.card) }) { out.append(r.card); if out.count == limit { break } }
     return out
   }
 

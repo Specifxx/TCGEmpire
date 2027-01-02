@@ -12,8 +12,10 @@ public final class CardReader: @unchecked Sendable {
 
   public struct Found { public let image: CGImage; public let corners: [CGPoint]? }
 
-  /// The card, straightened and upright-sized. `corners` are normalised with a top-left origin, nil when no edge was found and the guide frame was used.
-  public func findCard(_ photo: CIImage, guide: CGRect = CGRect(x: 0.08, y: 0.08, width: 0.84, height: 0.84)) -> Found? {
+  /// Where the card may be, best guess first: its outline, the sheet Vision segments, the guide frame.
+  /// An outline can turn out to be the card's text box, so the caller moves on when one cannot be read.
+  /// `corners` are normalised with a top-left origin, nil for the guide frame.
+  public func findCards(_ photo: CIImage, guide: CGRect = CGRect(x: 0.08, y: 0.08, width: 0.84, height: 0.84)) -> [() -> Found?] {
     let request = VNDetectRectanglesRequest()
     request.minimumAspectRatio = 0.55
     request.maximumAspectRatio = 0.85
@@ -23,27 +25,34 @@ public final class CardReader: @unchecked Sendable {
     request.quadratureTolerance = 22
     let handler = VNImageRequestHandler(ciImage: photo, options: [:])
     try? handler.perform([request])
-    var quad = (request.results ?? []).max { area($0) < area($1) }
-    if quad == nil {
+    let outline = (request.results ?? []).max { area($0) < area($1) }
+    let w = photo.extent.width, h = photo.extent.height, o = photo.extent.origin
+    var out: [() -> Found?] = []
+    if let outline { out.append { self.straighten(photo, outline) } }
+    out.append {
       let doc = VNDetectDocumentSegmentationRequest()
       try? handler.perform([doc])
-      if let r = doc.results?.first, r.confidence > 0.6, area(r) > 0.12 { quad = r }
+      guard let r = doc.results?.first, r.confidence > 0.6, self.area(r) > 0.12 else { return nil }
+      if let q = outline, abs(self.area(q) - self.area(r)) < 0.06 * self.area(r) { return nil }
+      return self.straighten(photo, r)
     }
-    let w = photo.extent.width, h = photo.extent.height
-    let o = photo.extent.origin
-    if let q = quad {
-      let p = { (c: CGPoint) in CGPoint(x: o.x + c.x * w, y: o.y + c.y * h) }
-      var tl = p(q.topLeft), tr = p(q.topRight), br = p(q.bottomRight), bl = p(q.bottomLeft)
-      // Lying on its side: turn the corners so the long edge runs down.
-      if hypot(tl.x - tr.x, tl.y - tr.y) > hypot(tl.x - bl.x, tl.y - bl.y) { (tl, tr, br, bl) = (bl, tl, tr, br) }
-      let f = CIFilter.perspectiveCorrection()
-      f.inputImage = photo; f.topLeft = tl; f.topRight = tr; f.bottomRight = br; f.bottomLeft = bl
-      if let out = f.outputImage, let cg = render(out) {
-        return Found(image: cg, corners: [q.topLeft, q.topRight, q.bottomRight, q.bottomLeft].map { CGPoint(x: $0.x, y: 1 - $0.y) })
-      }
+    out.append {
+      let crop = CGRect(x: o.x + guide.minX * w, y: o.y + (1 - guide.maxY) * h, width: guide.width * w, height: guide.height * h)
+      return self.render(photo.cropped(to: crop)).map { Found(image: $0, corners: nil) }
     }
-    let crop = CGRect(x: o.x + guide.minX * w, y: o.y + (1 - guide.maxY) * h, width: guide.width * w, height: guide.height * h)
-    return render(photo.cropped(to: crop)).map { Found(image: $0, corners: nil) }
+    return out
+  }
+
+  private func straighten(_ photo: CIImage, _ q: VNRectangleObservation) -> Found? {
+    let w = photo.extent.width, h = photo.extent.height, o = photo.extent.origin
+    let p = { (c: CGPoint) in CGPoint(x: o.x + c.x * w, y: o.y + c.y * h) }
+    var tl = p(q.topLeft), tr = p(q.topRight), br = p(q.bottomRight), bl = p(q.bottomLeft)
+    // Lying on its side: turn the corners so the long edge runs down.
+    if hypot(tl.x - tr.x, tl.y - tr.y) > hypot(tl.x - bl.x, tl.y - bl.y) { (tl, tr, br, bl) = (bl, tl, tr, br) }
+    let f = CIFilter.perspectiveCorrection()
+    f.inputImage = photo; f.topLeft = tl; f.topRight = tr; f.bottomRight = br; f.bottomLeft = bl
+    guard let out = f.outputImage, let cg = render(out) else { return nil }
+    return Found(image: cg, corners: [q.topLeft, q.topRight, q.bottomRight, q.bottomLeft].map { CGPoint(x: $0.x, y: 1 - $0.y) })
   }
 
   private func area(_ r: VNRectangleObservation) -> CGFloat { r.boundingBox.width * r.boundingBox.height }
@@ -141,16 +150,18 @@ public final class Scanner: @unchecked Sendable {
 
   /// Text only: fast, offline. Tries the card upside down and on its side when the first reading finds nothing.
   public func quick(_ photo: CIImage, thorough: Bool = true) -> Scan? {
-    guard let found = reader.findCard(photo) else { return nil }
     var best: Scan?
-    for turn in thorough ? [CGImagePropertyOrientation.up, .down, .right, .left] : [.up, .down] {
-      guard let image = turn == .up ? found.image : reader.turned(found.image, turn) else { continue }
-      let lines = reader.text(image)
-      let (_, ranked) = matcher.rank(lines)
-      let result = matcher.decide(ranked)
-      let scan = Scan(result: result, card: image, corners: found.corners, lines: lines, ranked: ranked, likeness: [:])
-      if best == nil || (ranked.first?.score ?? 0) > (best?.ranked.first?.score ?? 0) { best = scan }
-      if result.certainty == .sure || (ranked.first?.name ?? 0) >= 0.9 { break }
+    for place in reader.findCards(photo).prefix(thorough ? 3 : 1) {
+      guard let found = place() else { continue }
+      for turn in thorough ? [CGImagePropertyOrientation.up, .down, .right, .left] : [.up, .down] {
+        guard let image = turn == .up ? found.image : reader.turned(found.image, turn) else { continue }
+        let lines = reader.text(image)
+        let (_, ranked) = matcher.rank(lines)
+        let result = matcher.decide(ranked)
+        let scan = Scan(result: result, card: image, corners: found.corners, lines: lines, ranked: ranked, likeness: [:])
+        if best == nil || (ranked.first?.score ?? 0) > (best?.ranked.first?.score ?? 0) { best = scan }
+        if result.certainty == .sure || (ranked.first?.name ?? 0) >= 0.9 { return best }
+      }
     }
     return best
   }

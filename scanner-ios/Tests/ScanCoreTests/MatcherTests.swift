@@ -28,6 +28,12 @@ final class MatcherTests: XCTestCase {
   C\t2\t1\tLightning Bolt\t146\tbolt-m10\t\tC\tN:200
   C\t3\t2\tLightning Bolt\t149\tbolt-m11\t\tC\tN:180
   C\t4\t0\tFire // Ice\t12\tfire-ice\t\tU\tN:30
+  S\tprerelease\tPrerelease Cards\tPRE\t2024-08-02
+  S\tsecret-lair\tSecret Lair Drop Series\tSLD\t2024-08-02
+  C\t5\t0\tSeason of Loss\t112\tloss\t\tM\tN:900
+  C\t6\t3\tSeason of Loss\t112\tloss-pre\t\tM\tN:1200
+  C\t7\t4\tOptimus Prime - Darksteel Colossus\t1081\toptimus\t\tM\tN:2000
+  C\t8\t4\tDarksteel Colossus\t57\tcolossus\t\tM\tN:800
   """))
   let rift = Matcher(pack: try! Pack(text: """
   V\t1\trift\t2027-01-01
@@ -63,6 +69,19 @@ final class MatcherTests: XCTestCase {
     XCTAssertEqual(r.certainty, .sure)
     XCTAssertEqual(r.cards.map { dex.pack.cards[$0].id }, ["7"])
     XCTAssertEqual(r.versions.map { dex.pack.cards[$0].id }, ["6"])
+  }
+  func testStampedReprintIsAVersionOfTheSameCard() {
+    let r = mtg.decide(mtg.rank([at("Season of Loss", 0.1, 0.05), at("M 0112", 0.05, 0.93), at("BLB • EN", 0.05, 0.96)]).ranked)
+    XCTAssertEqual(r.certainty, .sure)
+    XCTAssertEqual(r.cards.map { mtg.pack.cards[$0].id }, ["5"])
+    XCTAssertEqual(r.versions.map { mtg.pack.cards[$0].id }, ["6"])
+  }
+  func testCrossoverCardPrintsTwoNames() {
+    XCTAssertEqual(id(mtg, [at("Optimus Prime", 0.1, 0.05), at("Darksteel Colossus", 0.1, 0.1)]).0, "7")
+    XCTAssertEqual(id(mtg, [at("Darksteel Colossus", 0.1, 0.05)]).0, "8")
+  }
+  func testANumberThatDoesNotFitIsNeverSure() {
+    XCTAssertNotEqual(id(mtg, [at("Darksteel Colossus", 0.1, 0.05), at("M 0244", 0.05, 0.93)]).1, .sure)
   }
   func testNameAloneWithTwoPrintingsAsks() {
     XCTAssertEqual(id(mtg, [at("Lightning Bolt", 0.1, 0.05)]).1, .check)

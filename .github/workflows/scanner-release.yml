@@ -1,0 +1,49 @@
+# Signs one iPhone scanner app and uploads it to App Store Connect (TestFlight). By hand only, one app at a time; sending it to Apple's review is a
+# separate step. Needs the secrets ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8 (an App Store Connect API key) and APPLE_TEAM_ID.
+name: Scanner app release
+on:
+  workflow_dispatch:
+    inputs:
+      site: { description: "Which app", type: choice, options: [rift, dex, mtg], required: true }
+      version: { description: "Version people see", default: "1.0" }
+permissions:
+  contents: read
+concurrency:
+  group: scanner-release
+jobs:
+  upload:
+    runs-on: xcode-27
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scanner-ios
+            data/public/cards.json
+            data/public/meta.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        with: { repository: Specifxx/CompareEmpire, path: .sites/dex, sparse-checkout: apps/dexcompare-sealed/data/card-prices }
+      - uses: actions/checkout@v4
+        with: { repository: Specifxx/mtgcompare, path: .sites/mtg, sparse-checkout: data/cards }
+      - run: node scanner-ios/scripts/build-packs.mjs --rift . --dex .sites/dex/apps/dexcompare-sealed --mtg .sites/mtg --out scanner-ios/App/Packs
+      - run: brew install xcodegen && cd scanner-ios && xcodegen
+      - name: Archive, sign and upload
+        working-directory: scanner-ios
+        env:
+          SITE: ${{ inputs.site }}
+          VERSION: ${{ inputs.version }}
+          KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ISSUER: ${{ secrets.ASC_ISSUER_ID }}
+          KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          TEAM: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          set -euo pipefail
+          for v in KEY_ID ISSUER KEY_P8 TEAM; do [ -n "${!v}" ] || { echo "::error::The Apple key is not set up yet ($v)"; exit 1; }; done
+          key="$RUNNER_TEMP/asc.p8"; (umask 077; printf '%s' "$KEY_P8" > "$key"); trap 'rm -f "$key"' EXIT
+          auth=(-allowProvisioningUpdates -authenticationKeyPath "$key" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER")
+          case "$SITE" in rift) scheme=RiftScanner ;; dex) scheme=DexScanner ;; mtg) scheme=MTGScanner ;; esac
+          xcodebuild -project ScannerApps.xcodeproj -scheme "$scheme" -configuration Release -destination "generic/platform=iOS" -archivePath build/app.xcarchive \
+            "${auth[@]}" DEVELOPMENT_TEAM="$TEAM" CODE_SIGN_STYLE=Automatic MARKETING_VERSION="$VERSION" CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" archive | grep -E "error:|ARCHIVE" 
+          /usr/libexec/PlistBuddy -c "Add :method string app-store-connect" -c "Add :destination string upload" -c "Add :teamID string $TEAM" -c "Add :signingStyle string automatic" build/export.plist
+          xcodebuild -exportArchive -archivePath build/app.xcarchive -exportOptionsPlist build/export.plist -exportPath build/export "${auth[@]}" | grep -E "error:|EXPORT|Uploaded"

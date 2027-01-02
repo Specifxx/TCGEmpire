@@ -9,6 +9,8 @@ struct Scanned: Identifiable, Equatable {
   /// Other printings it could be, and other finishes of the same one.
   var others: [Card]
   var sure: Bool
+  /// How many of `others` are this very card with a stamp or another finish, which a photo cannot always tell.
+  var versions = 0
   var kept = false
   static func == (a: Scanned, b: Scanned) -> Bool { a.id == b.id && a.card == b.card && a.kept == b.kept && a.sure == b.sure }
 }
@@ -91,7 +93,7 @@ struct ScanView: View {
     let others = (done.result.versions + done.result.cards.dropFirst()).map { pack.cards[$0] }
     UIImpactFeedbackGenerator(style: .medium).impactOccurred()
     message = nil
-    tray.insert(Scanned(card: pack.cards[first], others: others, sure: done.result.certainty == .sure), at: 0)
+    tray.insert(Scanned(card: pack.cards[first], others: others, sure: done.result.certainty == .sure, versions: done.result.versions.count), at: 0)
     UIAccessibility.post(notification: .announcement, argument: pack.cards[first].name)
   }
 
@@ -119,7 +121,7 @@ struct ScanView: View {
   private func choose(_ item: Scanned, _ card: Card) {
     guard let i = tray.firstIndex(where: { $0.id == item.id }) else { return }
     tray[i].others = [tray[i].card] + tray[i].others.filter { $0 != card }
-    tray[i].card = card; tray[i].sure = true; tray[i].kept = false
+    tray[i].card = card; tray[i].sure = true; tray[i].versions = 0; tray[i].kept = false
   }
 }
 
@@ -162,6 +164,7 @@ private struct ResultCard: View {
         Spacer(minLength: 0)
       }
       if !item.sure { Button { picking = item } label: { Label("This card has look-alikes. Check it is the right one.", systemImage: "exclamationmark.triangle").font(.subheadline).frame(maxWidth: .infinity, alignment: .leading) }.tint(.orange) }
+      else if item.versions > 0 { Button { picking = item } label: { Label("Has a stamp or a special foil? Pick that version, its price differs.", systemImage: "seal").font(.subheadline).frame(maxWidth: .infinity, alignment: .leading) }.tint(.secondary) }
       HStack(spacing: 10) {
         Button { keep(item, kind) } label: { Label(item.kept ? "Add another" : "Add to collection", systemImage: item.kept ? "checkmark" : "plus").frame(maxWidth: .infinity).padding(.vertical, 4) }
           .buttonStyle(.borderedProminent).tint(Site.current.accent).foregroundStyle(Site.current.onAccent)

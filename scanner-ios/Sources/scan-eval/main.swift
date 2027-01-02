@@ -86,7 +86,7 @@ func name(_ i: Int) -> String { let c = pack.cards[i]; return "\(c.name) [\(pack
 func plainName(_ s: String) -> String { s.split(separator: "(").first.map { $0.trimmingCharacters(in: .whitespaces).lowercased() } ?? s }
 func same(_ a: Int, _ b: Int) -> Bool { let x = pack.cards[a], y = pack.cards[b]; return a == b || (x.set == y.set && x.number == y.number && (!x.number.isEmpty || x.name == y.name) && plainName(x.name.components(separatedBy: " - ")[0]) == plainName(y.name.components(separatedBy: " - ")[0])) }
 
-struct Tally { var n = 0, sure = 0, sureRight = 0, first = 0, listed = 0, nameRight = 0, none = 0, pictures = 0; var ms: [Double] = [] }
+struct Tally { var n = 0, sure = 0, sureRight = 0, first = 0, card = 0, listed = 0, nameRight = 0, none = 0, pictures = 0; var ms: [Double] = [] }
 var tallies: [String: Tally] = [:]
 var misses: [String] = []
 var likenessRows: [String] = []
@@ -98,22 +98,24 @@ func score(_ truth: Int, _ input: CIImage, _ key: [String], _ tag: String) async
   let scan = await scanner.settle(quick, load: load)
   let r = scan.result
   let first = r.cards.first.map { same($0, truth) } ?? false
-  let listed = r.cards.prefix(12).contains { same($0, truth) }
+  // The same print with a stamp or another foil: the app names the card and offers these as its versions.
+  let card = first || (r.cards.first.map { scanner.matcher.sameCard($0, truth) } ?? false)
+  let listed = card || r.cards.prefix(12).contains { same($0, truth) }
   let nameOK = r.cards.first.map { plainName(pack.cards[$0].name.components(separatedBy: " - ")[0]) == plainName(pack.cards[truth].name.components(separatedBy: " - ")[0]) } ?? false
   for k in key {
     var x = tallies[k, default: Tally()]
     x.n += 1; x.ms.append(textMs)
-    if r.certainty == .sure { x.sure += 1; if first { x.sureRight += 1 } }
-    if first { x.first += 1 }; if listed { x.listed += 1 }; if nameOK { x.nameRight += 1 }
+    if r.certainty == .sure { x.sure += 1; if card { x.sureRight += 1 } }
+    if first { x.first += 1 }; if card { x.card += 1 }; if listed { x.listed += 1 }; if nameOK { x.nameRight += 1 }
     if r.certainty == .none { x.none += 1 }; if quick.result.needsPictures { x.pictures += 1 }
     tallies[k] = x
   }
   if !scan.likeness.isEmpty {
-    let mine = scan.likeness.first { same($0.key, truth) }?.value ?? -1
-    let other = scan.likeness.filter { !same($0.key, truth) }.values.max() ?? -1
+    let mine = scan.likeness.first { scanner.matcher.sameCard($0.key, truth) }?.value ?? -1
+    let other = scan.likeness.filter { !scanner.matcher.sameCard($0.key, truth) }.values.max() ?? -1
     likenessRows.append(String(format: "%.3f\t%.3f\t%@", mine, other, tag))
   }
-  if !first || (r.certainty == .sure && !first) {
+  if !card {
     let read = scan.lines.filter { $0.y < 0.2 || $0.y > 0.85 }.map { "\($0.text)@\(String(format: "%.2f,%.2f", $0.x, $0.y))" }.joined(separator: " | ")
     misses.append("\(r.certainty.rawValue.uppercased()) \(tag) truth \(name(truth)) → \(r.cards.first.map(name) ?? "nothing") (\(r.why)); listed \(listed); edges \(scan.corners != nil)\n    read: \(read.prefix(500))")
     if misses.count <= 40 { save(scan.card, String(format: "miss-%02d.jpg", misses.count)) }
@@ -121,7 +123,8 @@ func score(_ truth: Int, _ input: CIImage, _ key: [String], _ tag: String) async
 }
 
 let odd = ["jumbo", "oversize", "art series", "world championship", "foreign", "miscellaneous", "token"]
-let usable = pack.cards.indices.filter { i in let c = pack.cards[i]; let s = pack.sets[c.set].name.lowercased(); return !odd.contains { s.contains($0) } && !c.name.contains("[") && !c.name.lowercased().contains("oversize") && c.imageURL() != nil && !c.name.contains("(Spanish)") && !c.name.contains("(French)") && !c.name.contains("(Italian)") && !c.name.contains("(German)") }
+// Unleashed's runes carry Origins' pictures in our data, so the picture is not the card being asked about.
+let usable = pack.cards.indices.filter { i in let c = pack.cards[i]; if pack.site == "rift", c.number.hasPrefix("R"), pack.sets[c.set].abbr == "UNL" { return false }; let s = pack.sets[c.set].name.lowercased(); return !odd.contains { s.contains($0) } && !c.name.contains("[") && !c.name.lowercased().contains("oversize") && c.imageURL() != nil && !c.name.contains("(Spanish)") && !c.name.contains("(French)") && !c.name.contains("(Italian)") && !c.name.contains("(German)") }
 // Half the cards are worth scanning (US$1 and up), half are any card at all.
 let dear = usable.filter { (pack.cards[$0].prices.map(\.cents).max() ?? 0) >= 100 }
 var sample: [(Int, String)] = dear.shuffled(using: &rng).prefix(count / 2).map { ($0, "1 dollar and up") }
@@ -135,7 +138,7 @@ for (n, (truth, group)) in sample.enumerated() {
     if n < 2, let cg = ctx.createCGImage(p, from: p.extent) { save(cg, "photo-\(n)-\(look.rawValue).jpg") }
     await score(truth, p, ["ALL", group, look.rawValue], look.rawValue)
   }
-  if n % 25 == 24 { let a = tallies["ALL"]!; print("\(n + 1)/\(sample.count): first \(a.first)/\(a.n), sure \(a.sure), sure and wrong \(a.sure - a.sureRight)") }
+  if n % 25 == 24 { let a = tallies["ALL"]!; print("\(n + 1)/\(sample.count): right card \(a.card)/\(a.n), sure \(a.sure), sure and wrong \(a.sure - a.sureRight)") }
 }
 
 if args.count > 4, let d = try? Data(contentsOf: URL(fileURLWithPath: args[4])), let rows = try? JSONSerialization.jsonObject(with: d) as? [[String: String]] {
@@ -150,14 +153,15 @@ if args.count > 4, let d = try? Data(contentsOf: URL(fileURLWithPath: args[4])),
 }
 
 func pct(_ a: Int, _ b: Int) -> String { b == 0 ? "-" : String(format: "%.1f%%", 100 * Double(a) / Double(b)) }
-var md = "## \(pack.site): \(pack.cards.count) cards\n\nPictures that could not be fetched: \(missing) of \(sample.count)\n\n| Photos | Scans | Right card first | In the list | Right name | Said sure | Sure and wrong | Found nothing | Asked pictures | Text time, middle |\n|---|---|---|---|---|---|---|---|---|---|\n"
+var md = "## \(pack.site): \(pack.cards.count) cards\n\nPictures that could not be fetched: \(missing) of \(sample.count)\n\n| Photos | Scans | Right card | and right stamp | In the list | Right name | Said sure | Sure and wrong | Found nothing | Asked pictures | Text time, middle |\n|---|---|---|---|---|---|---|---|---|---|---|\n"
 for k in ["ALL", "1 dollar and up", "any card"] + Look.allCases.map(\.rawValue) + ["SELLER PHOTOS"] {
   guard let t = tallies[k] else { continue }
   let mid = t.ms.sorted().dropFirst(t.ms.count / 2).first ?? 0
-  md += "| \(k) | \(t.n) | \(pct(t.first, t.n)) | \(pct(t.listed, t.n)) | \(pct(t.nameRight, t.n)) | \(pct(t.sure, t.n)) | \(pct(t.sure - t.sureRight, t.n)) | \(pct(t.none, t.n)) | \(pct(t.pictures, t.n)) | \(Int(mid)) ms |\n"
+  md += "| \(k) | \(t.n) | \(pct(t.card, t.n)) | \(pct(t.first, t.n)) | \(pct(t.listed, t.n)) | \(pct(t.nameRight, t.n)) | \(pct(t.sure, t.n)) | \(pct(t.sure - t.sureRight, t.n)) | \(pct(t.none, t.n)) | \(pct(t.pictures, t.n)) | \(Int(mid)) ms |\n"
 }
 print(md)
 try md.write(to: out.appendingPathComponent("summary.md"), atomically: true, encoding: .utf8)
 try misses.joined(separator: "\n").write(to: out.appendingPathComponent("misses.txt"), atomically: true, encoding: .utf8)
 try likenessRows.joined(separator: "\n").write(to: out.appendingPathComponent("likeness.tsv"), atomically: true, encoding: .utf8)
-print(misses.prefix(60).joined(separator: "\n"))
+print(misses.joined(separator: "\n"))
+print("LIKENESS (right, best wrong, photo)\n" + likenessRows.joined(separator: "\n"))
