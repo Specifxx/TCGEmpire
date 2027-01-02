@@ -17,6 +17,22 @@ final class MatcherTests: XCTestCase {
   C\t5\t3\tPikachu V\tTG16/TG30\tpikachu-v\t\tR\tH:700
   C\t6\t0\tMew ex (Poke Ball Pattern)\t151/165\tmew-pb\t\tDR\tH:900
   C\t7\t0\tMew ex\t151/165\tmew\t\tDR\tH:500
+  S\taq\tAquapolis\tAQ\t2003-01-15
+  S\t30c\tME: 30th Celebration Classic Collection\t30C\t2026-09-16
+  S\tho\tEX Holon Phantoms\tHP\t2006-05-01
+  S\tswsh1\tSWSH01: Sword & Shield Base Set\tSSH\t2020-02-07
+  S\tleague\tLeague & Championship Cards\tPR\t2016-06-01
+  S\tsm6\tSM - Forbidden Light\tSM06\t2018-05-04
+  C\t20\t4\tLugia\t149/147\tlugia\t\tR\tH:12000
+  C\t21\t5\tLugia\t149/147\tlugia-30\t\tR\tH:13279
+  C\t22\t6\tPsychic Energy\t109/110\tpsychic\t\tC\tN:10
+  C\t23\t1\tJynx\t031/102\tjynx\t\tU\tN:100
+  C\t24\t7\tFairy Energy\t\tfairy\t\tC\tN:10
+  C\t25\t8\tMetal Frying Pan (Pokemon League)\t112a/131\tpan-league\t\tP\tR:74
+  C\t26\t9\tMetal Frying Pan (Secret)\t144/131\tpan-secret\t\tSR\tH:1135
+  C\t27\t7\tRillaboom VMAX\tSV106/SV122\trilla\t\tSR\tH:197
+  C\t28\t7\tZoroark ex\t067/103\tzex\t\tDR\tH:56
+  C\t29\t7\tZoroark\t143/086\tzor\t\tR\tH:900
   """))
   let mtg = Matcher(pack: try! Pack(text: """
   V\t1\tmtg\t2027-01-01
@@ -161,5 +177,48 @@ final class MatcherTests: XCTestCase {
     let r = mtg.decide(ranked, pictures: [other.card: 0.9])
     XCTAssertEqual(r.cards.first, ranked[0].card)
     XCTAssertEqual(r.certainty, .check)
+  }
+
+  func testAReprintWithTheSameNumberIsOfferedBesideTheOriginal() {
+    let r = dex.decide(dex.rank([at("Lugia", 0.15, 0.06), at("149/147", 0.73, 0.91), at("©2002 Pokémon", 0.17, 0.92)]).ranked)
+    XCTAssertEqual(dex.pack.cards[r.cards[0]].id, "20")
+    XCTAssertEqual(r.versions.map { dex.pack.cards[$0].id }, ["21"])
+  }
+
+  func testEnergyInTheRulesTextIsNotTheCard() {
+    let ranked = dex.rank([at("Jynx", 0.3, 0.87), at("Psychic energy attock, LV. 23 #124", 0.2, 0.07), at("When storing thermal energy", 0.2, 0.1)]).ranked
+    XCTAssertEqual(ranked.map { dex.pack.cards[$0.card].id }, ["23"])
+    XCTAssertEqual(id(dex, [at("Basic Psychic Energy", 0.1, 0.05), at("109/110", 0.7, 0.93)]).0, "22")
+  }
+
+  func testTheWordEnergyAloneIsNeverSure() {
+    let ranked = dex.rank([at("ENERGY", 0.05, 0.03)]).ranked
+    let fairy = dex.pack.cards.firstIndex { $0.id == "24" }!
+    XCTAssertTrue(ranked.contains { $0.card == fairy })
+    XCTAssertEqual(dex.decide(ranked).certainty, .check)
+    XCTAssertEqual(dex.decide(ranked, pictures: [fairy: 0.95, dex.pack.cards.firstIndex { $0.id == "22" }!: 0.3]).certainty, .check)
+  }
+
+  func testAMisreadYearNeverPicksThePrintingAlone() {
+    let ranked = dex.rank([at("Metal Frying Pan", 0.07, 0.08), at("2015Potamon", 0.08, 0.95)]).ranked
+    XCTAssertEqual(dex.decide(ranked).certainty, .check)
+    XCTAssertEqual(dex.pictureCandidates(ranked).count, 2)
+  }
+
+  func testShinyVaultNumberWithAMisreadS() {
+    XCTAssertEqual(id(dex, [at("Rillaboom Vuax", 0.23, 0.1), at("SV106/5V122", 0.2, 0.92)]).0, "27")
+  }
+
+  func testTheShorterNameInsideALongerOneIsNotTheCard() {
+    let r = id(dex, [at("Zoroark eX", 0.23, 0.1)])
+    XCTAssertEqual(r.0, "28"); XCTAssertEqual(r.1, .sure)
+  }
+
+  func testTheXOfAManaCostIsNotACardName() {
+    XCTAssertTrue(mtg.rank([at("X", 0.85, 0.05)]).ranked.isEmpty)
+  }
+
+  func testANameInsideASentenceIsNotTheCard() {
+    XCTAssertTrue(mtg.rank([at("struck lightning bolt into the hearts of even their foes", 0.2, 0.1)]).ranked.isEmpty)
   }
 }

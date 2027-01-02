@@ -16,6 +16,8 @@ public struct Ranked: Sendable {
   public let number: Double
   /// A number or a set code was read, and it is not this card's.
   public var clash = false
+  /// Only the word every energy card carries was read, never which energy: a picture alone does not make that sure.
+  public var vague = false
 }
 
 public enum Certainty: String, Sendable { case sure, check, none }
@@ -44,6 +46,8 @@ public final class Matcher: @unchecked Sendable {
   private var numberKeys: [(key: String, total: String?)] = []
   private var cardsOfNumber: [String: [Int]] = [:]
   private let abbrs: Set<String>
+  /// Pokémon's energy names: the rules text of any card says "Psychic Energy attached", so they count only as a whole title line.
+  private var energies = Set<Int>()
   private let lesser: [Bool]
   /// Sets that reprint another set's card with its number kept and only a stamp added (prerelease, promo pack, The List, Prize Pack).
   private let stamped: [Bool]
@@ -62,7 +66,7 @@ public final class Matcher: @unchecked Sendable {
     }
     lesser = pack.cards.map { oddSet[$0.set] || $0.name.contains("(") || $0.name.contains("[") }
     stamped = pack.sets.enumerated().map { i, s in
-      oddSet[i] || ["prerelease", "promo", "league", "championship", "reprints", "stamped"].contains { s.name.lowercased().contains($0) }
+      oddSet[i] || ["prerelease", "promo", "league", "championship", "reprints", "stamped", "classic collection"].contains { s.name.lowercased().contains($0) }
     }
     numberKeys.reserveCapacity(pack.cards.count)
     namesOfCard = [[Int]](repeating: [], count: pack.cards.count)
@@ -91,6 +95,7 @@ public final class Matcher: @unchecked Sendable {
           cardsOfName.append([])
           for t in Set(Self.grams(names[id])) { trigrams[t, default: []].append(Int32(id)) }
         }
+        if rules.site == "dex", key.hasSuffix("energy") { energies.insert(id) }
         if halves.count == 2, n > 0 { bothNames[i, default: []].append(id) }
         if !namesOfCard[i].contains(id) { namesOfCard[i].append(id); cardsOfName[id].append(i) }
       }
@@ -113,7 +118,9 @@ public final class Matcher: @unchecked Sendable {
     }
     for l in lines where rules.numberBand.contains(l.midY) {
       // The small star of a signed card is often read as a degree sign: "233°/219".
-      let text = l.text.replacing(/[\u{2217}\u{B0}\u{BA}\u{2DA}]/, with: "*")
+      var text = l.text.replacing(/[\u{2217}\u{B0}\u{BA}\u{2DA}]/, with: "*")
+      // "SV106/5V122": the S of a Shiny Vault number.
+      if rules.site == "dex" { text = text.replacing(/\b5V(\d)/) { "SV\($0.1)" } }
       for m in text.matches(of: /([A-Z]{0,4})\s?([0-9OoIlSBZ]{1,4})([a-zA-Z*]{0,2})\s*[\/|]\s*([A-Z]{0,3})([0-9OoIlSBZ]{2,4})/) {
         let (_, prefix, num, suffix, tPrefix, total) = m.output
         // A Magic creature's "3/3" sits at the right edge; a printed collector number never does.
@@ -164,18 +171,27 @@ public final class Matcher: @unchecked Sendable {
   func namesSeen(_ lines: [TextLine]) -> [Int: Double] {
     var found: [Int: Double] = [:]
     func note(_ id: Int, _ s: Double) { if s > (found[id] ?? 0) { found[id] = s } }
+    // Names that stood inside a longer name of the title: "Zoroark" in "Zoroark ex".
+    var inner = Set<Int>(), outer = Set<Int>()
+    let filler: Set<String> = ["basic", "special", "energy", "trainer", "card"]
+    func energyTitle(_ id: Int, inBand: Bool, _ rest: [String]) -> Bool {
+      !energies.contains(id) || (inBand && rest.allSatisfy { $0.count <= 2 || filler.contains($0) })
+    }
     for l in lines {
       // "Wizards of the Coast" is on every Magic card and is no card's name.
       let low = l.text.lowercased()
       if low.contains("of the coast") || low.contains(/(©|™|tm &).*wizards/) || ((l.midY > 0.8 || l.midY < 0.1) && low.contains("wizards of")) { continue }
       let inBand = rules.nameBand.contains(l.midY)
       // "—Gix, Yawgmoth praetor" under a quote is who said it, not which card this is.
-      if !inBand, let first = l.text.first(where: { $0 != " " }), "—–-―~".contains(first) { continue }
-      let weight = inBand ? 1.0 : 0.7
+      // Inside the name band it may be a speck beside a real title, or the same quote on a card held upside down: weaker, not nothing.
+      let dashed = l.text.first { $0 != " " }.map { "—–-―~".contains($0) } ?? false
+      if !inBand, dashed { continue }
+      let weight = inBand && !dashed ? 1.0 : 0.7
       var words = l.text.split(whereSeparator: { $0 == " " }).map { Text.key(String($0)) }.filter { !$0.isEmpty }
       if words.count > 12 { words = Array(words.prefix(12)) }
       guard !words.isEmpty else { continue }
       let lineLength = words.reduce(0) { $0 + $1.count }
+      var exact: [(id: Int, from: Int, to: Int)] = []
       for from in words.indices {
         var key = ""
         for to in from..<words.count {
@@ -184,15 +200,28 @@ public final class Matcher: @unchecked Sendable {
           // A short name inside a longer line ("Basic Mew HP60") is weaker evidence than a name that is the line.
           let share = Double(key.count) / Double(lineLength)
           if key.count < 3 && share < 0.5 { continue }
-          note(id, weight * (0.86 + 0.14 * share))
+          // The X of a Magic mana cost is at the right edge; the card named X has it at the left.
+          if key.count < 3 && rules.site == "mtg" && l.midX > 0.5 { continue }
+          guard energyTitle(id, inBand: inBand, Array(words[..<from]) + Array(words[(to + 1)...])) else { continue }
+          exact.append((id, from, to))
+          // "Struck terror into the hearts of even": a sentence that uses the word, not a title.
+          let prose = rules.site != "rift" && words.count >= 5 && share < 0.35
+          note(id, (prose ? 0.5 : weight) * (0.86 + 0.14 * share))
         }
       }
       guard inBand, lineLength >= 4 else { continue }
+      for e in exact {
+        if exact.contains(where: { $0.from <= e.from && $0.to >= e.to && $0.to - $0.from > e.to - e.from }) { inner.insert(e.id) } else { outer.insert(e.id) }
+      }
       // Misread letters: nearest names by shared letter triples, for the line and for the line without its first or last words.
-      var tries: [[UInt8]] = [Array(words.joined().utf8)]
-      if words.count > 1 { tries.append(Array(words.dropFirst().joined().utf8)); tries.append(Array(words.dropLast().joined().utf8)) }
-      if words.count > 2 { tries.append(Array(words.dropLast(2).joined().utf8)); tries.append(Array(words.dropFirst().dropLast().joined().utf8)) }
-      for t in tries where t.count >= 4 && t.count <= 60 {
+      let n = words.count
+      var spans = [0..<n]
+      if n > 1 { spans += [1..<n, 0..<(n - 1)] }
+      if n > 2 { spans += [0..<(n - 2), 1..<(n - 1)] }
+      for span in spans {
+        let t = Array(words[span].joined().utf8)
+        guard t.count >= 4, t.count <= 60 else { continue }
+        let rest = Array(words[..<span.lowerBound]) + Array(words[span.upperBound...])
         var shared: [Int32: Int] = [:]
         let g = Set(Self.grams(t))
         for x in g { for id in trigrams[x] ?? [] { shared[id, default: 0] += 1 } }
@@ -203,12 +232,14 @@ public final class Matcher: @unchecked Sendable {
           if like >= 0.3 { near.append((Int(id), like)) }
         }
         near.sort { $0.like > $1.like }
-        for (id, _) in near.prefix(12) {
+        for (id, _) in near.prefix(12) where energyTitle(id, inBand: true, rest) {
           let s = Text.similarity(t, names[id])
           if s >= 0.72 { note(id, weight * s * 0.97) }
         }
       }
     }
+    // The longer name was read whole, so the shorter one inside it is not the card.
+    for id in inner.subtracting(outer).subtracting(energies) { if let s = found[id] { found[id] = min(s, 0.8) } }
     return found
   }
 
@@ -244,14 +275,18 @@ public final class Matcher: @unchecked Sendable {
       let number = numberScore(c, reading.numbers)
       var score = name + 0.9 * number
       if !reading.setCodes.isEmpty { score += reading.setCodes.contains(abbr(c)) ? 0.3 : -0.1 }
-      if let y = reading.year, let sy = pack.sets[pack.cards[c].set].year { score += abs(y - sy) <= 1 ? 0.15 : -0.2 }
+      if let y = reading.year, let sy = pack.sets[pack.cards[c].set].year {
+        // A Pokémon card always prints a number. When it was not read, a small and easily misread year must not decide alone.
+        if rules.site == "dex", number == 0 { score += abs(y - sy) <= 1 ? 0.04 : -0.05 } else { score += abs(y - sy) <= 1 ? 0.15 : -0.2 }
+      }
       if !reading.numbers.isEmpty && number == 0 { score -= 0.15 }
       // The plain printing comes before the same card with a stamp: a stamp is rare, and often worth far more than the card in hand.
       if lesser[c] || stamped[pack.cards[c].set] { score -= 0.02 }
       let otherName = title >= 0.97 && name < 0.97 && name < title - 0.05 && namesOfCard[c].count == 1
       if otherName { score -= 0.25 }
+      let vague = rules.site == "dex" && number < 0.5 && namesOfCard[c].count > 1 && (seen[namesOfCard[c][0]] ?? 0) < 0.72
       let clash = otherName || (!reading.numbers.isEmpty && number == 0) || (!reading.setCodes.isEmpty && !reading.setCodes.contains(abbr(c)))
-      out.append(Ranked(card: c, score: score, name: name, number: number, clash: clash))
+      out.append(Ranked(card: c, score: score, name: name, number: number, clash: clash, vague: vague))
     }
     out.sort { $0.score != $1.score ? $0.score > $1.score : $0.card < $1.card }
     return (reading, out)
@@ -323,14 +358,14 @@ public final class Matcher: @unchecked Sendable {
     let certainty: Certainty
     let why: String
     if pictures.isEmpty {
-      if best.clash { certainty = .check; why = "what was read does not fit this printing" }
+      if best.clash || best.vague { certainty = .check; why = "what was read does not fit this printing" }
       else if agree && rivals.isEmpty { certainty = .sure; why = "number and name agree" }
       else if best.name >= 0.95 && rivals.isEmpty { certainty = .sure; why = "the only printing of this name that fits" }
       else { certainty = .check; why = rivals.isEmpty ? "only part of the card was read" : "\(rivals.count + 1) printings fit the text" }
     } else {
       let p = pictures[best.card] ?? 0
       let next = rivals.compactMap { pictures[$0.card] }.max() ?? -1
-      if p >= PictureCheck.same && p - next >= PictureCheck.margin && (best.name >= 0.72 || best.number >= 0.75) { certainty = .sure; why = "the picture settles it" } else { certainty = .check; why = "look-alike printings" }
+      if p >= PictureCheck.same && p - next >= PictureCheck.margin && !best.vague && (best.name >= 0.72 || best.number >= 0.75) { certainty = .sure; why = "the picture settles it" } else { certainty = .check; why = "look-alike printings" }
     }
     return MatchResult(certainty: certainty, cards: groups.prefix(24).map(\.card), versions: versions, why: why, needsPictures: pictures.isEmpty && certainty == .check)
   }
