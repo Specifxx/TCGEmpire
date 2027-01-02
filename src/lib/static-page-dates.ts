@@ -21,6 +21,7 @@ const STATIC_PAGE_DATES: Record<string, string> = {
   "/premium": "2026-09-30",
   "/release-dates": "2026-10-15",
   "/events": "2027-01-02",
+  "/card-scanner": "2027-01-02",
   "/radiance-preorders": "2026-10-22",
   "/legacy-preorders": "2026-10-25",
   "/black-friday": "2026-11-07",
