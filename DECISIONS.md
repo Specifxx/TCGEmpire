@@ -31886,3 +31886,11 @@ content (`InlineAdsZone`): the binder, the watchlist, the shortlist, domains, ke
 - No strip, because their words come first: articles, legal and trust pages, sign-in, forms, email links, partner and store pages, and the plans. The list is in
   `tests/phone-tcg-ads.test.ts`, which fails on any new page that has neither the strip nor a place on it.
 - Home, card and sealed pages are unchanged: they lead with TCGplayer's and eBay's own listings.
+
+### The first monthly price record: Riftbound cards in December 2026
+
+2027-01-02. The rival card sites publish dated posts built on one finding from their own prices, and those get read and cited. `riftbound-card-prices-december-2026`
+(`src/lib/content/december-cards-article.ts`) is ours: TCGplayer's market price for every card of US$5 and up in the five main sets, 2 December against 2 January.
+
+- It is a record. Never refresh its figures; January gets its own post, and only if January has a finding.
+- It gives the two ends and a few days between them, not the chart: history past a week is Premium (30 December).

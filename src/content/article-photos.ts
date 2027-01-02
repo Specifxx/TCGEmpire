@@ -1490,5 +1490,19 @@ export const ARTICLE_PHOTOS: Record<string, ArticlePhoto[]> = {
       "src": "https://tcgplayer-cdn.tcgplayer.com/product/711365_in_1000x1000.jpg",
       "alt": "Radiance - Booster Display: product photo"
     }
+  ],
+  "riftbound-card-prices-december-2026": [
+    {
+      "src": "https://tcgplayer-cdn.tcgplayer.com/product/653101_in_1000x1000.jpg",
+      "alt": "Ahri, Nine-Tailed Fox (Origins) overnumbered card"
+    },
+    {
+      "src": "https://tcgplayer-cdn.tcgplayer.com/product/665134_in_1000x1000.jpg",
+      "alt": "Fiora, Grand Duelist (Spirit Forged) overnumbered card"
+    },
+    {
+      "src": "https://tcgplayer-cdn.tcgplayer.com/product/652905_in_1000x1000.jpg",
+      "alt": "Time Warp (Origins) card"
+    }
   ]
 };
