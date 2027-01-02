@@ -31907,3 +31907,17 @@ Owner: "can we please have a section to keep track of our active subscriptions o
   their "Domain x.com (purchase)" cost: a year from that day, auto-renew "not known". Their yearly price stays out of the monthly total because most will not renew by themselves.
 - Found while building it: every domain but riftcompare.com has auto-renew off. The ops check `site:domains` warns 45 days before one of our sites' domains lapses and is red at 14.
   The check's log is public, so it names our sites' domains only.
+
+## 2027-01-02: 67 more UK and EU shops
+
+Owner: "can we get some more eu and UK stores on our websitre please?"
+
+RiftCompare gains 47 UK and 20 EU shops (`src/lib/sealed-stores.ts`), from one sweep of about 1,500 shops for all the card sites. Each was asked through this site's own
+reader and had at least three products of ours in stock, in pounds or euros.
+
+- Left out: shops under three months old, under a year old with no second sign of life, with no contact details, that take crypto only, that only hand
+  over at a counter, or that are a second address of a shop we list. A shop that refused us was not asked again.
+- English product only, as before. A euro-priced shop whose unmarked titles mostly mean German, French, Spanish or Italian boxes was left out of this
+  site: our readers can't tell those from English ones. No matching rule was changed.
+- Two sell singles too: Face to Face Games NL is new, and Sit and Game by My-Tradingcards moved from sealed only to the full list (`retailers.ts`). Their postage is
+  an estimate until the shipping probe measures it.
