@@ -190,7 +190,7 @@ function QuickViewPanel({ tile, currency, onClose, onLeave }: { tile: PkTile; cu
                 surface="ebay_search"
                 className="btn-ebay w-full justify-center text-sm"
               >
-                Search eBay for this →
+                Check on eBay →
               </OutboundLink>
               <AffiliateDisclosure partner="ebay" tight />
             </div>

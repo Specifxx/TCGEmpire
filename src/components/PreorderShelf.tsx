@@ -53,7 +53,7 @@ export function PreorderShelf({ shelves, setName, outOn, moreHref, page, pageTyp
                       href={affiliateUrl(item.tcg.url, `tcg_${source}`, page)}
                       retailer="tcgplayer"
                       price={item.tcg.priceCents / 100}
-                      className={`${BTN} bg-[#1f6fe5] text-[#ffffff] hover:brightness-110`}
+                      className={`${BTN} bg-buy text-ink-950 hover:bg-buy-400`}
                       aria-label={`${item.name} on TCGplayer, ${adPriceUsd(item.tcg.priceCents)}`}
                     >
                       <span>TCGplayer</span>
@@ -65,11 +65,11 @@ export function PreorderShelf({ shelves, setName, outOn, moreHref, page, pageTyp
                     href={item.ebay ? affiliateUrl(item.ebay.url, `ebay_${source}`, page) : ebaySearchUrl(country, ebaySealedQuery(item.name, item.productType), source)}
                     retailer={item.ebay ? "ebay" : "ebay_search"}
                     price={item.ebay ? item.ebay.priceCents / 100 : undefined}
-                    className={`${BTN} border border-ink-700 text-white hover:border-[#0064d2]`}
+                    className={`${BTN} bg-buy text-ink-950 hover:bg-buy-400`}
                     aria-label={`${item.name} on eBay${ebay ? `, ${ebay}` : ""}`}
                   >
-                    <span>eBay</span>
-                    <b className="num text-sm">{ebay ?? "See price"}</b>
+                    <span>{ebay ? "eBay" : "Check on eBay"}</span>
+                    {ebay ? <b className="num text-sm">{ebay}</b> : null}
                   </OutboundLink>
                 </div>
               </li>

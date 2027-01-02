@@ -107,7 +107,8 @@ test("QuickView has no eBay link that skips buy_click", () => {
   const qv = read("src/components/QuickView.tsx");
   // The old zero-stock search was a bare <a rel={outboundRel(…)}>.
   assert.doesNotMatch(qv, /rel=\{outboundRel\(/);
-  assert.equal((qv.match(/retailer="ebay_no_listing"/g) ?? []).length, 2, "both zero-stock eBay searches are OutboundLinks");
+  assert.match(qv, /retailer="ebay_no_listing"/);
+  assert.match(read("src/components/MarketCheckRow.tsx"), /<OutboundLink/, "the check rows count their clicks");
 });
 
 test("sealed eBay links go to the visitor's own eBay in all six markets", () => {

@@ -75,6 +75,9 @@ export async function EbayCardPanel({
   query,
   className,
   preRelease = false,
+  name,
+  image,
+  setCode,
 }: {
   cardId: string;
   /** Card name for the generic "search eBay" fallback in the Listings tab. */
@@ -84,6 +87,10 @@ export async function EbayCardPanel({
    *  search copy (2026-09-26). A render prop only — it is not part of the
    *  cached data below, whose key stays the card id. */
   preRelease?: boolean;
+  /** The search tiles of a card with no stored listing (owner, 2027-01-02). */
+  name: string;
+  image: string | null;
+  setCode: string;
 }) {
   let graded: GradedRow[] = [];
   let listings: AdListing[] = [];
@@ -129,6 +136,9 @@ export async function EbayCardPanel({
       graded={graded}
       className={className}
       preRelease={preRelease}
+      name={name}
+      image={image}
+      setCode={setCode}
     />
   );
 }

@@ -85,7 +85,7 @@ export function CardTopBuy({ rows, displayName }: { rows: MarketRow[]; displayNa
           surface="card_top_buy"
           className={`${buyButtonClass(best.retailer)} shrink-0 justify-center`}
         >
-          Buy →
+          View deal →
         </OutboundLink>
       </div>
       {/* The cheapest paid marketplace within 20% when the cheapest row is a

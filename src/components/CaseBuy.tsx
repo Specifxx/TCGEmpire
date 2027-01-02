@@ -30,14 +30,20 @@ export function CaseBuy({ data, country, page, className = "" }: { data: CaseBuy
       </div>
       <div className="flex w-full gap-2 sm:w-auto">
         {data.tcg && (
-          <OutboundLink {...link} href={affiliateUrl(data.tcg.url, `tcg_case_${page}`, at)} retailer="tcgplayer" price={data.tcg.priceCents / 100} className={`${BTN} bg-[#1f6fe5] text-[#ffffff] hover:brightness-110`} aria-label={`${data.name} on TCGplayer, ${adPriceUsd(data.tcg.priceCents)}`}>
+          <OutboundLink {...link} href={affiliateUrl(data.tcg.url, `tcg_case_${page}`, at)} retailer="tcgplayer" price={data.tcg.priceCents / 100} className={`${BTN} bg-buy text-ink-950 hover:bg-buy-400`} aria-label={`${data.name} on TCGplayer, ${adPriceUsd(data.tcg.priceCents)}`}>
             <span>TCGplayer</span>
             <b className="num text-sm">{adPriceUsd(data.tcg.priceCents)}</b>
           </OutboundLink>
         )}
-        <OutboundLink {...link} href={href} retailer="ebay" price={data.ebay ? data.ebay.priceCents / 100 : undefined} className={`${BTN} border border-ink-700 text-white hover:border-[#0064d2]`} aria-label={`${data.name} on eBay${price ? `, ${price}` : ""}`}>
-          <span>eBay</span>
-          <b className="num text-sm">{price ?? "See price"}</b>
+        <OutboundLink {...link} href={href} retailer="ebay" price={data.ebay ? data.ebay.priceCents / 100 : undefined} className={`${BTN} bg-buy text-ink-950 hover:bg-buy-400`} aria-label={`${data.name} on eBay${price ? `, ${price}` : ""}`}>
+          {price ? (
+            <>
+              <span>eBay</span>
+              <b className="num text-sm">{price}</b>
+            </>
+          ) : (
+            <span>Check on eBay</span>
+          )}
         </OutboundLink>
       </div>
     </div>

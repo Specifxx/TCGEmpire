@@ -128,7 +128,7 @@ test("TCGplayer's US$ price is the first pinned row, never one of the ranked row
   const code = codeOnly(read(QUICKVIEW));
   assert.doesNotMatch(code, /<TcgMarketPrice/, "no separate section");
   assert.match(code, /const tcgUsdRow = tcgRef && tcgUsd != null/);
-  assert.match(code, /\[\{ usd: true as const, pinned: true \}, \.\.\.qvStoresList\]/);
+  assert.match(code, /\{ node: tcgUsdRow \?\? tcgCheckRow, pinned: true as const \}/);
   assert.match(code, /formatMoney\(tcgUsd, "USD"\)/, "in US$, never converted");
   // The headline, the store count and "Best price" read `inStock` and Fetch only.
   assert.match(code, /quickOffer\(inStock, fetchHere,/);
