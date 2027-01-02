@@ -2,15 +2,26 @@
 # Installs one app in the simulator, opens each tab with sample cards and takes a picture: screens.sh <site> <bundle> <app> <out>
 set -euo pipefail
 site=$1 bundle=$2 app=$3 out=$4; mkdir -p "$out"
-# The newest iOS here and the biggest iPhone that iOS runs on (the newest phone of all can be too new for it).
-read -r runtime type < <(xcrun simctl list runtimes -j | python3 -c "
-import json,sys
-r=[r for r in json.load(sys.stdin)['runtimes'] if r.get('platform')=='iOS' and r['isAvailable']][-1]
-t=[d for d in r['supportedDeviceTypes'] if 'Pro Max' in d['name']]
-print(r['identifier'], t[-1]['identifier'])")
-echo "$runtime $type"
-id=$(xcrun simctl create scan "$type" "$runtime")
-xcrun simctl boot "$id"; xcrun simctl bootstatus "$id" -b >/dev/null
+# The newest iOS here with the biggest iPhone it starts. Runner images differ in what they list, so each pair is tried until one boots.
+xcrun simctl list -j runtimes devicetypes > /tmp/sims.json
+python3 - > /tmp/pairs <<'PY'
+import json
+d = json.load(open('/tmp/sims.json'))
+big = lambda ts: [t['identifier'] for t in ts if 'iPhone' in t['name'] and 'Pro Max' in t['name']][::-1]
+phone = lambda ts: [t['identifier'] for t in ts if 'iPhone' in t['name']][::-1]
+for r in [r for r in d['runtimes'] if 'iOS' in r['name'] and r['isAvailable']][::-1]:
+    own = r.get('supportedDeviceTypes') or []
+    for t in (big(own) or big(d['devicetypes']))[:4] + phone(own)[:2]: print(r['identifier'], t)
+PY
+id=""
+while read -r runtime type; do
+  echo "trying $runtime $type"
+  new=$(xcrun simctl create scan "$type" "$runtime" </dev/null) || continue
+  if xcrun simctl boot "$new" </dev/null; then id=$new; break; fi
+  xcrun simctl delete "$new" </dev/null || true
+done < /tmp/pairs
+[ -n "$id" ] || { echo "no simulator started"; cat /tmp/pairs; exit 1; }
+xcrun simctl bootstatus "$id" -b >/dev/null
 xcrun simctl status_bar "$id" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4
 xcrun simctl install "$id" "$app"
 xcrun simctl privacy "$id" grant camera "$bundle" || true
