@@ -31865,6 +31865,16 @@ row were simply not drawn.
 - One label, "View deal". TCGplayer, eBay and Amazon are green (`btn-buy`), every other store grey (`btn-store`), all from `lib/buy-button-class.ts`.
 - Amazon's row is on single cards too now, never with a number of ours. None in Singapore, where we have no Amazon programme.
 
+## 2027-01-02: Chain shop guides, a release timeline and set checklists
+
+Owner, on cardwatch.net, mydextcg.com, tcgcompare.com and pokeprice.gg: "I want you to implement all of these features in one pass and deploy it in one go."
+
+- **Two guides, one per country:** `riftbound-at-target-walmart-best-buy-gamestop` and `riftbound-at-hmv-and-game-uk` (`lib/content/chain-store-articles.ts`). Rules come from the
+  shops' own pages, prices from `data/price-history/store-sealed` and carry their day. A chain whose page could not be read is not described.
+- `/release-dates` opens its list with what is still to come as a timeline. The full table stays.
+- The set page's price guide has a checklist download, made in the browser from rows already on the page: no request and no database read. It holds no prices.
+- The market page, countdown, movers and set value these sites are known for were already here.
+
 ## 2027-01-02: No page draws its TCGplayer and eBay strip at the bottom any more
 
 Owner: "why is the tcgplayer ad still at the bottom for some pages".
