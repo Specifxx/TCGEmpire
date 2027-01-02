@@ -30,6 +30,8 @@ export interface MemberInfo {
   billing: "month" | "year" | null;
   /** Checkout would accept this account (a pass holder, an admin). */
   canCheckout: boolean;
+  /** That checkout would start with the free days. */
+  trial?: boolean;
   canUpgradeGold: boolean;
   canSwitchAnnual: boolean;
   canManage: boolean;
