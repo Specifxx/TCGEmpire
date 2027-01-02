@@ -65,10 +65,11 @@ export const sisterDayKey = (site: string, day: string) => `scan:sis:${site}:day
 // ── The iPhone scanner apps (scanner-ios/; /api/scan/app, 2027-01-02) ───────────────────────────────────────────
 // The phone reads the card itself; a photo comes here only when it is not sure AND the person switched the second look on.
 // A native app sends no Origin, so the caps are the guard: 60 reads a phone's network a day, 1,000 a day for all three apps
-// together (about US$0.30 at the measured US$0.0003 a read). APP_SCAN=0 switches it off; the apps then work on their own.
+// together (about US$0.30 at the measured US$0.0003 a read). Off unless APP_SCAN=1:
+// the apps ship without it until the accuracy test has measured it (DECISIONS.md, 2027-01-02).
 export function appScanConfig(env: Record<string, string | undefined> = process.env) {
   return {
-    enabled: !!env.ANTHROPIC_API_KEY && env.APP_SCAN !== "0",
+    enabled: !!env.ANTHROPIC_API_KEY && env.APP_SCAN === "1",
     dailyCap: num(env.APP_SCAN_DAILY_CAP, 1000),
     perVisitor: num(env.APP_SCAN_PER_DAY, 60),
   };

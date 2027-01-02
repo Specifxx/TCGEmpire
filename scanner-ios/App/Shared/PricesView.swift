@@ -20,7 +20,7 @@ struct PricesView: View {
         .toolbar { Button { about = true } label: { Image(systemName: "info.circle").accessibilityLabel("About this app") } }
         .sheet(isPresented: $about) { AboutView() }
         .task(id: (model.opening ?? "") + "\(model.scanner != nil)") { open(model.opening) }
-        .task(id: model.scanner != nil) { open(Demo.open) }
+        .task(id: model.scanner != nil) { open(Demo.open); if Demo.sealed { path = NavigationPath([Which.sealed]) } }
         .task(id: query + (model.pack?.day ?? "")) {
           guard query.count >= 2, let m = model.scanner?.matcher else { hits = []; return }
           try? await Task.sleep(for: .milliseconds(180))
@@ -207,11 +207,11 @@ struct AboutView: View {
       List {
         if let x = model.extras { Section { Picker("Shops in", selection: $model.market) { ForEach(Site.current.regional ? model.pack?.kinds.map(\.code) ?? [] : Market.all(x), id: \.self) { Text(Market.name($0)).tag($0) } } } }
         Section("Prices") { Text(Site.current.priceNote); LabeledContent("Prices of", value: model.pack?.day ?? "") }
-        Section {
+        if SecondLook.on { Section {
           Toggle("Second look by our AI reader", isOn: Binding(get: { secondLook == "yes" }, set: { secondLook = $0 ? "yes" : "no" }))
-        } header: { Text("Your privacy") } footer: { Text(SecondLook.explained) }
+        } header: { Text("Your privacy") } footer: { Text(SecondLook.explained) } }
         Section {
-          Text("There is no account. Your collection and the cards you watch stay on this phone. The app downloads the card list, prices and pictures.")
+          Text("There is no account. Your collection and the cards you watch stay on this phone. The app downloads the card list, prices and pictures." + (SecondLook.on ? "" : " Cards are read on your phone, and the pictures you take never leave it."))
           Link("Privacy policy", destination: Site.current.url("/privacy#scanner-app"))
         }
         Section { Link("Open \(Site.current.name)", destination: Site.current.url("/?utm_source=scanner_app&utm_medium=app")); Link("Send feedback", destination: Site.current.url("/feedback?utm_source=scanner_app")) }

@@ -66,7 +66,8 @@ struct CollectionView: View {
   private var binder: some View {
     let all = rows
     let pages = stride(from: 0, to: all.count, by: 9).map { Array(all[$0..<min($0 + 9, all.count)]) }
-    return VStack(spacing: 8) {
+    // The page's own height, so the chart above never pushes the top pockets out of it: three rows of pockets, the gaps, the page's edge and the dots.
+    return GeometryReader { g in ScrollView { VStack(spacing: 12) {
       header.padding(.horizontal, 20)
       TabView {
         ForEach(Array(pages.enumerated()), id: \.offset) { n, page in
@@ -81,7 +82,8 @@ struct CollectionView: View {
         }
       }
       .tabViewStyle(.page(indexDisplayMode: .automatic)).indexViewStyle(.page(backgroundDisplayMode: .always))
-    }
+      .frame(height: max(0, g.size.width - 76) / 3 * 88 / 63 * 3 + 84)
+    } } }
   }
 
   private var ledger: some View {

@@ -31796,14 +31796,27 @@ Owner: "We need to make three apps that are like card scanners ... But once agai
 Compare, Apple first.
 
 - Native Swift in `scanner-ios/`: one engine, three apps. Apple's Vision reads the card on the phone and a card list inside the app names it, so a scan costs
-  nothing, works offline and sends no picture anywhere. The websites' AI scanner was not reused: it costs per scan, Pokémon failed its test (93.0% found, 1.2%
-  wrong) and Magic was never tested.
+  nothing, works offline and sends no picture anywhere. The websites' AI scanner is not the first reader: it costs per scan, Pokémon failed its test (93.0%
+  found, 1.2% wrong) and Magic was never tested.
 - When two printings cannot be told apart the app asks. It never shows a guess as certain.
 - The three differ on purpose, because Apple refuses copies of one app (guideline 4.3): Rift has live shop prices in six markets, Dex a nine-pocket binder and
   set checklists, MTG a ledger and a deck check. They go to review one at a time.
 - Free, no account, no purchase, no ads in the app: Wizards' Fan Content Policy and Riot's developer rules both ask for free access. Shop links open the site.
 - The card lists come from our own committed data, published every evening to the `scanner-packs` branch (`scanner-packs.yml`, ops check
   `job:scanner-packs`). An app that cannot reach it keeps the list it has.
+- **A second look, built and switched OFF (same day; owner: "we have a working card scanner on tcgprices.app so we can use that to help build a more accurate one").**
+  The phone reads first. Only a card it is not sure of goes to `/api/scan/app` (one Haiku read, about US$0.0003; 60 a visitor and 1,000 a day; off unless
+  `APP_SCAN=1`), which answers with the printed words, never with a card: the phone's matcher still decides. The app would ask once and
+  name Anthropic (Apple 5.1.2(i)). Never measured: the repository secret `SCAM_AI_KEY` is refused (401 since 21 December or earlier), so every read in the
+  test went unanswered. Until a run shows it finds more cards without more sure mistakes, `SecondLook.on` stays false and no picture leaves the phone. To
+  switch it on: both switches, the three privacy pages, the store descriptions and `PrivacyInfo.xcprivacy`, together.
+- **The phone alone, 2 January (120 cards a game, three simulated photos each):** Magic 94.4% and Riftbound 96.3% right, 0.0% wrong while sure; 150 real
+  Riftbound seller photos 87.3% right, 1.3% wrong while sure. Not yet tried on a real iPhone.
+- **The sites' features in the apps (owner: "our apps should have a bunch of other cool features that our websites have"):** the week's price moves (TCGplayer's
+  price, both ends US$5 or more, threefold at most, sets of the last two years), sealed products ("From $X · N stores", three shops or more, never a shop's
+  name, a link to the site's page), a chart of what the collection is worth, and watched cards. All free. The moves and sealed prices are
+  `<site>-extras.json` beside each card list on `scanner-packs`.
+- A price alert needs no server and no account: the phone looks at the day's list when the app opens and when iOS wakes it, about once a day, and tells once a dip.
 
 ## 2027-01-02: TikTok's tracking code and ad tests for RiftCompare and MTG Compare (owner)
 

@@ -34,9 +34,10 @@ import UserNotifications
   static let photo = UserDefaults.standard.string(forKey: "demoPhoto").flatMap { UIImage(contentsOfFile: $0) }
   static let query = UserDefaults.standard.string(forKey: "demoQuery") ?? ""
   static let open = UserDefaults.standard.string(forKey: "demoOpen") ?? ""
+  static let sealed = UserDefaults.standard.bool(forKey: "demoSealed")
   static func fill(_ m: Model) { if on { Task { await m.fillDemo(UserDefaults.standard.string(forKey: "demoCards") ?? "") } } }
   #else
-  static let on = false, tab = 0, photo: UIImage? = nil, query = "", open = ""
+  static let on = false, sealed = false, tab = 0, photo: UIImage? = nil, query = "", open = ""
   static func fill(_ m: Model) {}
   #endif
 }
