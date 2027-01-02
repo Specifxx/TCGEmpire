@@ -112,7 +112,7 @@ About four fifths of the whole fall came in the first four weeks. After that it 
 
 Shops did it by competing. Seven US stores in our record had a Radiance box in stock on release day. By the end of December there were 58. When that many shops hold the same box, one of them always wants to move it, and the others follow.
 
-The list price matters too. Riot's list price for a box is US$120. On release day the cheapest store was charging more than that, which only works while boxes are scarce. Once every shop had stock, the price went through the list price the next day and kept going.
+The [list price](/guides/riftbound-msrp-list-prices) matters too. Riot's list price for a box is US$120. On release day the cheapest store was charging more than that, which only works while boxes are scarce. Once every shop had stock, the price went through the list price the next day and kept going.
 
 Vendetta did the same thing more slowly. Forty-one US stores have it, and it is US$98.
 
