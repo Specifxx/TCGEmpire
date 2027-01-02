@@ -1,4 +1,5 @@
 import { affiliateUrl, ebayLabel, ebaySealedQuery, ebaySearchUrl, isPaidLink } from "@/lib/affiliate";
+import { buyButtonClass, buyButtonLabel, checkButtonLabel } from "@/lib/buy-button-class";
 import { OutboundLink } from "@/components/OutboundLink";
 import { AffiliateDisclosure, PaidLinkTag } from "@/components/AffiliateDisclosure";
 import { formatMoney } from "@/lib/format";
@@ -229,12 +230,9 @@ export function PreorderPriceTable({
                     inStock
                     pageType={pageType}
                     surface="table"
-                    // lnum only: tabular figures widen Inter's hyphen ('Pre -order').
-                    // An open eBay row is the same button as every store (owner,
-                    // 2026-11-01: "blend in").
-                    className="btn-ghost px-2.5 py-1 text-xs [font-feature-settings:'lnum'_1]"
+                    className={`${buyButtonClass(l.retailer)} px-2.5 py-1 text-xs`}
                   >
-                    {isEbay ? "View on eBay" : released ? "Buy" : "Pre-order"}
+                    {buyButtonLabel(l.retailer)}
                   </OutboundLink>
                 </span>
               </li>
@@ -278,7 +276,7 @@ export function PreorderPriceTable({
                 <div data-ebay-search className="flex items-center justify-between gap-3 border-y border-ink-800 bg-sky-500/10 px-4 py-2.5">
                   <span className="min-w-0">
                     <span className="block truncate text-sm font-semibold text-sky-200">
-                      Search {label} for {g.name}
+                      {label}
                     </span>
                     <span data-ebay-lower className="mt-0.5 block text-[11px] text-sky-300/80">
                       eBay may have a lower price — listings change between our checks
@@ -292,9 +290,9 @@ export function PreorderPriceTable({
                     cardName={g.name}
                     pageType={pageType}
                     surface="ebay_search"
-                    className="btn-ebay-ghost shrink-0 px-2.5 py-1 text-xs"
+                    className={`${buyButtonClass("ebay")} shrink-0 px-2.5 py-1 text-xs`}
                   >
-                    Search eBay
+                    {checkButtonLabel("ebay")}
                   </OutboundLink>
                 </div>
                 <ul className="divide-y divide-ink-800">{rows.slice(lead, cut).map((l, n) => row(l, lead + n))}</ul>

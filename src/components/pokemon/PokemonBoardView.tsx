@@ -1,5 +1,6 @@
 "use client";
 
+import { DEAL_LABEL, buyButtonClass } from "@/lib/buy-button-class";
 import { bestTreatment } from "@/lib/best-price";
 import { BestPriceTag, BestPriceNote } from "../BestPriceTag";
 import { useCountry } from "../CountryProvider";
@@ -78,7 +79,7 @@ export function PokemonBoardView({
       </div>
       <div className="num text-right text-sm font-bold text-white">{formatMoney(board.tcgUsd.priceCents, "USD")}</div>
       <OutboundLink href={board.tcgUsd.href} retailer="pkmn_tcgplayer" country={board.market} kind="sealed" pageType={pageType} surface={surface} className="btn-primary px-3 py-1.5 text-xs">
-        View →
+        {DEAL_LABEL}
       </OutboundLink>
     </li>
   ) : null;
@@ -159,11 +160,11 @@ export function PokemonBoardView({
                   inStock={open}
                   className={
                     open
-                      ? `px-3 py-1.5 text-xs ${ebay ? "btn-ebay" : bt === "loud" ? "btn-accent" : "btn-primary"}`
+                      ? `px-3 py-1.5 text-xs ${buyButtonClass(l.retailer)}`
                       : "px-3 py-1.5 text-xs text-slate-500 underline-offset-2 hover:underline"
                   }
                 >
-                  View →
+                  {DEAL_LABEL}
                 </OutboundLink>
               </li>
             );
@@ -188,7 +189,7 @@ export function PokemonBoardView({
           surface="ebay_search"
           className="btn-ebay px-3 py-1.5 text-xs"
         >
-          {board.ebaySearch.label} →
+          Check on eBay →
         </OutboundLink>
       </div>
 

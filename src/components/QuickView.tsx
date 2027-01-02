@@ -26,6 +26,8 @@ import { cardDisplayName, cardSearchName } from "@/lib/card-name";
 import { effectiveShippingCents, shippingPolicyUrl } from "@/lib/retailers";
 import { bestTreatment } from "@/lib/best-price";
 import { BestPriceTag, BestPriceNote } from "./BestPriceTag";
+import { MarketCheckRow } from "./MarketCheckRow";
+import { amazonFor, amazonSearchUrl } from "@/lib/amazon";
 import { FETCH_PINNED, affiliateUrl, ebayLabel, ebaySearchUrl as buildEbaySearchUrl, isPaidLink, riftboundEbayQuery } from "@/lib/affiliate";
 import { F1FoldRows } from "./F1Fold";
 import { OutboundLink } from "./OutboundLink";
@@ -36,7 +38,7 @@ import { FeaturedListingBox } from "./FeaturedListingBox";
 import { featuredListingFor } from "@/lib/featured-listings";
 import { ReportPriceButton } from "./ReportPriceButton";
 import type { AdListing } from "./EbayAdCarouselLive";
-import { QUICK_EBAY_MAX, QuickEbayListings, QuickTcgListings, useSetTcgPicks, type QuickEbayTile, type QuickTcgTile } from "./QuickAds";
+import { QUICK_EBAY_MAX, QuickEbayListings, QuickTcgListings, ebaySearchTiles, useSetTcgPicks, type QuickEbayTile, type QuickTcgTile } from "./QuickAds";
 import { QuickHistory } from "./QuickHistory";
 import { QuickCheapest, QuickHead, QuickLayout } from "./QuickLayout";
 import { EbayTabs, type EbayTab } from "./EbayTabs";
@@ -478,9 +480,9 @@ function QuickViewModal({
                           variant={r.finish === "Foil" ? "foil" : "nonfoil"}
                           condition={r.condition}
                           surface="modal"
-                          className="btn-buy flex-1 justify-center px-3 py-1.5 text-xs md:flex-none"
+                          className="btn-store flex-1 justify-center px-3 py-1.5 text-xs md:flex-none"
                         >
-                          View on Fetch TCG →
+                          View deal →
                         </OutboundLink>
                       </div>
                     </li>
@@ -598,6 +600,7 @@ function QuickViewModal({
   // used to lack a CA entry, silently dropping the fallback for CA visitors
   // specifically.)
   const ebayMkt = { label: ebayLabel(country) };
+  const rowTitle = cardDisplayName(card.name, card);
   const gradedHere = graded.filter((g) => g.country === country);
   const hasEbay = (prices ?? []).some((p) => p.retailer.startsWith("ebay") && p.inStock && p.country === country);
   // PRE-RELEASE CARDS (2026-09-26, "Pushing eBay clicks" in DECISIONS.md) —
@@ -614,6 +617,30 @@ function QuickViewModal({
     prices !== null && !hasEbay
       ? buildEbaySearchUrl(country, riftboundEbayQuery(ebayCardQuery), "quickview")
       : null;
+  // The three top rows are always drawn, TCGplayer, eBay, Amazon (owner, 2027-01-02): with no price the row is a tagged search and its
+  // button says "Check on …". Cheap cards are never looked up on eBay (eBayWorthSearching), so most of them have no stored price.
+  const checkRow = { country, title: rowTitle, image: cardImageSrc(card), cardId: card.id, pageType: "quickview" } as const;
+  const hasTcg = (prices ?? []).some((p) => p.retailer.startsWith("tcgplayer") && p.inStock && p.country === country);
+  const tcgCheckRow = hasTcg || tcgRef ? null : (
+    <MarketCheckRow key="tcg-check" {...checkRow} shop="tcgplayer" label="TCGplayer" note="No TCGplayer price on file. See its listings." href={affiliateUrl(`https://www.tcgplayer.com/search/riftbound-league-of-legends-trading-card-game/product?q=${encodeURIComponent(card.name)}`, "tcgplayer", href)} surface="tcg_fallback" retailer="tcgplayer" />
+  );
+  const ebayCheckRow = ebaySearchUrl ? (
+    <MarketCheckRow
+      key="ebay-check"
+      {...checkRow}
+      shop="ebay"
+      label={ebayMkt.label}
+      note={preRelease ? "Not released yet: sellers set their own dispatch dates." : "See what eBay sellers ask now."}
+      href={ebaySearchUrl}
+      surface="ebay_fallback"
+      retailer="ebay_no_listing"
+    />
+  ) : null;
+  const amazonStore = amazonFor(country);
+  const amazonHref = amazonSearchUrl(country, riftboundEbayQuery(ebayCardQuery), "quickview-row");
+  const amazonRow = amazonStore && amazonHref ? (
+    <MarketCheckRow key="amazon-check" {...checkRow} shop="amazon" label={amazonStore.label} note="See what Amazon has for this card." href={amazonHref} surface="amazon_search" retailer="amazon_card" />
+  ) : null;
 
   // eBay's live listings for this card (the import's own, up to eight); with none stored, the one eBay row of the price table.
   const ebayTiles: QuickEbayTile[] = adListings
@@ -625,6 +652,9 @@ function QuickViewModal({
     const one = inStock.find((p) => p.retailer.startsWith("ebay"));
     if (one) ebayTiles.push({ key: one.id, title: cardDisplayName(card.name, card), imageUrl: cardImageSrc(card), priceCents: one.priceCents, currency: COUNTRIES[country].currency, shippingCents: one.ship, href: one.buyHref });
   }
+  // Still none (a cheap card is never looked up): plain tagged searches of the card and its set's sealed products, with no price.
+  if (prices !== null && ebayTiles.length === 0)
+    ebayTiles.push(...ebaySearchTiles({ name: rowTitle, query: ebayCardQuery, image: cardImageSrc(card), foil: true, more: setPicks ?? [], country, source: "quickview-tile" }));
   // TCGplayer's list: this card's own US price first, then its set's sealed products.
   const ownTcg = (() => {
     const us = (prices ?? []).filter((p) => p.country === "US" && p.url && p.priceCents > 0 && p.inStock);
@@ -641,7 +671,7 @@ function QuickViewModal({
           page: href,
           kind: "single",
           country,
-          ebay: ebayTiles[0] ? { url: ebayTiles[0].href, priceCents: ebayTiles[0].priceCents } : null,
+          ebay: ebayTiles[0]?.priceCents != null ? { url: ebayTiles[0].href, priceCents: ebayTiles[0].priceCents } : null,
           ebayQuery: riftboundEbayQuery(ebayCardQuery),
           tcg: ownTcg ? { url: ownTcg.url, priceCents: ownTcg.retailer === "tcgplayer" && !ownTcg.isFoil ? ownTcg.priceCents : null } : null,
         },
@@ -693,8 +723,8 @@ function QuickViewModal({
         </QuickHead>
       }
       ebay={
-        // eBay first on the right (owner, 2026-12-28), Graded beside it when this market has slabs. Nothing found = nothing drawn: the
-        // price rows below still carry eBay's row or its search.
+        // eBay first on the right (owner, 2026-12-28), Graded beside it when this market has slabs. Always drawn (owner, 2027-01-02):
+        // with no stored listing its tiles are tagged searches, with no price.
         prices === null || ebayTiles.length > 0 || gradedHere.length > 0 ? (
           <>
             <EbayTabs
@@ -785,48 +815,8 @@ function QuickViewModal({
               ) : inStock.length === 0 && fetchHere.length === 0 ? (
                 <div className="py-4 text-sm text-slate-500">
                   <p>{tcgRef ? "No local store has it in stock right now." : "No in-stock listings right now."}</p>
-                  {tcgUsdRow && <ul className="mt-2 border-y border-ink-800">{tcgUsdRow}</ul>}
-                  {/* Never a dead end: a zero-stock modal still offers the
-                      affiliate eBay search. An OutboundLink, like the fallback
-                      further down (2026-09-26): as a bare <a> this was the one
-                      eBay path in the modal that fired no buy_click, so the
-                      clicks it earned were invisible to both analytics tools.
-                      surface "ebay_fallback" and eBay blue (2026-09-26,
-                      "Pushing eBay clicks"): the same placement as the card
-                      page's no-eBay-row search, and the same colour as every
-                      other eBay button (see buyButtonClass). pageType
-                      "quickview", because surface "modal" was what told these
-                      clicks apart from the card page's identical fallback. */}
-                  {ebaySearchUrl && ebayMkt && (
-                    <>
-                      <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
-                      <CartAddButton
-                        href={ebaySearchUrl}
-                        productUrl={ebaySearchUrl}
-                        storeName={ebayMkt.label}
-                        title={cardDisplayName(card.name, card)}
-                        detail="Search results"
-                        priceCents={0}
-                        currency={COUNTRIES[country].currency}
-                        image={cardImageSrc(card)}
-                        className="text-slate-300"
-                      />
-                      <OutboundLink
-                        href={ebaySearchUrl}
-                        retailer="ebay_no_listing"
-                        country={country}
-                        cardId={card.id}
-                        cardName={cardDisplayName(card.name, card)}
-                        pageType="quickview"
-                        surface="ebay_fallback"
-                        className="btn-buy inline-flex text-xs"
-                      >
-                        Search {ebayMkt.label} →
-                      </OutboundLink>
-                      </div>
-                      <AffiliateDisclosure partner="ebay" tight />
-                    </>
-                  )}
+                  {/* Never a dead end: the three marketplaces keep their rows. */}
+                  <ul className="mt-2 divide-y divide-ink-800 border-y border-ink-800">{tcgUsdRow ?? tcgCheckRow}{ebayCheckRow}{amazonRow}</ul>
                 </div>
               ) : (
                 <ul className="divide-y divide-ink-800">
@@ -852,12 +842,21 @@ function QuickViewModal({
                     }
                     return [...lead.map((p) => ({ p, pinned: true })), { fetch: true as const }, ...pin.rest.map((p) => ({ p, pinned: false }))].slice(0, 7);
                   })();
-                  const qvList = tcgUsdRow ? [{ usd: true as const, pinned: true }, ...qvStoresList] : qvStoresList;
+                  // TCGplayer, eBay, Amazon, always (owner, 2027-01-02): a missing one is its "Check on …" row.
+                  const isPin = (shop: string) => (x: (typeof qvStoresList)[number]) => "pinned" in x && x.pinned && "p" in x && x.p.retailer.startsWith(shop);
+                  const tcgTop = qvStoresList.find(isPin("tcgplayer"));
+                  const ebayTop = qvStoresList.find(isPin("ebay"));
+                  const qvList = [
+                    tcgTop ?? { node: tcgUsdRow ?? tcgCheckRow, pinned: true as const },
+                    ebayTop ?? { node: ebayCheckRow, pinned: true as const },
+                    { node: amazonRow, pinned: true as const },
+                    ...qvStoresList.filter((x) => x !== tcgTop && x !== ebayTop),
+                  ].filter((x) => !("node" in x) || x.node != null);
                   const qvFirstStore = qvList.findIndex((x) => "fetch" in x || !x.pinned);
                   const qvKeep = qvFirstStore < 0 ? qvList.length : qvFirstStore + 1;
                   const qvStores = inStock.length - inStock.filter((p) => p.retailer.startsWith("ebay") || p.retailer.startsWith("tcgplayer")).length + fetchHere.length;
                   const qvNodes = qvList.map((x) => {
-                    if ("usd" in x) return tcgUsdRow;
+                    if ("node" in x) return x.node;
                     if ("fetch" in x) return typeof x.fetch === "number" ? fetchLis[x.fetch] : fetchLis;
                     const { p, pinned } = x;
                     const i = inStock.indexOf(p);
@@ -1005,62 +1004,6 @@ function QuickViewModal({
               />
             )}
 
-            {/* Shown whenever this market has no live eBay row for the card
-                (`!hasEbay`) — which now includes every Common/Uncommon base
-                print, since those are no longer searched on eBay at all (see
-                eBayWorthSearching). They keep the buy path; only the listing
-                data goes away. The old comment here claimed this appeared only
-                for cards we failed to reach; the gate above has never checked
-                that, and after the rarity change it is emphatically not true.
-
-                Tracked rather than a bare anchor: this is the only eBay path
-                those cards have, so its click rate is the evidence for whether
-                skipping them was the right call.
-
-                Same copy and colour as the card page's fallback (2026-09-26,
-                "Pushing eBay clicks" in DECISIONS.md): eBay blue instead of
-                the amber tint, and a sentence that says what the link is — a
-                search, with no price or stock claimed. A pre-release card's
-                line says nothing ships before release instead. pageType
-                "quickview" for the reason given on the zero-stock link above. */}
-            {ebaySearchUrl && ebayMkt && (
-              <OutboundLink
-                href={ebaySearchUrl}
-                retailer="ebay_no_listing"
-                country={country}
-                cardId={card.id}
-                cardName={cardDisplayName(card.name, card)}
-                pageType="quickview"
-                surface="ebay_fallback"
-                className="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-lg border border-ink-800 p-3 transition-colors hover:border-ink-600"
-              >
-                <span className="min-w-0 flex-1 basis-44 text-xs text-slate-300">
-                  <span className="block font-semibold text-white">Search {ebayMkt.label} for {cardDisplayName(card.name, card)}</span>
-                  <span className="block">
-                    {preRelease
-                      ? "This set hasn't released yet — eBay sellers set their own dispatch dates, so check each listing."
-                      : `We have no ${ebayMkt.label} price on file for this card right now — eBay sellers may still list it.`}
-                  </span>
-                </span>
-                <span className="shrink-0 text-xs font-semibold text-slate-300">Search {ebayMkt.label} →</span>
-              </OutboundLink>
-            )}
-            {ebaySearchUrl && ebayMkt && (
-              <div className="mt-2 flex justify-start">
-                <CartAddButton
-                  href={ebaySearchUrl}
-                  productUrl={ebaySearchUrl}
-                  storeName={ebayMkt.label}
-                  title={cardDisplayName(card.name, card)}
-                  detail="Search results"
-                  priceCents={0}
-                  currency={COUNTRIES[country].currency}
-                  image={cardImageSrc(card)}
-                  className="text-slate-300"
-                />
-              </div>
-            )}
-            {ebaySearchUrl && ebayMkt && <AffiliateDisclosure partner="ebay" tight />}
 
             <div className="mt-3 flex flex-wrap items-start justify-between gap-2">
               <div className="flex min-w-0 flex-wrap items-center gap-1.5">

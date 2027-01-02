@@ -75,9 +75,9 @@ export function TcgplayerPicksLive({
           country={country}
           pageType={pageType}
           surface="tcg_strip"
-          className="hidden shrink-0 rounded-md bg-[#1f6fe5] px-2.5 py-1 text-xs font-bold text-white sm:inline-block"
+          className="hidden shrink-0 rounded-md bg-buy px-2.5 py-1 text-xs font-bold text-ink-950 sm:inline-block"
         >
-          Shop TCGplayer →
+          Check on TCGplayer →
         </OutboundLink>
       </div>
       <ul className="flex snap-x gap-3 overflow-x-auto px-4 pb-2 pt-3">
@@ -117,8 +117,8 @@ export function TcgplayerPicksLive({
             surface="tcg_strip"
             className="flex h-full min-h-[200px] flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-ink-600 p-3 text-center hover:border-[#1f6fe5]"
           >
-            <span className="rounded-full bg-[#1f6fe5] px-3 py-1 text-xs font-bold text-white">
-              Shop TCGplayer →
+            <span className="rounded-full bg-buy px-3 py-1 text-xs font-bold text-ink-950">
+              Check on TCGplayer →
             </span>
             <span className="text-[11px] text-slate-400">Every listing, sorted by price</span>
           </OutboundLink>

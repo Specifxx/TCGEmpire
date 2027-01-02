@@ -446,8 +446,8 @@ test("the card panel's Listings tab renders bare, so the panel's one disclosure 
   // 2026-09-26 ("Pushing eBay clicks"): both now also name their page and EPN
   // source and pass the pre-release flag; `bare` is unchanged.
   // 2026-12-30: with listings here, the quick view's own row of tiles.
-  assert.match(panel, /<QuickEbayListings tiles=\{tiles\}[^>]*"card-panel"[^>]*pageType="card_detail" \/>/);
-  assert.match(panel, /<EbayBuyCta query=\{query\} bare pageType="card_detail" source="card-panel" preRelease=\{preRelease\} \/>/);
+  assert.match(panel, /<QuickEbayListings tiles=\{listingsHere \? tiles : searches\}[^>]*"card-panel"[^>]*pageType="card_detail" \/>/);
+  assert.match(panel, /ebaySearchTiles\(/, "with no listing stored, tagged searches (owner, 2027-01-02)");
   // A bare carousel's no-listings fallback must stay bare (QuickView's path).
   assert.match(read("src/components/EbayAdCarouselLive.tsx"), /<EbayBuyCta [^>]*bare=\{bare\}/);
 });

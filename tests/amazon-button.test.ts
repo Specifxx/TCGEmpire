@@ -16,9 +16,10 @@ test("the priced and the unpriced Amazon rows use the same button style as the o
   const check = read("src/components/AmazonCheckRow.tsx");
   assert.match(live, /className="btn-buy /);
   assert.doesNotMatch(live, /btn-amazon/);
-  assert.match(check, /className="btn-buy /);
-  assert.doesNotMatch(check, /btn-amazon/);
-  assert.match(check, /Check on Amazon/);
+  assert.match(check, /<MarketCheckRow\s+shop="amazon"/);
+  const row = read("src/components/MarketCheckRow.tsx");
+  assert.match(row, /\bbtn-buy\b|buyButtonClass\(/);
+  assert.match(row, /checkButtonLabel\(shop\)/);
   assert.match(live, /retailer="amazon_sealed"/);
 });
 

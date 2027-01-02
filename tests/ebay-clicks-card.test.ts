@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
-import { buyButtonClass, buyButtonLabel } from "../src/components/CardMarketSection";
+import { buyButtonClass, buyButtonLabel, checkButtonLabel } from "../src/lib/buy-button-class";
 import { affiliateUrl, ebaySearchUrl, riftboundEbayQuery } from "../src/lib/affiliate";
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -34,10 +34,11 @@ const PAGE = "src/app/card/[id]/page.tsx";
 
 // ── 1. The buy button's colour, never its position ──────────────────────────
 
-test("buyButtonClass: every row, eBay and TCGplayer included, wears the store's own green button (owner, 2026-12-05: paid rows blend in)", () => {
-  for (const r of ["ebay", "ebay_us", "ebay_au", "ebay_uk", "ebay_ca", "ebay_eu", "tcgplayer", "tcgplayer_uk", "cherrycollectables", "cardtrader", ""]) assert.equal(buyButtonClass(r), "btn-buy", r || "(empty)");
-  // The label rule is the same prefix test, so the two can never disagree.
-  assert.equal(buyButtonLabel("ebay_au"), "Buy on eBay →");
+test("buyButtonClass: TCGplayer, eBay and Amazon are green, every other store is grey, all say View deal (owner, 2027-01-02)", () => {
+  for (const r of ["ebay", "ebay_us", "ebay_au", "ebay_uk", "ebay_ca", "ebay_eu", "tcgplayer", "tcgplayer_uk", "amazon_card"]) assert.equal(buyButtonClass(r), "btn-buy", r);
+  for (const r of ["cherrycollectables", "cardtrader", "fetchtcg", "cardmarket", ""]) assert.equal(buyButtonClass(r), "btn-store", r || "(empty)");
+  for (const r of ["ebay_au", "tcgplayer", "amazon_card", "cherrycollectables"]) assert.equal(buyButtonLabel(r), "View deal →");
+  assert.deepEqual(["tcgplayer", "ebay", "amazon"].map(checkButtonLabel), ["Check on TCGplayer →", "Check on eBay →", "Check on Amazon →"]);
 });
 
 test("the colour is the only thing that changed: both tables still rank by price and share the one helper", () => {
@@ -198,26 +199,16 @@ test("QuickView's pre-release card searches its plain name and says nothing ship
   assert.equal(nkw, "Riftbound Seraphine Wandering Star");
 });
 
-test("QuickView's two no-eBay-row searches are eBay-blue fallbacks with honest copy", () => {
-  const qv = read(QUICKVIEW);
-  // tests/reddit-landing-conversion.test.ts requires exactly two.
-  assert.equal((qv.match(/retailer="ebay_no_listing"/g) ?? []).length, 2);
-  const links = qv.split('retailer="ebay_no_listing"').slice(1).map((s) => s.slice(0, 2500));
-  for (const l of links) {
-    assert.match(l, /surface="ebay_fallback"/);
-    // "modal" used to be what told these apart from the card page's identical
-    // fallback in buy_click; with the shared surface, the page type does it.
-    assert.match(l, /pageType="quickview"/);
-    assert.doesNotMatch(codeOnly(l.slice(0, l.indexOf("</OutboundLink>"))), /amber|gold|btn-primary/);
-  }
-  assert.match(links[0], /className="btn-buy inline-flex text-xs"/);
-  const block = codeOnly(links[1].slice(0, links[1].indexOf("</OutboundLink>")));
-  assert.match(block, /rounded-lg border border-ink-800 p-3/);
-  assert.match(block, /Search \{ebayMkt\.label\} for \{cardDisplayName\(card\.name, card\)\}/);
-  assert.match(block, /We have no \$\{ebayMkt\.label\} price on file for this card right now — eBay sellers may still list it\./);
-  assert.match(block, /preRelease\s*\?\s*"This set hasn't released yet — eBay sellers set their own dispatch dates, so check each listing\."/);
-  // Disclosed right beside it, for every visitor.
-  assert.match(qv, /\{ebaySearchUrl && ebayMkt && <AffiliateDisclosure partner="ebay" tight \/>\}/);
+test("QuickView always opens its rows with TCGplayer, eBay and Amazon, priced or not (owner, 2027-01-02)", () => {
+  const qv = codeOnly(read(QUICKVIEW));
+  for (const shop of ["tcgplayer", "ebay", "amazon"]) assert.match(qv, new RegExp(`<MarketCheckRow[\\s\\S]{0,120}shop="${shop}"`), shop);
+  const at = ["tcgUsdRow ?? tcgCheckRow", "ebayCheckRow", "amazonRow"].map((n) => qv.lastIndexOf(`node: ${n}`));
+  assert.ok(at.every((n) => n > 0) && at[0] < at[1] && at[1] < at[2], "in that order");
+  assert.match(qv, /ebaySearchTiles\(/, "a cheap card still shows eBay tiles, as tagged searches");
+  // A tagged search never claims a price.
+  const row = read("src/components/MarketCheckRow.tsx");
+  assert.doesNotMatch(codeOnly(row), /formatMoney/);
+  assert.match(row, /<PaidLinkTag/);
 });
 
 test("QuickView keeps its order: eBay tabs, their disclosure, the alert, then the collection row", () => {
@@ -235,7 +226,7 @@ test("QuickView keeps its order: eBay tabs, their disclosure, the alert, then th
 
 test("the card page panel and the popup report distinct EPN sources and page types", () => {
   const panel = read("src/components/EbayCardPanelLive.tsx");
-  assert.equal((panel.match(/pageType="card_detail" source="card-panel" preRelease=\{preRelease\}/g) ?? []).length, 1);
+  assert.equal((panel.match(/"card-panel"\)\} country=\{country\} pageType="card_detail" \/>/g) ?? []).length, 1);
   assert.match(read("src/components/EbayCardPanel.tsx"), /preRelease=\{preRelease\}/);
   // One source per placement across this package's eBay paths.
   const sources = ["card-fallback", "card-panel", "card-prerelease", "card-resale", "quickview", "quickview-panel"];

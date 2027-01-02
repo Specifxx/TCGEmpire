@@ -6,12 +6,10 @@
 // AmazonLiveSlot's priced row shows). The shared tag; never ranked, the best price, a deal or an alert.
 import { useEffect, useState } from "react";
 import type { Country } from "@/lib/country";
-import { OutboundLink } from "./OutboundLink";
-import { PaidLinkTag } from "./AffiliateDisclosure";
-import { CartAddButton } from "@/components/cart/CartAddButton";
+import { MarketCheckRow } from "./MarketCheckRow";
 
-export function AmazonCheckRow({ country, slug, name, label, href, lookup, currency, image }: { country: Country; slug: string; name: string; label: string; href: string; lookup: boolean; currency: string; image?: string | null }) {
-  const [show, setShow] = useState(!lookup);
+export function AmazonCheckRow({ country, slug, name, label, href, lookup, image }: { country: Country; slug: string; name: string; label: string; href: string; lookup: boolean; image?: string | null }) {
+  const [show, setShow] = useState(true);
   useEffect(() => {
     if (!lookup) return;
     let on = true;
@@ -21,28 +19,11 @@ export function AmazonCheckRow({ country, slug, name, label, href, lookup, curre
         const live = j?.status === "ok" && j.url && j.price && j.at && Date.now() - Date.parse(j.at) < 24 * 3600_000;
         if (on) setShow(!live);
       })
-      .catch(() => {
-        if (on) setShow(true);
-      });
+      .catch(() => null);
     return () => {
       on = false;
     };
   }, [country, slug, lookup]);
   if (!show) return null;
-  return (
-    <li className="-mx-2 flex items-center gap-3 px-2 py-2.5" data-amazon-check="">
-      <div className="min-w-0 flex-1">
-        <span className="truncate text-sm font-semibold text-white">{label}</span>
-        <div className="flex flex-wrap items-center gap-x-2 text-xs text-slate-500">
-          <span className="truncate">Check {name} on {label}</span>
-          <PaidLinkTag />
-        </div>
-      </div>
-      {/* Every price row has an Add to cart (owner, 2026-11-17): this unpriced row adds a line on the tagged search ("See today's price"). */}
-      <CartAddButton href={href} productUrl={href} storeName={label} title={name} detail="Search results" priceCents={0} currency={currency} image={image ?? null} className="shrink-0 text-slate-300" />
-      <OutboundLink href={href} retailer="amazon_sealed" country={country} kind="sealed" pageType="sealed" surface="amazon_also" className="btn-buy shrink-0 px-3 py-1.5 text-xs">
-        Check on Amazon ↗
-      </OutboundLink>
-    </li>
-  );
+  return <MarketCheckRow shop="amazon" label={label} note="See what Amazon has for this product." href={href} country={country} title={name} image={image} sealed pageType="sealed" surface="amazon_also" retailer="amazon_sealed" />;
 }
