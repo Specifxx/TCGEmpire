@@ -1,6 +1,6 @@
 {
   "origin": "https://ripthebox.com",
-  "at": "2027-01-02T01:36:26.571Z",
+  "at": "2027-01-02T04:37:17.487Z",
   "home": {
     "status": 200,
     "final": "https://ripthebox.com/",
@@ -86,8 +86,8 @@
       "braveDrops": false,
       "h1": 1,
       "h1Text": "Rip a box for free. See what it would have been worth.",
-      "kb": 60,
-      "mainStartsAtKb": 5,
+      "kb": 61,
+      "mainStartsAtKb": 6,
       "textChars": 2347,
       "priceInHtml": true,
       "answer": null,
@@ -140,7 +140,7 @@
       "braveDrops": false,
       "h1": 1,
       "h1Text": "Guides",
-      "kb": 23,
+      "kb": 24,
       "mainStartsAtKb": 5,
       "textChars": 725,
       "priceInHtml": false,
@@ -194,7 +194,7 @@
       "braveDrops": false,
       "h1": 1,
       "h1Text": "Chase card odds: how many packs to pull each 2026 set's best card",
-      "kb": 52,
+      "kb": 53,
       "mainStartsAtKb": 5,
       "textChars": 5010,
       "priceInHtml": true,
@@ -252,7 +252,7 @@
       "braveDrops": false,
       "h1": 1,
       "h1Text": "Which booster box is worth opening? Average pull value vs price, every set",
-      "kb": 39,
+      "kb": 40,
       "mainStartsAtKb": 5,
       "textChars": 2749,
       "priceInHtml": true,
@@ -310,8 +310,8 @@
       "braveDrops": false,
       "h1": 1,
       "h1Text": "Daily pack",
-      "kb": 19,
-      "mainStartsAtKb": 5,
+      "kb": 20,
+      "mainStartsAtKb": 6,
       "textChars": 356,
       "priceInHtml": true,
       "answer": null,
@@ -364,9 +364,9 @@
       "braveDrops": false,
       "h1": 1,
       "h1Text": "How Rip the Box works",
-      "kb": 26,
+      "kb": 27,
       "mainStartsAtKb": 5,
-      "textChars": 2224,
+      "textChars": 2290,
       "priceInHtml": false,
       "answer": null,
       "answerAge": null,
@@ -418,7 +418,7 @@
       "braveDrops": false,
       "h1": 1,
       "h1Text": "Contact Rip the Box",
-      "kb": 16,
+      "kb": 17,
       "mainStartsAtKb": 5,
       "textChars": 422,
       "priceInHtml": false,
@@ -472,9 +472,9 @@
       "braveDrops": false,
       "h1": 1,
       "h1Text": "Delta Reign box opener",
-      "kb": 252,
-      "mainStartsAtKb": 5,
-      "textChars": 6103,
+      "kb": 251,
+      "mainStartsAtKb": 6,
+      "textChars": 6255,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -487,8 +487,8 @@
       "schemaProblems": [],
       "sameAs": false,
       "buyLinks": {
-        "total": 16,
-        "tagged": 16,
+        "total": 17,
+        "tagged": 17,
         "ebay": [
           2,
           2
@@ -498,8 +498,8 @@
           14
         ],
         "amazon": [
-          0,
-          0
+          1,
+          1
         ],
         "untaggedSample": []
       },
@@ -526,9 +526,9 @@
       "braveDrops": false,
       "h1": 1,
       "h1Text": "Radiance box opener",
-      "kb": 181,
-      "mainStartsAtKb": 5,
-      "textChars": 5261,
+      "kb": 188,
+      "mainStartsAtKb": 6,
+      "textChars": 5560,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -541,8 +541,8 @@
       "schemaProblems": [],
       "sameAs": false,
       "buyLinks": {
-        "total": 16,
-        "tagged": 16,
+        "total": 17,
+        "tagged": 17,
         "ebay": [
           2,
           2
@@ -552,8 +552,8 @@
           14
         ],
         "amazon": [
-          0,
-          0
+          1,
+          1
         ],
         "untaggedSample": []
       },
@@ -580,9 +580,9 @@
       "braveDrops": false,
       "h1": 1,
       "h1Text": "Hyperia City box opener",
-      "kb": 188,
-      "mainStartsAtKb": 5,
-      "textChars": 4807,
+      "kb": 192,
+      "mainStartsAtKb": 6,
+      "textChars": 4967,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -595,8 +595,8 @@
       "schemaProblems": [],
       "sameAs": false,
       "buyLinks": {
-        "total": 16,
-        "tagged": 16,
+        "total": 17,
+        "tagged": 17,
         "ebay": [
           2,
           2
@@ -606,8 +606,8 @@
           14
         ],
         "amazon": [
-          0,
-          0
+          1,
+          1
         ],
         "untaggedSample": []
       },
@@ -646,8 +646,8 @@
     "no open data (/prices.json or Dataset schema)"
   ],
   "agentLinks": {
-    "total": 48,
-    "tagged": 48,
+    "total": 51,
+    "tagged": 51,
     "pct": 100
   }
 }

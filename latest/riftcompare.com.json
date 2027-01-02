@@ -1,6 +1,6 @@
 {
   "origin": "https://riftcompare.com",
-  "at": "2027-01-02T01:33:00.294Z",
+  "at": "2027-01-02T04:34:06.285Z",
   "home": {
     "status": 200,
     "final": "https://riftcompare.com/",
@@ -41,7 +41,7 @@
     "status": 200,
     "type": "text/markdown; charset=utf-8",
     "kb": 13,
-    "links": 83
+    "links": 84
   },
   "llmsFull": 200,
   "alias": {
@@ -59,15 +59,15 @@
     "vsPages": 3
   },
   "sitemap": {
-    "urls": 2276,
+    "urls": 2286,
     "files": 11,
     "status": {},
     "groups": {
       "/card": 1529,
       "/stores": 269,
-      "/sealed": 121,
+      "/sealed": 127,
+      "/guides": 66,
       "/champions": 64,
-      "/guides": 63,
       "/blog": 60,
       "/decks": 46,
       "/cards": 18,
@@ -102,6 +102,7 @@
       "/premium": 1,
       "/gallery": 1,
       "/release-dates": 1,
+      "/events": 1,
       "/radiance-preorders": 1,
       "/legacy-preorders": 1,
       "/preorders": 1,
@@ -127,8 +128,8 @@
   "robotsBlocked": {
     "meta-externalagent": [
       "/card/miss-fortune-buccaneer-t1s-004s-005-promo",
-      "/card/draven-audacious-sfd-148-221",
-      "/card/kai-sa-rebel-rad-063-167"
+      "/card/evelynn-entrancing-unl-141-219",
+      "/card/bandle-scouts-academy-rad-157-167"
     ]
   },
   "pages": [
@@ -143,12 +144,12 @@
       "braveDrops": false,
       "h1": 1,
       "h1Text": "Riftbound Card Prices",
-      "kb": 644,
+      "kb": 645,
       "mainStartsAtKb": 38,
-      "textChars": 12544,
+      "textChars": 12446,
       "priceInHtml": true,
-      "answer": "Radiance booster box in US stores on 1 Jan 2027: from US$84.95, 59 stores with it.",
-      "answerAge": 1,
+      "answer": "Radiance booster box in US stores on 2 Jan 2027: from US$84.95, 59 stores with it.",
+      "answerAge": 0,
       "ldTypes": [
         "Organization",
         "Person",
@@ -209,12 +210,12 @@
       "braveDrops": false,
       "h1": 1,
       "h1Text": "Miss Fortune, Buccaneer (Showcase, Signature, Promo)",
-      "kb": 430,
+      "kb": 436,
       "mainStartsAtKb": 35,
-      "textChars": 9682,
+      "textChars": 9862,
       "priceInHtml": true,
-      "answer": " 004*/005 Watch price Share As of 1 Jan 2027: US$8,214.05 is the lowest in-stock price in US stores for Miss Fortune, Buccaneer (Showcase, Signature, Promo) (T1S 004*/005).",
-      "answerAge": 1,
+      "answer": " 004*/005 Watch price Share As of 2 Jan 2027: US$8,214.05 is the lowest in-stock price in US stores for Miss Fortune, Buccaneer (Showcase, Signature, Promo) (T1S 004*/005).",
+      "answerAge": 0,
       "ldTypes": [
         "Organization",
         "Person",
@@ -238,19 +239,19 @@
       "schemaProblems": [],
       "sameAs": true,
       "buyLinks": {
-        "total": 4,
-        "tagged": 4,
+        "total": 7,
+        "tagged": 7,
         "ebay": [
-          2,
-          2
+          4,
+          4
         ],
         "tcgplayer": [
           2,
           2
         ],
         "amazon": [
-          0,
-          0
+          1,
+          1
         ],
         "untaggedSample": []
       },
@@ -267,22 +268,22 @@
       }
     },
     {
-      "url": "https://riftcompare.com/card/draven-audacious-sfd-148-221",
-      "final": "https://riftcompare.com/card/draven-audacious-sfd-148-221",
-      "title": "Draven Price — Riftbound SFD 148/221",
-      "description": "Draven, Audacious (Riftbound SFD 148/221) from US$0.60, or US$2.09 with postage for one copy. In stock at 16 US stores. Chaos Epic unit.",
-      "canonical": "https://riftcompare.com/card/draven-audacious-sfd-148-221",
+      "url": "https://riftcompare.com/card/evelynn-entrancing-unl-141-219",
+      "final": "https://riftcompare.com/card/evelynn-entrancing-unl-141-219",
+      "title": "Evelynn Price — Riftbound UNL 141/219",
+      "description": "Evelynn, Entrancing price: from US$0.60 at 9 stores, cheapest first, in six markets. Chaos Rare unit, Riftbound UNL 141/219. Updated daily.",
+      "canonical": "https://riftcompare.com/card/evelynn-entrancing-unl-141-219",
       "selfCanonical": true,
       "noindex": false,
       "braveDrops": false,
       "h1": 1,
-      "h1Text": "Draven, Audacious",
-      "kb": 624,
+      "h1Text": "Evelynn, Entrancing",
+      "kb": 599,
       "mainStartsAtKb": 35,
-      "textChars": 9842,
+      "textChars": 8826,
       "priceInHtml": true,
-      "answer": " 148/221 Watch price Share As of 1 Jan 2027: US$0.60 is the lowest in-stock price in US stores for Draven, Audacious (SFD 148/221).",
-      "answerAge": 1,
+      "answer": " 141/219 Watch price Share As of 2 Jan 2027: US$0.60 is the lowest in-stock price in US stores for Evelynn, Entrancing (UNL 141/219).",
+      "answerAge": 0,
       "ldTypes": [
         "Organization",
         "Person",
@@ -306,24 +307,24 @@
       "schemaProblems": [],
       "sameAs": true,
       "buyLinks": {
-        "total": 4,
-        "tagged": 4,
+        "total": 7,
+        "tagged": 7,
         "ebay": [
-          2,
-          2
+          4,
+          4
         ],
         "tcgplayer": [
           2,
           2
         ],
         "amazon": [
-          0,
-          0
+          1,
+          1
         ],
         "untaggedSample": []
       },
       "geo": {
-        "qHeads": 5,
+        "qHeads": 4,
         "faq": true,
         "freshLd": true,
         "metaDesc": true,
@@ -335,22 +336,22 @@
       }
     },
     {
-      "url": "https://riftcompare.com/card/kai-sa-rebel-rad-063-167",
-      "final": "https://riftcompare.com/card/kai-sa-rebel-rad-063-167",
-      "title": "Kai'Sa, Rebel Price — Riftbound RAD 063/167",
-      "description": "Kai'Sa, Rebel (Riftbound RAD 063/167) from US$0.05, or US$1.54 with postage for one copy. In stock at 22 US stores. Mind Rare unit.",
-      "canonical": "https://riftcompare.com/card/kai-sa-rebel-rad-063-167",
+      "url": "https://riftcompare.com/card/bandle-scouts-academy-rad-157-167",
+      "final": "https://riftcompare.com/card/bandle-scouts-academy-rad-157-167",
+      "title": "Bandle Scouts' Academy Price — Riftbound RAD 157/167",
+      "description": "Bandle Scouts' Academy (Riftbound RAD 157/167) from US$0.05, or US$1.54 with postage for one copy. In stock at 20 US stores. Colorless Uncommon battlefield.",
+      "canonical": "https://riftcompare.com/card/bandle-scouts-academy-rad-157-167",
       "selfCanonical": true,
       "noindex": false,
       "braveDrops": false,
       "h1": 1,
-      "h1Text": "Kai'Sa, Rebel",
-      "kb": 687,
+      "h1Text": "Bandle Scouts' Academy",
+      "kb": 647,
       "mainStartsAtKb": 35,
-      "textChars": 10727,
+      "textChars": 9326,
       "priceInHtml": true,
-      "answer": " 063/167 Watch price Share As of 1 Jan 2027: US$0.05 is the lowest in-stock price in US stores for Kai'Sa, Rebel (RAD 063/167).",
-      "answerAge": 1,
+      "answer": " 157/167 Watch price Share As of 2 Jan 2027: US$0.05 is the lowest in-stock price in US stores for Bandle Scouts' Academy (RAD 157/167).",
+      "answerAge": 0,
       "ldTypes": [
         "Organization",
         "Person",
@@ -374,24 +375,24 @@
       "schemaProblems": [],
       "sameAs": true,
       "buyLinks": {
-        "total": 4,
-        "tagged": 4,
+        "total": 7,
+        "tagged": 7,
         "ebay": [
-          2,
-          2
+          4,
+          4
         ],
         "tcgplayer": [
           2,
           2
         ],
         "amazon": [
-          0,
-          0
+          1,
+          1
         ],
         "untaggedSample": []
       },
       "geo": {
-        "qHeads": 5,
+        "qHeads": 4,
         "faq": true,
         "freshLd": true,
         "metaDesc": true,
@@ -413,7 +414,7 @@
       "braveDrops": false,
       "h1": 1,
       "h1Text": "Stores we track",
-      "kb": 531,
+      "kb": 534,
       "mainStartsAtKb": 35,
       "textChars": 45556,
       "priceInHtml": true,
@@ -469,14 +470,14 @@
       "url": "https://riftcompare.com/stores/spankyscardshop",
       "final": "https://riftcompare.com/stores/spankyscardshop",
       "title": "Spanky's Card Shop — Riftbound Singles | RiftCompare",
-      "description": "Compare live Riftbound singles prices at Spanky's Card Shop — 1044 cards in stock, from Stormclaw Ursine at US$0.20. See how this US store compares to every other store we track.",
+      "description": "Compare live Riftbound singles prices at Spanky's Card Shop — 1043 cards in stock, from Stormclaw Ursine at US$0.20. See how this US store compares to every other store we track.",
       "canonical": "https://riftcompare.com/stores/spankyscardshop",
       "selfCanonical": true,
       "noindex": false,
       "braveDrops": false,
       "h1": 1,
       "h1Text": "Spanky's Card Shop — Riftbound singles, live prices & stock",
-      "kb": 335,
+      "kb": 338,
       "mainStartsAtKb": 34,
       "textChars": 5268,
       "priceInHtml": true,
@@ -536,7 +537,7 @@
       "braveDrops": false,
       "h1": 1,
       "h1Text": "Claw Me Baby — Riftbound singles, live prices & stock",
-      "kb": 330,
+      "kb": 332,
       "mainStartsAtKb": 34,
       "textChars": 4991,
       "priceInHtml": true,
@@ -596,12 +597,12 @@
       "braveDrops": false,
       "h1": 1,
       "h1Text": "Sealed Products",
-      "kb": 980,
+      "kb": 982,
       "mainStartsAtKb": 35,
-      "textChars": 13115,
+      "textChars": 13117,
       "priceInHtml": true,
-      "answer": " Radiance booster box in US stores on 1 Jan 2027: from US$84.95, 59 stores with it.",
-      "answerAge": 1,
+      "answer": " Radiance booster box in US stores on 2 Jan 2027: from US$84.95, 59 stores with it.",
+      "answerAge": 0,
       "ldTypes": [
         "Organization",
         "Person",
@@ -649,22 +650,22 @@
       }
     },
     {
-      "url": "https://riftcompare.com/sealed/ogn-champion-deck-lee-sin-display",
-      "final": "https://riftcompare.com/sealed/ogn-champion-deck-lee-sin-display",
-      "title": "Origins Champion Deck (Lee Sin) Display Price — Compare Riftbound Stores — RiftCompare",
-      "description": "The Origins Champion Deck (Lee Sin) Display costs from US$124.99 in the United States (checked 1 Jan 2027). 1 of the 4 stores we track has it in stock.",
-      "canonical": "https://riftcompare.com/sealed/ogn-champion-deck-lee-sin-display",
+      "url": "https://riftcompare.com/sealed/ven-showdown-decks",
+      "final": "https://riftcompare.com/sealed/ven-showdown-decks",
+      "title": "Vendetta Showdown Decks Price — Compare Riftbound Stores — RiftCompare",
+      "description": "The Vendetta Showdown Decks costs from US$10.00 in the United States (checked 2 Jan 2027). 79 of the 98 stores we track have it in stock.",
+      "canonical": "https://riftcompare.com/sealed/ven-showdown-decks",
       "selfCanonical": true,
       "noindex": false,
       "braveDrops": false,
       "h1": 1,
-      "h1Text": "Origins Champion Deck (Lee Sin) Display prices",
-      "kb": 286,
+      "h1Text": "Vendetta Showdown Decks prices",
+      "kb": 589,
       "mainStartsAtKb": 35,
-      "textChars": 1844,
+      "textChars": 7149,
       "priceInHtml": true,
-      "answer": " The Origins Champion Deck (Lee Sin) Display costs from US$124.99 in the United States (checked 1 Jan 2027).",
-      "answerAge": 1,
+      "answer": " The Vendetta Showdown Decks costs from US$10.00 in the United States (checked 2 Jan 2027).",
+      "answerAge": 0,
       "ldTypes": [
         "Organization",
         "Person",
@@ -686,24 +687,24 @@
       "schemaProblems": [],
       "sameAs": true,
       "buyLinks": {
-        "total": 4,
-        "tagged": 4,
+        "total": 6,
+        "tagged": 6,
         "ebay": [
-          1,
-          1
+          2,
+          2
         ],
         "tcgplayer": [
           3,
           3
         ],
         "amazon": [
-          0,
-          0
+          1,
+          1
         ],
         "untaggedSample": []
       },
       "geo": {
-        "qHeads": 2,
+        "qHeads": 3,
         "faq": true,
         "freshLd": false,
         "metaDesc": true,
@@ -715,22 +716,22 @@
       }
     },
     {
-      "url": "https://riftcompare.com/sealed/rad-sleeved-booster-art-set",
-      "final": "https://riftcompare.com/sealed/rad-sleeved-booster-art-set",
-      "title": "Radiance Sleeved Booster (Art Set) Price — Compare Riftbound Stores — RiftCompare",
-      "description": "The Radiance Sleeved Booster (Art Set) costs from US$29.96 in the United States (checked 1 Jan 2027). 1 of the 2 stores we track has it in stock.",
-      "canonical": "https://riftcompare.com/sealed/rad-sleeved-booster-art-set",
+      "url": "https://riftcompare.com/sealed/rad-sleeved-booster",
+      "final": "https://riftcompare.com/sealed/rad-sleeved-booster",
+      "title": "Radiance Sleeved Booster Price — Compare Riftbound Stores — RiftCompare",
+      "description": "The Radiance Sleeved Booster costs from US$7.49 in the United States (checked 2 Jan 2027). 2 of the 3 stores we track have it in stock.",
+      "canonical": "https://riftcompare.com/sealed/rad-sleeved-booster",
       "selfCanonical": true,
       "noindex": false,
       "braveDrops": false,
       "h1": 1,
-      "h1Text": "Radiance Sleeved Booster (Art Set) prices",
-      "kb": 278,
+      "h1Text": "Radiance Sleeved Booster prices",
+      "kb": 287,
       "mainStartsAtKb": 35,
-      "textChars": 1698,
+      "textChars": 2144,
       "priceInHtml": true,
-      "answer": " The Radiance Sleeved Booster (Art Set) costs from US$29.96 in the United States (checked 1 Jan 2027).",
-      "answerAge": 1,
+      "answer": " The Radiance Sleeved Booster costs from US$7.49 in the United States (checked 2 Jan 2027).",
+      "answerAge": 0,
       "ldTypes": [
         "Organization",
         "Person",
@@ -752,8 +753,8 @@
       "schemaProblems": [],
       "sameAs": true,
       "buyLinks": {
-        "total": 4,
-        "tagged": 4,
+        "total": 5,
+        "tagged": 5,
         "ebay": [
           1,
           1
@@ -763,15 +764,204 @@
           3
         ],
         "amazon": [
+          1,
+          1
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 3,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "RiftCompare",
+        "orgName": "RiftCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://riftcompare.com/guides",
+      "final": "https://riftcompare.com/guides",
+      "title": "Riftbound Guides — Learn the Game & Build Decks — RiftCompare",
+      "description": "Beginner-friendly guides for Riftbound: League of Legends TCG — deckbuilding, where to buy, and more.",
+      "canonical": "https://riftcompare.com/guides",
+      "selfCanonical": true,
+      "noindex": false,
+      "braveDrops": false,
+      "h1": 1,
+      "h1Text": "Guides",
+      "kb": 434,
+      "mainStartsAtKb": 35,
+      "textChars": 16608,
+      "priceInHtml": true,
+      "answer": "(price and date near the top, not in one sentence) 2 Jan 2027",
+      "answerAge": 0,
+      "ldTypes": [
+        "Organization",
+        "Person",
+        "Country",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint",
+        "BreadcrumbList",
+        "ListItem",
+        "ItemList"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
           0,
           0
         ],
         "untaggedSample": []
       },
       "geo": {
-        "qHeads": 2,
-        "faq": true,
+        "qHeads": 10,
+        "faq": false,
         "freshLd": false,
+        "metaDesc": true,
+        "siteName": "RiftCompare",
+        "orgName": "RiftCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://riftcompare.com/guides/gradient-sleeves-for-riftbound-cards",
+      "final": "https://riftcompare.com/guides/gradient-sleeves-for-riftbound-cards",
+      "title": "Gradient Sleeves for Riftbound Cards — RiftCompare",
+      "description": "Match a colour fade to your deck's domains and buy a 100-count pack for a 65-70 card kit. Any standard-size sleeve fits Riftbound, no special sizing.",
+      "canonical": "https://riftcompare.com/guides/gradient-sleeves-for-riftbound-cards",
+      "selfCanonical": true,
+      "noindex": false,
+      "braveDrops": false,
+      "h1": 1,
+      "h1Text": "Gradient Sleeves for Riftbound Cards",
+      "kb": 342,
+      "mainStartsAtKb": 36,
+      "textChars": 14052,
+      "priceInHtml": false,
+      "answer": null,
+      "answerAge": 116,
+      "ldTypes": [
+        "Organization",
+        "Person",
+        "Country",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint",
+        "TechArticle",
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 3,
+        "tagged": 3,
+        "ebay": [
+          3,
+          3
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 8,
+        "faq": true,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "RiftCompare",
+        "orgName": "RiftCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://riftcompare.com/guides/riftbound-rules-explained",
+      "final": "https://riftcompare.com/guides/riftbound-rules-explained",
+      "title": "Riftbound Rules Explained — RiftCompare",
+      "description": "Empower, Flow and Burn explained, plus Overnumbered collector numbers, deck construction and the banlist — Riftbound's rules, each linked to a full guide.",
+      "canonical": "https://riftcompare.com/guides/riftbound-rules-explained",
+      "selfCanonical": true,
+      "noindex": false,
+      "braveDrops": false,
+      "h1": 1,
+      "h1Text": "Riftbound Rules Explained",
+      "kb": 309,
+      "mainStartsAtKb": 36,
+      "textChars": 4792,
+      "priceInHtml": true,
+      "answer": null,
+      "answerAge": 155,
+      "ldTypes": [
+        "Organization",
+        "Person",
+        "Country",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint",
+        "TechArticle",
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 7,
+        "faq": true,
+        "freshLd": true,
         "metaDesc": true,
         "siteName": "RiftCompare",
         "orgName": "RiftCompare",
@@ -791,7 +981,7 @@
       "braveDrops": false,
       "h1": 1,
       "h1Text": "Riftbound champions",
-      "kb": 412,
+      "kb": 415,
       "mainStartsAtKb": 34,
       "textChars": 6368,
       "priceInHtml": true,
@@ -855,9 +1045,9 @@
       "braveDrops": false,
       "h1": 1,
       "h1Text": "Jax Riftbound cards — all printings & live prices",
-      "kb": 297,
+      "kb": 300,
       "mainStartsAtKb": 35,
-      "textChars": 3707,
+      "textChars": 3708,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -916,9 +1106,9 @@
       "braveDrops": false,
       "h1": 1,
       "h1Text": "Ornn Riftbound cards — all printings & live prices",
-      "kb": 296,
+      "kb": 299,
       "mainStartsAtKb": 35,
-      "textChars": 3762,
+      "textChars": 3763,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -967,195 +1157,6 @@
       }
     },
     {
-      "url": "https://riftcompare.com/guides",
-      "final": "https://riftcompare.com/guides",
-      "title": "Riftbound Guides — Learn the Game & Build Decks — RiftCompare",
-      "description": "Beginner-friendly guides for Riftbound: League of Legends TCG — deckbuilding, where to buy, and more.",
-      "canonical": "https://riftcompare.com/guides",
-      "selfCanonical": true,
-      "noindex": false,
-      "braveDrops": false,
-      "h1": 1,
-      "h1Text": "Guides",
-      "kb": 423,
-      "mainStartsAtKb": 35,
-      "textChars": 15885,
-      "priceInHtml": true,
-      "answer": null,
-      "answerAge": 7,
-      "ldTypes": [
-        "Organization",
-        "Person",
-        "Country",
-        "ContactPoint",
-        "WebSite",
-        "SearchAction",
-        "EntryPoint",
-        "BreadcrumbList",
-        "ListItem",
-        "ItemList"
-      ],
-      "ldErrors": 0,
-      "schemaProblems": [],
-      "sameAs": true,
-      "buyLinks": {
-        "total": 0,
-        "tagged": 0,
-        "ebay": [
-          0,
-          0
-        ],
-        "tcgplayer": [
-          0,
-          0
-        ],
-        "amazon": [
-          0,
-          0
-        ],
-        "untaggedSample": []
-      },
-      "geo": {
-        "qHeads": 10,
-        "faq": false,
-        "freshLd": false,
-        "metaDesc": true,
-        "siteName": "RiftCompare",
-        "orgName": "RiftCompare",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
-    },
-    {
-      "url": "https://riftcompare.com/guides/riftbound-showoff-explained",
-      "final": "https://riftcompare.com/guides/riftbound-showoff-explained",
-      "title": "Riftbound Show Off Explained: Official Rules + Cards",
-      "description": "Show Off: as you play the card, reveal a matching card from hand or pick a friendly one in play to improve its effect. The rules and every card priced.",
-      "canonical": "https://riftcompare.com/guides/riftbound-showoff-explained",
-      "selfCanonical": true,
-      "noindex": false,
-      "braveDrops": false,
-      "h1": 1,
-      "h1Text": "Riftbound Show Off Explained: Official Rules",
-      "kb": 436,
-      "mainStartsAtKb": 36,
-      "textChars": 12515,
-      "priceInHtml": true,
-      "answer": null,
-      "answerAge": 116,
-      "ldTypes": [
-        "Organization",
-        "Person",
-        "Country",
-        "ContactPoint",
-        "WebSite",
-        "SearchAction",
-        "EntryPoint",
-        "TechArticle",
-        "BreadcrumbList",
-        "ListItem",
-        "FAQPage",
-        "Question",
-        "Answer"
-      ],
-      "ldErrors": 0,
-      "schemaProblems": [],
-      "sameAs": true,
-      "buyLinks": {
-        "total": 1,
-        "tagged": 1,
-        "ebay": [
-          1,
-          1
-        ],
-        "tcgplayer": [
-          0,
-          0
-        ],
-        "amazon": [
-          0,
-          0
-        ],
-        "untaggedSample": []
-      },
-      "geo": {
-        "qHeads": 10,
-        "faq": true,
-        "freshLd": true,
-        "metaDesc": true,
-        "siteName": "RiftCompare",
-        "orgName": "RiftCompare",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
-    },
-    {
-      "url": "https://riftcompare.com/guides/cheapest-way-to-start-riftbound",
-      "final": "https://riftcompare.com/guides/cheapest-way-to-start-riftbound",
-      "title": "The Cheapest Way to Start Riftbound — RiftCompare",
-      "description": "Every realistic way into Riftbound compared on cost: a ready-to-play deck, a starter, singles, or a booster box. What to buy and what to skip.",
-      "canonical": "https://riftcompare.com/guides/cheapest-way-to-start-riftbound",
-      "selfCanonical": true,
-      "noindex": false,
-      "braveDrops": false,
-      "h1": 1,
-      "h1Text": "The Cheapest Way to Start Riftbound",
-      "kb": 326,
-      "mainStartsAtKb": 36,
-      "textChars": 8922,
-      "priceInHtml": true,
-      "answer": null,
-      "answerAge": 155,
-      "ldTypes": [
-        "Organization",
-        "Person",
-        "Country",
-        "ContactPoint",
-        "WebSite",
-        "SearchAction",
-        "EntryPoint",
-        "TechArticle",
-        "BreadcrumbList",
-        "ListItem",
-        "FAQPage",
-        "Question",
-        "Answer"
-      ],
-      "ldErrors": 0,
-      "schemaProblems": [],
-      "sameAs": true,
-      "buyLinks": {
-        "total": 2,
-        "tagged": 2,
-        "ebay": [
-          2,
-          2
-        ],
-        "tcgplayer": [
-          0,
-          0
-        ],
-        "amazon": [
-          0,
-          0
-        ],
-        "untaggedSample": []
-      },
-      "geo": {
-        "qHeads": 8,
-        "faq": true,
-        "freshLd": true,
-        "metaDesc": true,
-        "siteName": "RiftCompare",
-        "orgName": "RiftCompare",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
-    },
-    {
       "url": "https://riftcompare.com/blog",
       "final": "https://riftcompare.com/blog",
       "title": "Riftbound Blog — News, Guides & Market Updates — RiftCompare",
@@ -1166,7 +1167,7 @@
       "braveDrops": false,
       "h1": 1,
       "h1Text": "Blog",
-      "kb": 413,
+      "kb": 415,
       "mainStartsAtKb": 35,
       "textChars": 15541,
       "priceInHtml": true,
@@ -1228,9 +1229,9 @@
       "braveDrops": false,
       "h1": 1,
       "h1Text": "Riftbound K/DA Cards: All 5 Specials & Prices",
-      "kb": 530,
+      "kb": 533,
       "mainStartsAtKb": 36,
-      "textChars": 19584,
+      "textChars": 19588,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 15 Oct 2026",
       "answerAge": 79,
@@ -1292,9 +1293,9 @@
       "braveDrops": false,
       "h1": 1,
       "h1Text": "RiftCompare Premium: Every Feature Explained",
-      "kb": 414,
+      "kb": 417,
       "mainStartsAtKb": 36,
-      "textChars": 25153,
+      "textChars": 25134,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) 20 Aug 2026",
       "answerAge": 135,
@@ -1357,9 +1358,9 @@
       "braveDrops": false,
       "h1": 1,
       "h1Text": "Riftbound decks by price, cheapest first",
-      "kb": 285,
+      "kb": 288,
       "mainStartsAtKb": 35,
-      "textChars": 4203,
+      "textChars": 4201,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -1418,7 +1419,7 @@
       "braveDrops": false,
       "h1": 1,
       "h1Text": "Rengar decks",
-      "kb": 240,
+      "kb": 243,
       "mainStartsAtKb": 35,
       "textChars": 596,
       "priceInHtml": true,
@@ -1470,17 +1471,17 @@
     {
       "url": "https://riftcompare.com/decks/mel-soul-s-reflection-tier-3-89cc0a",
       "final": "https://riftcompare.com/decks/mel-soul-s-reflection-tier-3-89cc0a",
-      "title": "Mel deck — US$100.66 to build | RiftCompare",
-      "description": "Mel, Soul's Reflection — Tier 3: a 56-card Mel, Soul's Reflection deck by Joshua Vallejo, priced card by card at the cheapest store in your market — US$100.66 in the US today.",
+      "title": "Mel deck — US$100.57 to build | RiftCompare",
+      "description": "Mel, Soul's Reflection — Tier 3: a 56-card Mel, Soul's Reflection deck by Joshua Vallejo, priced card by card at the cheapest store in your market — US$100.57 in the US today.",
       "canonical": "https://riftcompare.com/decks/mel-soul-s-reflection-tier-3-89cc0a",
       "selfCanonical": true,
       "noindex": false,
       "braveDrops": false,
       "h1": 1,
       "h1Text": "Mel, Soul's Reflection — Tier 3",
-      "kb": 341,
+      "kb": 343,
       "mainStartsAtKb": 34,
-      "textChars": 2089,
+      "textChars": 2091,
       "priceInHtml": true,
       "answer": "(price and date near the top, not in one sentence) Sep 27, 2026",
       "answerAge": 97,
@@ -1541,7 +1542,7 @@
       "braveDrops": false,
       "h1": 1,
       "h1Text": "Browse Riftbound cards",
-      "kb": 257,
+      "kb": 260,
       "mainStartsAtKb": 34,
       "textChars": 2104,
       "priceInHtml": false,
@@ -1601,9 +1602,9 @@
       "braveDrops": false,
       "h1": 1,
       "h1Text": "Riftbound Rune cards — prices & full list",
-      "kb": 495,
+      "kb": 498,
       "mainStartsAtKb": 35,
-      "textChars": 6697,
+      "textChars": 6689,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -1662,9 +1663,9 @@
       "braveDrops": false,
       "h1": 1,
       "h1Text": "Riftbound Epic cards — prices & full list",
-      "kb": 474,
+      "kb": 478,
       "mainStartsAtKb": 35,
-      "textChars": 6512,
+      "textChars": 6521,
       "priceInHtml": true,
       "answer": null,
       "answerAge": null,
@@ -1737,15 +1738,15 @@
   "score": 84,
   "notes": [
     "robots blocks sampled pages for meta-externalagent (3)",
-    "8 pages show an answer date older than 3 days"
+    "7 pages show an answer date older than 3 days"
   ],
   "geoScore": 90,
   "geoNotes": [
     "6 of 6 product answer lines don't name the store (\"$X at Store\")"
   ],
   "agentLinks": {
-    "total": 63,
-    "tagged": 63,
+    "total": 75,
+    "tagged": 75,
     "pct": 100
   }
 }

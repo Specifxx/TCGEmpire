@@ -1,6 +1,6 @@
 {
   "origin": "https://tcgreleasedates.com",
-  "at": "2027-01-02T01:36:33.786Z",
+  "at": "2027-01-02T04:37:23.919Z",
   "home": {
     "status": 200,
     "final": "https://tcgreleasedates.com/",
@@ -31,7 +31,7 @@
     "status": 200,
     "type": "text/plain; charset=utf-8",
     "kb": 6,
-    "links": 56
+    "links": 55
   },
   "llmsFull": 404,
   "alias": {
@@ -49,7 +49,7 @@
     "vsPages": 1
   },
   "sitemap": {
-    "urls": 109,
+    "urls": 107,
     "files": 1,
     "status": {},
     "groups": {
@@ -61,13 +61,13 @@
       "/weiss-schwarz": 6,
       "/grand-archive": 6,
       "/digimon-card-game": 5,
-      "/calendar": 5,
       "/riftbound": 4,
       "/star-wars-unlimited": 4,
       "/cardfight-vanguard": 4,
       "/godzilla-card-game": 4,
       "/cyberpunk-tcg": 4,
       "/palworld": 4,
+      "/calendar": 4,
       "/pokemon": 3,
       "/dragon-ball-super-fusion-world": 3,
       "/hololive": 3,
@@ -83,8 +83,7 @@
       "/guides": 1,
       "/about": 1,
       "/contact": 1,
-      "/pokemon-japan": 1,
-      "/naruto-card-game": 1
+      "/pokemon-japan": 1
     }
   },
   "robotsBlocked": {},
@@ -100,11 +99,11 @@
       "braveDrops": false,
       "h1": 1,
       "h1Text": "TCG release dates and pre-order prices",
-      "kb": 290,
+      "kb": 291,
       "mainStartsAtKb": 6,
-      "textChars": 15750,
+      "textChars": 15736,
       "priceInHtml": true,
-      "answer": " 29 January 2027 from $60.00 no price yet from $87.95 no price yet no price yet no price yet Nauctis: The Sunken Realm Magic ",
+      "answer": " 29 January 2027 from $60.00 no price yet from $87.95 no price yet no price yet no price yet Legacy Riftbound ",
       "answerAge": -27,
       "ldTypes": [
         "WebSite",
@@ -153,11 +152,11 @@
       "braveDrops": false,
       "h1": 1,
       "h1Text": "Magic: The Gathering release dates and pre-orders",
-      "kb": 34,
+      "kb": 35,
       "mainStartsAtKb": 5,
       "textChars": 1125,
       "priceInHtml": true,
-      "answer": " 10 products from $194.73 no price yet no price yet no price yet no price yet no price yet Case 5 Feb 2027 Nauctis: The Sunken Realm in 35 days ",
+      "answer": " 10 products from $194.72 no price yet no price yet no price yet no price yet no price yet Case 5 Feb 2027 Nauctis: The Sunken Realm in 34 days ",
       "answerAge": -34,
       "ldTypes": [
         "BreadcrumbList",
@@ -199,18 +198,18 @@
       "url": "https://tcgreleasedates.com/magic-the-gathering/star-trek",
       "final": "https://tcgreleasedates.com/magic-the-gathering/star-trek",
       "title": "Star Trek Release Date and Where to Buy (Magic) | TCG Release Dates",
-      "description": "Magic: The Gathering Star Trek released on 13 November 2026. Compare prices for the booster box and 20 products from 581 sellers.",
+      "description": "Magic: The Gathering Star Trek released on 13 November 2026. Compare prices for the booster box and 20 products from 582 sellers.",
       "canonical": "https://tcgreleasedates.com/magic-the-gathering/star-trek",
       "selfCanonical": true,
       "noindex": false,
       "braveDrops": false,
       "h1": 1,
       "h1Text": "Star Trek release date and where to buy",
-      "kb": 1341,
+      "kb": 1652,
       "mainStartsAtKb": 5,
-      "textChars": 48587,
+      "textChars": 61693,
       "priceInHtml": true,
-      "answer": "Release date 13 November 2026 Released 49 days ago Booster Box from $104.99 from £119.00 from $145.00 from $198.00 from €104.90 from $189.00 Sellers 581 Share release The release date is the one TCGplayer lists for this ",
+      "answer": "Release date 13 November 2026 Released 50 days ago Booster Box from $104.99 from £119.00 from $145.00 from $198.00 from €104.90 from $189.00 Sellers 582 Share release The release date is the one TCGplayer lists for this ",
       "answerAge": 50,
       "ldTypes": [
         "BreadcrumbList",
@@ -220,19 +219,19 @@
       "schemaProblems": [],
       "sameAs": false,
       "buyLinks": {
-        "total": 100,
-        "tagged": 100,
+        "total": 275,
+        "tagged": 275,
         "ebay": [
-          80,
-          80
+          120,
+          120
         ],
         "tcgplayer": [
-          20,
-          20
+          120,
+          120
         ],
         "amazon": [
-          0,
-          0
+          35,
+          35
         ],
         "untaggedSample": []
       },
@@ -252,18 +251,18 @@
       "url": "https://tcgreleasedates.com/magic-the-gathering/nauctis-the-sunken-realm",
       "final": "https://tcgreleasedates.com/magic-the-gathering/nauctis-the-sunken-realm",
       "title": "Nauctis: The Sunken Realm Release Date and Pre-Order Prices (Magic) | TCG Release Dates",
-      "description": "Magic: The Gathering Nauctis: The Sunken Realm releases on 5 February 2027. Compare pre-order prices for the booster box and 11 products from 181 sellers.",
+      "description": "Magic: The Gathering Nauctis: The Sunken Realm releases on 5 February 2027. Compare pre-order prices for the booster box and 11 products from 184 sellers.",
       "canonical": "https://tcgreleasedates.com/magic-the-gathering/nauctis-the-sunken-realm",
       "selfCanonical": true,
       "noindex": false,
       "braveDrops": false,
       "h1": 1,
       "h1Text": "Nauctis: The Sunken Realm release date and pre-order prices",
-      "kb": 343,
-      "mainStartsAtKb": 5,
-      "textChars": 14134,
+      "kb": 510,
+      "mainStartsAtKb": 6,
+      "textChars": 19152,
       "priceInHtml": true,
-      "answer": "Release date 5 February 2027 Days to go 35 Booster Box from $107.99 from £114.95 from $164.38 from $193.99 from €119.90 from $150.00 Sellers 181 Add to calendar (.ics) Share release The release date is the one TCGplayer ",
+      "answer": "Release date 5 February 2027 Days to go 34 Booster Box from $107.99 from £114.95 from $164.38 from $193.99 from €119.90 from $150.00 Sellers 184 Add to calendar (.ics) Share release The release date is the one TCGplayer ",
       "answerAge": -34,
       "ldTypes": [
         "BreadcrumbList",
@@ -273,19 +272,19 @@
       "schemaProblems": [],
       "sameAs": false,
       "buyLinks": {
-        "total": 55,
-        "tagged": 55,
+        "total": 157,
+        "tagged": 157,
         "ebay": [
-          44,
-          44
+          66,
+          66
         ],
         "tcgplayer": [
-          11,
-          11
+          66,
+          66
         ],
         "amazon": [
-          0,
-          0
+          25,
+          25
         ],
         "untaggedSample": []
       },
@@ -312,11 +311,11 @@
       "braveDrops": false,
       "h1": 1,
       "h1Text": "Yu-Gi-Oh! release dates and pre-orders",
-      "kb": 35,
+      "kb": 36,
       "mainStartsAtKb": 5,
       "textChars": 1148,
       "priceInHtml": true,
-      "answer": " 2 products from $60.00 no price yet from $87.95 no price yet no price yet no price yet Booster Box 26 Feb 2027 Structure Deck: HERO Force (All Foil Edition) in 56 days ",
+      "answer": " 2 products from $60.00 no price yet from $87.95 no price yet no price yet no price yet Booster Box 26 Feb 2027 Structure Deck: HERO Force (All Foil Edition) in 55 days ",
       "answerAge": -27,
       "ldTypes": [
         "BreadcrumbList",
@@ -365,11 +364,11 @@
       "braveDrops": false,
       "h1": 1,
       "h1Text": "Glorious Victors release date and where to buy",
-      "kb": 86,
+      "kb": 116,
       "mainStartsAtKb": 5,
-      "textChars": 3369,
+      "textChars": 4308,
       "priceInHtml": true,
-      "answer": "Release date 4 December 2026 Released 28 days ago Booster Box from $40.00 from £67.50 from $65.00 from $120.00 from €35.00 no price yet Sellers 66 Share release The release date is the one TCGplayer lists for this set.",
+      "answer": "Release date 4 December 2026 Released 29 days ago Booster Box from $40.00 from £67.50 from $65.00 from $120.00 from €35.00 no price yet Sellers 66 Share release The release date is the one TCGplayer lists for this set.",
       "answerAge": 29,
       "ldTypes": [
         "BreadcrumbList",
@@ -379,19 +378,19 @@
       "schemaProblems": [],
       "sameAs": false,
       "buyLinks": {
-        "total": 10,
-        "tagged": 10,
+        "total": 34,
+        "tagged": 34,
         "ebay": [
-          8,
-          8
+          12,
+          12
         ],
         "tcgplayer": [
-          2,
-          2
+          12,
+          12
         ],
         "amazon": [
-          0,
-          0
+          10,
+          10
         ],
         "untaggedSample": []
       },
@@ -418,11 +417,11 @@
       "braveDrops": false,
       "h1": 1,
       "h1Text": "Structure Deck: HERO Force (All Foil Edition) release date and pre-order prices",
-      "kb": 58,
-      "mainStartsAtKb": 5,
-      "textChars": 2726,
+      "kb": 90,
+      "mainStartsAtKb": 6,
+      "textChars": 3526,
       "priceInHtml": true,
-      "answer": "Release date 26 February 2027 Days to go 56 Deck Display no price yet no price yet no price yet from $237.30 no price yet no price yet Sellers 14 Add to calendar (.ics) Share release The release date is the one TCGplayer",
+      "answer": "Release date 26 February 2027 Days to go 55 Deck Display no price yet no price yet no price yet from $237.30 no price yet no price yet Sellers 14 Add to calendar (.ics) Share release The release date is the one TCGplayer",
       "answerAge": -55,
       "ldTypes": [
         "BreadcrumbList",
@@ -432,19 +431,19 @@
       "schemaProblems": [],
       "sameAs": false,
       "buyLinks": {
-        "total": 9,
-        "tagged": 9,
+        "total": 34,
+        "tagged": 34,
         "ebay": [
-          8,
-          8
+          12,
+          12
         ],
         "tcgplayer": [
-          1,
-          1
+          12,
+          12
         ],
         "amazon": [
-          0,
-          0
+          10,
+          10
         ],
         "untaggedSample": []
       },
@@ -471,11 +470,11 @@
       "braveDrops": false,
       "h1": 1,
       "h1Text": "One Piece Card Game release dates and pre-orders",
-      "kb": 32,
+      "kb": 33,
       "mainStartsAtKb": 5,
       "textChars": 1134,
       "priceInHtml": true,
-      "answer": " 2 products from $229.99 from £298.98 from $254.99 from $379.00 from €180.00 no price yet Booster Box 5 Mar 2027 OP19: Come In, World in 63 days ",
+      "answer": " 2 products from $229.99 from £298.98 from $254.99 from $379.00 from €200.00 no price yet Booster Box 5 Mar 2027 OP19: Come In, World in 62 days ",
       "answerAge": -27,
       "ldTypes": [
         "BreadcrumbList",
@@ -517,18 +516,18 @@
       "url": "https://tcgreleasedates.com/one-piece/st-37-starter-deck-37-the-desert-princess-and-the-pirates",
       "final": "https://tcgreleasedates.com/one-piece/st-37-starter-deck-37-the-desert-princess-and-the-pirates",
       "title": "ST-37: Starter Deck 37 The Desert Princess and the Pirates Release Date and Where to Buy (One Piece) | TCG Release Dates",
-      "description": "One Piece Card Game ST-37: Starter Deck 37 The Desert Princess and the Pirates released on 18 December 2026. Compare prices for the deck display and 2 products from 84 sellers.",
+      "description": "One Piece Card Game ST-37: Starter Deck 37 The Desert Princess and the Pirates released on 18 December 2026. Compare prices for the deck display and 2 products from 83 sellers.",
       "canonical": "https://tcgreleasedates.com/one-piece/st-37-starter-deck-37-the-desert-princess-and-the-pirates",
       "selfCanonical": true,
       "noindex": false,
       "braveDrops": false,
       "h1": 1,
       "h1Text": "ST-37: Starter Deck 37 The Desert Princess and the Pirates release date and where to buy",
-      "kb": 128,
+      "kb": 162,
       "mainStartsAtKb": 6,
-      "textChars": 4904,
+      "textChars": 5994,
       "priceInHtml": true,
-      "answer": "Release date 18 December 2026 Released 14 days ago Deck Display from $88.00 no price yet no price yet no price yet no price yet no price yet Sellers 84 Share release The release date is the one TCGplayer lists for this s",
+      "answer": "Release date 18 December 2026 Released 15 days ago Deck Display from $88.00 no price yet no price yet no price yet no price yet no price yet Sellers 83 Share release The release date is the one TCGplayer lists for this s",
       "answerAge": 15,
       "ldTypes": [
         "BreadcrumbList",
@@ -538,19 +537,19 @@
       "schemaProblems": [],
       "sameAs": false,
       "buyLinks": {
-        "total": 10,
-        "tagged": 10,
+        "total": 34,
+        "tagged": 34,
         "ebay": [
-          8,
-          8
+          12,
+          12
         ],
         "tcgplayer": [
-          2,
-          2
+          12,
+          12
         ],
         "amazon": [
-          0,
-          0
+          10,
+          10
         ],
         "untaggedSample": []
       },
@@ -570,18 +569,18 @@
       "url": "https://tcgreleasedates.com/one-piece/eb06-extra-booster-east-blue",
       "final": "https://tcgreleasedates.com/one-piece/eb06-extra-booster-east-blue",
       "title": "EB06: Extra Booster East Blue Release Date and Pre-Order Prices (One Piece) | TCG Release Dates",
-      "description": "One Piece Card Game EB06: Extra Booster East Blue releases on 29 January 2027. Compare pre-order prices for the booster box and 2 products from 22 sellers.",
+      "description": "One Piece Card Game EB06: Extra Booster East Blue releases on 29 January 2027. Compare pre-order prices for the booster box and 2 products from 21 sellers.",
       "canonical": "https://tcgreleasedates.com/one-piece/eb06-extra-booster-east-blue",
       "selfCanonical": true,
       "noindex": false,
       "braveDrops": false,
       "h1": 1,
       "h1Text": "EB06: Extra Booster East Blue release date and pre-order prices",
-      "kb": 59,
-      "mainStartsAtKb": 5,
-      "textChars": 2713,
+      "kb": 91,
+      "mainStartsAtKb": 6,
+      "textChars": 3563,
       "priceInHtml": true,
-      "answer": "Release date 29 January 2027 Days to go 28 Booster Box from $229.99 from £298.98 from $254.99 from $379.00 from €180.00 no price yet Sellers 22 Add to calendar (.ics) Share release The release date is the one TCGplayer l",
+      "answer": "Release date 29 January 2027 Days to go 27 Booster Box from $229.99 from £298.98 from $254.99 from $379.00 from €200.00 no price yet Sellers 21 Add to calendar (.ics) Share release The release date is the one TCGplayer l",
       "answerAge": -27,
       "ldTypes": [
         "BreadcrumbList",
@@ -591,19 +590,19 @@
       "schemaProblems": [],
       "sameAs": false,
       "buyLinks": {
-        "total": 9,
-        "tagged": 9,
+        "total": 34,
+        "tagged": 34,
         "ebay": [
-          8,
-          8
+          12,
+          12
         ],
         "tcgplayer": [
-          1,
-          1
+          12,
+          12
         ],
         "amazon": [
-          0,
-          0
+          10,
+          10
         ],
         "untaggedSample": []
       },
@@ -630,11 +629,11 @@
       "braveDrops": false,
       "h1": 1,
       "h1Text": "Union Arena release dates and pre-orders",
-      "kb": 38,
+      "kb": 39,
       "mainStartsAtKb": 5,
       "textChars": 1504,
       "priceInHtml": true,
-      "answer": " 1 product from $110.00 no price yet from $104.99 no price yet no price yet no price yet Booster Box 5 Feb 2027 UE27ST: Umamusume: Pretty Derby Starter Deck in 35 days ",
+      "answer": " 1 product from $110.00 no price yet from $104.99 no price yet no price yet no price yet Booster Box 5 Feb 2027 UE27ST: Umamusume: Pretty Derby Starter Deck in 34 days ",
       "answerAge": -20,
       "ldTypes": [
         "BreadcrumbList",
@@ -683,11 +682,11 @@
       "braveDrops": false,
       "h1": 1,
       "h1Text": "UEX08BT: BLEACH: Thousand-Year Blood War Vol.3 release date and where to buy",
-      "kb": 87,
-      "mainStartsAtKb": 5,
-      "textChars": 4633,
+      "kb": 164,
+      "mainStartsAtKb": 6,
+      "textChars": 6411,
       "priceInHtml": true,
-      "answer": "Release date 13 November 2026 Released 49 days ago Booster Box from $100.00 no price yet from $169.99 no price yet no price yet no price yet Sellers 9 Share release The release date is the one TCGplayer lists for this se",
+      "answer": "Release date 13 November 2026 Released 50 days ago Booster Box from $100.00 no price yet from $169.99 no price yet no price yet no price yet Sellers 9 Share release The release date is the one TCGplayer lists for this se",
       "answerAge": 50,
       "ldTypes": [
         "BreadcrumbList",
@@ -697,19 +696,19 @@
       "schemaProblems": [],
       "sameAs": false,
       "buyLinks": {
-        "total": 25,
-        "tagged": 25,
+        "total": 75,
+        "tagged": 75,
         "ebay": [
-          20,
-          20
+          30,
+          30
         ],
         "tcgplayer": [
-          5,
-          5
+          30,
+          30
         ],
         "amazon": [
-          0,
-          0
+          15,
+          15
         ],
         "untaggedSample": []
       },
@@ -736,11 +735,11 @@
       "braveDrops": false,
       "h1": 1,
       "h1Text": "UE26BT: GURREN LAGANN release date and pre-order prices",
-      "kb": 36,
+      "kb": 52,
       "mainStartsAtKb": 5,
-      "textChars": 1675,
+      "textChars": 2072,
       "priceInHtml": true,
-      "answer": "Release date 22 January 2027 Days to go 21 Booster Box from $110.00 no price yet from $104.99 no price yet no price yet no price yet Sellers 3 Add to calendar (.ics) Share release The release date is the one TCGplayer li",
+      "answer": "Release date 22 January 2027 Days to go 20 Booster Box from $110.00 no price yet from $104.99 no price yet no price yet no price yet Sellers 3 Add to calendar (.ics) Share release The release date is the one TCGplayer li",
       "answerAge": -20,
       "ldTypes": [
         "BreadcrumbList",
@@ -750,19 +749,19 @@
       "schemaProblems": [],
       "sameAs": false,
       "buyLinks": {
-        "total": 4,
-        "tagged": 4,
+        "total": 17,
+        "tagged": 17,
         "ebay": [
-          4,
-          4
+          6,
+          6
         ],
         "tcgplayer": [
-          0,
-          0
+          6,
+          6
         ],
         "amazon": [
-          0,
-          0
+          5,
+          5
         ],
         "untaggedSample": []
       },
@@ -789,11 +788,11 @@
       "braveDrops": false,
       "h1": 1,
       "h1Text": "Flesh and Blood release dates and pre-orders",
-      "kb": 31,
+      "kb": 32,
       "mainStartsAtKb": 5,
       "textChars": 997,
       "priceInHtml": true,
-      "answer": " 1 product from $29.99 from £39.95 from $34.99 from $55.00 from €31.25 from $49.95 Starter Deck 5 Feb 2027 Silver Age: Outbreak in 35 days ",
+      "answer": " 1 product from $29.99 from £39.95 from $34.99 from $55.00 from €31.25 from $49.95 Starter Deck 5 Feb 2027 Silver Age: Outbreak in 34 days ",
       "answerAge": -34,
       "ldTypes": [
         "BreadcrumbList",
@@ -835,18 +834,18 @@
       "url": "https://tcgreleasedates.com/flesh-and-blood/mastery-pack-assassin",
       "final": "https://tcgreleasedates.com/flesh-and-blood/mastery-pack-assassin",
       "title": "Mastery Pack Assassin Release Date and Where to Buy (Flesh and Blood) | TCG Release Dates",
-      "description": "Flesh and Blood Mastery Pack Assassin released on 13 November 2026. Compare prices for the booster box and 3 products from 75 sellers.",
+      "description": "Flesh and Blood Mastery Pack Assassin released on 13 November 2026. Compare prices for the booster box and 3 products from 72 sellers.",
       "canonical": "https://tcgreleasedates.com/flesh-and-blood/mastery-pack-assassin",
       "selfCanonical": true,
       "noindex": false,
       "braveDrops": false,
       "h1": 1,
       "h1Text": "Mastery Pack Assassin release date and where to buy",
-      "kb": 105,
+      "kb": 150,
       "mainStartsAtKb": 5,
-      "textChars": 4207,
+      "textChars": 5548,
       "priceInHtml": true,
-      "answer": "Release date 13 November 2026 Released 49 days ago Booster Box from $48.00 from £50.00 from $54.99 from $79.00 from €49.95 from $80.00 Sellers 75 Share release The release date is the one TCGplayer lists for this set.",
+      "answer": "Release date 13 November 2026 Released 50 days ago Booster Box from $48.00 from £50.00 from $54.99 from $79.00 from €49.95 from $80.00 Sellers 72 Share release The release date is the one TCGplayer lists for this set.",
       "answerAge": 50,
       "ldTypes": [
         "BreadcrumbList",
@@ -856,19 +855,19 @@
       "schemaProblems": [],
       "sameAs": false,
       "buyLinks": {
-        "total": 15,
-        "tagged": 15,
+        "total": 51,
+        "tagged": 51,
         "ebay": [
-          12,
-          12
+          18,
+          18
         ],
         "tcgplayer": [
-          3,
-          3
+          18,
+          18
         ],
         "amazon": [
-          0,
-          0
+          15,
+          15
         ],
         "untaggedSample": []
       },
@@ -895,11 +894,11 @@
       "braveDrops": false,
       "h1": 1,
       "h1Text": "Silver Age: Outbreak release date and pre-order prices",
-      "kb": 54,
+      "kb": 85,
       "mainStartsAtKb": 5,
-      "textChars": 2465,
+      "textChars": 3235,
       "priceInHtml": true,
-      "answer": "Release date 5 February 2027 Days to go 35 Deck from $18.97 from £15.95 from $19.99 from $25.00 no price yet no price yet Sellers 10 Add to calendar (.ics) Share release The release date is the one TCGplayer lists for th",
+      "answer": "Release date 5 February 2027 Days to go 34 Deck from $18.97 from £15.95 from $19.99 from $25.00 no price yet no price yet Sellers 10 Add to calendar (.ics) Share release The release date is the one TCGplayer lists for th",
       "answerAge": -34,
       "ldTypes": [
         "BreadcrumbList",
@@ -909,19 +908,19 @@
       "schemaProblems": [],
       "sameAs": false,
       "buyLinks": {
-        "total": 9,
-        "tagged": 9,
+        "total": 29,
+        "tagged": 29,
         "ebay": [
-          8,
-          8
+          12,
+          12
         ],
         "tcgplayer": [
-          1,
-          1
+          12,
+          12
         ],
         "amazon": [
-          0,
-          0
+          5,
+          5
         ],
         "untaggedSample": []
       },
@@ -948,11 +947,11 @@
       "braveDrops": false,
       "h1": 1,
       "h1Text": "Weiß Schwarz release dates and pre-orders",
-      "kb": 31,
+      "kb": 32,
       "mainStartsAtKb": 5,
-      "textChars": 1031,
+      "textChars": 1032,
       "priceInHtml": true,
-      "answer": " 2 products from $43.99 from £36.95 no price yet no price yet no price yet no price yet Booster Box 12 Feb 2027 Tales of SERIES in 42 days ",
+      "answer": " 2 products from $43.99 from £36.95 no price yet no price yet no price yet no price yet Booster Box 12 Feb 2027 Tales of SERIES in 41 days ",
       "answerAge": -27,
       "ldTypes": [
         "BreadcrumbList",
@@ -1001,11 +1000,11 @@
       "braveDrops": false,
       "h1": 1,
       "h1Text": "Forbidden Door release date and where to buy",
-      "kb": 97,
+      "kb": 169,
       "mainStartsAtKb": 5,
-      "textChars": 4229,
+      "textChars": 6173,
       "priceInHtml": true,
-      "answer": "Release date 4 December 2026 Released 28 days ago Booster Box from $26.45 from £44.95 from $69.99 from $80.00 from €39.90 no price yet Sellers 17 Share release The release date is the one TCGplayer lists for this set.",
+      "answer": "Release date 4 December 2026 Released 29 days ago Booster Box from $26.49 from £44.95 from $69.99 from $80.00 from €39.90 no price yet Sellers 17 Share release The release date is the one TCGplayer lists for this set.",
       "answerAge": 29,
       "ldTypes": [
         "BreadcrumbList",
@@ -1015,19 +1014,19 @@
       "schemaProblems": [],
       "sameAs": false,
       "buyLinks": {
-        "total": 25,
-        "tagged": 25,
+        "total": 80,
+        "tagged": 80,
         "ebay": [
-          20,
-          20
+          30,
+          30
         ],
         "tcgplayer": [
-          5,
-          5
+          30,
+          30
         ],
         "amazon": [
-          0,
-          0
+          20,
+          20
         ],
         "untaggedSample": []
       },
@@ -1054,11 +1053,11 @@
       "braveDrops": false,
       "h1": 1,
       "h1Text": "Kaiju No. 8 release date and pre-order prices",
-      "kb": 50,
+      "kb": 79,
       "mainStartsAtKb": 5,
-      "textChars": 2326,
+      "textChars": 3049,
       "priceInHtml": true,
-      "answer": "Release date 29 January 2027 Days to go 28 Booster Box from $43.99 from £36.95 no price yet no price yet no price yet no price yet Sellers 6 Add to calendar (.ics) Share release The release date is the one TCGplayer list",
+      "answer": "Release date 29 January 2027 Days to go 27 Booster Box from $43.99 from £36.95 no price yet no price yet no price yet no price yet Sellers 6 Add to calendar (.ics) Share release The release date is the one TCGplayer list",
       "answerAge": -27,
       "ldTypes": [
         "BreadcrumbList",
@@ -1068,19 +1067,19 @@
       "schemaProblems": [],
       "sameAs": false,
       "buyLinks": {
-        "total": 10,
-        "tagged": 10,
+        "total": 34,
+        "tagged": 34,
         "ebay": [
-          8,
-          8
+          12,
+          12
         ],
         "tcgplayer": [
-          2,
-          2
+          12,
+          12
         ],
         "amazon": [
-          0,
-          0
+          10,
+          10
         ],
         "untaggedSample": []
       },
@@ -1111,7 +1110,7 @@
       "mainStartsAtKb": 5,
       "textChars": 1021,
       "priceInHtml": true,
-      "answer": " 1 product from $31.10 no price yet from $34.16 from $58.00 no price yet no price yet Deck 11 Dec 2026 Pantheon Deck Casella, Sky’s Cantatrice out 21 days ago ",
+      "answer": " 1 product from $29.19 no price yet from $36.99 from $58.00 no price yet no price yet Deck 11 Dec 2026 Pantheon Deck Casella, Sky’s Cantatrice out 22 days ago ",
       "answerAge": 22,
       "ldTypes": [
         "BreadcrumbList",
@@ -1160,11 +1159,11 @@
       "braveDrops": false,
       "h1": 1,
       "h1Text": "Beatrice Re:Collection, Master Directive release date and where to buy",
-      "kb": 48,
-      "mainStartsAtKb": 5,
-      "textChars": 1958,
+      "kb": 64,
+      "mainStartsAtKb": 6,
+      "textChars": 2394,
       "priceInHtml": true,
-      "answer": "Release date 11 December 2026 Released 21 days ago Collection from $43.99 from £39.95 from $58.46 from $79.95 from €59.99 no price yet Sellers 18 Share release The release date is the one TCGplayer lists for this set.",
+      "answer": "Release date 11 December 2026 Released 22 days ago Collection from $43.99 from £39.95 from $64.95 from $79.95 from €59.99 no price yet Sellers 18 Share release The release date is the one TCGplayer lists for this set.",
       "answerAge": 22,
       "ldTypes": [
         "BreadcrumbList",
@@ -1174,19 +1173,19 @@
       "schemaProblems": [],
       "sameAs": false,
       "buyLinks": {
-        "total": 5,
-        "tagged": 5,
+        "total": 17,
+        "tagged": 17,
         "ebay": [
-          4,
-          4
+          6,
+          6
         ],
         "tcgplayer": [
-          1,
-          1
+          6,
+          6
         ],
         "amazon": [
-          0,
-          0
+          5,
+          5
         ],
         "untaggedSample": []
       },
@@ -1213,11 +1212,11 @@
       "braveDrops": false,
       "h1": 1,
       "h1Text": "Pantheon Deck Casella, Sky’s Cantatrice release date and where to buy",
-      "kb": 43,
-      "mainStartsAtKb": 5,
-      "textChars": 1917,
+      "kb": 59,
+      "mainStartsAtKb": 6,
+      "textChars": 2305,
       "priceInHtml": true,
-      "answer": "Release date 11 December 2026 Released 21 days ago Deck from $31.10 no price yet from $36.99 from $70.00 no price yet no price yet Sellers 8 Share release The release date is the one TCGplayer lists for this set.",
+      "answer": "Release date 11 December 2026 Released 22 days ago Deck from $30.73 no price yet from $36.99 from $70.00 no price yet no price yet Sellers 8 Share release The release date is the one TCGplayer lists for this set.",
       "answerAge": 22,
       "ldTypes": [
         "BreadcrumbList",
@@ -1227,19 +1226,19 @@
       "schemaProblems": [],
       "sameAs": false,
       "buyLinks": {
-        "total": 5,
-        "tagged": 5,
+        "total": 17,
+        "tagged": 17,
         "ebay": [
-          4,
-          4
+          6,
+          6
         ],
         "tcgplayer": [
-          1,
-          1
+          6,
+          6
         ],
         "amazon": [
-          0,
-          0
+          5,
+          5
         ],
         "untaggedSample": []
       },
@@ -1266,11 +1265,11 @@
       "braveDrops": false,
       "h1": 1,
       "h1Text": "Digimon Card Game release dates and pre-orders",
-      "kb": 32,
+      "kb": 35,
       "mainStartsAtKb": 5,
-      "textChars": 983,
+      "textChars": 1146,
       "priceInHtml": true,
-      "answer": " 2 products from $100.00 from £86.95 from $149.95 no price yet from €120.00 no price yet Booster Box Recently released 11 Dec 2026 Ignition of X out 21 days ago ",
+      "answer": " 2 products from $100.00 from £86.95 from $149.95 no price yet from €120.00 no price yet Booster Box Recently released 11 Dec 2026 Ignition of X Release Event Cards out 22 days ago ",
       "answerAge": -20,
       "ldTypes": [
         "BreadcrumbList",
@@ -1319,11 +1318,11 @@
       "braveDrops": false,
       "h1": 1,
       "h1Text": "Starter Deck 25: Rubeusdramon release date and where to buy",
-      "kb": 113,
-      "mainStartsAtKb": 5,
-      "textChars": 4435,
+      "kb": 145,
+      "mainStartsAtKb": 6,
+      "textChars": 5486,
       "priceInHtml": true,
-      "answer": "Release date 4 December 2026 Released 28 days ago Deck Display from $69.90 no price yet no price yet from $240.00 no price yet no price yet Sellers 68 Share release The release date is the one TCGplayer lists for this se",
+      "answer": "Release date 4 December 2026 Released 29 days ago Deck Display from $69.90 no price yet no price yet from $240.00 no price yet no price yet Sellers 68 Share release The release date is the one TCGplayer lists for this se",
       "answerAge": 29,
       "ldTypes": [
         "BreadcrumbList",
@@ -1333,19 +1332,19 @@
       "schemaProblems": [],
       "sameAs": false,
       "buyLinks": {
-        "total": 10,
-        "tagged": 10,
+        "total": 34,
+        "tagged": 34,
         "ebay": [
-          8,
-          8
+          12,
+          12
         ],
         "tcgplayer": [
-          2,
-          2
+          12,
+          12
         ],
         "amazon": [
-          0,
-          0
+          10,
+          10
         ],
         "untaggedSample": []
       },
@@ -1372,11 +1371,11 @@
       "braveDrops": false,
       "h1": 1,
       "h1Text": "Starter Deck 26: Yukinamon release date and where to buy",
-      "kb": 116,
+      "kb": 147,
       "mainStartsAtKb": 5,
-      "textChars": 4534,
+      "textChars": 5605,
       "priceInHtml": true,
-      "answer": "Release date 4 December 2026 Released 28 days ago Deck Display from $50.00 no price yet no price yet from $240.00 no price yet no price yet Sellers 72 Share release The release date is the one TCGplayer lists for this se",
+      "answer": "Release date 4 December 2026 Released 29 days ago Deck Display from $50.00 no price yet no price yet from $240.00 no price yet no price yet Sellers 72 Share release The release date is the one TCGplayer lists for this se",
       "answerAge": 29,
       "ldTypes": [
         "BreadcrumbList",
@@ -1386,19 +1385,19 @@
       "schemaProblems": [],
       "sameAs": false,
       "buyLinks": {
-        "total": 10,
-        "tagged": 10,
+        "total": 34,
+        "tagged": 34,
         "ebay": [
-          8,
-          8
+          12,
+          12
         ],
         "tcgplayer": [
-          2,
-          2
+          12,
+          12
         ],
         "amazon": [
-          0,
-          0
+          10,
+          10
         ],
         "untaggedSample": []
       },
@@ -1436,8 +1435,8 @@
     "no open data (/prices.json or Dataset schema)"
   ],
   "agentLinks": {
-    "total": 311,
-    "tagged": 311,
+    "total": 956,
+    "tagged": 956,
     "pct": 100
   }
 }

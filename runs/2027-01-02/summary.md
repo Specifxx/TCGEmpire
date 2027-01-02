@@ -4,22 +4,22 @@ _Reader fixed 28 Dec 2026: text in a `<header>` inside `<main>` is now read. Sco
 
 | Site | AEO score | Sitemap URLs | llms.txt | Schema types (sample) | Findings |
 |---|---|---|---|---|---|
-| riftcompare.com | 84 | 2276 | 200 | Organization, Person, Country, ContactPoint, WebSite, SearchAction, EntryPoint, ItemList | robots blocks sampled pages for meta-externalagent (3)<br>8 pages show an answer date older than 3 days |
-| dexcompare.io | 95 | 175 | 200 | FAQPage, Question, Answer, Organization, ContactPoint, WebSite, SearchAction, EntryPoint | 2 pages show an answer date older than 3 days<br>duplicate titles: DexCompare — Pokémon sealed prices & stock from 960 stores |
-| mtgcompare.app | 88 | 2683 | 200 | BreadcrumbList, ListItem, Organization, ContactPoint, WebSite, SearchAction, EntryPoint, Product | 5 of 24 pages carry no Product/ItemList/Article/FAQ schema<br>3 pages show an answer date older than 3 days |
-| opcompare.app | 68 | 283 | 200 | Organization, Country, ContactPoint, WebSite, SearchAction, EntryPoint, ItemList, ListItem | robots blocks sampled pages for meta-externalagent (3)<br>7 of 24 pages carry no Product/ItemList/Article/FAQ schema<br>schema problems: Product without image<br>7 pages show an answer date older than 3 days |
-| tcgprices.app | 69 | 397 | 200 | Organization, WebSite, ItemList, ListItem, FAQPage, Question, Answer, Product | robots blocks sampled pages for meta-externalagent (2)<br>8 of 24 pages carry no Product/ItemList/Article/FAQ schema<br>4 of 7 product pages lack a dated price sentence under the h1 |
-| lorcanacompare.com | 85 | 226 | 200 | Organization, WebSite, SearchAction, ItemList, ListItem, FAQPage, Question, Answer | home schema has no sameAs<br>5 of 19 pages carry no Product/ItemList/Article/FAQ schema<br>1 pages show an answer date older than 3 days<br>duplicate titles: Lorcana Booster Box Prices — 617 Stores | Lorcana Compare |
-| gundamcompare.com | 85 | 260 | 200 | Organization, WebSite, SearchAction, ItemList, ListItem, FAQPage, Question, Answer | home schema has no sameAs<br>10 of 16 pages carry no Product/ItemList/Article/FAQ schema<br>2 pages show an answer date older than 3 days<br>duplicate titles: Gundam Booster Box Prices — 393 Stores | Gundam Compare |
-| cyberpunkcompare.com | 85 | 55 | 200 | Organization, WebSite, SearchAction, ItemList, ListItem, FAQPage, Question, Answer | home schema has no sameAs<br>8 of 18 pages carry no Product/ItemList/Article/FAQ schema<br>4 pages show an answer date older than 3 days<br>duplicate titles: Cyberpunk TCG Booster Box Prices | Cyberpunk Compare |
-| ygocompare.com | 85 | 924 | 200 | Organization, WebSite, ItemList, ListItem, FAQPage, Question, Answer, BreadcrumbList | home schema has no sameAs<br>6 of 20 pages carry no Product/ItemList/Article/FAQ schema<br>4 pages show an answer date older than 3 days<br>duplicate titles: Yu-Gi-Oh! Booster Box Prices — 613 Stores | YGO Compare |
-| swucompare.com | 86 | 103 | 200 | Organization, WebSite, ItemList, ListItem, FAQPage, Question, Answer, Product | 4 of 18 pages carry no Product/ItemList/Article/FAQ schema<br>2 pages show an answer date older than 3 days<br>duplicate titles: Star Wars Unlimited Booster Box Prices | SWUCompare |
-| www.fabcompare.app | 87 | 165 | 200 | Organization, WebSite, ItemList, ListItem, FAQPage, Question, Answer, Product | 4 of 18 pages carry no Product/ItemList/Article/FAQ schema<br>2 pages show an answer date older than 3 days<br>duplicate titles: Flesh and Blood Booster Box Prices — 281 Stores | FabCompare |
+| riftcompare.com | 84 | 2286 | 200 | Organization, Person, Country, ContactPoint, WebSite, SearchAction, EntryPoint, ItemList | robots blocks sampled pages for meta-externalagent (3)<br>7 pages show an answer date older than 3 days |
+| dexcompare.io | 72 | 228 | 200 | FAQPage, Question, Answer, Organization, ContactPoint, WebSite, SearchAction, EntryPoint | robots blocks sampled pages for meta-externalagent (1)<br>5 of 21 pages carry no Product/ItemList/Article/FAQ schema<br>2 pages show an answer date older than 3 days<br>duplicate titles: DexCompare — Pokémon card & sealed prices from 960 stores |
+| mtgcompare.app | 88 | 2694 | 200 | BreadcrumbList, ListItem, Organization, ContactPoint, WebSite, SearchAction, EntryPoint, Product | 5 of 24 pages carry no Product/ItemList/Article/FAQ schema<br>3 pages show an answer date older than 3 days |
+| opcompare.app | 68 | 286 | 200 | Organization, Country, ContactPoint, WebSite, SearchAction, EntryPoint, ItemList, ListItem | robots blocks sampled pages for meta-externalagent (3)<br>7 of 24 pages carry no Product/ItemList/Article/FAQ schema<br>schema problems: Product without image<br>7 pages show an answer date older than 3 days |
+| tcgprices.app | 69 | 399 | 200 | Organization, WebSite, ItemList, ListItem, FAQPage, Question, Answer, Product | robots blocks sampled pages for meta-externalagent (2)<br>8 of 24 pages carry no Product/ItemList/Article/FAQ schema<br>4 of 7 product pages lack a dated price sentence under the h1 |
+| lorcanacompare.com | 85 | 229 | 200 | Organization, WebSite, SearchAction, ItemList, ListItem, FAQPage, Question, Answer | home schema has no sameAs<br>4 of 19 pages carry no Product/ItemList/Article/FAQ schema<br>3 pages show an answer date older than 3 days<br>duplicate titles: Lorcana Booster Box Prices — 617 Stores | Lorcana Compare |
+| gundamcompare.com | 88 | 264 | 200 | Organization, WebSite, SearchAction, ItemList, ListItem, FAQPage, Question, Answer | home schema has no sameAs<br>8 of 16 pages carry no Product/ItemList/Article/FAQ schema<br>duplicate titles: Gundam Booster Box Prices — 393 Stores | Gundam Compare |
+| cyberpunkcompare.com | 85 | 58 | 200 | Organization, WebSite, SearchAction, ItemList, ListItem, FAQPage, Question, Answer | home schema has no sameAs<br>7 of 18 pages carry no Product/ItemList/Article/FAQ schema<br>5 pages show an answer date older than 3 days<br>duplicate titles: Cyberpunk TCG Booster Box Prices | Cyberpunk Compare |
+| ygocompare.com | 85 | 928 | 200 | Organization, WebSite, ItemList, ListItem, FAQPage, Question, Answer, BreadcrumbList | home schema has no sameAs<br>5 of 20 pages carry no Product/ItemList/Article/FAQ schema<br>1 pages show an answer date older than 3 days<br>duplicate titles: Yu-Gi-Oh! Booster Box Prices — 613 Stores | YGO Compare |
+| swucompare.com | 95 | 107 | 200 | Organization, WebSite, ItemList, ListItem, FAQPage, Question, Answer, Product | 2 pages show an answer date older than 3 days<br>duplicate titles: Star Wars Unlimited Booster Box Prices | SWUCompare |
+| www.fabcompare.app | 96 | 169 | 200 | Organization, WebSite, ItemList, ListItem, FAQPage, Question, Answer, Product | 1 pages show an answer date older than 3 days<br>duplicate titles: Flesh and Blood Booster Box Prices — 279 Stores | FabCompare |
 | wargamecompare.com | 85 | 117 | 200 | FAQPage, Question, Answer, WebSite, Organization, BreadcrumbList, ListItem, Product | home schema has no sameAs<br>12 of 18 pages carry no Product/ItemList/Article/FAQ schema<br>1 pages show an answer date older than 3 days<br>duplicate titles: Warhammer Price Comparison: Discount Stores | WargameCompare |
 | brickcompare.app | 82 | 653 | 200 | Organization, ContactPoint, WebSite, SearchAction, Product, Brand, AggregateOffer, FAQPage | home schema has no sameAs<br>13 of 21 pages carry no Product/ItemList/Article/FAQ schema<br>schema problems: Article without author |
 | ripthebox.com | 88 | 21 | 200 | Organization, ContactPoint, WebSite, Article, FAQPage, Question, Answer | home schema has no sameAs<br>7 of 9 pages carry no Product/ItemList/Article/FAQ schema |
-| tcgreleasedates.com | 85 | 109 | 200 | WebSite, Organization, BreadcrumbList, ListItem | home schema has no sameAs<br>24 of 24 pages carry no Product/ItemList/Article/FAQ schema<br>11 pages show an answer date older than 3 days |
-| compareempire.com | 89 | 578 | 200 | Organization, ContactPoint, WebSite, BreadcrumbList, ListItem, FAQPage, Question, Answer | home schema has no sameAs<br>9 of 24 pages carry no Product/ItemList/Article/FAQ schema |
+| tcgreleasedates.com | 85 | 107 | 200 | WebSite, Organization, BreadcrumbList, ListItem | home schema has no sameAs<br>24 of 24 pages carry no Product/ItemList/Article/FAQ schema<br>11 pages show an answer date older than 3 days |
+| compareempire.com | 89 | 584 | 200 | Organization, ContactPoint, WebSite, BreadcrumbList, ListItem, FAQPage, Question, Answer | home schema has no sameAs<br>9 of 24 pages carry no Product/ItemList/Article/FAQ schema |
 | kaeyoung.com | 0 | - | - |  | home returned 503 |
 | scentcompare.app | 87 | 244 | 200 | Organization, WebSite, FAQPage, Question, Answer, Product, Brand, AggregateOffer | home schema has no sameAs<br>14 of 17 pages carry no Product/ItemList/Article/FAQ schema<br>1 pages show an answer date older than 3 days |
 | www.camcompare.app | 87 | 723 | 200 | Organization, WebSite, FAQPage, Question, Answer, BreadcrumbList, ListItem, ItemList | home schema has no sameAs<br>17 of 24 pages carry no Product/ItemList/Article/FAQ schema<br>2 pages show an answer date older than 3 days |
@@ -52,21 +52,21 @@ _Reader fixed 28 Dec 2026: text in a `<header>` inside `<main>` is now read. Sco
 
 | Site | Buy links agents see | Tagged | eBay | TCGplayer | Amazon | Untagged example |
 |---|---|---|---|---|---|---|
-| riftcompare.com | 63 | 100% | 33/33 | 30/30 | - |  |
-| dexcompare.io | 266 | 57% | 73/73 | 76/190 | 3/3 | `https://tcgplayer-cdn.tcgplayer.com/product/735498_in_1000x1000.jpg` |
-| mtgcompare.app | 183 | 100% | 75/75 | 105/105 | 3/3 |  |
-| opcompare.app | 218 | 100% | 129/129 | 89/89 | - |  |
+| riftcompare.com | 75 | 100% | 40/40 | 30/30 | 5/5 |  |
+| dexcompare.io | 150 | 100% | 73/73 | 74/74 | 3/3 |  |
+| mtgcompare.app | 176 | 100% | 71/71 | 102/102 | 3/3 |  |
+| opcompare.app | 226 | 100% | 132/132 | 89/89 | 5/5 |  |
 | tcgprices.app | 0 | - | - | - | - |  |
 | lorcanacompare.com | 0 | - | - | - | - |  |
 | gundamcompare.com | 0 | - | - | - | - |  |
 | cyberpunkcompare.com | 0 | - | - | - | - |  |
 | ygocompare.com | 0 | - | - | - | - |  |
 | swucompare.com | 0 | - | - | - | - |  |
-| www.fabcompare.app | 0 | - | - | - | - |  |
+| www.fabcompare.app | 81 | 0% | - | 0/81 | - | `https://tcgplayer-cdn.tcgplayer.com/product/723488_in_1000x1000.jpg` |
 | wargamecompare.com | 49 | 100% | 49/49 | - | - |  |
 | brickcompare.app | 55 | 100% | 43/43 | - | 12/12 |  |
-| ripthebox.com | 48 | 100% | 6/6 | 42/42 | - |  |
-| tcgreleasedates.com | 311 | 100% | 252/252 | 59/59 | - |  |
+| ripthebox.com | 51 | 100% | 6/6 | 42/42 | 3/3 |  |
+| tcgreleasedates.com | 956 | 100% | 378/378 | 378/378 | 200/200 |  |
 | compareempire.com | 62 | 100% | 46/46 | - | 16/16 |  |
 | kaeyoung.com | 0 | - | - | - | - |  |
 | scentcompare.app | 65 | 100% | 50/50 | - | 15/15 |  |

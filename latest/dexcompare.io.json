@@ -1,6 +1,6 @@
 {
   "origin": "https://dexcompare.io",
-  "at": "2027-01-02T01:33:19.291Z",
+  "at": "2027-01-02T04:34:24.986Z",
   "home": {
     "status": 200,
     "final": "https://dexcompare.io/",
@@ -30,8 +30,8 @@
   "llms": {
     "status": 200,
     "type": "text/plain; charset=utf-8",
-    "kb": 26,
-    "links": 135
+    "kb": 28,
+    "links": 144
   },
   "llmsFull": 308,
   "entity": {
@@ -44,12 +44,13 @@
     "vsPages": 10
   },
   "sitemap": {
-    "urls": 175,
+    "urls": 228,
     "files": 1,
     "status": {},
     "groups": {
-      "/*/guides": 58,
+      "/*/guides": 67,
       "/*/p": 54,
+      "/card-prices": 42,
       "/*/sets": 15,
       "/*/tools": 9,
       "/*/type": 5,
@@ -63,6 +64,7 @@
       "/*/sealed": 1,
       "/*/compare-pokemon-card-prices": 1,
       "/*/preorders": 1,
+      "/events": 1,
       "/*/deals": 1,
       "/*/ultra-premium-collections": 1,
       "/*/box-value": 1,
@@ -71,6 +73,7 @@
       "/*/releases": 1,
       "/*/january-sales": 1,
       "/*/cheapest-packs": 1,
+      "/*/market": 1,
       "/*/out-of-print": 1,
       "/*/missed-the-drawing": 1,
       "/guides": 1,
@@ -88,25 +91,29 @@
       "/affiliate-disclosure": 1
     }
   },
-  "robotsBlocked": {},
+  "robotsBlocked": {
+    "meta-externalagent": [
+      "/card-prices/pokemon/lucario"
+    ]
+  },
   "pages": [
     {
       "url": "https://dexcompare.io/",
       "final": "https://dexcompare.io/",
-      "title": "DexCompare — Pokémon sealed prices & stock from 960 stores",
-      "description": "Compare Pokémon sealed prices and stock across 960 independent stores in 8 regions. Booster boxes, ETBs and more, cheapest in stock first.",
+      "title": "DexCompare — Pokémon card & sealed prices from 960 stores",
+      "description": "Compare Pokémon booster box and ETB prices across 960 stores in 8 regions, and look up the price of any English Pokémon card.",
       "canonical": "https://dexcompare.io",
       "selfCanonical": true,
       "noindex": false,
       "braveDrops": false,
       "h1": 1,
-      "h1Text": "Compare Pokémon sealed prices, cheapest first.",
-      "kb": 489,
-      "mainStartsAtKb": 46,
-      "textChars": 15435,
+      "h1Text": "Compare Pokémon card and box prices, cheapest first.",
+      "kb": 516,
+      "mainStartsAtKb": 47,
+      "textChars": 16049,
       "priceInHtml": true,
-      "answer": " Cheapest Delta Reign Booster Box in US stores on 1 Jan 2027 : $159.98 .",
-      "answerAge": 1,
+      "answer": " Cheapest Delta Reign Booster Box in US stores on 2 Jan 2027 : $159.98 .",
+      "answerAge": 0,
       "ldTypes": [
         "FAQPage",
         "Question",
@@ -160,12 +167,12 @@
       "braveDrops": false,
       "h1": 1,
       "h1Text": "Best Pokémon Booster Boxes to Buy Right Now (January 2027)",
-      "kb": 487,
+      "kb": 494,
       "mainStartsAtKb": 46,
-      "textChars": 14972,
+      "textChars": 15287,
       "priceInHtml": true,
-      "answer": " Best booster box in the US on 1 Jan 2027 : Delta Reign, $159.98 ($4.44 a pack, 79 stores).",
-      "answerAge": 1,
+      "answer": " Best booster box in the US on 2 Jan 2027 : Delta Reign, $159.98 ($4.44 a pack, 79 stores).",
+      "answerAge": 0,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem",
@@ -213,21 +220,83 @@
       }
     },
     {
-      "url": "https://dexcompare.io/us/guides/pokemon-chaos-rising-vs-perfect-order",
-      "final": "https://dexcompare.io/us/guides/pokemon-chaos-rising-vs-perfect-order",
-      "title": "Chaos Rising or Perfect Order? Which Pokémon Set Is Cheaper",
-      "description": "Chaos Rising or Perfect Order? Each set's booster box, ETB and bundle price today, the price per pack, which set is cheaper and how many stores have them.",
-      "canonical": "https://dexcompare.io/us/guides/pokemon-chaos-rising-vs-perfect-order",
+      "url": "https://dexcompare.io/us/guides/how-to-check-pokemon-card-value",
+      "final": "https://dexcompare.io/us/guides/how-to-check-pokemon-card-value",
+      "title": "How to Check Pokémon Card Value, Step by Step | DexCompare",
+      "description": "Free, step by step: check what a Pokémon card is worth from sold listings and condition, and what sealed product is worth from today's store prices.",
+      "canonical": "https://dexcompare.io/us/guides/how-to-check-pokemon-card-value",
       "selfCanonical": true,
       "noindex": false,
       "braveDrops": false,
       "h1": 1,
-      "h1Text": "Chaos Rising or Perfect Order? Which Pokémon Set Is Cheaper",
-      "kb": 509,
+      "h1Text": "How to Check Pokémon Card Value, Step by Step",
+      "kb": 486,
       "mainStartsAtKb": 46,
-      "textChars": 15284,
+      "textChars": 15185,
       "priceInHtml": true,
-      "answer": " Too close to call in the US on 1 Jan 2027: the cheapest pack is $4.44 in Chaos Rising and $4.44 in Perfect Order, within 3% of each other.",
+      "answer": null,
+      "answerAge": 73,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "Article",
+        "WebPage",
+        "Person",
+        "Organization",
+        "ImageObject",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 1,
+        "tagged": 1,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          1,
+          1
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": true,
+        "metaDesc": true,
+        "siteName": "DexCompare",
+        "orgName": "DexCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://dexcompare.io/us/guides/chaos-rising-chase-cards",
+      "final": "https://dexcompare.io/us/guides/chaos-rising-chase-cards",
+      "title": "Pokémon Chaos Rising chase cards: the Mega ex | DexCompare",
+      "description": "Pokémon TCG Chaos Rising chase cards: Mega Greninja ex, Mega Floette ex and the other Mega ex, the set's rarity counts, and which product to buy today.",
+      "canonical": "https://dexcompare.io/us/guides/chaos-rising-chase-cards",
+      "selfCanonical": true,
+      "noindex": false,
+      "braveDrops": false,
+      "h1": 1,
+      "h1Text": "Pokémon Chaos Rising chase cards: the Mega ex",
+      "kb": 485,
+      "mainStartsAtKb": 46,
+      "textChars": 15050,
+      "priceInHtml": true,
+      "answer": " Most valuable Chaos Rising cards on 1 Jan 2027 (TCGplayer market price): Mega Greninja ex 116/086 US$117.56 , Mega Greninja ex 122/086 US$105.13 , Cinccino ex 119/086 US$33.05 .",
       "answerAge": 1,
       "ldTypes": [
         "BreadcrumbList",
@@ -263,73 +332,7 @@
         "untaggedSample": []
       },
       "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": true,
-        "metaDesc": true,
-        "siteName": "DexCompare",
-        "orgName": "DexCompare",
-        "orgLogo": true,
-        "dataset": false,
-        "answerNamesStore": false
-      }
-    },
-    {
-      "url": "https://dexcompare.io/us/guides/flowing-fists-card-gallery",
-      "final": "https://dexcompare.io/us/guides/flowing-fists-card-gallery",
-      "title": "Pokémon Flowing Fists card list and chase cards | DexCompare",
-      "description": "Every Pokémon TCG Flowing Fists card seen so far, large and sharp: Mega Lucario Z ex, the secret rares and the Japanese Aura Seeker cards behind the set.",
-      "canonical": "https://dexcompare.io/us/guides/flowing-fists-card-gallery",
-      "selfCanonical": true,
-      "noindex": false,
-      "braveDrops": false,
-      "h1": 1,
-      "h1Text": "Pokémon Flowing Fists card list and chase cards",
-      "kb": 561,
-      "mainStartsAtKb": 46,
-      "textChars": 12706,
-      "priceInHtml": true,
-      "answer": "(price and date near the top, not in one sentence) 27 November 2026",
-      "answerAge": 36,
-      "ldTypes": [
-        "BreadcrumbList",
-        "ListItem",
-        "Article",
-        "WebPage",
-        "Person",
-        "Organization",
-        "ImageObject",
-        "ContactPoint",
-        "WebSite",
-        "SearchAction",
-        "EntryPoint"
-      ],
-      "ldErrors": 0,
-      "schemaProblems": [],
-      "sameAs": true,
-      "buyLinks": {
-        "total": 117,
-        "tagged": 3,
-        "ebay": [
-          0,
-          0
-        ],
-        "tcgplayer": [
-          117,
-          3
-        ],
-        "amazon": [
-          0,
-          0
-        ],
-        "untaggedSample": [
-          "https://tcgplayer-cdn.tcgplayer.com/product/735498_in_1000x1000.jpg",
-          "https://tcgplayer-cdn.tcgplayer.com/product/735494_in_1000x1000.jpg",
-          "https://tcgplayer-cdn.tcgplayer.com/product/735495_in_1000x1000.jpg"
-        ]
-      },
-      "geo": {
-        "qHeads": 3,
+        "qHeads": 5,
         "faq": false,
         "freshLd": true,
         "metaDesc": true,
@@ -351,12 +354,12 @@
       "braveDrops": false,
       "h1": 1,
       "h1Text": "Pokémon Delta Reign Elite Trainer Box",
-      "kb": 633,
+      "kb": 638,
       "mainStartsAtKb": 46,
-      "textChars": 15068,
+      "textChars": 15082,
       "priceInHtml": true,
-      "answer": " Cheapest in-stock price for Pokémon Delta Reign Elite Trainer Box in US stores (checked by DexCompare 1 Jan 2027 ): $59.99 , 94 of 136 US stores in stock.",
-      "answerAge": 1,
+      "answer": " Cheapest in-stock price for Pokémon Delta Reign Elite Trainer Box in US stores (checked by DexCompare 2 Jan 2027 ): $59.99 , 94 of 136 US stores in stock.",
+      "answerAge": 0,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem",
@@ -406,22 +409,22 @@
       }
     },
     {
-      "url": "https://dexcompare.io/us/p/perfect-order-booster-bundle",
-      "final": "https://dexcompare.io/us/p/perfect-order-booster-bundle",
-      "title": "Pokémon Perfect Order Booster Bundle — from $29.99 at 34 US stores",
-      "description": "Pokémon Perfect Order Booster Bundle: in stock at 34 US stores and on TCGplayer, from $29.99 today. Every store's price and stock, checked about twice a day.",
-      "canonical": "https://dexcompare.io/us/p/perfect-order-booster-bundle",
+      "url": "https://dexcompare.io/us/p/ascended-heroes-booster-bundle",
+      "final": "https://dexcompare.io/us/p/ascended-heroes-booster-bundle",
+      "title": "Pokémon Ascended Heroes Booster Bundle — from $73.99 at 34 US stores",
+      "description": "Pokémon Ascended Heroes Booster Bundle: in stock at 34 US stores and on TCGplayer, from $73.99 today. Every store's price and stock, checked about twice a day.",
+      "canonical": "https://dexcompare.io/us/p/ascended-heroes-booster-bundle",
       "selfCanonical": true,
       "noindex": false,
       "braveDrops": false,
       "h1": 1,
-      "h1Text": "Pokémon Perfect Order Booster Bundle",
-      "kb": 587,
+      "h1Text": "Pokémon Ascended Heroes Booster Bundle",
+      "kb": 589,
       "mainStartsAtKb": 46,
-      "textChars": 14783,
+      "textChars": 15002,
       "priceInHtml": true,
-      "answer": " Cheapest in-stock price for Pokémon Perfect Order Booster Bundle in US stores (checked by DexCompare 1 Jan 2027 ): $29.99 , 34 of 90 US stores in stock.",
-      "answerAge": 1,
+      "answer": " Cheapest in-stock price for Pokémon Ascended Heroes Booster Bundle in US stores (checked by DexCompare 2 Jan 2027 ): $73.99 , 34 of 84 US stores in stock.",
+      "answerAge": 0,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem",
@@ -473,20 +476,20 @@
     {
       "url": "https://dexcompare.io/us/p/mega-evolution-pokemon-center-elite-trainer-box",
       "final": "https://dexcompare.io/us/p/mega-evolution-pokemon-center-elite-trainer-box",
-      "title": "Mega Evolution Pokémon Center Elite Trainer Box — US from $174.99",
-      "description": "Mega Evolution Pokémon Center Elite Trainer Box: in stock at 17 US stores and on TCGplayer, from $174.99 today. Every store's price and stock, checked about twice a day.",
+      "title": "Mega Evolution Pokémon Center Elite Trainer Box — US from $185",
+      "description": "Mega Evolution Pokémon Center Elite Trainer Box: in stock at 17 US stores and on TCGplayer, from $185 today. Every store's price and stock, checked about twice a day.",
       "canonical": "https://dexcompare.io/us/p/mega-evolution-pokemon-center-elite-trainer-box",
       "selfCanonical": true,
       "noindex": false,
       "braveDrops": false,
       "h1": 1,
       "h1Text": "Mega Evolution Pokémon Center Elite Trainer Box",
-      "kb": 537,
+      "kb": 541,
       "mainStartsAtKb": 46,
-      "textChars": 14118,
+      "textChars": 14123,
       "priceInHtml": true,
-      "answer": " Cheapest in-stock price for Mega Evolution Pokémon Center Elite Trainer Box in US stores (checked by DexCompare 1 Jan 2027 ): $174.99 , 17 of 35 US stores in stock.",
-      "answerAge": 1,
+      "answer": " Cheapest in-stock price for Mega Evolution Pokémon Center Elite Trainer Box in US stores (checked by DexCompare 2 Jan 2027 ): $185 , 17 of 35 US stores in stock.",
+      "answerAge": 0,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem",
@@ -536,6 +539,183 @@
       }
     },
     {
+      "url": "https://dexcompare.io/card-prices",
+      "final": "https://dexcompare.io/card-prices",
+      "title": "Pokémon Card Prices: Every Card, Set and Pokémon | DexCompare",
+      "description": "Pokémon card prices for every set: TCGplayer's market price in US dollars and Cardmarket's trend price in euros, updated daily.",
+      "canonical": "https://dexcompare.io/card-prices",
+      "selfCanonical": true,
+      "noindex": false,
+      "braveDrops": false,
+      "h1": 1,
+      "h1Text": "Pokémon card prices",
+      "kb": 460,
+      "mainStartsAtKb": 45,
+      "textChars": 8766,
+      "priceInHtml": true,
+      "answer": " Most valuable Pokémon cards on 1 Jan 2027 (TCGplayer market price): Mewtwo Star 103/110 US$9,200.00 , Gengar ex 108/112 US$5,499.99 , Latias & Latios GX (Alternate Full Art) 170/181 US$4,919.69 .",
+      "answerAge": 1,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "DexCompare",
+        "orgName": "DexCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://dexcompare.io/card-prices/pokemon/lucario",
+      "final": "https://dexcompare.io/card-prices/pokemon/lucario",
+      "title": "Lucario Card Prices: 96 cards, up to US$2,998 | DexCompare",
+      "description": "Every Lucario Pokémon card with today's TCGplayer market price, the most valuable first: 96 cards from every English set. Updated daily.",
+      "canonical": "https://dexcompare.io/card-prices/pokemon/lucario",
+      "selfCanonical": true,
+      "noindex": false,
+      "braveDrops": false,
+      "h1": 1,
+      "h1Text": "Lucario card prices",
+      "kb": 423,
+      "mainStartsAtKb": 45,
+      "textChars": 9073,
+      "priceInHtml": true,
+      "answer": " Most valuable Lucario cards on 1 Jan 2027 (TCGplayer market price): Lucario (Rumble, 12) US$2,997.81 , Lucario (Pokemon League) [1st Place] (League & Championship Cards, 063/124) US$366.96 , Lucario LV.X (Mysterious Tre",
+      "answerAge": 1,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer",
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 3,
+        "faq": true,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "DexCompare",
+        "orgName": "DexCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
+      "url": "https://dexcompare.io/card-prices/me04-chaos-rising",
+      "final": "https://dexcompare.io/card-prices/me04-chaos-rising",
+      "title": "Pokémon Chaos Rising card prices | DexCompare",
+      "description": "Pokémon Chaos Rising price list: all 122 cards at TCGplayer in US dollars and Cardmarket in euros, updated daily.",
+      "canonical": "https://dexcompare.io/card-prices/me04-chaos-rising",
+      "selfCanonical": true,
+      "noindex": false,
+      "braveDrops": false,
+      "h1": 1,
+      "h1Text": "Pokémon Chaos Rising card prices",
+      "kb": 415,
+      "mainStartsAtKb": 45,
+      "textChars": 5659,
+      "priceInHtml": true,
+      "answer": " Most valuable Chaos Rising cards on 1 Jan 2027 (TCGplayer market price): Mega Greninja ex 116 US$117.56 , Mega Greninja ex 122 US$105.13 , Cinccino ex 119 US$33.05 .",
+      "answerAge": 1,
+      "ldTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "Organization",
+        "ContactPoint",
+        "WebSite",
+        "SearchAction",
+        "EntryPoint"
+      ],
+      "ldErrors": 0,
+      "schemaProblems": [],
+      "sameAs": true,
+      "buyLinks": {
+        "total": 0,
+        "tagged": 0,
+        "ebay": [
+          0,
+          0
+        ],
+        "tcgplayer": [
+          0,
+          0
+        ],
+        "amazon": [
+          0,
+          0
+        ],
+        "untaggedSample": []
+      },
+      "geo": {
+        "qHeads": 0,
+        "faq": false,
+        "freshLd": false,
+        "metaDesc": true,
+        "siteName": "DexCompare",
+        "orgName": "DexCompare",
+        "orgLogo": true,
+        "dataset": false,
+        "answerNamesStore": false
+      }
+    },
+    {
       "url": "https://dexcompare.io/us/sets",
       "final": "https://dexcompare.io/us/sets",
       "title": "Every Pokémon TCG set in order — release dates & sealed prices (the US)",
@@ -546,7 +726,7 @@
       "braveDrops": false,
       "h1": 1,
       "h1Text": "Pokémon TCG sets in order",
-      "kb": 389,
+      "kb": 393,
       "mainStartsAtKb": 45,
       "textChars": 5017,
       "priceInHtml": false,
@@ -604,12 +784,12 @@
       "braveDrops": false,
       "h1": 1,
       "h1Text": "Pokémon Chaos Rising: cheapest price and where to buy now",
-      "kb": 476,
+      "kb": 480,
       "mainStartsAtKb": 46,
-      "textChars": 9013,
+      "textChars": 9019,
       "priceInHtml": true,
-      "answer": " Cheapest Pokémon Chaos Rising prices in the US on 1 Jan 2027 : Booster Box $159.99 (60 stores) , Elite Trainer Box $64.99 (68 stores) .",
-      "answerAge": 1,
+      "answer": " Cheapest Pokémon Chaos Rising prices in the US on 2 Jan 2027 : Booster Box $159.99 (60 stores) , Elite Trainer Box $64.99 (67 stores) .",
+      "answerAge": 0,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem",
@@ -658,20 +838,20 @@
     {
       "url": "https://dexcompare.io/us/sets/black-bolt",
       "final": "https://dexcompare.io/us/sets/black-bolt",
-      "title": "Pokémon Black Bolt: ETB from $149.99 in the US | DexCompare",
-      "description": "Pokémon Black Bolt in the US: cheapest ETB $149.99; 8 of 8 products in stock; released 18 Jul 2025. Is it worth it? Compare stores.",
+      "title": "Pokémon Black Bolt: ETB from $151 in the US | DexCompare",
+      "description": "Pokémon Black Bolt in the US: cheapest ETB $151; 8 of 8 products in stock; released 18 Jul 2025. Is it worth it? Compare stores.",
       "canonical": "https://dexcompare.io/us/sets/black-bolt",
       "selfCanonical": true,
       "noindex": false,
       "braveDrops": false,
       "h1": 1,
       "h1Text": "Pokémon Black Bolt: cheapest price and where to buy now",
-      "kb": 420,
+      "kb": 424,
       "mainStartsAtKb": 46,
-      "textChars": 7874,
+      "textChars": 7859,
       "priceInHtml": true,
-      "answer": " Cheapest Pokémon Black Bolt prices in the US on 1 Jan 2027 : Elite Trainer Box $149.99 (11 stores) , Booster Bundle $95.00 (7 stores) .",
-      "answerAge": 1,
+      "answer": " Cheapest Pokémon Black Bolt prices in the US on 2 Jan 2027 : Elite Trainer Box $151 (10 stores) , Booster Bundle $97.95 (7 stores) .",
+      "answerAge": 0,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem",
@@ -728,7 +908,7 @@
       "braveDrops": false,
       "h1": 1,
       "h1Text": "What is my Pokémon card worth?",
-      "kb": 276,
+      "kb": 280,
       "mainStartsAtKb": 45,
       "textChars": 2593,
       "priceInHtml": true,
@@ -791,7 +971,7 @@
       "braveDrops": false,
       "h1": 1,
       "h1Text": "Pokémon sealed value checker",
-      "kb": 279,
+      "kb": 283,
       "mainStartsAtKb": 45,
       "textChars": 2929,
       "priceInHtml": false,
@@ -854,8 +1034,8 @@
       "braveDrops": false,
       "h1": 1,
       "h1Text": "Pokémon card grading value calculator",
-      "kb": 288,
-      "mainStartsAtKb": 45,
+      "kb": 291,
+      "mainStartsAtKb": 46,
       "textChars": 3762,
       "priceInHtml": true,
       "answer": null,
@@ -917,12 +1097,12 @@
       "braveDrops": false,
       "h1": 1,
       "h1Text": "Pokémon Booster Boxes in the US",
-      "kb": 527,
+      "kb": 530,
       "mainStartsAtKb": 46,
-      "textChars": 9304,
+      "textChars": 9282,
       "priceInHtml": true,
-      "answer": " The lowest in-stock price DexCompare found in the US on 1 Jan 2027 is $159.98 USD for Delta Reign Booster Box .",
-      "answerAge": 1,
+      "answer": " The lowest in-stock price DexCompare found in the US on 2 Jan 2027 is $159.98 USD for Delta Reign Booster Box .",
+      "answerAge": 0,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem",
@@ -979,12 +1159,12 @@
       "braveDrops": false,
       "h1": 1,
       "h1Text": "Pokémon Elite Trainer Boxes in the US",
-      "kb": 540,
+      "kb": 544,
       "mainStartsAtKb": 46,
-      "textChars": 10012,
+      "textChars": 10017,
       "priceInHtml": true,
-      "answer": " The lowest in-stock price DexCompare found in the US on 1 Jan 2027 is $59.99 USD for Delta Reign Elite Trainer Box .",
-      "answerAge": 1,
+      "answer": " The lowest in-stock price DexCompare found in the US on 2 Jan 2027 is $59.99 USD for Delta Reign Elite Trainer Box .",
+      "answerAge": 0,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem",
@@ -1041,12 +1221,12 @@
       "braveDrops": false,
       "h1": 1,
       "h1Text": "Pokémon Center Elite Trainer Boxes in the US",
-      "kb": 481,
-      "mainStartsAtKb": 46,
-      "textChars": 9161,
+      "kb": 485,
+      "mainStartsAtKb": 47,
+      "textChars": 9145,
       "priceInHtml": true,
-      "answer": " The lowest in-stock price DexCompare found in the US on 1 Jan 2027 is $95.60 USD for Perfect Order Pokémon Center Elite Trainer Box .",
-      "answerAge": 1,
+      "answer": " The lowest in-stock price DexCompare found in the US on 2 Jan 2027 is $95.60 USD for Perfect Order Pokémon Center Elite Trainer Box .",
+      "answerAge": 0,
       "ldTypes": [
         "BreadcrumbList",
         "ListItem",
@@ -1103,8 +1283,8 @@
       "braveDrops": false,
       "h1": 1,
       "h1Text": "Know when to buy, and when to wait",
-      "kb": 277,
-      "mainStartsAtKb": 45,
+      "kb": 280,
+      "mainStartsAtKb": 46,
       "textChars": 5863,
       "priceInHtml": true,
       "answer": null,
@@ -1161,7 +1341,7 @@
       "braveDrops": false,
       "h1": 1,
       "h1Text": "How to get an email when sold-out Pokémon product restocks",
-      "kb": 240,
+      "kb": 243,
       "mainStartsAtKb": 45,
       "textChars": 1924,
       "priceInHtml": true,
@@ -1211,20 +1391,20 @@
     {
       "url": "https://dexcompare.io",
       "final": "https://dexcompare.io",
-      "title": "DexCompare — Pokémon sealed prices & stock from 960 stores",
-      "description": "Compare Pokémon sealed prices and stock across 960 independent stores in 8 regions. Booster boxes, ETBs and more, cheapest in stock first.",
+      "title": "DexCompare — Pokémon card & sealed prices from 960 stores",
+      "description": "Compare Pokémon booster box and ETB prices across 960 stores in 8 regions, and look up the price of any English Pokémon card.",
       "canonical": "https://dexcompare.io",
       "selfCanonical": true,
       "noindex": false,
       "braveDrops": false,
       "h1": 1,
-      "h1Text": "Compare Pokémon sealed prices, cheapest first.",
-      "kb": 489,
-      "mainStartsAtKb": 46,
-      "textChars": 15435,
+      "h1Text": "Compare Pokémon card and box prices, cheapest first.",
+      "kb": 516,
+      "mainStartsAtKb": 47,
+      "textChars": 16049,
       "priceInHtml": true,
-      "answer": " Cheapest Delta Reign Booster Box in US stores on 1 Jan 2027 : $159.98 .",
-      "answerAge": 1,
+      "answer": " Cheapest Delta Reign Booster Box in US stores on 2 Jan 2027 : $159.98 .",
+      "answerAge": 0,
       "ldTypes": [
         "FAQPage",
         "Question",
@@ -1266,71 +1446,10 @@
         "dataset": false,
         "answerNamesStore": false
       }
-    },
-    {
-      "url": "https://dexcompare.io/price-report",
-      "final": "https://dexcompare.io/price-report",
-      "title": "Pokémon booster box and ETB price report (January 2027) | DexCompare",
-      "description": "What 52 Pokémon booster boxes, Elite Trainer Boxes and bundles cost in the US now, against 30 and 60 days before. Booster boxes: up 3% in 30 days. Free to quote.",
-      "canonical": "https://dexcompare.io/price-report",
-      "selfCanonical": true,
-      "noindex": false,
-      "braveDrops": false,
-      "h1": 1,
-      "h1Text": "Pokémon sealed price report, January 2027",
-      "kb": 370,
-      "mainStartsAtKb": 44,
-      "textChars": 7460,
-      "priceInHtml": true,
-      "answer": "Product Release week Now Change Delta Reign Elite Trainer Box Out 6 November 2026 $75.00 $59.99 −20% Delta Reign Booster Bundle Out 6 November 2026 $35.00 $29.99 −14% Delta Reign Booster Box Out 6 November 2026 $179.99 $",
-      "answerAge": 0,
-      "ldTypes": [
-        "BreadcrumbList",
-        "ListItem",
-        "Dataset",
-        "CreativeWork",
-        "DataDownload",
-        "Organization",
-        "ContactPoint",
-        "WebSite",
-        "SearchAction",
-        "EntryPoint"
-      ],
-      "ldErrors": 0,
-      "schemaProblems": [],
-      "sameAs": true,
-      "buyLinks": {
-        "total": 0,
-        "tagged": 0,
-        "ebay": [
-          0,
-          0
-        ],
-        "tcgplayer": [
-          0,
-          0
-        ],
-        "amazon": [
-          0,
-          0
-        ],
-        "untaggedSample": []
-      },
-      "geo": {
-        "qHeads": 0,
-        "faq": false,
-        "freshLd": true,
-        "metaDesc": true,
-        "siteName": "DexCompare",
-        "orgName": "DexCompare",
-        "orgLogo": true,
-        "dataset": true,
-        "answerNamesStore": false
-      }
     }
   ],
   "dupTitles": [
-    "DexCompare — Pokémon sealed prices & stock from 960 stores"
+    "DexCompare — Pokémon card & sealed prices from 960 stores"
   ],
   "homeSchema": {
     "types": [
@@ -1345,18 +1464,20 @@
     ],
     "sameAs": true
   },
-  "score": 95,
+  "score": 72,
   "notes": [
+    "robots blocks sampled pages for meta-externalagent (1)",
+    "5 of 21 pages carry no Product/ItemList/Article/FAQ schema",
     "2 pages show an answer date older than 3 days",
-    "duplicate titles: DexCompare — Pokémon sealed prices & stock from 960 stores"
+    "duplicate titles: DexCompare — Pokémon card & sealed prices from 960 stores"
   ],
   "geoScore": 90,
   "geoNotes": [
     "3 of 3 product answer lines don't name the store (\"$X at Store\")"
   ],
   "agentLinks": {
-    "total": 266,
-    "tagged": 152,
-    "pct": 57
+    "total": 150,
+    "tagged": 150,
+    "pct": 100
   }
 }
