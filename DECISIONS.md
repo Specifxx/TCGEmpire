@@ -31855,3 +31855,14 @@ Owner, on mydextcg.com's search bar: "if you like search a set or a card number,
 
 - A set named alone ("OGN", "origins") is a link to its page above the list (`setNamed`). "ogn123" and "#123" are read as a set and a number (`readPrinting`). Cards were already
   found by number; the free and member limits on searches are unchanged. `tests/search-set-number.test.ts`.
+
+## 2027-01-02: One article for every Riftbound list price (/guides/riftbound-msrp-list-prices)
+
+Asked by the owner after he sent two rival sites that do well with plain list-price pages ("apply all of this learning to all of our TCG websites"). People and AI
+assistants ask "what is the MSRP of a Riftbound box", and our figures lived only in `lib/msrp.ts` and as ticks on prices.
+
+- Every list price in the article is one in `lib/msrp.ts` or Riot's own figure already in our articles (Showdown Decks, Proving Grounds 2nd Edition). A market or a case
+  with no published price says so. Nothing is converted.
+- The store prices are the cheapest in-stock ones at independent stores on 2 January 2027 (`data/price-history/store-sealed`), dated in the text, with no store named.
+- It is one page, not one per product. When a new set's price sheet is out, add the line to `lib/msrp.ts` and to this article together.
+- `npx tsx scripts/article-photos.ts` rewrites hand-picked photos of other articles; its entry was added by hand instead.
