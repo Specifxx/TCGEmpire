@@ -4,7 +4,8 @@ import { ALERT_BUDGET_WINDOW_MS, ALERT_DAILY_BUDGET, ALL_RUN_SHARE, FIRST_CONTAC
 import { NOW, daysAgo, harness, hoursAgo, owned, plus, row } from "./helpers/alert-harness";
 
 // ─────────────────────────────────────────────────────────────────────────────
-// THE SHARED ALERT BUDGET (2026-09-25). Resend's 100/day also carries
+// THE SHARED ALERT BUDGET (2026-09-25; 50 to 500 on 2027-01-02, when Resend went
+// from 100 a day to 50,000 a month). The same allowance also carries
 // verification, reset, welcome, trial and release-day mail. Every alert run
 // together may email at most ALERT_DAILY_BUDGET distinct addresses per rolling
 // ALERT_BUDGET_WINDOW_MS, 20h (env-overridable), counted from lastNotifiedAt with one small query; the
@@ -14,12 +15,12 @@ import { NOW, daysAgo, harness, hoursAgo, owned, plus, row } from "./helpers/ale
 // ─────────────────────────────────────────────────────────────────────────────
 
 test("the numbers, and the env override", () => {
-  assert.equal(ALERT_DAILY_BUDGET, 50);
-  assert.equal(ALL_RUN_SHARE, 35);
-  assert.equal(alertDailyBudget({}), 50);
+  assert.equal(ALERT_DAILY_BUDGET, 500);
+  assert.equal(ALL_RUN_SHARE, 400);
+  assert.equal(alertDailyBudget({}), 500);
   assert.equal(alertDailyBudget({ ALERT_DAILY_BUDGET: "20" }), 20);
   assert.equal(alertDailyBudget({ ALERT_DAILY_BUDGET: "0" }), 0);
-  assert.equal(alertDailyBudget({ ALERT_DAILY_BUDGET: "lots" }), 50, "garbage falls back to the default");
+  assert.equal(alertDailyBudget({ ALERT_DAILY_BUDGET: "lots" }), 500, "garbage falls back to the default");
 });
 
 test("addresses emailed in the last 24h use the budget up; re-emailing one of them costs nothing", async () => {
@@ -28,7 +29,7 @@ test("addresses emailed in the last 24h use the budget up; re-emailing one of th
   const fresh = Array.from({ length: 8 }, (_, i) => owned(`t${i}`, plus, { targetCents: 1000, lastPriceCents: 1200, price: 900 }));
   // A target for an address emailed 5h ago — a DIFFERENT card, so no per-card cooldown.
   const again = owned("again", plus, { email: "e0@example.com", cardId: "other", targetCents: 1000, lastPriceCents: 1200, price: 900 });
-  const h = harness([...earlier, ...fresh, again]);
+  const h = harness([...earlier, ...fresh, again], { dailyBudget: 50 });
   const s = await h.run("paid");
   // Paid scope reads only entitled rows in production; the stub returns all,
   // and the free rows are skipped by entitlement exactly as they would be.
@@ -40,7 +41,7 @@ test("addresses emailed in the last 24h use the budget up; re-emailing one of th
 });
 
 test("the free run takes at most ALL_RUN_SHARE new addresses, however much budget is left", async () => {
-  const rows = Array.from({ length: 40 }, (_, i) => row(`d${i}`, { lastPriceCents: 1000, lowestEmailedCents: 1000, lastNotifiedAt: daysAgo(10), price: 800 }));
+  const rows = Array.from({ length: ALL_RUN_SHARE + 5 }, (_, i) => row(`d${i}`, { lastPriceCents: 1000, lowestEmailedCents: 1000, lastNotifiedAt: daysAgo(10), price: 800 }));
   const h = harness(rows);
   const s = await h.run();
   assert.equal(h.sent.length, ALL_RUN_SHARE);
@@ -82,10 +83,10 @@ test("the budget count is one GROUP BY email over the last 20h (under the 24h ru
 });
 
 test("yesterday's same-slot recipients never count against today's free run, whatever the jitter", async () => {
-  // 70 addresses with news. Yesterday's free run emailed 35 of them; today's
+  // Addresses with news. Yesterday's free run emailed 35 of them; today's
   // run starts 3 minutes EARLIER than yesterday's (import-duration jitter).
-  // With a 24h window those 35 still counted and only 15 went out.
-  const rows = Array.from({ length: 70 }, (_, i) =>
+  // With a 24h window those 35 still counted and crowded out today's.
+  const rows = Array.from({ length: 35 + FIRST_CONTACT_SEND_CAP }, (_, i) =>
     row(`j${i}`, {
       lastPriceCents: 1000,
       price: 800,
@@ -94,7 +95,7 @@ test("yesterday's same-slot recipients never count against today's free run, wha
     }),
   );
   // Weekly cap aside (those 35 are inside their week), the budget must not bind.
-  const h = harness(rows, { dailyBudget: 50 });
+  const h = harness(rows, { dailyBudget: FIRST_CONTACT_SEND_CAP + 15 });
   const s = await h.run();
   assert.equal(s.budgetDeferred, 0, "a 24h window counted them and deferred 20 on budget");
   assert.equal(h.sent.length, FIRST_CONTACT_SEND_CAP, "only the first-contact cap binds");

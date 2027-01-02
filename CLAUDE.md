@@ -116,7 +116,7 @@ The other Compare Empire sites (DexCompare, MTG, Gundam, Lorcana, YGO, Cyberpunk
 have no database or mail key, so their "Email me when it drops below" form posts to
 `/api/sister-alerts` and `sister-alerts.yml` checks each site's own static `/alert-feed.json` daily
 (`src/lib/sister-alerts/`, DECISIONS.md 2026-11-02). Keep it double opt-in, exact-origin CORS, inside
-the shared alert budget and its 30-a-day cap, and never take a product name from the form.
+the shared alert budget and its 300-a-day cap, and never take a product name from the form.
 
 ## Amazon's price on the sealed page's Amazon row (owner, 2026-11-05)
 

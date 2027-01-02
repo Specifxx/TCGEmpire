@@ -19,6 +19,7 @@ import {
   type PremiumTierKey,
 } from "./site";
 import { RISE_DAY } from "./plans";
+import { SALE, saleOn } from "./premium-sale";
 import { premiumStartHref } from "./premium-start";
 import { DIAMOND_PRICE, GOLD_TOOLS, TIER_NAME, usd } from "./plans";
 import { PLAN_SITE } from "./plan-config";
@@ -111,7 +112,11 @@ export type MarketingCampaign = "premium-offer" | "watch-recap" | "premium-gift-
 // campaign back needs the owner's own yes (DECISIONS.md, 2026-12-22).
 // Bill, 2026-12-26: "lets update our premium email to include more features and send a batch of 100 to the most recent users".
 // Only that one batch: lib/premium-offer.ts stops the campaign for good at PREMIUM_OFFER_CAP accounts. Everything else stays off.
-export const MARKETING_ALLOWED: ReadonlySet<MarketingCampaign> = new Set<MarketingCampaign>(["premium-offer"]);
+// Bill, 2027-01-02, on moving Resend to its paid plan: "can we now upgrade our email strategy across all of our websites? … our emails
+// should be a way for us to retain users … advertise our premium … more like deals, newsletters". Three campaigns are let through, and
+// all three take the same once-a-week slot per person (lib/marketing-pace.ts) and stop on bad results (lib/marketing-health.ts): the weekly price
+// drops (active members; one last email to quiet ones), "Pick one to watch" (once per account) and the Premium email.
+export const MARKETING_ALLOWED: ReadonlySet<MarketingCampaign> = new Set<MarketingCampaign>(["premium-offer", "weekly-drop", "watch-starter"]);
 
 // Bill, 2026-11-09: email is for accounts, billing and the alerts people asked for. Every promotional,
 // news or announcement send passes `marketing: true` and is refused here, whichever provider carries it.
@@ -1735,6 +1740,8 @@ export interface PremiumOfferEmailOpts {
   subjectArm?: PremiumOfferSubjectArm;
   // Today's Deal Finder rows for the snippet (loadEmailDeals); none means no snippet.
   deals?: PremiumEmailDeal[];
+  /** For tests: when the email is built (the New Year offer line ends by itself). */
+  now?: number;
 }
 
 // 2026-11-21: the campaign is the PREMIUM SHOWCASE email (owner: "one page where I
@@ -1890,6 +1897,9 @@ export function buildPremiumOfferEmail(opts: PremiumOfferEmailOpts): BuiltEmail 
   const subject = premiumOfferSubject(opts.subjectArm ?? "a", opts.deals ?? []);
   const heading = "Know when to buy, and when to wait";
   const intro = `${TIER_NAMES.premium} on ${SITE_NAME} just got much bigger: ${gold.length} new price tools for Riftbound cards and sealed, on top of the deals, alerts and buying plans it already had.`;
+  const now = opts.now ?? Date.now();
+  // The New Year offer (lib/premium-sale.ts), said only while checkout really gives it.
+  const saleLine = saleOn(now) ? `New Year offer: ${SALE.pct}% off your first ${SALE.months} months of ${TIER_NAME.silver} or ${TIER_NAME.gold}, monthly or yearly, taken off at checkout until ${SALE.endsText}.` : "";
   const freeLine = "The top 5 rows of every new tool are free to look at.";
   const deals = (opts.deals ?? []).slice(0, 3);
   const features = premiumEmailFeatures();
@@ -1952,6 +1962,7 @@ export function buildPremiumOfferEmail(opts: PremiumOfferEmailOpts): BuiltEmail 
         <h1 style="margin:26px 0 0;font-size:31px;line-height:1.12;font-weight:800;color:#fff">${heading}</h1>
         <div style="margin-top:14px;font-size:16px;line-height:1.55;color:#e4e8ff">${greeting}</div>
         <div style="margin-top:6px;font-size:16px;line-height:1.55;color:#e4e8ff">${intro}</div>
+        ${saleLine ? `<div style="margin-top:14px;padding:11px 14px;border-radius:10px;background:#12152b;font-size:15px;line-height:1.5;font-weight:700;color:${PE.gold}">${saleLine}</div>` : ""}
         <div style="margin-top:20px"><a href="${links.compare}" style="display:inline-block;background:#fff;color:#12152b;font-weight:800;font-size:16px;text-decoration:none;padding:14px 22px;border-radius:12px">See the new tools</a></div>
         <div style="margin-top:12px;font-size:14px;color:#d3d9ff">${freeLine}</div>
       </td></tr>
@@ -1984,6 +1995,7 @@ export function buildPremiumOfferEmail(opts: PremiumOfferEmailOpts): BuiltEmail 
     greetingText,
     "",
     intro,
+    ...(saleLine ? [saleLine] : []),
     `${freeLine} See the new tools: ${links.compare}`,
     "",
     `NEW IN ${TIER_NAME.gold.toUpperCase()}`,

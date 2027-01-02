@@ -9,6 +9,10 @@
 // they asked for one, they do not get two). Price-alert-only addresses are NOT included: they asked for alerts, not a
 // newsletter (Spam Act 2003 and CAN-SPAM). Never an admin or a seed persona.
 //
+// SINCE 2 JANUARY 2027: only people who still come. An account with a visit in the last 30 days gets it weekly (or monthly, if they
+// chose that); one quiet for 30 to 90 days gets ONE last issue that says so, ever; quieter than that, nothing. Nobody who had another
+// marketing email from us in the past week gets it (lib/marketing-pace.ts). A newsletter subscriber asked for it, so is always active.
+//
 // CONTENT: only real drops. The sister sites' this-week-against-last-week drops (SisterDigestEdition, the same figures their
 // own weekly emails use: the lowest in-stock store price, 8-60% down, never eBay or Amazon, never converted) and
 // RiftCompare's own biggest drops. No product, price or percentage is written by hand. A region with fewer than MIN_DROPS
@@ -26,6 +30,9 @@ import { REGION_LABEL, money } from "./sister-alerts/email";
 import { resolvePath } from "./sister-alerts/feed";
 import { formatMoney } from "./format";
 import { SITE_URL } from "./site";
+import { activityOf } from "./marketing-pace";
+import { SALE, saleOn } from "./premium-sale";
+import { PREMIUM_TRIAL_DAYS, premiumTrialEnabled } from "./trial-config";
 
 /** The card-side sites whose drops can fill an issue, in the order their sections appear. Never a site from the other side of the network. */
 export const WEEKLY_DROP_SITES = ["tcgprices", "dex", "mtg", "ygo", "lorcana", "gundam", "cyberpunk"] as const;
@@ -69,6 +76,11 @@ export interface AudienceUser {
   isAdmin: boolean;
   /** Where the account was made (User.signupSource): "sister:<site>[:<surface>]" or a Rift surface. Picks the lead site. */
   signupSource?: string | null;
+  createdAt?: Date | null;
+  lastActiveAt?: Date | null;
+  lastLoginAt?: Date | null;
+  /** Pays for (or holds) Premium now: no Premium line in their issue. */
+  premium?: boolean;
 }
 export interface AudienceSubscriber {
   email: string;
@@ -79,6 +91,9 @@ export interface Recipient {
   region: SisterRegion;
   /** The site whose drops lead this reader's issue (leadSiteOf), or null for the mixed issue. */
   lead: string | null;
+  /** Quiet for 30 to 90 days: this issue is their last one, and says so. */
+  last: boolean;
+  premium: boolean;
 }
 export interface AudienceResult {
   /** Distinct addresses that may be written to this week (before the sent check). */
@@ -86,9 +101,21 @@ export interface AudienceResult {
   optedOut: number;
   alreadyWeekly: number;
   alreadySent: number;
+  /** Quiet too long, or already had their one last issue. */
+  gone: number;
+  /** Had a marketing email from us too recently, or joined in the last NEW_ACCOUNT_DAYS. */
+  tooSoon: number;
+  /** Of those pending, how many get the one last issue. */
+  lastIssues: number;
   pending: Recipient[];
   byRegion: Partial<Record<SisterRegion, number>>;
 }
+
+/** An account this new gets "Pick one to watch" first (lib/watch-starter.ts: a Monday, from day 3); the weekly issue starts after. */
+export const NEW_ACCOUNT_DAYS = 10;
+/** The Counter key marking "this address had its one last issue". Hashed, like the sent key. */
+export const LAST_ISSUE_PREFIX = "wdq:";
+export const lastIssueKey = (email: string) => `${LAST_ISSUE_PREFIX}${sha(email.trim().toLowerCase()).slice(0, 24)}`;
 
 const SEED = (e: string) => e.endsWith("@tcgempire.au") || e === "test@test.com";
 const REGIONS = new Set<string>(SISTER_REGIONS);
@@ -111,24 +138,42 @@ export function weeklyDropAudience(input: {
   alreadyWeekly: Set<string>;
   sentKeys: Set<string>;
   edition: string;
+  /** Who had a marketing email too recently (lib/marketing-pace.ts loadPace). */
+  tooSoon?: (email: string) => boolean;
+  /** LAST_ISSUE_PREFIX keys already used. */
+  lastKeys?: Set<string>;
+  now?: number;
 }): AudienceResult {
+  const now = input.now ?? Date.now();
   const norm = (e: string) => e.trim().toLowerCase();
   const seen = new Map<string, SisterRegion>();
   const leads = new Map<string, string | null>();
+  const quiet = new Map<string, "quiet" | "gone">();
+  const paying = new Set<string>();
+  const fresh = new Set<string>();
   for (const u of input.users) {
     const e = norm(u.email);
     if (!e || u.isAdmin || SEED(e) || seen.has(e)) continue;
     seen.set(e, regionOf(u.preferredCountry));
     leads.set(e, leadSiteOf(u.signupSource ?? null));
+    const a = activityOf(u, now);
+    if (a !== "active") quiet.set(e, a);
+    if (u.premium) paying.add(e);
+    if (u.createdAt && now - u.createdAt.getTime() < NEW_ACCOUNT_DAYS * 86_400_000) fresh.add(e);
   }
   for (const s of input.subscribers) {
     const e = norm(s.email);
+    quiet.delete(e);
+    fresh.delete(e);
     if (!e || SEED(e) || seen.has(e)) continue;
     seen.set(e, regionOf(s.market));
   }
   let optedOut = 0;
   let alreadyWeekly = 0;
   let alreadySent = 0;
+  let gone = 0;
+  let tooSoon = 0;
+  let lastIssues = 0;
   const pending: Recipient[] = [];
   const byRegion: Partial<Record<SisterRegion, number>> = {};
   for (const [email, region] of seen) {
@@ -144,11 +189,22 @@ export function weeklyDropAudience(input: {
       alreadySent++;
       continue;
     }
-    pending.push({ email, region, lead: leads.get(email) ?? null });
+    const q = quiet.get(email);
+    if (q === "gone" || (q === "quiet" && input.lastKeys?.has(lastIssueKey(email)))) {
+      gone++;
+      continue;
+    }
+    if (fresh.has(email) || input.tooSoon?.(email)) {
+      tooSoon++;
+      continue;
+    }
+    if (q) lastIssues++;
+    pending.push({ email, region, lead: leads.get(email) ?? null, last: !!q, premium: paying.has(email) });
     byRegion[region] = (byRegion[region] ?? 0) + 1;
   }
-  pending.sort((a, b) => sha(a.email).localeCompare(sha(b.email)));
-  return { eligible: seen.size - optedOut - alreadyWeekly, optedOut, alreadyWeekly, alreadySent, pending, byRegion };
+  // Active readers first, so a day that runs out of room never holds their issue back for someone who stopped coming.
+  pending.sort((a, b) => Number(a.last) - Number(b.last) || sha(a.email).localeCompare(sha(b.email)));
+  return { eligible: seen.size - optedOut - alreadyWeekly - gone, optedOut, alreadyWeekly, alreadySent, gone, tooSoon, lastIssues, pending, byRegion };
 }
 
 // ── Content ─────────────────────────────────────────────────────────────────
@@ -276,6 +332,23 @@ export function leadFirst(issue: Issue, lead: string | null): Issue {
   return { rows, top, sites: [...new Set(rows.map((r) => r.siteName))] };
 }
 
+/** One line about Premium a week, two in turn, for readers who do not have it. Both are true on every site we run. */
+const PREMIUM_LINES = [
+  { title: "See the whole price history", line: "Free charts show the last 7 days. Premium opens 30 days, 3 months and everything we have recorded, so you can tell a real low from a normal week." },
+  { title: "Browse without pop-ups", line: "Premium members never see a pop-up ad, and get the full price history on every chart." },
+] as const;
+
+export function premiumLine(edition: string, lead: string | null, now = Date.now()): { title: string; line: string; href: string } {
+  const pick = PREMIUM_LINES[Number(edition.slice(-2)) % PREMIUM_LINES.length]!;
+  const offer = saleOn(now)
+    ? ` New Year offer: ${SALE.pct}% off your first ${SALE.months} months of a new Silver or Gold plan, until ${SALE.endsText}.`
+    : premiumTrialEnabled()
+      ? ` New members start with a ${PREMIUM_TRIAL_DAYS}-day trial.`
+      : "";
+  const base = (lead && lead !== "rift" && sisterSite(lead)?.url) || SITE_URL;
+  return { title: pick.title, line: pick.line + offer, href: tagged(base, "/premium", edition, "premium") };
+}
+
 export interface BuiltIssue {
   subject: string;
   html: string;
@@ -289,7 +362,7 @@ export function hubInvite(env: Record<string, string | undefined> = process.env)
 }
 
 /** The email itself: light, one column, every row a real drop with its own page link, the opt-out in the headers and the footer. */
-export function buildIssue(issue: Issue, o: { region: SisterRegion; edition: string; unsubUrl: string; oneClickUrl: string; invite?: string; manageUrl?: string }): BuiltIssue {
+export function buildIssue(issue: Issue, o: { region: SisterRegion; edition: string; unsubUrl: string; oneClickUrl: string; invite?: string; manageUrl?: string; howOftenUrl?: string; last?: boolean; premium?: { title: string; line: string; href: string } | null }): BuiltIssue {
   const { top, rows } = issue;
   const subject = `Price drops this week: ${top.name}, down ${top.pct}%`;
   const preheader = `${rows.length} real price drops from ${issue.sites.length} ${issue.sites.length === 1 ? "site" : "sites"}, lowest in-stock store prices.`;
@@ -308,8 +381,16 @@ export function buildIssue(issue: Issue, o: { region: SisterRegion; edition: str
   const label = REGION_LABEL[o.region];
   const note = `<tr><td style="padding:10px 28px 6px;font-size:12px;line-height:1.6;color:#6b7280">Each price is the lowest in-stock price at ${escapeHtml(label)} stores we compare, this week against last week, before postage. Stores change prices quickly, so check before you buy. These are comparison links to our own pages; where a store pays us a commission it never changes the order.</td></tr>`;
   const deal = `<tr><td style="padding:12px 28px 4px"><div style="border:1px solid #c7d2fe;background:#eef2ff;border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.5;color:#1f2937"><strong>TCG Deals &amp; Restocks</strong>, our free Discord: sealed price drops and restocks at or under market, each checked at the store minutes before it is posted. <a href="${escapeHtml(invite)}" style="color:#4338ca;font-weight:700;text-decoration:none">Join the Discord →</a></div></td></tr>`;
+  const watch = "Want to know when something else drops? Open any product on our sites and set a price alert. It's free, and we only write when the price moves.";
+  const alertRow = `<tr><td style="padding:8px 28px 4px;font-size:14px;line-height:1.55;color:#1f2937">${watch}</td></tr>`;
+  const prem = o.premium
+    ? `<tr><td style="padding:10px 28px 4px"><div style="border:1px solid #e5e7eb;border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.5;color:#1f2937"><strong>${escapeHtml(o.premium.title)}</strong><br/>${escapeHtml(o.premium.line)} <a href="${escapeHtml(o.premium.href)}" style="color:#2457d6;font-weight:700;text-decoration:none">See Premium →</a></div></td></tr>`
+    : "";
+  const lastLine = "You haven't visited in a while, so this is the last of these emails we'll send you. Visit again and they start back up.";
+  const lastRow = o.last ? `<tr><td style="padding:6px 28px 4px;font-size:14px;line-height:1.55;color:#374151">${lastLine}</td></tr>` : "";
+  const often = o.howOftenUrl ? ` · <a href="${escapeHtml(o.howOftenUrl)}" style="color:#4b5563">Get this once a month instead</a>` : "";
   const manage = o.manageUrl ?? `${SITE_URL}/profile`;
-  const footer = `<tr><td style="padding:14px 28px 6px;border-top:1px solid #e5e7eb;font-size:12px;line-height:1.6;color:#6b7280">You're getting this because you have an account with one of our price-comparison sites or subscribed to our newsletter. <a href="${escapeHtml(o.unsubUrl)}" style="color:#4b5563">Unsubscribe in one click</a> · <a href="${escapeHtml(manage)}" style="color:#4b5563">Manage your emails</a><br/>Sent by RiftCompare on behalf of the card price sites we run.</td></tr>
+  const footer = `<tr><td style="padding:14px 28px 6px;border-top:1px solid #e5e7eb;font-size:12px;line-height:1.6;color:#6b7280">You're getting this because you have an account with one of our price-comparison sites or subscribed to our newsletter. <a href="${escapeHtml(o.unsubUrl)}" style="color:#4b5563">Unsubscribe in one click</a>${often} · <a href="${escapeHtml(manage)}" style="color:#4b5563">Manage your emails</a><br/>Sent by RiftCompare on behalf of the card price sites we run.</td></tr>
     <tr><td style="padding:0 28px 22px;font-size:11px;line-height:1.5;color:#6b7280">${escapeHtml(MAILING_ADDRESS)}</td></tr>`;
   const html = `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head><body style="margin:0;background:#f4f5f7;font-family:Arial,Helvetica,sans-serif">
   <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent;font-size:1px;line-height:1px">${escapeHtml(preheader)}</div>
@@ -317,20 +398,28 @@ export function buildIssue(issue: Issue, o: { region: SisterRegion; edition: str
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="width:100%;max-width:520px;background:#ffffff;border:1px solid #e3e6ea;border-radius:14px">
       <tr><td style="padding:24px 28px 4px;font-size:20px;font-weight:800;color:#2457d6">TCG Price Drops</td></tr>
       <tr><td style="padding:6px 28px 4px"><h1 style="margin:0;font-size:19px;line-height:1.3;color:#111827">${rows.length} real price drops this week</h1></td></tr>
+      ${lastRow}
       ${items}
       ${note}
+      ${alertRow}
+      ${prem}
       ${deal}
       ${footer}
     </table></td></tr></table></body></html>`;
   const text = [
     subject,
     "",
+    ...(o.last ? [lastLine, ""] : []),
     ...rows.map((r) => `${r.name} (${r.siteName}): ${r.now}${r.was ? `, was ${r.was}` : ""}, down ${r.pct}%\n${r.href}`),
     "",
     `Lowest in-stock price at ${label} stores, this week against last week, before postage. Check before you buy.`,
     "",
+    watch,
+    "",
+    ...(o.premium ? [`${o.premium.title}: ${o.premium.line} ${o.premium.href}`, ""] : []),
     `TCG Deals & Restocks, our free Discord: ${invite}`,
     "",
+    ...(o.howOftenUrl ? [`Once a month instead: ${o.howOftenUrl}`] : []),
     `Unsubscribe: ${o.unsubUrl}`,
     "",
     MAILING_ADDRESS,
