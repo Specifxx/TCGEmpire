@@ -229,6 +229,7 @@ private struct ResultCard: View {
           .buttonStyle(.borderedProminent).tint(Site.current.accent).foregroundStyle(Site.current.onAccent)
         if !item.others.isEmpty { Button("Wrong card?") { picking = item }.buttonStyle(.bordered).padding(.vertical, 4) }
       }
+      if let set = model.pack?.set(of: card) { SiteLink(card: card, set: set) }
     }
     .padding(14).background(.regularMaterial, in: RoundedRectangle(cornerRadius: 22))
   }
